@@ -38,10 +38,11 @@ describe('컴포넌트 링크', () => {
   });
 
   it('사이드바의 모든 링크가 실제 라우트를 가리킨다', () => {
-    const dead = hrefsIn(
-      'src/components/layout/Sidebar.tsx',
-      'components'
-    ).filter((h) => !routes.has(h));
+    const hrefs = hrefsIn('src/lib/docs-navigation.mjs', 'components');
+    // 파일이 옮겨가면 hrefs가 빈 배열이 되고 이 검사는 조용히 통과한다.
+    // 실제로 한 번 그랬다 — 목록을 Sidebar.tsx에서 떼어낸 날.
+    assert.ok(hrefs.length > 50, `링크를 ${hrefs.length}개만 읽었다`);
+    const dead = hrefs.filter((h) => !routes.has(h));
     assert.deepEqual(dead, [], `죽은 링크: ${dead.join(', ')}`);
   });
 
@@ -57,7 +58,7 @@ describe('컴포넌트 링크', () => {
     // 목록과 사이드바는 따로 관리돼 한쪽에만 빠지는 일이 실제로 있었다
     // (link·structured-list·visually-hidden이 사이드바에만 없었다).
     const listed = new Set(
-      hrefsIn('src/components/layout/Sidebar.tsx', 'components')
+      hrefsIn('src/lib/docs-navigation.mjs', 'components')
     );
     const orphans = [...routes].filter((r) => !listed.has(r));
     assert.deepEqual(
@@ -109,7 +110,7 @@ describe('블록 링크', () => {
   });
 
   it('사이드바의 모든 링크가 실제 라우트를 가리킨다', () => {
-    const dead = hrefsIn('src/components/layout/Sidebar.tsx', 'blocks').filter(
+    const dead = hrefsIn('src/lib/docs-navigation.mjs', 'blocks').filter(
       (h) => !blockRoutes.has(h)
     );
     assert.deepEqual(dead, [], `죽은 링크: ${dead.join(', ')}`);
@@ -122,9 +123,7 @@ describe('블록 링크', () => {
   });
 
   it('모든 라우트가 사이드바에도 올라 있다', () => {
-    const listed = new Set(
-      hrefsIn('src/components/layout/Sidebar.tsx', 'blocks')
-    );
+    const listed = new Set(hrefsIn('src/lib/docs-navigation.mjs', 'blocks'));
     const orphans = [...blockRoutes].filter((r) => !listed.has(r));
     assert.deepEqual(
       orphans,
