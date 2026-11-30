@@ -58,6 +58,63 @@ describe('컴포넌트와 페이지는 세트로 나간다', () => {
   });
 });
 
+// docs/component-doc-page.md가 정한 뼈대. 문서 59개가 이미 이 모양이라
+// 새로 쓰는 Vue 문서도 여기에 맞춘다 — 페이지마다 다르면 방문자가 어디를
+// 봐야 할지 매번 다시 배운다.
+describe('문서 뼈대가 같다', () => {
+  const vueDocs = pages.filter((p) => p.src.includes('@framework vue'));
+
+  test('Vue 기준 문서가 하나라도 있다', () => {
+    assert.ok(vueDocs.length > 0, 'Vue 기준 문서를 찾지 못했다');
+  });
+
+  test('개요·API 레퍼런스 두 탭으로 되어 있다', () => {
+    const flat = vueDocs
+      .filter(
+        (p) =>
+          !p.src.includes('<TabsContent value="overview">') ||
+          !p.src.includes('<TabsContent value="api">')
+      )
+      .map((p) => p.slug);
+    assert.deepEqual(flat, [], `탭 구조가 아닌 문서: ${flat.join(', ')}`);
+  });
+
+  test('절 순서가 개요 → 설치 → 사용법 → 예제 → 접근성이다', () => {
+    const ORDER = ['overview', 'usage', 'examples', 'accessibility'];
+    const broken = vueDocs
+      .filter((p) => {
+        const found = ORDER.map((id) => p.src.indexOf(`id="${id}"`)).filter(
+          (i) => i !== -1
+        );
+        return found.some((v, i) => i > 0 && v < found[i - 1]);
+      })
+      .map((p) => p.slug);
+    assert.deepEqual(broken, [], `절 순서가 어긋난 문서: ${broken.join(', ')}`);
+  });
+
+  test('설치는 Installation이 내놓는다 — 명령을 손으로 적지 않는다', () => {
+    const missing = vueDocs
+      .filter((p) => !p.src.includes('<Installation componentName='))
+      .map((p) => p.slug);
+    assert.deepEqual(
+      missing,
+      [],
+      `Installation 없는 문서: ${missing.join(', ')}`
+    );
+  });
+
+  test('이전/다음은 목록에서 계산한다 — prev/next를 손으로 적지 않는다', () => {
+    const hand = vueDocs
+      .filter((p) => /<PageNavigation[\s\n]+(prev|next)=/.test(p.src))
+      .map((p) => p.slug);
+    assert.deepEqual(
+      hand,
+      [],
+      `prev/next를 손으로 적은 문서: ${hand.join(', ')}`
+    );
+  });
+});
+
 describe('Vue API 배선', () => {
   test('문서가 하나라도 읽혔다 — 경로가 바뀌면 이 검사가 조용히 비어버린다', () => {
     assert.ok(pages.length > 50, `문서 ${pages.length}개만 읽혔다`);
@@ -75,11 +132,12 @@ describe('Vue API 배선', () => {
     );
   });
 
-  // Vue 전용으로 새로 쓴 문서(tab, check-area 등)에는 React 내용이 아예 없어서
-  // 감쌀 것이 없다. 감싸기가 필요한 건 React 기준으로 쓰인 문서, 즉 API 탭이
-  // 있는 문서다.
-  test('React API가 있는 문서는 Vue가 있을 때 그것을 감춘다 — 둘이 짝이다', () => {
+  // Vue 기준으로 새로 쓴 문서에는 React 내용이 아예 없어서 감쌀 것이 없다.
+  // 그런 문서는 파일 맨 위에 `// @framework vue`를 단다(docs/component-doc-page.md).
+  // 표시가 없으면서 API 탭이 있으면 React 문서로 보고 감싸기를 요구한다.
+  test('React 문서는 Vue가 있을 때 그것을 감춘다 — 둘이 짝이다', () => {
     const unwrapped = pages
+      .filter((p) => !p.src.includes('@framework vue'))
       .filter((p) => p.src.includes('<TabsContent value="api">'))
       .filter((p) => !p.src.includes('<UnlessVueApi>'))
       .map((p) => p.slug);
@@ -87,6 +145,24 @@ describe('Vue API 배선', () => {
       unwrapped,
       [],
       `UnlessVueApi 안 감싼 문서: ${unwrapped.join(', ')}`
+    );
+  });
+
+  // Vue 기준 문서에 React 전용 장치가 남아 있으면, 있지도 않은 React 내용을
+  // 감추거나 "Vue 예제 준비 중"이라고 거짓말하게 된다.
+  test('Vue 기준 문서에는 React용 장치가 남아 있지 않다', () => {
+    const stale = pages
+      .filter((p) => p.src.includes('@framework vue'))
+      .filter(
+        (p) =>
+          p.src.includes('<UnlessVueApi>') ||
+          p.src.includes('<VueOverviewPending />')
+      )
+      .map((p) => p.slug);
+    assert.deepEqual(
+      stale,
+      [],
+      `Vue 문서인데 React용 장치가 있다: ${stale.join(', ')}`
     );
   });
 

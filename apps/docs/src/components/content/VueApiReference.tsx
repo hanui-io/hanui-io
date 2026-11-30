@@ -13,7 +13,6 @@ import {
 } from '@hanui/react';
 import { useFramework } from '../FrameworkTabs';
 import { Heading } from './Heading';
-import { CodeBlock } from './CodeBlock';
 import { vueDocMode } from '@/lib/vue-availability.mjs';
 import vueApi from '@/lib/vue-api.json';
 import vueBlocks from '@/lib/vue-blocks.json';
@@ -41,6 +40,9 @@ type VueComponentApi = {
  * 전에는 이 내용이 페이지 맨 위 회색 상자(`VueDocSupplement`)에 있었다. 개요를
  * 보러 온 사람에게 표부터 들이미는 자리라 2026-11-30에 옮겼다 — props는 API
  * 레퍼런스의 일부지, 페이지 머리말이 아니다.
+ *
+ * 설치 명령은 여기 없다 — 개요의 `Installation`이 주소에 맞춰 내놓는다.
+ * 개요를 감춘 문서에서는 `VueOverviewPending`이 그 자리를 대신한다.
  *
  * 표에 쓰는 API는 `scripts/build-vue-docs-meta.mjs`가 `.vue` 소스에서 **생성**한다.
  * 손으로 적으면 컴포넌트가 바뀔 때 조용히 어긋난다(이 저장소에서 이미 두 번 겪었다).
@@ -80,13 +82,6 @@ export function VueApiReference({
       {api.description && (
         <Body className="mt-2 text-krds-gray-70">{api.description}</Body>
       )}
-
-      <Heading level="h3" id="vue-api-install" title="설치" />
-      <CodeBlock
-        code={`npx hanui add ${api.install} --framework vue`}
-        language="bash"
-        showLineNumbers={false}
-      />
 
       {api.props.length > 0 && (
         <>

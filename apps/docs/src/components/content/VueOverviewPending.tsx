@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { Body, Card, CardBody } from '@hanui/react';
+import { Installation } from './Installation';
 import { useFramework } from '../FrameworkTabs';
 import { vueDocMode } from '@/lib/vue-availability.mjs';
 import vueApi from '@/lib/vue-api.json';
@@ -29,26 +30,31 @@ export function VueOverviewPending() {
   if (result.mode !== 'api') return null;
 
   return (
-    <Card variant="filled" className="mb-8">
-      <CardBody>
-        <Body>
-          <strong>Vue 예제 문서는 준비 중입니다.</strong> props·이벤트·슬롯은{' '}
-          <strong>API 레퍼런스</strong> 탭에 모두 있습니다 — 컴포넌트 소스에서
-          만들어내므로 항상 최신입니다.
-        </Body>
-        <Body className="mt-3 text-krds-gray-70">
-          화면 구성만 참고하려면{' '}
-          <a
-            href={`https://react.hanui.io/components/${result.slug}`}
-            className="underline"
-          >
-            React 문서
-          </a>
-          를 보세요. 다만 React 버전은 KRDS 원본이 아니라 별도 구현이라{' '}
-          <strong>이름과 props가 다릅니다.</strong> 코드를 그대로 옮겨 쓸 수는
-          없습니다.
-        </Body>
-      </CardBody>
-    </Card>
+    <>
+      <Card variant="filled" className="mb-8">
+        <CardBody>
+          <Body>
+            <strong>Vue 예제 문서는 준비 중입니다.</strong> props·이벤트·슬롯은{' '}
+            <strong>API 레퍼런스</strong> 탭에 모두 있습니다 — 컴포넌트 소스에서
+            만들어내므로 항상 최신입니다.
+          </Body>
+          <Body className="mt-3 text-krds-gray-70">
+            화면 구성만 참고하려면{' '}
+            <a
+              href={`https://react.hanui.io/components/${result.slug}`}
+              className="underline"
+            >
+              React 문서
+            </a>
+            를 보세요. 다만 React 버전은 KRDS 원본이 아니라 별도 구현이라{' '}
+            <strong>이름과 props가 다릅니다.</strong> 코드를 그대로 옮겨 쓸 수는
+            없습니다.
+          </Body>
+        </CardBody>
+      </Card>
+
+      {/* 개요가 통째로 감춰지면 설치 명령까지 같이 사라진다. 여기서 되살린다. */}
+      <Installation componentName={result.slug} />
+    </>
   );
 }
