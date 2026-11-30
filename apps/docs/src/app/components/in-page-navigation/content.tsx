@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
   Subsection,
@@ -184,6 +185,7 @@ const links = [
         </TabsContent>
 
         <TabsContent value="api">
+          <VueApiReference />
           {/* Props */}
           <Section level="h2">
             <Heading level="h2" id="props" title="Props" />

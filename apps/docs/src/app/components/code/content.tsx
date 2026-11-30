@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
   Heading,
@@ -251,6 +252,7 @@ console.log(message);`}
 
         {/* API 레퍼런스 탭 */}
         <TabsContent value="api">
+          <VueApiReference />
           <Section level="h2">
             <Heading level="h2" id="api" title="API Reference" />
 

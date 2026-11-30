@@ -1,5 +1,6 @@
 'use client';
 
+import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState, useEffect } from 'react';
 
 // Docs layout components
@@ -307,6 +308,7 @@ export default function ProgressPage() {
 
         {/* API 탭 */}
         <TabsContent value="api">
+          <VueApiReference />
           <Section level="h2">
             <Heading level="h2" id="api" title="API 레퍼런스" />
 

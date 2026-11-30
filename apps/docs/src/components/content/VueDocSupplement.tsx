@@ -2,20 +2,8 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import {
-  Body,
-  Card,
-  CardBody,
-  Code,
-  Table,
-  TableHeader,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-} from '@hanui/react';
+import { Body, Card, CardBody } from '@hanui/react';
 import { useFramework } from '../FrameworkTabs';
-import { CodeBlock } from './CodeBlock';
 import { vueDocMode } from '@/lib/vue-availability.mjs';
 import vueApi from '@/lib/vue-api.json';
 import vueBlocks from '@/lib/vue-blocks.json';
@@ -38,15 +26,15 @@ type VueComponentApi = {
 };
 
 /**
- * Vue 주소에서 컴포넌트 문서를 볼 때 맨 위에 붙는 보충 설명.
+ * 페이지 맨 위에 붙는 **안내문**. 읽기 전에 알아야 할 것만 적는다.
  *
- * 이 사이트의 컴포넌트 문서는 거의 전부 React 기준으로 쓰여 있는데, 같은 빌드가
- * vue.hanui.io에도 나간다. 그래서 Vue 사용자가 **React 코드를 React라는 표시 없이**
- * 읽게 된다. 문서 63개를 손으로 고치는 대신, 공통 레이아웃 한 곳에서 보충한다 —
- * 페이지마다 넣으면 새 문서에서 빠뜨린다.
+ * - Vue 주소인데 Vue 버전이 없는 문서 → "이 컴포넌트는 Vue 버전이 없습니다"
+ * - React 주소 → "React는 지금 유지보수를 쉬고 있습니다" (헤더 토글을 숨겼으므로)
  *
- * 표에 쓰는 API는 `scripts/build-vue-docs-meta.mjs`가 `.vue` 소스에서 **생성**한다.
- * 손으로 적으면 컴포넌트가 바뀔 때 조용히 어긋난다(이 저장소에서 이미 두 번 겪었다).
+ * Vue가 있는 문서에는 아무것도 붙이지 않는다. props·이벤트·슬롯 표는 API
+ * 레퍼런스 안의 `VueApiReference`가 맡는다 — 2026-11-30에 옮겼다.
+ *
+ * 공통 레이아웃 한 곳에서 처리한다. 페이지마다 넣으면 새 문서에서 빠뜨린다.
  */
 export function VueDocSupplement({
   section = 'components',
@@ -127,107 +115,7 @@ export function VueDocSupplement({
     );
   }
 
-  const api = source[result.slug];
-
-  return (
-    <Card variant="filled" className="mb-8">
-      <CardBody>
-        <Body>
-          <strong>Vue에서 쓰기 — {api.component}</strong>
-        </Body>
-        {api.description && (
-          <Body className="mt-2 text-krds-gray-70">{api.description}</Body>
-        )}
-
-        <Body className="mt-4">설치</Body>
-        <CodeBlock
-          code={`npx hanui add ${api.install} --framework vue`}
-          language="bash"
-          showLineNumbers={false}
-        />
-
-        {api.props.length > 0 && (
-          <>
-            <Body className="mt-6">Props</Body>
-            <Table>
-              {/* TableHeader가 <thead>, TableHead가 <th>다. 뒤집어 쓰면
-                  머리글이 한 줄이 아니라 세로로 쌓인다. */}
-              <TableHeader>
-                <TableRow>
-                  <TableHead>이름</TableHead>
-                  <TableHead>타입</TableHead>
-                  <TableHead>기본값</TableHead>
-                  <TableHead>설명</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {api.props.map((p) => (
-                  <TableRow key={p.name}>
-                    <TableCell>
-                      <Code>{p.name}</Code>
-                      {p.required && (
-                        <span className="ml-1 text-krds-danger-base">*</span>
-                      )}
-                    </TableCell>
-                    <TableCell className="break-all">
-                      <Code>{p.type}</Code>
-                    </TableCell>
-                    <TableCell>
-                      {p.default ? <Code>{p.default}</Code> : '—'}
-                    </TableCell>
-                    <TableCell>{p.description || '—'}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </>
-        )}
-
-        {api.emits.length > 0 && (
-          <>
-            <Body className="mt-6">이벤트</Body>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>이름</TableHead>
-                  <TableHead>페이로드</TableHead>
-                  <TableHead>설명</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {api.emits.map((e) => (
-                  <TableRow key={e.name}>
-                    <TableCell>
-                      <Code>{e.name}</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>{e.payload || '—'}</Code>
-                    </TableCell>
-                    <TableCell>{e.description || '—'}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </>
-        )}
-
-        {api.slots.length > 0 && (
-          <Body className="mt-6">
-            슬롯:{' '}
-            {api.slots.map((s, i) => (
-              <span key={s}>
-                {i > 0 && ', '}
-                <Code>{s}</Code>
-              </span>
-            ))}
-          </Body>
-        )}
-
-        <Body className="mt-6 text-krds-gray-70">
-          아래 예제와 코드는 <strong>React 기준</strong>입니다. Vue에서는 위
-          표의 props를 쓰세요.
-        </Body>
-      </CardBody>
-    </Card>
-  );
+  // 'api' — props·이벤트·슬롯 표는 2026-11-30부터 API 레퍼런스 안에서
+  // VueApiReference가 그린다. 개요를 보러 온 사람에게 표부터 들이밀지 않는다.
+  return null;
 }

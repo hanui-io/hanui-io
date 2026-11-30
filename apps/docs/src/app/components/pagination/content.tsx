@@ -1,5 +1,6 @@
 'use client';
 
+import { VueApiReference } from '@/components/content/VueApiReference';
 import { Pagination } from '@hanui/react';
 import { useState } from 'react';
 // Docs layout components
@@ -418,6 +419,7 @@ return (
         </TabsContent>
 
         <TabsContent value="api">
+          <VueApiReference />
           <Section level="h2">
             <Heading level="h2" id="api-reference" title="API 레퍼런스" />
 

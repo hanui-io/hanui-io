@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
   Subsection,
@@ -334,6 +335,7 @@ export function Footer({ className }: FooterProps) {
         </TabsContent>
 
         <TabsContent value="api">
+          <VueApiReference />
           <Section level="h2">
             <Heading level="h2" id="api" title="API Reference" />
 

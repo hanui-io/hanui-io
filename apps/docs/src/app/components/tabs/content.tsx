@@ -1,5 +1,6 @@
 'use client';
 
+import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
   Heading,
@@ -437,6 +438,7 @@ export default function TabsPage() {
         </TabsContent>
 
         <TabsContent value="api">
+          <VueApiReference />
           <Section level="h2">
             <Heading level="h2" id="api" title="API Reference" />
 

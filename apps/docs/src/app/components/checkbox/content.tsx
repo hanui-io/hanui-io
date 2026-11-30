@@ -1,5 +1,6 @@
 'use client';
 
+import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
 import {
   Heading,
@@ -378,6 +379,7 @@ export default function CheckboxPage() {
 
         {/* API 탭 */}
         <TabsContent value="api">
+          <VueApiReference />
           <PageSection level="h2">
             <Heading level="h2" id="api" title="API 레퍼런스" />
 

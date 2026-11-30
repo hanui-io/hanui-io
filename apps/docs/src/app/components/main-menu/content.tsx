@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
   Heading,
@@ -377,6 +378,8 @@ interface MegaMenuProps {
           </Code>
         </Card>
       </Section>
+
+      <VueApiReference />
 
       <PageNavigation
         prev={{ title: 'List', href: '/components/list' }}

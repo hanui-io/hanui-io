@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
   Subsection,
@@ -652,6 +653,7 @@ interface FormFieldContextValue {
         </TabsContent>
 
         <TabsContent value="api">
+          <VueApiReference />
           {/* FormField Props */}
           <Section level="h2">
             <Heading level="h2" id="formfield-props" title="FormField Props" />

@@ -1,5 +1,6 @@
 'use client';
 
+import { VueApiReference } from '@/components/content/VueApiReference';
 import { SkipLink } from '@hanui/react';
 import {
   PageSection as Section,
@@ -216,6 +217,7 @@ export default function RootLayout({ children }) {
         </TabsContent>
 
         <TabsContent value="api">
+          <VueApiReference />
           <Section level="h2">
             <Heading level="h2" id="api-reference" title="API Reference" />
 

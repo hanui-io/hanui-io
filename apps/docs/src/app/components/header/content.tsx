@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
   Heading,
@@ -362,6 +363,8 @@ interface HeaderProps {
           </Code>
         </Card>
       </Section>
+
+      <VueApiReference />
 
       <PageNavigation
         prev={{ title: 'Grid', href: '/components/grid' }}

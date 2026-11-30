@@ -1,5 +1,6 @@
 'use client';
 
+import { VueApiReference } from '@/components/content/VueApiReference';
 import React from 'react';
 
 // Docs layout components
@@ -501,6 +502,7 @@ const handleSort = (column: string) => {
         {/* API 레퍼런스 탭 */}
         {/* ============================================ */}
         <TabsContent value="api">
+          <VueApiReference />
           <Section level="h2">
             <Heading level="h2" id="api" title="API 레퍼런스" />
 

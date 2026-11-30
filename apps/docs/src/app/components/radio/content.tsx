@@ -1,5 +1,6 @@
 'use client';
 
+import { VueApiReference } from '@/components/content/VueApiReference';
 import React, { useState } from 'react';
 
 // Docs layout components
@@ -550,6 +551,7 @@ import { RadioGroup, Radio } from '@/components/hanui/radio';
         </TabsContent>
 
         <TabsContent value="api">
+          <VueApiReference />
           {/* RadioGroup Props */}
           <Section level="h2">
             <Heading

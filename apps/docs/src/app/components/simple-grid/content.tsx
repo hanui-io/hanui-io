@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
   Heading,
@@ -389,6 +390,7 @@ export default function SimpleGridPage() {
 
         {/* API 탭 */}
         <TabsContent value="api">
+          <VueApiReference />
           <Section level="h2">
             <Heading level="h2" id="api" title="API Reference" />
 

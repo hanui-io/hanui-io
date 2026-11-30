@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout
+import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
   Subsection,
@@ -262,6 +263,7 @@ export default function CriticalAlertsPage() {
 
         {/* API 탭 */}
         <TabsContent value="api">
+          <VueApiReference />
           <Section level="h2">
             <Heading level="h2" id="api" title="API 레퍼런스" />
 

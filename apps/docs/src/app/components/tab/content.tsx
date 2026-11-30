@@ -1,5 +1,6 @@
 'use client';
 
+import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
   Heading,
@@ -173,6 +174,7 @@ const items = [
           </CardBody>
         </Card>
       </Section>
+      <VueApiReference title="API 레퍼런스" note={false} />
     </>
   );
 }

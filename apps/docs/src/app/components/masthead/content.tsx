@@ -1,5 +1,6 @@
 'use client';
 
+import { VueApiReference } from '@/components/content/VueApiReference';
 import { Masthead as MastheadComponent } from '@hanui/react';
 
 // Docs layout components
@@ -205,6 +206,7 @@ export default function RootLayout({ children }) {
         </TabsContent>
 
         <TabsContent value="api">
+          <VueApiReference />
           {/* MastheadProps */}
           <Section level="h2">
             <Heading level="h2" id="masthead-props" title="Masthead Props" />

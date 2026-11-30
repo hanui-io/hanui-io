@@ -1,5 +1,6 @@
 'use client';
 
+import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
 import {
   PageSection as Section,
@@ -288,6 +289,7 @@ const items: TabBarItem[] = [
         </TabsContent>
 
         <TabsContent value="api">
+          <VueApiReference />
           <Section level="h2">
             <Heading level="h2" id="api" title="API Reference" />
 
