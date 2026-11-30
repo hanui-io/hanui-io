@@ -150,7 +150,7 @@ export default function IntroductionPage() {
             <TableRow>
               <TableCell>스타일시트</TableCell>
               <TableCell>
-                1,015 kB (gzip 102 kB) — KRDS 전체를 한 파일로
+                컴포넌트별로 나뉘어 있습니다 — 쓰는 것만 받습니다
               </TableCell>
             </TableRow>
           </TableBody>
@@ -159,10 +159,18 @@ export default function IntroductionPage() {
         <Card variant="filled" className="mt-4">
           <CardBody>
             <Body>
-              <strong>CSS가 1MB입니다.</strong> KRDS 스타일시트가 컴포넌트별로
-              쪼개지지 않아서, 버튼 하나만 써도 전체를 받습니다. gzip으로 102
-              kB이고 한 번 받으면 캐시에 남지만, 작게 만들 방법은 아직 없습니다.
-              숨기지 않고 적어둡니다.
+              <strong>전체를 한 번에 받지 않습니다.</strong> 기반 CSS 하나와
+              컴포넌트별 CSS를 따로 내놓습니다. 11개 컴포넌트를 쓰는 페이지로
+              재보니 전체 묶음 <strong>gzip 99.5 kB</strong> → 쪼갠 쪽{' '}
+              <strong>gzip 54.7 kB</strong>였습니다. 쓰는 컴포넌트가 적으면 더
+              줄어듭니다.
+            </Body>
+            <Body className="mt-3">
+              남은 몫은 <strong>아이콘</strong>입니다. KRDS 아이콘이 CSS 안에
+              data URI로 박혀 있고 같은 아이콘이 상태별로 여러 번 복제됩니다 —
+              서로 다른 아이콘 70개가 350번 들어갑니다. 외부 파일로 빼면 더
+              줄지만, 받는 쪽 번들러가 작은 SVG를 다시 끼워 넣을 수 있어 아직
+              하지 않았습니다. 숨기지 않고 적어둡니다.
             </Body>
           </CardBody>
         </Card>

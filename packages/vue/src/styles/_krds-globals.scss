@@ -1,0 +1,29 @@
+// KRDS가 **컴포넌트 partial 안에 둔 전역 요소 규칙**을 기반으로 옮겨 담는다.
+//
+// 왜 필요한가 — `component/_form_check.scss`(라디오·체크박스)가 컴포넌트와
+// 상관없는 전역 선택자를 정의한다. 전체 묶음(`vue.css`)은 39개 partial을 다 실으니
+// 이 규칙이 항상 적용되지만, 컴포넌트별로 쪼개면 **체크박스를 쓰지 않는 페이지에서
+// 사라진다.** 그러면 같은 마크업이 전체 묶음과 쪼갠 조각에서 다르게 보인다.
+//
+// 실제로 겪은 것(2026-12-01) — FormField의 `<label>`이 전체 묶음에서는
+// `inline-flex`인데 쪼갠 쪽에서는 `inline`이었다. 안쪽 `<span>`도 flex 자식이
+// 아니게 되어 `block` → `inline`으로 바뀌었다. 빈 Vue 앱 두 개의 계산된 스타일을
+// 대조해서 찾았다.
+//
+// 이 파일은 KRDS 규칙을 **그대로 옮긴 것**이고 고치는 것이 아니다. 그래서
+// `_hanui-fixes.scss`(결함 보완)와 `_hanui-additions.scss`(KRDS에 없는 것)와
+// 따로 둔다. KRDS가 이 규칙들을 전역에서 거두면 이 파일을 지운다.
+//
+// 값을 바꾸지 않는다 — 바꾸면 전체 묶음을 쓰는 기존 사용자의 화면이 달라진다.
+// 원본: vendor/krds-uiux/resources/scss/component/_form_check.scss 1~8행
+
+// 네이티브 라디오·체크박스를 화면에서 숨긴다(KRDS는 가짜 표식을 그려 대체한다).
+input[type='radio'],
+input[type='checkbox'] {
+  @include sr-only;
+}
+
+// 레이블을 flex 컨테이너로 둔다. KRDS 폼 레이블 안의 요소 배치가 여기에 의존한다.
+label {
+  display: inline-flex;
+}

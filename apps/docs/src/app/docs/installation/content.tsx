@@ -246,6 +246,54 @@ const name = ref('');
           </Code>
         </Subsection>
 
+        <Subsection level="h3">
+          <Heading level="h3" title="쓰는 컴포넌트의 CSS만 받기" />
+          <Body className="mb-4 text-krds-gray-70">
+            <Code>styles.css</Code>는 KRDS 전체입니다. 쓰는 것만 받으려면{' '}
+            <Code>base.css</Code>(토큰·reset·아이콘 — 항상 필요)와 컴포넌트별
+            CSS를 골라 import합니다.
+          </Body>
+
+          <Code variant="block" language="ts" showLineNumbers={false}>
+            {`// src/main.ts
+import { createApp } from 'vue';
+
+import '@hanui/vue/styles/base.css';      // 항상 필요
+import '@hanui/vue/styles/button.css';
+import '@hanui/vue/styles/input.css';
+import '@hanui/vue/styles/table.css';
+
+import App from './App.vue';
+createApp(App).mount('#app');`}
+          </Code>
+
+          <Body className="mt-4 text-krds-gray-70">
+            파일 이름은 왼쪽 메뉴의 컴포넌트 주소와 같습니다 — Drop Menu는{' '}
+            <Code>drop-menu.css</Code>입니다. 각 파일은 자기완결적이라, 안에
+            다른 KRDS 컴포넌트를 그리는 것(예: FileUpload의 버튼)은 이미 들어
+            있습니다.
+          </Body>
+
+          <Alert
+            variant="warning"
+            className="mt-4"
+            title="빠뜨리면 스타일만 조용히 빠집니다"
+          >
+            <Body className="text-sm">
+              import을 빼먹어도 빌드는 통과하고 그 컴포넌트만 모양이 깨집니다.
+              컴포넌트를 추가할 때 CSS도 같이 추가하세요. 헷갈리면{' '}
+              <Code>styles.css</Code> 하나로 두는 쪽이 안전합니다 — 용량을
+              줄이는 건 나중에 해도 됩니다.
+            </Body>
+          </Alert>
+
+          <Body className="mt-4 text-krds-gray-70">
+            실측 — 11개 컴포넌트를 쓰는 페이지에서 전체 묶음 gzip 99.5 kB → 쪼갠
+            쪽 gzip 54.7 kB. 두 방식의 화면이 같은지는 계산된 스타일 62개 요소를
+            대조해 확인했습니다(PC·모바일·고대비 모두 차이 0).
+          </Body>
+        </Subsection>
+
         <Alert variant="info" className="mt-4" title="패키지에 들어 있는 것">
           <List variant="check" className="mt-2 text-sm">
             <ListItem>
@@ -253,8 +301,9 @@ const name = ref('');
               목록은 왼쪽 메뉴에 있고, 메뉴에 보이는 것이 곧 만들어진 것입니다
             </ListItem>
             <ListItem>
-              <strong>KRDS 원본 스타일시트</strong> — 1,015 kB (gzip 102 kB).
-              컴포넌트별로 쪼개지지 않아 버튼 하나만 써도 전체를 받습니다
+              <strong>KRDS 원본 스타일시트</strong> — 전체 묶음 하나와{' '}
+              <strong>컴포넌트별 CSS</strong>를 함께 싣습니다. 쓰는 것만 골라
+              받을 수 있습니다(아래 참고)
             </ListItem>
             <ListItem>
               <strong>TypeScript 타입 정의</strong> — Composition API 기준

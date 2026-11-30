@@ -1,6 +1,6 @@
 {
   "name": "@hanui/vue",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "KRDS HTML ComponentKit 리소스를 그대로 사용하는 공공 웹사이트용 Vue 컴포넌트 라이브러리",
   "keywords": [
     "vue",
@@ -39,7 +39,8 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
     },
-    "./styles.css": "./dist/vue.css"
+    "./styles.css": "./dist/vue.css",
+    "./styles/*.css": "./dist/styles/*.css"
   },
   "files": [
     "dist",
@@ -49,14 +50,15 @@
   ],
   "scripts": {
     "dev": "vite build --watch",
-    "build": "vue-tsc --noEmit -p tsconfig.json && vite build",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build && node scripts/build-styles.mjs",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
     "lint": "eslint src --ext .ts,.tsx,.vue",
     "test": "vitest run",
     "test:watch": "vitest",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "build:styles": "node scripts/build-styles.mjs"
   },
   "peerDependencies": {
     "vue": "^3.5.0"

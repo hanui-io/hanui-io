@@ -67,6 +67,14 @@ jobs:
       - name: Vue API 배선 검사
         run: node --test apps/docs/src/lib/vue-doc-wiring.test.mjs
 
+      # 컴포넌트별 CSS 매핑이 어긋나면 **빌드는 통과하고 스타일만 조용히 빠진다.**
+      # 일부 검사는 빌드 산출물을 보므로 CSS를 먼저 만든다(vite 빌드는 필요 없다).
+      - name: 컴포넌트 CSS 빌드
+        run: pnpm --filter @hanui/vue build:styles
+
+      - name: 컴포넌트 CSS 매핑 검사
+        run: node --test packages/vue/src/styles/component-map.test.mjs
+
       - name: 발행 큐 날짜 판정 테스트
         run: node --test apps/docs/src/lib/blog-queue.test.mjs
 
