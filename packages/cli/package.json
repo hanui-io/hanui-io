@@ -1,6 +1,6 @@
 {
   "name": "@hanui/cli",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "HANUI CLI - KRDS 기반 컴포넌트 설치 도구",
   "keywords": [
     "cli",
@@ -55,6 +55,7 @@
     "commander": "^12.1.0",
     "execa": "^8.0.1",
     "fs-extra": "^11.2.0",
+    "jsonc-parser": "^3.3.1",
     "node-fetch": "^3.3.2",
     "ora": "^8.1.1",
     "prompts": "^2.4.2"

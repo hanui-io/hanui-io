@@ -55,11 +55,10 @@ export const add = new Command()
   .option('-y, --yes', 'skip confirmation prompt')
   .option('-o, --overwrite', 'overwrite existing files')
   .option('-p, --path <path>', 'custom path for components', 'components/hanui')
-  .option(
-    '-f, --framework <framework>',
-    'framework to use (react or vue)',
-    'react'
-  )
+  // 기본값을 주지 않는다. 기본값을 두면 options.framework가 항상 truthy가 되어
+  // 아래 `|| hanuiConfig?.framework` 가 영원히 실행되지 않는다 — Vue 프로젝트에서
+  // hanui.json에 framework: "vue"가 있어도 React 컴포넌트가 설치됐다(0.4.0).
+  .option('-f, --framework <framework>', 'framework to use (react or vue)')
   .action(async (components: string[], options) => {
     try {
       const cwd = process.cwd();

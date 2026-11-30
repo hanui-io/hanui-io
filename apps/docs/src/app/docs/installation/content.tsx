@@ -7,10 +7,11 @@
 // 지웠다. variables.css·tailwind.config·hanUIPreset은 Vue 설치에 없다.
 //
 // 아래 명령과 결과는 2026-11-30에 빈 Vite + vue-ts 프로젝트에서 실제로 돌려
-// 확인했다. @hanui/vue 0.5.0, @hanui/cli 0.4.0 (둘 다 npm 게시본).
-// - `hanui init -y` → hanui.json에 framework: "vue" 기록됨
-// - `hanui add button -y`(플래그 없이) → **React** button.tsx가 설치됨
-// - `hanui add button input -f vue -y` → Button/Button.vue 등 + deps에 @hanui/vue
+// 확인했다. @hanui/vue 0.5.0, @hanui/cli 0.4.1.
+// - `hanui init -y` → hanui.json에 framework: "vue", tsconfig의 include 보존
+// - `hanui add button input -y`(플래그 없이) → Button/Button.vue 등 + deps에 @hanui/vue
+// - `npm run build` → exit 0
+// 0.4.0에서는 위 둘이 모두 깨져 있었다(결함 기록: docs/worklog/2026-11.md).
 // 다크 모드 절은 삭제했다 — KRDS에 다크 모드가 없다(light/high-contrast).
 
 import { useState } from 'react';
@@ -276,55 +277,31 @@ const name = ref('');
         </Body>
 
         <Code variant="block" language="bash" showLineNumbers={false}>
-          {`# CLI 설치 후 초기화
+          {`# CLI 설치 후 초기화 — Vue 프로젝트를 알아보고 hanui.json에 적어둔다
 npm install -D @hanui/cli
 npx hanui init -y
 
-# 컴포넌트 복사 — -f vue 를 반드시 붙인다
-npx hanui add button input -f vue -y
+# 컴포넌트 복사
+npx hanui add button input -y
 
 # 전체 복사
-npx hanui add all -f vue -y`}
+npx hanui add all -y`}
         </Code>
 
         <Alert
           variant="warning"
           className="mt-4"
-          title="-f vue 를 매번 붙여야 합니다"
+          title="CLI 0.4.1 이상을 쓰세요"
         >
           <Body className="text-sm">
-            <Code>hanui init</Code>이 Vue 프로젝트를 알아보고{' '}
-            <Code>hanui.json</Code>에{' '}
-            <Code>&quot;framework&quot;: &quot;vue&quot;</Code>를 적어두지만,{' '}
-            <Code>add</Code>가 그 값을 읽지 않습니다(0.4.0 기준 확인).{' '}
-            <Code>-f vue</Code>를 빠뜨리면 <strong>React 컴포넌트가</strong>{' '}
-            <Code>.tsx</Code>로 설치되고, <Code>@hanui/vue</Code>도 추가되지
-            않습니다.
+            0.4.0에는 두 결함이 있었습니다 — <Code>add</Code>가{' '}
+            <Code>hanui.json</Code>의 framework를 읽지 못해 Vue 프로젝트에 React{' '}
+            <Code>.tsx</Code>가 깔렸고, <Code>init</Code>이{' '}
+            <Code>tsconfig</Code>의 <Code>include</Code> 패턴을 깨뜨려{' '}
+            <Code>npm run build</Code>가 실패했습니다. 0.4.1에서 고쳤습니다.
+            낮은 버전을 쓰고 있으면 <Code>-f vue</Code>를 붙여야 하고,{' '}
+            <Code>tsconfig</Code>의 <Code>include</Code>를 직접 되돌려야 합니다.
           </Body>
-        </Alert>
-
-        <Alert
-          variant="warning"
-          className="mt-4"
-          title="Vite + vue-ts 프로젝트는 init 후 tsconfig를 확인하세요"
-        >
-          <Body className="text-sm">
-            <Code>hanui init</Code>이 <Code>@</Code> 별칭을 넣으면서{' '}
-            <Code>tsconfig.app.json</Code>의 <Code>include</Code>를{' '}
-            <Code>&quot;src/**/*.ts&quot;</Code> →{' '}
-            <Code>&quot;src*.ts&quot;</Code>로 바꿔 놓습니다(0.4.0 기준 확인).
-            그대로 두면 <Code>npm run build</Code>가{' '}
-            <Code>TS18003: No inputs were found</Code>로 실패합니다. 원래 값으로
-            되돌리면 됩니다.
-          </Body>
-          <Code
-            variant="block"
-            language="json"
-            showLineNumbers={false}
-            className="mt-3"
-          >
-            {`"include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]`}
-          </Code>
         </Alert>
 
         <Body className="mb-2 mt-6 text-krds-gray-70">
@@ -447,9 +424,10 @@ import Input from '@/components/hanui/Input/Input.vue';`}
         <Subsection level="h3">
           <Heading level="h3" title="복사 설치했는데 .tsx 파일이 생김" />
           <Body className="mb-4 text-krds-gray-70">
-            <Code>-f vue</Code>를 빠뜨린 것입니다. React 컴포넌트가 설치됐으니{' '}
-            <Code>src/components/hanui</Code>를 지우고{' '}
-            <Code>npx hanui add ... -f vue -y</Code>로 다시 받으세요.
+            CLI 0.4.0의 결함입니다 — <Code>hanui.json</Code>의 framework를 읽지
+            못해 React 컴포넌트가 깔립니다. <Code>src/components/hanui</Code>를
+            지우고 CLI를 0.4.1 이상으로 올린 뒤 다시 받으세요. 올릴 수 없으면{' '}
+            <Code>-f vue</Code>를 붙이면 됩니다.
           </Body>
         </Subsection>
 

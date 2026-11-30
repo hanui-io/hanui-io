@@ -6,6 +6,7 @@ import path from 'path';
 import fs from 'fs-extra';
 import { execa } from 'execa';
 import { logger } from '../utils/logger.js';
+import { readJsonc, updateJsonc, type JsoncEdit } from '../utils/jsonc.js';
 import {
   getProjectInfo,
   getDefaultPaths,
@@ -1191,20 +1192,19 @@ ${TAILWIND_V4_THEME}`;
             !tsconfigContent.includes("'@/*'")
           ) {
             try {
-              // Parse JSON with comments support (simple approach)
-              const tsconfig = JSON.parse(
-                tsconfigContent.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '')
-              );
-
-              if (!tsconfig.compilerOptions) {
-                tsconfig.compilerOptions = {};
-              }
-              tsconfig.compilerOptions.baseUrl = '.';
-              tsconfig.compilerOptions.paths = {
-                '@/*': [projectInfo.srcDir ? './src/*' : './*'],
-              };
-
-              await fs.writeJSON(tsconfigPath, tsconfig, { spaces: 2 });
+              // 자리별 편집이라 주석·서식이 남고, include 같은 다른 키는
+              // 손대지 않는다. 자세한 이유는 utils/jsonc.ts 주석.
+              //
+              // baseUrl은 쓰지 않는다 — TypeScript 6에서 deprecated라
+              // `error TS5101`로 빌드가 멈춘다(0.4.0이 이걸 넣었다).
+              // paths의 상대 경로는 TS 4.1부터 tsconfig 위치 기준으로 풀리므로
+              // baseUrl 없이도 동작한다.
+              await updateJsonc(tsconfigPath, [
+                {
+                  path: ['compilerOptions', 'paths'],
+                  value: { '@/*': [projectInfo.srcDir ? './src/*' : './*'] },
+                },
+              ]);
               spinner.text = 'Updated tsconfig.json with @ path alias';
             } catch {
               // If parsing fails, skip tsconfig update
@@ -1223,39 +1223,37 @@ ${TAILWIND_V4_THEME}`;
           );
 
           try {
-            const tsconfigApp = JSON.parse(
-              tsconfigAppContent.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, '')
-            );
+            const tsconfigApp = await readJsonc<{
+              compilerOptions?: { types?: string[] };
+            }>(tsconfigAppPath);
 
-            if (!tsconfigApp.compilerOptions) {
-              tsconfigApp.compilerOptions = {};
-            }
-
-            let updated = false;
+            const edits: JsoncEdit[] = [];
 
             // Add paths if not exists
             if (
               !tsconfigAppContent.includes('"@/*"') &&
               !tsconfigAppContent.includes("'@/*'")
             ) {
-              tsconfigApp.compilerOptions.baseUrl = '.';
-              tsconfigApp.compilerOptions.paths = {
-                '@/*': [projectInfo.srcDir ? './src/*' : './*'],
-              };
-              updated = true;
+              // baseUrl을 넣지 않는 이유는 위 tsconfig.json 쪽 주석과 같다.
+              edits.push({
+                path: ['compilerOptions', 'paths'],
+                value: { '@/*': [projectInfo.srcDir ? './src/*' : './*'] },
+              });
             }
 
             // Add "node" to types for __dirname support
-            if (!tsconfigApp.compilerOptions.types) {
-              tsconfigApp.compilerOptions.types = [];
-            }
-            if (!tsconfigApp.compilerOptions.types.includes('node')) {
-              tsconfigApp.compilerOptions.types.push('node');
-              updated = true;
+            const types = tsconfigApp?.compilerOptions?.types ?? [];
+            if (!types.includes('node')) {
+              edits.push({
+                path: ['compilerOptions', 'types'],
+                value: [...types, 'node'],
+              });
             }
 
-            if (updated) {
-              await fs.writeJSON(tsconfigAppPath, tsconfigApp, { spaces: 2 });
+            if (edits.length > 0) {
+              // include의 "src/**/*.ts" 같은 glob을 건드리지 않는다 — 0.4.0은
+              // 주석 제거 정규식이 이걸 "src*.ts"로 깨뜨렸다.
+              await updateJsonc(tsconfigAppPath, edits);
               spinner.text = 'Updated tsconfig.app.json';
             }
           } catch {
@@ -1340,7 +1338,9 @@ ${TAILWIND_V4_THEME}`;
         );
         console.log(
           chalk.dim(
-            `  To copy sources instead of importing the package: ${chalk.bold('npx hanui add button -f vue')}\n`
+            // hanui.json에 framework: "vue"를 적었으므로 add가 그것을 읽는다.
+            // 0.4.0에서는 add의 옵션 기본값이 이 값을 가로채서 -f vue가 필요했다.
+            `  To copy sources instead of importing the package: ${chalk.bold('npx hanui add button')}\n`
           )
         );
       } else {
