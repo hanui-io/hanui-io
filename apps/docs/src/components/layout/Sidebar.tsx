@@ -60,6 +60,7 @@ const componentsNavigation = [
       { title: 'Carousel', href: '/components/carousel' },
       { title: 'Center', href: '/components/center' },
       { title: 'Checkbox', href: '/components/checkbox' },
+      { title: 'CheckArea', href: '/components/check-area' },
       { title: 'Code', href: '/components/code' },
       { title: 'Combobox', href: '/components/combobox', isNew: true },
       { title: 'Container', href: '/components/container' },

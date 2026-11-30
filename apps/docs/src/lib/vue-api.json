@@ -237,6 +237,140 @@
     "emits": [],
     "slots": []
   },
+  "check-area": {
+    "component": "CheckArea",
+    "install": "check-area",
+    "description": "CheckArea — KRDS `.krds-check-area` 래퍼. 체크박스·라디오 묶음의 배치와 이름을 맡는다.",
+    "props": [
+      {
+        "name": "legend",
+        "type": "string",
+        "required": false,
+        "description": "그룹 이름. 주면 진짜 `<fieldset><legend>`로 렌더해 그룹에 이름이 생긴다",
+        "default": null
+      },
+      {
+        "name": "legendHidden",
+        "type": "boolean",
+        "required": false,
+        "description": "legend를 화면에서 숨기고 스크린리더에만 남긴다 (`.sr-only`)",
+        "default": "false"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "안쪽 Radio가 공유할 name",
+        "default": null
+      },
+      {
+        "name": "column",
+        "type": "boolean",
+        "required": false,
+        "description": "세로로 쌓기 (`.chk-column`)",
+        "default": "false"
+      },
+      {
+        "name": "chipWrap",
+        "type": "boolean",
+        "required": false,
+        "description": "chip을 가로로 균등 배치 (`.chip-wrap`)",
+        "default": "false"
+      }
+    ],
+    "emits": [],
+    "slots": ["default"]
+  },
+  "checkbox": {
+    "component": "Checkbox",
+    "install": "checkbox",
+    "description": "Checkbox — KRDS `.krds-form-check > input[type=checkbox] + label` 래퍼",
+    "props": [
+      {
+        "name": "modelValue",
+        "type": "boolean | unknown[]",
+        "required": false,
+        "description": "boolean이면 단일, 배열이면 `value`를 담고 빼는 다중 선택",
+        "default": null
+      },
+      {
+        "name": "value",
+        "type": "unknown",
+        "required": false,
+        "description": "배열 v-model일 때 이 항목이 넣고 뺄 값",
+        "default": null
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "레이블. 기본 슬롯으로 대신할 수 있다",
+        "default": null
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "레이블 아래 부가 설명 (`.krds-form-check-cnt > .krds-form-check-p`)",
+        "default": null
+      },
+      {
+        "name": "size",
+        "type": "'medium' | 'large'",
+        "required": false,
+        "description": "",
+        "default": "'medium'"
+      },
+      {
+        "name": "chip",
+        "type": "boolean",
+        "required": false,
+        "description": "버튼처럼 생긴 선택 (`.krds-form-chip`). 크기·부가설명은 쓰지 않는다",
+        "default": "false"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "default": "false"
+      }
+    ],
+    "emits": [
+      {
+        "name": "update:modelValue",
+        "payload": "value: boolean | unknown[]",
+        "description": ""
+      },
+      {
+        "name": "change",
+        "payload": "event: Event",
+        "description": "네이티브 change. 원래 이벤트를 그대로 넘긴다"
+      }
+    ],
+    "slots": ["default"]
+  },
   "drop-menu": {
     "component": "DropMenu",
     "install": "drop-menu",
@@ -993,6 +1127,96 @@
       }
     ],
     "slots": []
+  },
+  "radio": {
+    "component": "Radio",
+    "install": "radio",
+    "description": "Radio — KRDS `.krds-form-check > input[type=radio] + label` 래퍼",
+    "props": [
+      {
+        "name": "modelValue",
+        "type": "unknown",
+        "required": false,
+        "description": "그룹에서 고른 값",
+        "default": null
+      },
+      {
+        "name": "value",
+        "type": "unknown",
+        "required": false,
+        "description": "이 항목의 값",
+        "default": null
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "레이블 아래 부가 설명 (`.krds-form-check-cnt > .krds-form-check-p`)",
+        "default": null
+      },
+      {
+        "name": "size",
+        "type": "'medium' | 'large'",
+        "required": false,
+        "description": "",
+        "default": "'medium'"
+      },
+      {
+        "name": "chip",
+        "type": "boolean",
+        "required": false,
+        "description": "버튼처럼 생긴 선택 (`.krds-form-chip`)",
+        "default": "false"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "그룹 이름. CheckArea 안에서는 생략할 수 있다",
+        "default": null
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "default": "false"
+      }
+    ],
+    "emits": [
+      {
+        "name": "update:modelValue",
+        "payload": "value: unknown",
+        "description": ""
+      },
+      {
+        "name": "change",
+        "payload": "event: Event",
+        "description": ""
+      }
+    ],
+    "slots": ["default"]
   },
   "select": {
     "component": "Select",

@@ -44,6 +44,36 @@
       }
     ]
   },
+  "check-area": {
+    "name": "check-area",
+    "type": "ui",
+    "description": "CheckArea — KRDS `.krds-check-area` 래퍼. 체크박스·라디오 묶음의 배치와 이름을 맡는다.",
+    "files": [
+      {
+        "path": "components/CheckArea/CheckArea.vue",
+        "type": "component"
+      },
+      {
+        "path": "components/CheckArea/check-area.ts",
+        "type": "lib"
+      }
+    ]
+  },
+  "checkbox": {
+    "name": "checkbox",
+    "type": "ui",
+    "description": "Checkbox — KRDS `.krds-form-check > input[type=checkbox] + label` 래퍼",
+    "files": [
+      {
+        "path": "components/Checkbox/Checkbox.vue",
+        "type": "component"
+      },
+      {
+        "path": "composables/useFormField.ts",
+        "type": "lib"
+      }
+    ]
+  },
   "drop-menu": {
     "name": "drop-menu",
     "type": "ui",
@@ -210,6 +240,22 @@
       {
         "path": "components/Pagination/Pagination.vue",
         "type": "component"
+      }
+    ]
+  },
+  "radio": {
+    "name": "radio",
+    "type": "ui",
+    "description": "Radio — KRDS `.krds-form-check > input[type=radio] + label` 래퍼",
+    "registryDependencies": ["check-area"],
+    "files": [
+      {
+        "path": "components/Radio/Radio.vue",
+        "type": "component"
+      },
+      {
+        "path": "composables/useFormField.ts",
+        "type": "lib"
       }
     ]
   },

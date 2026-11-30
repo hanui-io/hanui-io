@@ -250,6 +250,11 @@ const actionComponents = [
 // 5. 선택 (Selection)
 const selectionComponents = [
   {
+    name: 'CheckArea',
+    description: '체크박스·라디오 묶음 (Vue 전용)',
+    href: '/components/check-area',
+  },
+  {
     name: 'Combobox',
     description: '검색 가능한 드롭다운',
     href: '/components/combobox',
