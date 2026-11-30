@@ -45,8 +45,14 @@ function getFrameworkFromHostname(): Framework {
   return SUBDOMAIN[window.location.hostname.split('.')[0]] ?? DEFAULT_FRAMEWORK;
 }
 
-/** 서버 렌더 결과는 주소를 모르므로 늘 이 값이다 (브라우저에서 맞춘다) */
-const DEFAULT_FRAMEWORK: Framework = 'react';
+/**
+ * 서버 렌더 결과는 주소를 모르므로 늘 이 값이다 (브라우저에서 맞춘다).
+ *
+ * 2026-11-30 react → vue. Vue 컴포넌트와 Vue용 CMS를 먼저 마무리하는 중이라
+ * 서브도메인이 없는 곳(hanui.io · localhost · `pnpm dev`)은 Vue를 보여준다.
+ * react.hanui.io는 주소로 판정되므로 영향 없다.
+ */
+const DEFAULT_FRAMEWORK: Framework = 'vue';
 
 interface FrameworkProviderProps {
   children: ReactNode;

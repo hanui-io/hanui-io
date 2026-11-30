@@ -154,7 +154,11 @@ export function Header() {
             <span>Sponsor</span>
           </Link> */}
 
-            {/* Framework Selector */}
+            {/* Framework Selector — 2026-11-30 숨김.
+                Vue 컴포넌트와 Vue용 CMS를 먼저 마무리하기로 해서 React를 제시하지 않는다.
+                지우지 않고 주석으로 남긴다 — React를 KRDS 원본 기준으로 다시 만든 뒤 되살린다.
+                프레임워크 판정 로직(주소 기반)은 그대로라 react.hanui.io는 계속 동작한다. */}
+            {/*
             <div className="hidden lg:flex items-center h-9 rounded-md border border-krds-gray-20 overflow-hidden">
               <button
                 onClick={() => setFramework('react')}
@@ -177,6 +181,8 @@ export function Header() {
                 Vue
               </button>
             </div>
+
+            */}
 
             {/* Version */}
             <button className="hidden lg:flex items-center gap-1.5 h-9 px-3 text-sm font-medium text-krds-gray-70 rounded-md hover:bg-krds-gray-5 transition-colors border border-krds-gray-20 whitespace-nowrap">
