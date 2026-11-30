@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { Pagination } from '@hanui/react';
@@ -57,40 +58,42 @@ export default function PaginationPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* 1. 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <Pagination
-                currentPage={currentPage}
-                totalPages={10}
-                onPageChange={setCurrentPage}
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 1. 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
               />
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<Pagination
+              <ComponentPreview>
+                <Pagination
+                  currentPage={currentPage}
+                  totalPages={10}
+                  onPageChange={setCurrentPage}
+                />
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<Pagination
   currentPage={currentPage}
   totalPages={10}
   onPageChange={setCurrentPage}
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 2. 설치 */}
-          <Section level="h2">
-            <Installation componentName="pagination" />
-          </Section>
+            {/* 2. 설치 */}
+            <Section level="h2">
+              <Installation componentName="pagination" />
+            </Section>
 
-          {/* 3. 사용법 */}
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { Pagination } from '@/components/hanui/pagination';
+            {/* 3. 사용법 */}
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { Pagination } from '@/components/hanui/pagination';
 import { useState } from 'react';
 
 export default function MyComponent() {
@@ -105,74 +108,74 @@ export default function MyComponent() {
     />
   );
 }`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 4. 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 4. 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="많은 페이지"
-                description="페이지가 많을 때는 생략 부호(...)를 사용하여 간결하게 표시됩니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-col items-center gap-4">
-                  <Pagination
-                    currentPage={currentPage2}
-                    totalPages={20}
-                    onPageChange={setCurrentPage2}
-                  />
-                  <p className="text-sm text-krds-gray-70">
-                    총 20페이지 중 {currentPage2}페이지
-                  </p>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Pagination
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="많은 페이지"
+                  description="페이지가 많을 때는 생략 부호(...)를 사용하여 간결하게 표시됩니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-col items-center gap-4">
+                    <Pagination
+                      currentPage={currentPage2}
+                      totalPages={20}
+                      onPageChange={setCurrentPage2}
+                    />
+                    <p className="text-sm text-krds-gray-70">
+                      총 20페이지 중 {currentPage2}페이지
+                    </p>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Pagination
   currentPage={currentPage}
   totalPages={20}
   onPageChange={setCurrentPage}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Sibling Count"
-                description="siblingCount로 현재 페이지 양쪽에 표시할 페이지 수를 조정할 수 있습니다. 기본값은 1입니다."
-              />
-              <ComponentPreview>
-                <div className="space-y-6">
-                  <div className="flex flex-col items-center gap-2">
-                    <p className="text-sm text-krds-gray-70">
-                      siblingCount = 1 (기본값)
-                    </p>
-                    <Pagination
-                      currentPage={currentPage3}
-                      totalPages={20}
-                      onPageChange={setCurrentPage3}
-                      siblingCount={1}
-                    />
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Sibling Count"
+                  description="siblingCount로 현재 페이지 양쪽에 표시할 페이지 수를 조정할 수 있습니다. 기본값은 1입니다."
+                />
+                <ComponentPreview>
+                  <div className="space-y-6">
+                    <div className="flex flex-col items-center gap-2">
+                      <p className="text-sm text-krds-gray-70">
+                        siblingCount = 1 (기본값)
+                      </p>
+                      <Pagination
+                        currentPage={currentPage3}
+                        totalPages={20}
+                        onPageChange={setCurrentPage3}
+                        siblingCount={1}
+                      />
+                    </div>
+                    <div className="flex flex-col items-center gap-2">
+                      <p className="text-sm text-krds-gray-70">
+                        siblingCount = 2
+                      </p>
+                      <Pagination
+                        currentPage={currentPage4}
+                        totalPages={20}
+                        onPageChange={setCurrentPage4}
+                        siblingCount={2}
+                      />
+                    </div>
                   </div>
-                  <div className="flex flex-col items-center gap-2">
-                    <p className="text-sm text-krds-gray-70">
-                      siblingCount = 2
-                    </p>
-                    <Pagination
-                      currentPage={currentPage4}
-                      totalPages={20}
-                      onPageChange={setCurrentPage4}
-                      siblingCount={2}
-                    />
-                  </div>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// 기본값
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// 기본값
 <Pagination
   currentPage={currentPage}
   totalPages={20}
@@ -187,65 +190,65 @@ export default function MyComponent() {
   onPageChange={setCurrentPage}
   siblingCount={2}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="직접 이동"
-                description="페이지 번호를 직접 입력하여 원하는 페이지로 이동할 수 있습니다."
-              />
-              <ComponentPreview>
-                <Pagination
-                  variant="direct-input"
-                  currentPage={currentPage}
-                  totalPages={10}
-                  onPageChange={setCurrentPage}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="직접 이동"
+                  description="페이지 번호를 직접 입력하여 원하는 페이지로 이동할 수 있습니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Pagination
+                <ComponentPreview>
+                  <Pagination
+                    variant="direct-input"
+                    currentPage={currentPage}
+                    totalPages={10}
+                    onPageChange={setCurrentPage}
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Pagination
   variant="direct-input"
   currentPage={currentPage}
   totalPages={10}
   onPageChange={setCurrentPage}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="목록 확장"
-                description="더 보기 버튼을 클릭하여 다음 페이지를 로드합니다. 무한 스크롤이나 점진적 로딩에 적합합니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-col gap-4">
-                  <Pagination
-                    variant="load-more"
-                    currentPage={currentPage2}
-                    totalPages={10}
-                    onPageChange={setCurrentPage2}
-                    onLoadMore={() => {
-                      setIsLoading(true);
-                      setTimeout(() => {
-                        setCurrentPage2((prev) => prev + 1);
-                        setIsLoading(false);
-                      }, 1000);
-                    }}
-                    hasMore={currentPage2 < 10}
-                    isLoading={isLoading}
-                  />
-                  <p className="text-sm text-krds-gray-70 text-center">
-                    {isLoading
-                      ? '콘텐츠를 불러오는 중...'
-                      : `${currentPage2}페이지 로드됨`}
-                  </p>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const [currentPage, setCurrentPage] = useState(1);
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="목록 확장"
+                  description="더 보기 버튼을 클릭하여 다음 페이지를 로드합니다. 무한 스크롤이나 점진적 로딩에 적합합니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-col gap-4">
+                    <Pagination
+                      variant="load-more"
+                      currentPage={currentPage2}
+                      totalPages={10}
+                      onPageChange={setCurrentPage2}
+                      onLoadMore={() => {
+                        setIsLoading(true);
+                        setTimeout(() => {
+                          setCurrentPage2((prev) => prev + 1);
+                          setIsLoading(false);
+                        }, 1000);
+                      }}
+                      hasMore={currentPage2 < 10}
+                      isLoading={isLoading}
+                    />
+                    <p className="text-sm text-krds-gray-70 text-center">
+                      {isLoading
+                        ? '콘텐츠를 불러오는 중...'
+                        : `${currentPage2}페이지 로드됨`}
+                    </p>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const [currentPage, setCurrentPage] = useState(1);
 const [isLoading, setIsLoading] = useState(false);
 
 const handleLoadMore = () => {
@@ -266,92 +269,92 @@ const handleLoadMore = () => {
   hasMore={currentPage < 10}
   isLoading={isLoading}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="적은 페이지"
-                description="페이지가 적을 때는 생략 부호(...) 없이 모든 페이지 번호가 표시됩니다."
-              />
-              <ComponentPreview>
-                <Pagination
-                  currentPage={currentPage5}
-                  totalPages={5}
-                  onPageChange={setCurrentPage5}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="적은 페이지"
+                  description="페이지가 적을 때는 생략 부호(...) 없이 모든 페이지 번호가 표시됩니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Pagination
+                <ComponentPreview>
+                  <Pagination
+                    currentPage={currentPage5}
+                    totalPages={5}
+                    onPageChange={setCurrentPage5}
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Pagination
   currentPage={currentPage}
   totalPages={5}
   onPageChange={setCurrentPage}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="매우 많은 페이지"
-                description="100페이지 이상의 경우에도 간결하게 표시됩니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-col items-center gap-4">
-                  <Pagination
-                    currentPage={currentPage6}
-                    totalPages={100}
-                    onPageChange={setCurrentPage6}
-                  />
-                  <p className="text-sm text-krds-gray-70">
-                    총 100페이지 중 {currentPage6}페이지
-                  </p>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Pagination
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="매우 많은 페이지"
+                  description="100페이지 이상의 경우에도 간결하게 표시됩니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-col items-center gap-4">
+                    <Pagination
+                      currentPage={currentPage6}
+                      totalPages={100}
+                      onPageChange={setCurrentPage6}
+                    />
+                    <p className="text-sm text-krds-gray-70">
+                      총 100페이지 중 {currentPage6}페이지
+                    </p>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Pagination
   currentPage={currentPage}
   totalPages={100}
   onPageChange={setCurrentPage}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="실제 사용 예제"
-                description="실제 데이터 목록과 함께 사용하는 예제입니다. 페이지 변경 시 목록이 업데이트됩니다."
-              />
-              <ComponentPreview>
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <div
-                        key={i}
-                        className="p-4 bg-krds-white rounded-lg border border-krds-gray-20"
-                      >
-                        <p className="font-semibold text-krds-gray-95">
-                          항목 {(currentPage7 - 1) * 5 + i + 1}
-                        </p>
-                        <p className="text-sm text-krds-gray-70 mt-1">
-                          페이지 {currentPage7}의 항목입니다.
-                        </p>
-                      </div>
-                    ))}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="실제 사용 예제"
+                  description="실제 데이터 목록과 함께 사용하는 예제입니다. 페이지 변경 시 목록이 업데이트됩니다."
+                />
+                <ComponentPreview>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      {Array.from({ length: 5 }, (_, i) => (
+                        <div
+                          key={i}
+                          className="p-4 bg-krds-white rounded-lg border border-krds-gray-20"
+                        >
+                          <p className="font-semibold text-krds-gray-95">
+                            항목 {(currentPage7 - 1) * 5 + i + 1}
+                          </p>
+                          <p className="text-sm text-krds-gray-70 mt-1">
+                            페이지 {currentPage7}의 항목입니다.
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="flex justify-center pt-4">
+                      <Pagination
+                        currentPage={currentPage7}
+                        totalPages={10}
+                        onPageChange={setCurrentPage7}
+                      />
+                    </div>
                   </div>
-                  <div className="flex justify-center pt-4">
-                    <Pagination
-                      currentPage={currentPage7}
-                      totalPages={10}
-                      onPageChange={setCurrentPage7}
-                    />
-                  </div>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const [currentPage, setCurrentPage] = useState(1);
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const [currentPage, setCurrentPage] = useState(1);
 const itemsPerPage = 5;
 const items = /* 데이터 배열 */;
 
@@ -372,51 +375,53 @@ return (
     />
   </div>
 );`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 5. 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
-            />
-            <List variant="check">
-              <ListItem>
-                <strong>Semantic HTML:</strong> <Code>nav</Code> 요소와 적절한
-                ARIA 속성 사용
-              </ListItem>
-              <ListItem>
-                <strong>Screen Reader:</strong> <Code>aria-label</Code>,{' '}
-                <Code>aria-current</Code>, <Code>aria-live</Code> 속성으로 현재
-                페이지와 페이지 변경 사항을 스크린 리더에 알림
-              </ListItem>
-              <ListItem>
-                <strong>키보드 내비게이션:</strong> Tab 키로 포커스 이동,
-                Enter/Space로 페이지 변경. 직접 이동 variant는 Enter 키로 입력
-                가능
-              </ListItem>
-              <ListItem>
-                <strong>입력 검증 (직접 이동):</strong>{' '}
-                <Code>aria-invalid</Code>, <Code>aria-describedby</Code>{' '}
-                속성으로 유효하지 않은 입력 시 시각적, 청각적 피드백 제공
-              </ListItem>
-              <ListItem>
-                <strong>로딩 상태 (목록 확장):</strong> <Code>aria-busy</Code>{' '}
-                속성으로 콘텐츠 로딩 중 상태를 스크린 리더에 전달
-              </ListItem>
-              <ListItem>
-                <strong>터치 타겟:</strong> 최소 40px 크기로 모바일 접근성 보장
-              </ListItem>
-              <ListItem>
-                <strong>시각적 피드백:</strong> 현재 페이지, 호버, 포커스, 에러
-                상태를 명확히 표시
-              </ListItem>
-            </List>
-          </Section>
+            {/* 5. 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
+              />
+              <List variant="check">
+                <ListItem>
+                  <strong>Semantic HTML:</strong> <Code>nav</Code> 요소와 적절한
+                  ARIA 속성 사용
+                </ListItem>
+                <ListItem>
+                  <strong>Screen Reader:</strong> <Code>aria-label</Code>,{' '}
+                  <Code>aria-current</Code>, <Code>aria-live</Code> 속성으로
+                  현재 페이지와 페이지 변경 사항을 스크린 리더에 알림
+                </ListItem>
+                <ListItem>
+                  <strong>키보드 내비게이션:</strong> Tab 키로 포커스 이동,
+                  Enter/Space로 페이지 변경. 직접 이동 variant는 Enter 키로 입력
+                  가능
+                </ListItem>
+                <ListItem>
+                  <strong>입력 검증 (직접 이동):</strong>{' '}
+                  <Code>aria-invalid</Code>, <Code>aria-describedby</Code>{' '}
+                  속성으로 유효하지 않은 입력 시 시각적, 청각적 피드백 제공
+                </ListItem>
+                <ListItem>
+                  <strong>로딩 상태 (목록 확장):</strong> <Code>aria-busy</Code>{' '}
+                  속성으로 콘텐츠 로딩 중 상태를 스크린 리더에 전달
+                </ListItem>
+                <ListItem>
+                  <strong>터치 타겟:</strong> 최소 40px 크기로 모바일 접근성
+                  보장
+                </ListItem>
+                <ListItem>
+                  <strong>시각적 피드백:</strong> 현재 페이지, 호버, 포커스,
+                  에러 상태를 명확히 표시
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
@@ -59,37 +60,39 @@ export default function CheckboxPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          {/* 1. 개요 */}
-          <PageSection level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              description="Checkbox는 단일 선택(동의/비동의) 및 다중 선택을 지원합니다. CheckboxGroup으로 여러 체크박스를 그룹화하고, FormField와 통합하여 폼 검증 및 접근성을 제공합니다."
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <div className="flex flex-col gap-4">
-                <Checkbox
-                  label="이용약관에 동의합니다"
-                  checked={termsChecked}
-                  onCheckedChange={(checked) =>
-                    setTermsChecked(checked as boolean)
-                  }
-                />
-                <CheckboxGroup
-                  value={basicSelected}
-                  onValueChange={setBasicSelected}
-                  orientation="horizontal"
-                >
-                  <CheckboxGroupItem value="option1" label="옵션 1" />
-                  <CheckboxGroupItem value="option2" label="옵션 2" />
-                  <CheckboxGroupItem value="option3" label="옵션 3" />
-                </CheckboxGroup>
-              </div>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<Checkbox
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 1. 개요 */}
+            <PageSection level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                description="Checkbox는 단일 선택(동의/비동의) 및 다중 선택을 지원합니다. CheckboxGroup으로 여러 체크박스를 그룹화하고, FormField와 통합하여 폼 검증 및 접근성을 제공합니다."
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <div className="flex flex-col gap-4">
+                  <Checkbox
+                    label="이용약관에 동의합니다"
+                    checked={termsChecked}
+                    onCheckedChange={(checked) =>
+                      setTermsChecked(checked as boolean)
+                    }
+                  />
+                  <CheckboxGroup
+                    value={basicSelected}
+                    onValueChange={setBasicSelected}
+                    orientation="horizontal"
+                  >
+                    <CheckboxGroupItem value="option1" label="옵션 1" />
+                    <CheckboxGroupItem value="option2" label="옵션 2" />
+                    <CheckboxGroupItem value="option3" label="옵션 3" />
+                  </CheckboxGroup>
+                </div>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<Checkbox
   label="이용약관에 동의합니다"
   checked={checked}
   onCheckedChange={setChecked}
@@ -99,24 +102,24 @@ export default function CheckboxPage() {
   <CheckboxGroupItem value="option1" label="옵션 1" />
   <CheckboxGroupItem value="option2" label="옵션 2" />
 </CheckboxGroup>`}
-            </Code>
-          </PageSection>
+              </Code>
+            </PageSection>
 
-          {/* 2. 설치 */}
-          <PageSection level="h2">
-            <Installation componentName="checkbox" />
-          </PageSection>
+            {/* 2. 설치 */}
+            <PageSection level="h2">
+              <Installation componentName="checkbox" />
+            </PageSection>
 
-          {/* 3. 사용법 */}
-          <PageSection level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="Checkbox, CheckboxGroup, CheckboxGroupItem을 import하여 사용합니다. FormField와 함께 사용하면 접근성과 폼 검증을 자동으로 처리합니다."
-            />
-            <Code variant="block" language="tsx">
-              {`import { Checkbox, CheckboxGroup, CheckboxGroupItem } from '@/components/hanui'
+            {/* 3. 사용법 */}
+            <PageSection level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="Checkbox, CheckboxGroup, CheckboxGroupItem을 import하여 사용합니다. FormField와 함께 사용하면 접근성과 폼 검증을 자동으로 처리합니다."
+              />
+              <Code variant="block" language="tsx">
+                {`import { Checkbox, CheckboxGroup, CheckboxGroupItem } from '@/components/hanui'
 
 // 단일 체크박스 (label prop 사용)
 <Checkbox label="동의합니다" checked={checked} onCheckedChange={setChecked} />
@@ -126,128 +129,132 @@ export default function CheckboxPage() {
   <CheckboxGroupItem value="a" label="옵션 A" />
   <CheckboxGroupItem value="b" label="옵션 B" />
 </CheckboxGroup>`}
-            </Code>
-          </PageSection>
+              </Code>
+            </PageSection>
 
-          {/* 4. 예제 */}
-          <PageSection level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 4. 예제 */}
+            <PageSection level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            {/* 기본 */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="기본"
-                description="체크박스의 기본 상태와 설명 텍스트를 표시합니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-col gap-6">
-                  {/* 상태 표시 */}
-                  <div className="flex flex-wrap items-center gap-4">
-                    <Checkbox label="기본" />
-                    <Checkbox label="선택됨" defaultChecked />
-                    <Checkbox label="비활성화" disabled />
-                    <Checkbox label="선택된 비활성화" disabled defaultChecked />
+              {/* 기본 */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="기본"
+                  description="체크박스의 기본 상태와 설명 텍스트를 표시합니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-col gap-6">
+                    {/* 상태 표시 */}
+                    <div className="flex flex-wrap items-center gap-4">
+                      <Checkbox label="기본" />
+                      <Checkbox label="선택됨" defaultChecked />
+                      <Checkbox label="비활성화" disabled />
+                      <Checkbox
+                        label="선택된 비활성화"
+                        disabled
+                        defaultChecked
+                      />
+                    </div>
                   </div>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Checkbox label="기본" />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Checkbox label="기본" />
 <Checkbox label="선택됨" defaultChecked />
 <Checkbox label="비활성화" disabled />
 <Checkbox label="선택된 비활성화" disabled defaultChecked />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* 사이즈 */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="사이즈"
-                description="md(20px), lg(24px) 두 가지 크기를 지원합니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-wrap items-center gap-6">
-                  <Checkbox size="md" label="사이즈 : medium" />
-                  <Checkbox size="lg" label="사이즈 : large" />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Checkbox size="md" label="Medium" />  {/* 20px - 기본값 */}
+              {/* 사이즈 */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="사이즈"
+                  description="md(20px), lg(24px) 두 가지 크기를 지원합니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-wrap items-center gap-6">
+                    <Checkbox size="md" label="사이즈 : medium" />
+                    <Checkbox size="lg" label="사이즈 : large" />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Checkbox size="md" label="Medium" />  {/* 20px - 기본값 */}
 <Checkbox size="lg" label="Large" />   {/* 24px */}`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* chip */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="chip"
-                description="칩 스타일의 체크박스로, 필터나 태그 선택에 적합합니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-wrap items-center gap-3">
-                  <ChipCheckbox
-                    label={
-                      <span>
-                        chip 상태 :<br />
-                        default
-                      </span>
-                    }
-                  />
-                  <ChipCheckbox
-                    label={
-                      <span>
-                        chip 상태 :<br />
-                        checked
-                      </span>
-                    }
-                    defaultChecked
-                  />
-                  <ChipCheckbox
-                    label={
-                      <span>
-                        chip 상태 :<br />
-                        disabled
-                      </span>
-                    }
-                    disabled
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`import { ChipCheckbox } from '@/components/hanui'
+              {/* chip */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="chip"
+                  description="칩 스타일의 체크박스로, 필터나 태그 선택에 적합합니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <ChipCheckbox
+                      label={
+                        <span>
+                          chip 상태 :<br />
+                          default
+                        </span>
+                      }
+                    />
+                    <ChipCheckbox
+                      label={
+                        <span>
+                          chip 상태 :<br />
+                          checked
+                        </span>
+                      }
+                      defaultChecked
+                    />
+                    <ChipCheckbox
+                      label={
+                        <span>
+                          chip 상태 :<br />
+                          disabled
+                        </span>
+                      }
+                      disabled
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`import { ChipCheckbox } from '@/components/hanui'
 
 <ChipCheckbox label="기본" />
 <ChipCheckbox label="선택됨" defaultChecked />
 <ChipCheckbox label="비활성화" disabled />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* CheckboxGroup */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="CheckboxGroup"
-                description="여러 체크박스를 그룹화하여 다중 선택을 관리합니다."
-              />
-              <ComponentPreview>
-                <CheckboxGroup
-                  value={basicSelected}
-                  onValueChange={setBasicSelected}
-                >
-                  <CheckboxGroupItem value="option1" label="옵션 1" />
-                  <CheckboxGroupItem value="option2" label="옵션 2" />
-                  <CheckboxGroupItem value="option3" label="옵션 3" />
-                  <CheckboxGroupItem
-                    value="option4"
-                    label="옵션 4 (비활성화)"
-                    disabled
-                  />
-                </CheckboxGroup>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const [selected, setSelected] = useState<string[]>(['option2']);
+              {/* CheckboxGroup */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="CheckboxGroup"
+                  description="여러 체크박스를 그룹화하여 다중 선택을 관리합니다."
+                />
+                <ComponentPreview>
+                  <CheckboxGroup
+                    value={basicSelected}
+                    onValueChange={setBasicSelected}
+                  >
+                    <CheckboxGroupItem value="option1" label="옵션 1" />
+                    <CheckboxGroupItem value="option2" label="옵션 2" />
+                    <CheckboxGroupItem value="option3" label="옵션 3" />
+                    <CheckboxGroupItem
+                      value="option4"
+                      label="옵션 4 (비활성화)"
+                      disabled
+                    />
+                  </CheckboxGroup>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const [selected, setSelected] = useState<string[]>(['option2']);
 
 <CheckboxGroup value={selected} onValueChange={setSelected}>
   <CheckboxGroupItem value="option1" label="옵션 1" />
@@ -255,82 +262,82 @@ export default function CheckboxPage() {
   <CheckboxGroupItem value="option3" label="옵션 3" />
   <CheckboxGroupItem value="option4" label="옵션 4" disabled />
 </CheckboxGroup>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* 방향 */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="방향"
-                description="orientation prop으로 수직(vertical) 또는 수평(horizontal) 배치를 선택합니다."
-              />
-              <ComponentPreview>
-                <div className="space-y-6">
-                  <div>
-                    <p className="text-sm text-krds-gray-60 mb-2">
-                      수평 (horizontal)
-                    </p>
-                    <CheckboxGroup
-                      value={horizontalSelected}
-                      onValueChange={setHorizontalSelected}
-                      orientation="horizontal"
-                    >
-                      <CheckboxGroupItem value="mon" label="월" />
-                      <CheckboxGroupItem value="tue" label="화" />
-                      <CheckboxGroupItem value="wed" label="수" />
-                      <CheckboxGroupItem value="thu" label="목" />
-                      <CheckboxGroupItem value="fri" label="금" />
-                    </CheckboxGroup>
+              {/* 방향 */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="방향"
+                  description="orientation prop으로 수직(vertical) 또는 수평(horizontal) 배치를 선택합니다."
+                />
+                <ComponentPreview>
+                  <div className="space-y-6">
+                    <div>
+                      <p className="text-sm text-krds-gray-60 mb-2">
+                        수평 (horizontal)
+                      </p>
+                      <CheckboxGroup
+                        value={horizontalSelected}
+                        onValueChange={setHorizontalSelected}
+                        orientation="horizontal"
+                      >
+                        <CheckboxGroupItem value="mon" label="월" />
+                        <CheckboxGroupItem value="tue" label="화" />
+                        <CheckboxGroupItem value="wed" label="수" />
+                        <CheckboxGroupItem value="thu" label="목" />
+                        <CheckboxGroupItem value="fri" label="금" />
+                      </CheckboxGroup>
+                    </div>
                   </div>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<CheckboxGroup orientation="horizontal">
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<CheckboxGroup orientation="horizontal">
   <CheckboxGroupItem value="mon" label="월" />
   <CheckboxGroupItem value="tue" label="화" />
   <CheckboxGroupItem value="wed" label="수" />
 </CheckboxGroup>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* FormField 통합 */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="FormField 통합"
-                description="FormField와 함께 사용하면 레이블, 도움말, 에러 메시지가 자동으로 연결됩니다."
-              />
-              <ComponentPreview>
-                <div className="space-y-6 w-full max-w-sm">
-                  <FormField id="interests" required>
-                    <FormLabel>관심 분야 *</FormLabel>
-                    <CheckboxGroup
-                      value={basicSelected}
-                      onValueChange={setBasicSelected}
-                    >
-                      <CheckboxGroupItem value="design" label="디자인" />
-                      <CheckboxGroupItem value="development" label="개발" />
-                      <CheckboxGroupItem value="marketing" label="마케팅" />
-                    </CheckboxGroup>
-                    <FormHelperText>최소 1개 이상 선택하세요</FormHelperText>
-                  </FormField>
+              {/* FormField 통합 */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="FormField 통합"
+                  description="FormField와 함께 사용하면 레이블, 도움말, 에러 메시지가 자동으로 연결됩니다."
+                />
+                <ComponentPreview>
+                  <div className="space-y-6 w-full max-w-sm">
+                    <FormField id="interests" required>
+                      <FormLabel>관심 분야 *</FormLabel>
+                      <CheckboxGroup
+                        value={basicSelected}
+                        onValueChange={setBasicSelected}
+                      >
+                        <CheckboxGroupItem value="design" label="디자인" />
+                        <CheckboxGroupItem value="development" label="개발" />
+                        <CheckboxGroupItem value="marketing" label="마케팅" />
+                      </CheckboxGroup>
+                      <FormHelperText>최소 1개 이상 선택하세요</FormHelperText>
+                    </FormField>
 
-                  <FormField id="required-group" required status="error">
-                    <FormLabel>필수 선택 *</FormLabel>
-                    <CheckboxGroup
-                      value={errorGroupValue}
-                      onValueChange={setErrorGroupValue}
-                    >
-                      <CheckboxGroupItem value="item1" label="항목 1" />
-                      <CheckboxGroupItem value="item2" label="항목 2" />
-                    </CheckboxGroup>
-                    <FormError>필수 항목입니다</FormError>
-                  </FormField>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<FormField id="interests" required>
+                    <FormField id="required-group" required status="error">
+                      <FormLabel>필수 선택 *</FormLabel>
+                      <CheckboxGroup
+                        value={errorGroupValue}
+                        onValueChange={setErrorGroupValue}
+                      >
+                        <CheckboxGroupItem value="item1" label="항목 1" />
+                        <CheckboxGroupItem value="item2" label="항목 2" />
+                      </CheckboxGroup>
+                      <FormError>필수 항목입니다</FormError>
+                    </FormField>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<FormField id="interests" required>
   <FormLabel>관심 분야 *</FormLabel>
   <CheckboxGroup value={selected} onValueChange={setSelected}>
     <CheckboxGroupItem value="design" label="디자인" />
@@ -346,36 +353,37 @@ export default function CheckboxPage() {
   </CheckboxGroup>
   <FormError>필수 항목입니다</FormError>
 </FormField>`}
-              </Code>
-            </Subsection>
-          </PageSection>
+                </Code>
+              </Subsection>
+            </PageSection>
 
-          {/* 5. 접근성 */}
-          <PageSection level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="Checkbox는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
-            />
-            <List variant="check">
-              <ListItem>
-                <strong>키보드 지원:</strong> Space로 선택/해제, Tab으로 포커스
-                이동이 가능합니다.
-              </ListItem>
-              <ListItem>
-                <strong>스크린리더:</strong> 체크박스 상태(선택됨/해제됨)를
-                정확히 전달합니다.
-              </ListItem>
-              <ListItem>
-                <strong>FormField 통합:</strong> aria-describedby로 도움말 및
-                에러 메시지가 자동 연결됩니다.
-              </ListItem>
-              <ListItem>
-                명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
-              </ListItem>
-            </List>
-          </PageSection>
+            {/* 5. 접근성 */}
+            <PageSection level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="Checkbox는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
+              />
+              <List variant="check">
+                <ListItem>
+                  <strong>키보드 지원:</strong> Space로 선택/해제, Tab으로
+                  포커스 이동이 가능합니다.
+                </ListItem>
+                <ListItem>
+                  <strong>스크린리더:</strong> 체크박스 상태(선택됨/해제됨)를
+                  정확히 전달합니다.
+                </ListItem>
+                <ListItem>
+                  <strong>FormField 통합:</strong> aria-describedby로 도움말 및
+                  에러 메시지가 자동 연결됩니다.
+                </ListItem>
+                <ListItem>
+                  명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
+                </ListItem>
+              </List>
+            </PageSection>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

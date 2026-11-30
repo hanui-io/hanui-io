@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -50,37 +51,39 @@ export default function CardPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <Card variant="outlined">
-                <CardHeader>
-                  <CardTitle>카드 제목</CardTitle>
-                  <CardDescription>
-                    카드에 대한 간단한 설명입니다.
-                  </CardDescription>
-                </CardHeader>
-                <CardBody>
-                  <p className="text-[15px] text-krds-gray-90">
-                    카드의 주요 콘텐츠가 여기에 들어갑니다.
-                  </p>
-                </CardBody>
-                <CardFooter>
-                  <Button size="sm">확인</Button>
-                  <Button size="sm" variant="outline">
-                    취소
-                  </Button>
-                </CardFooter>
-              </Card>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<Card>
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <Card variant="outlined">
+                  <CardHeader>
+                    <CardTitle>카드 제목</CardTitle>
+                    <CardDescription>
+                      카드에 대한 간단한 설명입니다.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardBody>
+                    <p className="text-[15px] text-krds-gray-90">
+                      카드의 주요 콘텐츠가 여기에 들어갑니다.
+                    </p>
+                  </CardBody>
+                  <CardFooter>
+                    <Button size="sm">확인</Button>
+                    <Button size="sm" variant="outline">
+                      취소
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<Card>
   <CardHeader>
     <CardTitle>카드 제목</CardTitle>
     <CardDescription>카드에 대한 간단한 설명입니다.</CardDescription>
@@ -93,19 +96,19 @@ export default function CardPage() {
     <Button size="sm" variant="outline">취소</Button>
   </CardFooter>
 </Card>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 설치 */}
-          <Section level="h2">
-            <Installation componentName="card" />
-          </Section>
+            {/* 설치 */}
+            <Section level="h2">
+              <Installation componentName="card" />
+            </Section>
 
-          {/* 사용법 */}
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { Card, CardHeader, CardTitle, CardDescription, CardBody, CardFooter } from '@/components/hanui/card'
+            {/* 사용법 */}
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { Card, CardHeader, CardTitle, CardDescription, CardBody, CardFooter } from '@/components/hanui/card'
 
 <Card>
   <CardHeader>
@@ -119,82 +122,82 @@ export default function CardPage() {
     <Button>액션</Button>
   </CardFooter>
 </Card>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            {/* Variant */}
-            <Subsection level="h3">
-              <Heading level="h3" title="Variant" />
-              <ComponentPreview>
-                <div className="grid grid-cols-2 gap-6">
-                  <Card variant="outlined">
-                    <CardHeader>
-                      <CardTitle as="h4">Outlined</CardTitle>
-                      <CardDescription>기본 테두리 스타일</CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        가장 기본적인 카드 스타일입니다. 테두리만 있고 그림자나
-                        배경색이 없어 깔끔한 느낌을 줍니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        일반적인 콘텐츠 그룹화에 적합합니다.
-                      </p>
-                    </CardBody>
-                  </Card>
-                  <Card variant="shadow">
-                    <CardHeader>
-                      <CardTitle as="h4">Shadow</CardTitle>
-                      <CardDescription>그림자 + 테두리</CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        은은한 그림자가 있는 카드입니다. 적당한 깊이감을
-                        표현하여 콘텐츠를 돋보이게 합니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        중요한 정보를 강조할 때 사용합니다.
-                      </p>
-                    </CardBody>
-                  </Card>
-                  <Card variant="filled">
-                    <CardHeader>
-                      <CardTitle as="h4">Filled</CardTitle>
-                      <CardDescription>배경색 스타일</CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        배경색이 있는 카드입니다. 부드러운 배경색으로 콘텐츠
-                        영역을 명확히 구분합니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        섹션 구분이 필요할 때 유용합니다.
-                      </p>
-                    </CardBody>
-                  </Card>
-                  <Card variant="elevated">
-                    <CardHeader>
-                      <CardTitle as="h4">Elevated</CardTitle>
-                      <CardDescription>강조된 그림자</CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        강한 그림자로 강조된 카드입니다. 높은 깊이감으로 시선을
-                        집중시킵니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        가장 중요한 콘텐츠를 표시할 때 사용합니다.
-                      </p>
-                    </CardBody>
-                  </Card>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Card variant="outlined">
+              {/* Variant */}
+              <Subsection level="h3">
+                <Heading level="h3" title="Variant" />
+                <ComponentPreview>
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card variant="outlined">
+                      <CardHeader>
+                        <CardTitle as="h4">Outlined</CardTitle>
+                        <CardDescription>기본 테두리 스타일</CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          가장 기본적인 카드 스타일입니다. 테두리만 있고
+                          그림자나 배경색이 없어 깔끔한 느낌을 줍니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          일반적인 콘텐츠 그룹화에 적합합니다.
+                        </p>
+                      </CardBody>
+                    </Card>
+                    <Card variant="shadow">
+                      <CardHeader>
+                        <CardTitle as="h4">Shadow</CardTitle>
+                        <CardDescription>그림자 + 테두리</CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          은은한 그림자가 있는 카드입니다. 적당한 깊이감을
+                          표현하여 콘텐츠를 돋보이게 합니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          중요한 정보를 강조할 때 사용합니다.
+                        </p>
+                      </CardBody>
+                    </Card>
+                    <Card variant="filled">
+                      <CardHeader>
+                        <CardTitle as="h4">Filled</CardTitle>
+                        <CardDescription>배경색 스타일</CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          배경색이 있는 카드입니다. 부드러운 배경색으로 콘텐츠
+                          영역을 명확히 구분합니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          섹션 구분이 필요할 때 유용합니다.
+                        </p>
+                      </CardBody>
+                    </Card>
+                    <Card variant="elevated">
+                      <CardHeader>
+                        <CardTitle as="h4">Elevated</CardTitle>
+                        <CardDescription>강조된 그림자</CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          강한 그림자로 강조된 카드입니다. 높은 깊이감으로
+                          시선을 집중시킵니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          가장 중요한 콘텐츠를 표시할 때 사용합니다.
+                        </p>
+                      </CardBody>
+                    </Card>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Card variant="outlined">
   <CardHeader>
     <CardTitle>Outlined</CardTitle>
     <CardDescription>기본 테두리 스타일</CardDescription>
@@ -213,78 +216,78 @@ export default function CardPage() {
     <p>은은한 그림자가 있는 카드입니다.</p>
   </CardBody>
 </Card>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* Semantic Variants */}
-            <Subsection level="h3">
-              <Heading level="h3" title="Semantic Variants" />
-              <ComponentPreview>
-                <div className="grid grid-cols-2 gap-6">
-                  <Card variant="filled">
-                    <CardHeader>
-                      <CardTitle as="h4">정보</CardTitle>
-                      <CardDescription>일반 알림</CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        일반적인 정보나 도움말을 제공할 때 사용합니다.
-                        사용자에게 참고 사항을 안내하는데 적합합니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        예: 시스템 공지, 기능 안내
-                      </p>
-                    </CardBody>
-                  </Card>
-                  <Card variant="success">
-                    <CardHeader>
-                      <CardTitle as="h4">성공</CardTitle>
-                      <CardDescription>작업 완료</CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        성공적인 작업 완료를 표시합니다. 긍정적인 결과를
-                        사용자에게 알릴 때 사용합니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        예: 저장 성공, 전송 완료
-                      </p>
-                    </CardBody>
-                  </Card>
-                  <Card variant="warning">
-                    <CardHeader>
-                      <CardTitle as="h4">경고</CardTitle>
-                      <CardDescription>주의 필요</CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        주의가 필요한 정보를 표시합니다. 사용자의 주의를
-                        환기시켜야 하는 상황에 사용합니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        예: 삭제 전 확인, 중요 변경사항
-                      </p>
-                    </CardBody>
-                  </Card>
-                  <Card variant="error">
-                    <CardHeader>
-                      <CardTitle as="h4">오류</CardTitle>
-                      <CardDescription>실패 상태</CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        오류나 실패 상태를 표시합니다. 문제가 발생했음을 명확히
-                        전달할 때 사용합니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        예: 검증 실패, 서버 오류
-                      </p>
-                    </CardBody>
-                  </Card>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Card variant="filled">
+              {/* Semantic Variants */}
+              <Subsection level="h3">
+                <Heading level="h3" title="Semantic Variants" />
+                <ComponentPreview>
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card variant="filled">
+                      <CardHeader>
+                        <CardTitle as="h4">정보</CardTitle>
+                        <CardDescription>일반 알림</CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          일반적인 정보나 도움말을 제공할 때 사용합니다.
+                          사용자에게 참고 사항을 안내하는데 적합합니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          예: 시스템 공지, 기능 안내
+                        </p>
+                      </CardBody>
+                    </Card>
+                    <Card variant="success">
+                      <CardHeader>
+                        <CardTitle as="h4">성공</CardTitle>
+                        <CardDescription>작업 완료</CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          성공적인 작업 완료를 표시합니다. 긍정적인 결과를
+                          사용자에게 알릴 때 사용합니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          예: 저장 성공, 전송 완료
+                        </p>
+                      </CardBody>
+                    </Card>
+                    <Card variant="warning">
+                      <CardHeader>
+                        <CardTitle as="h4">경고</CardTitle>
+                        <CardDescription>주의 필요</CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          주의가 필요한 정보를 표시합니다. 사용자의 주의를
+                          환기시켜야 하는 상황에 사용합니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          예: 삭제 전 확인, 중요 변경사항
+                        </p>
+                      </CardBody>
+                    </Card>
+                    <Card variant="error">
+                      <CardHeader>
+                        <CardTitle as="h4">오류</CardTitle>
+                        <CardDescription>실패 상태</CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          오류나 실패 상태를 표시합니다. 문제가 발생했음을
+                          명확히 전달할 때 사용합니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          예: 검증 실패, 서버 오류
+                        </p>
+                      </CardBody>
+                    </Card>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Card variant="filled">
   <CardHeader>
     <CardTitle>정보</CardTitle>
   </CardHeader>
@@ -301,75 +304,75 @@ export default function CardPage() {
     <p>성공적인 작업 완료를 표시합니다.</p>
   </CardBody>
 </Card>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* Padding */}
-            <Subsection level="h3">
-              <Heading level="h3" title="Padding" />
-              <ComponentPreview>
-                <div className="space-y-6">
-                  <Card padding="none">
-                    <div className="p-4 bg-krds-gray-10">
+              {/* Padding */}
+              <Subsection level="h3">
+                <Heading level="h3" title="Padding" />
+                <ComponentPreview>
+                  <div className="space-y-6">
+                    <Card padding="none">
+                      <div className="p-4 bg-krds-gray-10">
+                        <CardHeader>
+                          <CardTitle as="h4">Padding: none (0px)</CardTitle>
+                          <CardDescription>
+                            내부 여백이 없어 커스텀 레이아웃에 적합
+                          </CardDescription>
+                        </CardHeader>
+                        <CardBody>
+                          <p className="text-[15px] text-krds-gray-90">
+                            이미지나 커스텀 콘텐츠를 카드 전체에 배치할 때
+                            사용합니다.
+                          </p>
+                        </CardBody>
+                      </div>
+                    </Card>
+                    <Card padding="sm">
                       <CardHeader>
-                        <CardTitle as="h4">Padding: none (0px)</CardTitle>
+                        <CardTitle as="h4">Padding: sm (16px)</CardTitle>
                         <CardDescription>
-                          내부 여백이 없어 커스텀 레이아웃에 적합
+                          작은 여백으로 콤팩트한 디자인
                         </CardDescription>
                       </CardHeader>
                       <CardBody>
                         <p className="text-[15px] text-krds-gray-90">
-                          이미지나 커스텀 콘텐츠를 카드 전체에 배치할 때
+                          공간이 제한적이거나 여러 카드를 밀집하게 배치할 때
+                          적합합니다.
+                        </p>
+                      </CardBody>
+                    </Card>
+                    <Card padding="md">
+                      <CardHeader>
+                        <CardTitle as="h4">Padding: md (24px)</CardTitle>
+                        <CardDescription>
+                          표준 여백으로 가장 많이 사용
+                        </CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90">
+                          일반적인 콘텐츠 카드에 적합한 기본 패딩값입니다.
+                        </p>
+                      </CardBody>
+                    </Card>
+                    <Card padding="lg">
+                      <CardHeader>
+                        <CardTitle as="h4">Padding: lg (32px)</CardTitle>
+                        <CardDescription>
+                          넓은 여백으로 여유로운 레이아웃
+                        </CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90">
+                          중요한 콘텐츠를 강조하거나 시각적 여유를 줄 때
                           사용합니다.
                         </p>
                       </CardBody>
-                    </div>
-                  </Card>
-                  <Card padding="sm">
-                    <CardHeader>
-                      <CardTitle as="h4">Padding: sm (16px)</CardTitle>
-                      <CardDescription>
-                        작은 여백으로 콤팩트한 디자인
-                      </CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90">
-                        공간이 제한적이거나 여러 카드를 밀집하게 배치할 때
-                        적합합니다.
-                      </p>
-                    </CardBody>
-                  </Card>
-                  <Card padding="md">
-                    <CardHeader>
-                      <CardTitle as="h4">Padding: md (24px)</CardTitle>
-                      <CardDescription>
-                        표준 여백으로 가장 많이 사용
-                      </CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90">
-                        일반적인 콘텐츠 카드에 적합한 기본 패딩값입니다.
-                      </p>
-                    </CardBody>
-                  </Card>
-                  <Card padding="lg">
-                    <CardHeader>
-                      <CardTitle as="h4">Padding: lg (32px)</CardTitle>
-                      <CardDescription>
-                        넓은 여백으로 여유로운 레이아웃
-                      </CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90">
-                        중요한 콘텐츠를 강조하거나 시각적 여유를 줄 때
-                        사용합니다.
-                      </p>
-                    </CardBody>
-                  </Card>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Card padding="none">
+                    </Card>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Card padding="none">
   <CardBody>Padding: none (0px)</CardBody>
 </Card>
 
@@ -384,33 +387,33 @@ export default function CardPage() {
 <Card padding="lg">
   <CardBody>Padding: lg (32px)</CardBody>
 </Card>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* Hoverable */}
-            <Subsection level="h3">
-              <Heading level="h3" title="Hoverable" />
-              <ComponentPreview>
-                <Card
-                  hoverable
-                  onClick={() => alert('Card clicked!')}
-                  aria-label="클릭 가능한 카드"
-                >
-                  <CardHeader>
-                    <CardTitle>클릭 가능한 카드</CardTitle>
-                    <CardDescription>
-                      이 카드를 클릭하거나 Enter/Space 키를 눌러보세요
-                    </CardDescription>
-                  </CardHeader>
-                  <CardBody>
-                    <p className="text-[15px] text-krds-gray-90">
-                      카드 전체가 버튼처럼 작동합니다.
-                    </p>
-                  </CardBody>
-                </Card>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Card
+              {/* Hoverable */}
+              <Subsection level="h3">
+                <Heading level="h3" title="Hoverable" />
+                <ComponentPreview>
+                  <Card
+                    hoverable
+                    onClick={() => alert('Card clicked!')}
+                    aria-label="클릭 가능한 카드"
+                  >
+                    <CardHeader>
+                      <CardTitle>클릭 가능한 카드</CardTitle>
+                      <CardDescription>
+                        이 카드를 클릭하거나 Enter/Space 키를 눌러보세요
+                      </CardDescription>
+                    </CardHeader>
+                    <CardBody>
+                      <p className="text-[15px] text-krds-gray-90">
+                        카드 전체가 버튼처럼 작동합니다.
+                      </p>
+                    </CardBody>
+                  </Card>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Card
   hoverable
   onClick={() => console.log('Card clicked')}
   aria-label="클릭 가능한 카드"
@@ -425,116 +428,116 @@ export default function CardPage() {
     <p>카드 전체가 버튼처럼 작동합니다.</p>
   </CardBody>
 </Card>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* Complete Example */}
-            <Subsection level="h3">
-              <Heading level="h3" title="Complete Example" />
-              <ComponentPreview>
-                <div className="grid grid-cols-2 gap-6">
-                  <Card hoverable variant="shadow">
-                    <CardHeader>
-                      <CardTitle as="h4">데이터 분석</CardTitle>
-                      <CardDescription>
-                        실시간 데이터 시각화 및 분석
-                      </CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        대시보드를 통해 비즈니스 지표를 실시간으로 모니터링하고
-                        데이터 기반 의사결정을 내릴 수 있습니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        차트, 그래프, 테이블 등 다양한 형태로 데이터를
-                        시각화합니다.
-                      </p>
-                    </CardBody>
-                    <CardFooter>
-                      <Button size="sm">자세히 보기</Button>
-                      <Button size="sm" variant="outline">
-                        데모 보기
-                      </Button>
-                    </CardFooter>
-                  </Card>
+              {/* Complete Example */}
+              <Subsection level="h3">
+                <Heading level="h3" title="Complete Example" />
+                <ComponentPreview>
+                  <div className="grid grid-cols-2 gap-6">
+                    <Card hoverable variant="shadow">
+                      <CardHeader>
+                        <CardTitle as="h4">데이터 분석</CardTitle>
+                        <CardDescription>
+                          실시간 데이터 시각화 및 분석
+                        </CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          대시보드를 통해 비즈니스 지표를 실시간으로
+                          모니터링하고 데이터 기반 의사결정을 내릴 수 있습니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          차트, 그래프, 테이블 등 다양한 형태로 데이터를
+                          시각화합니다.
+                        </p>
+                      </CardBody>
+                      <CardFooter>
+                        <Button size="sm">자세히 보기</Button>
+                        <Button size="sm" variant="outline">
+                          데모 보기
+                        </Button>
+                      </CardFooter>
+                    </Card>
 
-                  <Card hoverable variant="shadow">
-                    <CardHeader>
-                      <CardTitle as="h4">보고서 생성</CardTitle>
-                      <CardDescription>
-                        자동화된 보고서 작성 시스템
-                      </CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        설정한 주기에 따라 자동으로 보고서를 생성하고 관련자에게
-                        이메일로 발송합니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        PDF, Excel 등 다양한 형식으로 내보내기가 가능합니다.
-                      </p>
-                    </CardBody>
-                    <CardFooter>
-                      <Button size="sm">자세히 보기</Button>
-                      <Button size="sm" variant="outline">
-                        데모 보기
-                      </Button>
-                    </CardFooter>
-                  </Card>
+                    <Card hoverable variant="shadow">
+                      <CardHeader>
+                        <CardTitle as="h4">보고서 생성</CardTitle>
+                        <CardDescription>
+                          자동화된 보고서 작성 시스템
+                        </CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          설정한 주기에 따라 자동으로 보고서를 생성하고
+                          관련자에게 이메일로 발송합니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          PDF, Excel 등 다양한 형식으로 내보내기가 가능합니다.
+                        </p>
+                      </CardBody>
+                      <CardFooter>
+                        <Button size="sm">자세히 보기</Button>
+                        <Button size="sm" variant="outline">
+                          데모 보기
+                        </Button>
+                      </CardFooter>
+                    </Card>
 
-                  <Card hoverable variant="elevated">
-                    <CardHeader>
-                      <CardTitle as="h4">팀 협업</CardTitle>
-                      <CardDescription>
-                        실시간 협업 도구 및 커뮤니케이션
-                      </CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        팀원들과 실시간으로 소통하고 작업을 공유하며 프로젝트를
-                        효율적으로 관리할 수 있습니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        채팅, 화상회의, 파일 공유 등 다양한 협업 기능을
-                        제공합니다.
-                      </p>
-                    </CardBody>
-                    <CardFooter>
-                      <Button size="sm">자세히 보기</Button>
-                      <Button size="sm" variant="outline">
-                        데모 보기
-                      </Button>
-                    </CardFooter>
-                  </Card>
+                    <Card hoverable variant="elevated">
+                      <CardHeader>
+                        <CardTitle as="h4">팀 협업</CardTitle>
+                        <CardDescription>
+                          실시간 협업 도구 및 커뮤니케이션
+                        </CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          팀원들과 실시간으로 소통하고 작업을 공유하며
+                          프로젝트를 효율적으로 관리할 수 있습니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          채팅, 화상회의, 파일 공유 등 다양한 협업 기능을
+                          제공합니다.
+                        </p>
+                      </CardBody>
+                      <CardFooter>
+                        <Button size="sm">자세히 보기</Button>
+                        <Button size="sm" variant="outline">
+                          데모 보기
+                        </Button>
+                      </CardFooter>
+                    </Card>
 
-                  <Card hoverable variant="elevated">
-                    <CardHeader>
-                      <CardTitle as="h4">보안 관리</CardTitle>
-                      <CardDescription>
-                        통합 보안 모니터링 시스템
-                      </CardDescription>
-                    </CardHeader>
-                    <CardBody>
-                      <p className="text-[15px] text-krds-gray-90 mb-4">
-                        사용자 권한 관리, 접근 로그 추적, 보안 정책 설정 등을
-                        통해 시스템을 안전하게 보호합니다.
-                      </p>
-                      <p className="text-krds-body-sm text-krds-gray-60">
-                        2단계 인증, IP 화이트리스트, 암호화 등 다양한 보안
-                        기능을 제공합니다.
-                      </p>
-                    </CardBody>
-                    <CardFooter>
-                      <Button size="sm">자세히 보기</Button>
-                      <Button size="sm" variant="outline">
-                        데모 보기
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Card hoverable variant="elevated">
+                      <CardHeader>
+                        <CardTitle as="h4">보안 관리</CardTitle>
+                        <CardDescription>
+                          통합 보안 모니터링 시스템
+                        </CardDescription>
+                      </CardHeader>
+                      <CardBody>
+                        <p className="text-[15px] text-krds-gray-90 mb-4">
+                          사용자 권한 관리, 접근 로그 추적, 보안 정책 설정 등을
+                          통해 시스템을 안전하게 보호합니다.
+                        </p>
+                        <p className="text-krds-body-sm text-krds-gray-60">
+                          2단계 인증, IP 화이트리스트, 암호화 등 다양한 보안
+                          기능을 제공합니다.
+                        </p>
+                      </CardBody>
+                      <CardFooter>
+                        <Button size="sm">자세히 보기</Button>
+                        <Button size="sm" variant="outline">
+                          데모 보기
+                        </Button>
+                      </CardFooter>
+                    </Card>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
   <Card hoverable>
     <CardHeader>
       <CardTitle>서비스 1</CardTitle>
@@ -561,9 +564,10 @@ export default function CardPage() {
     </CardFooter>
   </Card>
 </div>`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

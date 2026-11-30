@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import React, { useState } from 'react';
@@ -115,46 +116,48 @@ export default function ComboboxPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <div className="max-w-xs">
-                <Combobox
-                  options={basicOptions}
-                  value={value1}
-                  onValueChange={setValue1}
-                  placeholder="프레임워크 선택"
-                />
-              </div>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<Combobox
+          <VueOverviewPending />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <div className="max-w-xs">
+                  <Combobox
+                    options={basicOptions}
+                    value={value1}
+                    onValueChange={setValue1}
+                    placeholder="프레임워크 선택"
+                  />
+                </div>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<Combobox
   options={options}
   value={value}
   onValueChange={setValue}
   placeholder="프레임워크 선택"
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Section level="h2">
-            <Installation componentName="combobox" />
-          </Section>
+            <Section level="h2">
+              <Installation componentName="combobox" />
+            </Section>
 
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="Combobox와 ComboboxOption 타입을 import하여 사용합니다. options 배열과 value/onValueChange로 상태를 관리합니다."
-            />
-            <Code variant="block" language="tsx">
-              {`import { Combobox, type ComboboxOption } from '@/components/hanui'
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="Combobox와 ComboboxOption 타입을 import하여 사용합니다. options 배열과 value/onValueChange로 상태를 관리합니다."
+              />
+              <Code variant="block" language="tsx">
+                {`import { Combobox, type ComboboxOption } from '@/components/hanui'
 
 const options: ComboboxOption[] = [
   { value: 'react', label: 'React' },
@@ -168,63 +171,63 @@ const options: ComboboxOption[] = [
   onValueChange={setValue}
   placeholder="프레임워크 선택"
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 섹션 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 섹션 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="크기"
-                description="sm, md, lg 세 가지 크기를 제공합니다."
-              />
-              <ComponentPreview>
-                <div className="max-w-xs space-y-3">
-                  <Combobox
-                    options={basicOptions}
-                    placeholder="Small"
-                    size="sm"
-                  />
-                  <Combobox
-                    options={basicOptions}
-                    placeholder="Medium"
-                    size="md"
-                  />
-                  <Combobox
-                    options={basicOptions}
-                    placeholder="Large"
-                    size="lg"
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Combobox options={options} placeholder="Small" size="sm" />
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="크기"
+                  description="sm, md, lg 세 가지 크기를 제공합니다."
+                />
+                <ComponentPreview>
+                  <div className="max-w-xs space-y-3">
+                    <Combobox
+                      options={basicOptions}
+                      placeholder="Small"
+                      size="sm"
+                    />
+                    <Combobox
+                      options={basicOptions}
+                      placeholder="Medium"
+                      size="md"
+                    />
+                    <Combobox
+                      options={basicOptions}
+                      placeholder="Large"
+                      size="lg"
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Combobox options={options} placeholder="Small" size="sm" />
 <Combobox options={options} placeholder="Medium" size="md" />
 <Combobox options={options} placeholder="Large" size="lg" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="아이콘"
-                description="옵션에 아이콘을 추가하여 시각적 구분을 제공합니다."
-              />
-              <ComponentPreview>
-                <div className="max-w-xs">
-                  <Combobox
-                    options={iconOptions}
-                    value={value2}
-                    onValueChange={setValue2}
-                    placeholder="카테고리 선택"
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`import { Palette, Code, FileText } from 'lucide-react';
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="아이콘"
+                  description="옵션에 아이콘을 추가하여 시각적 구분을 제공합니다."
+                />
+                <ComponentPreview>
+                  <div className="max-w-xs">
+                    <Combobox
+                      options={iconOptions}
+                      value={value2}
+                      onValueChange={setValue2}
+                      placeholder="카테고리 선택"
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`import { Palette, Code, FileText } from 'lucide-react';
 
 const options = [
   { value: 'design', label: '디자인', icon: <Palette className="h-4 w-4" /> },
@@ -237,27 +240,27 @@ const options = [
   onValueChange={setValue}
   placeholder="카테고리 선택"
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="그룹"
-                description="옵션을 그룹별로 분류하여 표시합니다."
-              />
-              <ComponentPreview>
-                <div className="max-w-xs">
-                  <Combobox
-                    options={groupedOptions}
-                    value={value3}
-                    onValueChange={setValue3}
-                    placeholder="지역 선택"
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const options = [
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="그룹"
+                  description="옵션을 그룹별로 분류하여 표시합니다."
+                />
+                <ComponentPreview>
+                  <div className="max-w-xs">
+                    <Combobox
+                      options={groupedOptions}
+                      value={value3}
+                      onValueChange={setValue3}
+                      placeholder="지역 선택"
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const options = [
   { value: 'seoul', label: '서울', group: '수도권' },
   { value: 'busan', label: '부산', group: '영남권' },
 ];
@@ -268,27 +271,27 @@ const options = [
   onValueChange={setValue}
   placeholder="지역 선택"
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="설명"
-                description="옵션에 추가 설명을 표시합니다."
-              />
-              <ComponentPreview>
-                <div className="max-w-sm">
-                  <Combobox
-                    options={descriptionOptions}
-                    value={value4}
-                    onValueChange={setValue4}
-                    placeholder="요금제 선택"
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const options = [
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="설명"
+                  description="옵션에 추가 설명을 표시합니다."
+                />
+                <ComponentPreview>
+                  <div className="max-w-sm">
+                    <Combobox
+                      options={descriptionOptions}
+                      value={value4}
+                      onValueChange={setValue4}
+                      placeholder="요금제 선택"
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const options = [
   {
     value: 'standard',
     label: '표준 요금제',
@@ -297,103 +300,104 @@ const options = [
 ];
 
 <Combobox options={options} placeholder="요금제 선택" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="선택 해제"
-                description="clearable 속성으로 선택 해제 버튼을 표시합니다."
-              />
-              <ComponentPreview>
-                <div className="max-w-xs">
-                  <Combobox
-                    options={basicOptions}
-                    value={value5}
-                    onValueChange={setValue5}
-                    placeholder="프레임워크 선택"
-                    clearable
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Combobox
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="선택 해제"
+                  description="clearable 속성으로 선택 해제 버튼을 표시합니다."
+                />
+                <ComponentPreview>
+                  <div className="max-w-xs">
+                    <Combobox
+                      options={basicOptions}
+                      value={value5}
+                      onValueChange={setValue5}
+                      placeholder="프레임워크 선택"
+                      clearable
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Combobox
   options={options}
   value={value}
   onValueChange={setValue}
   placeholder="프레임워크 선택"
   clearable
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="상태"
-                description="에러, 비활성화, 로딩 등 다양한 상태를 표현합니다."
-              />
-              <ComponentPreview>
-                <div className="max-w-xs space-y-3">
-                  <Combobox
-                    options={basicOptions}
-                    placeholder="에러 상태"
-                    variant="error"
-                  />
-                  <Combobox
-                    options={basicOptions}
-                    placeholder="비활성화"
-                    disabled
-                  />
-                  <Combobox
-                    options={basicOptions}
-                    value={value6}
-                    onValueChange={setValue6}
-                    placeholder="로딩 상태"
-                    loading
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Combobox options={options} placeholder="에러 상태" variant="error" />
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="상태"
+                  description="에러, 비활성화, 로딩 등 다양한 상태를 표현합니다."
+                />
+                <ComponentPreview>
+                  <div className="max-w-xs space-y-3">
+                    <Combobox
+                      options={basicOptions}
+                      placeholder="에러 상태"
+                      variant="error"
+                    />
+                    <Combobox
+                      options={basicOptions}
+                      placeholder="비활성화"
+                      disabled
+                    />
+                    <Combobox
+                      options={basicOptions}
+                      value={value6}
+                      onValueChange={setValue6}
+                      placeholder="로딩 상태"
+                      loading
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Combobox options={options} placeholder="에러 상태" variant="error" />
 <Combobox options={options} placeholder="비활성화" disabled />
 <Combobox options={options} placeholder="로딩 상태" loading />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
-            />
-            <List variant="check" className="text-krds-gray-90">
-              <ListItem>
-                <strong>ARIA 속성:</strong> <Code>role="combobox"</Code>,{' '}
-                <Code>aria-expanded</Code>, <Code>aria-haspopup</Code> 적용
-              </ListItem>
-              <ListItem>
-                <strong>키보드 탐색:</strong> 화살표 키로 옵션 탐색, Enter로
-                선택, Escape로 닫기
-              </ListItem>
-              <ListItem>
-                <strong>검색 기능:</strong> 많은 옵션에서 빠르게 필터링하여 선택
-                가능
-              </ListItem>
-              <ListItem>
-                <strong>포커스 관리:</strong> 팝오버 열림/닫힘 시 적절한 포커스
-                이동
-              </ListItem>
-              <ListItem>
-                <strong>레이블 연결:</strong> <Code>aria-label</Code> 또는{' '}
-                <Code>aria-labelledby</Code>로 레이블 연결 지원
-              </ListItem>
-            </List>
-          </Section>
+            {/* 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
+              />
+              <List variant="check" className="text-krds-gray-90">
+                <ListItem>
+                  <strong>ARIA 속성:</strong> <Code>role="combobox"</Code>,{' '}
+                  <Code>aria-expanded</Code>, <Code>aria-haspopup</Code> 적용
+                </ListItem>
+                <ListItem>
+                  <strong>키보드 탐색:</strong> 화살표 키로 옵션 탐색, Enter로
+                  선택, Escape로 닫기
+                </ListItem>
+                <ListItem>
+                  <strong>검색 기능:</strong> 많은 옵션에서 빠르게 필터링하여
+                  선택 가능
+                </ListItem>
+                <ListItem>
+                  <strong>포커스 관리:</strong> 팝오버 열림/닫힘 시 적절한
+                  포커스 이동
+                </ListItem>
+                <ListItem>
+                  <strong>레이블 연결:</strong> <Code>aria-label</Code> 또는{' '}
+                  <Code>aria-labelledby</Code>로 레이블 연결 지원
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

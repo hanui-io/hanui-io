@@ -174,7 +174,7 @@ const items = [
           </CardBody>
         </Card>
       </Section>
-      <VueApiReference note={false} />
+      <VueApiReference />
     </>
   );
 }

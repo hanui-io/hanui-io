@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -139,39 +140,41 @@ export default function StepIndicatorPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <Stack gap="md" className="w-full">
-                <StepIndicator steps={sampleSteps} {...stepper.bind} />
-                <div className="flex gap-2 justify-center">
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={stepper.prev}
-                    disabled={stepper.isFirst}
-                  >
-                    이전
-                  </Button>
-                  <Button
-                    size="sm"
-                    onClick={stepper.next}
-                    disabled={stepper.isLast}
-                  >
-                    다음
-                  </Button>
-                </div>
-              </Stack>
-            </ComponentPreview>
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <Stack gap="md" className="w-full">
+                  <StepIndicator steps={sampleSteps} {...stepper.bind} />
+                  <div className="flex gap-2 justify-center">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={stepper.prev}
+                      disabled={stepper.isFirst}
+                    >
+                      이전
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={stepper.next}
+                      disabled={stepper.isLast}
+                    >
+                      다음
+                    </Button>
+                  </div>
+                </Stack>
+              </ComponentPreview>
 
-            <Code variant="block" language="tsx">
-              {`import { StepIndicator, useSteps, Button } from '@hanui/react';
+              <Code variant="block" language="tsx">
+                {`import { StepIndicator, useSteps, Button } from '@hanui/react';
 
 const steps = [
   { label: '약관 동의', description: '이용약관에 동의해주세요' },
@@ -186,25 +189,25 @@ const stepper = useSteps({ count: steps.length });
 
 <Button onClick={stepper.prev} disabled={stepper.isFirst}>이전</Button>
 <Button onClick={stepper.next} disabled={stepper.isLast}>다음</Button>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 설치 */}
-          <Section level="h2">
-            <Installation componentName="step-indicator" />
-          </Section>
+            {/* 설치 */}
+            <Section level="h2">
+              <Installation componentName="step-indicator" />
+            </Section>
 
-          {/* 사용법 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="steps 배열과 currentStep 인덱스를 전달합니다. 인덱스는 0부터 시작합니다."
-            />
+            {/* 사용법 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="steps 배열과 currentStep 인덱스를 전달합니다. 인덱스는 0부터 시작합니다."
+              />
 
-            <Code variant="block" language="tsx">
-              {`import { StepIndicator } from '@hanui/react';
+              <Code variant="block" language="tsx">
+                {`import { StepIndicator } from '@hanui/react';
 
 const steps = [
   { label: '1단계' },
@@ -214,75 +217,75 @@ const steps = [
 
 // currentStep: 0 = 첫 번째 단계, 1 = 두 번째 단계...
 <StepIndicator steps={steps} currentStep={1} />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="수직 방향"
-                description="orientation='vertical'로 수직 레이아웃을 사용합니다."
-              />
-              <ComponentPreview>
-                <StepIndicator
-                  steps={simpleSteps}
-                  currentStep={1}
-                  orientation="vertical"
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="수직 방향"
+                  description="orientation='vertical'로 수직 레이아웃을 사용합니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<StepIndicator
+                <ComponentPreview>
+                  <StepIndicator
+                    steps={simpleSteps}
+                    currentStep={1}
+                    orientation="vertical"
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<StepIndicator
   steps={steps}
   currentStep={1}
   orientation="vertical"
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="크기"
-                description="size prop으로 크기를 조절합니다: sm, md(기본), lg"
-              />
-              <ComponentPreview>
-                <Stack gap="lg" className="w-full">
-                  <StepIndicator
-                    steps={simpleSteps}
-                    currentStep={1}
-                    size="sm"
-                  />
-                  <StepIndicator
-                    steps={simpleSteps}
-                    currentStep={1}
-                    size="md"
-                  />
-                  <StepIndicator
-                    steps={simpleSteps}
-                    currentStep={1}
-                    size="lg"
-                  />
-                </Stack>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<StepIndicator steps={steps} currentStep={1} size="sm" />
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="크기"
+                  description="size prop으로 크기를 조절합니다: sm, md(기본), lg"
+                />
+                <ComponentPreview>
+                  <Stack gap="lg" className="w-full">
+                    <StepIndicator
+                      steps={simpleSteps}
+                      currentStep={1}
+                      size="sm"
+                    />
+                    <StepIndicator
+                      steps={simpleSteps}
+                      currentStep={1}
+                      size="md"
+                    />
+                    <StepIndicator
+                      steps={simpleSteps}
+                      currentStep={1}
+                      size="lg"
+                    />
+                  </Stack>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<StepIndicator steps={steps} currentStep={1} size="sm" />
 <StepIndicator steps={steps} currentStep={1} size="md" />
 <StepIndicator steps={steps} currentStep={1} size="lg" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="useSteps 훅"
-                description="useSteps 훅으로 상태 관리를 간편하게 처리할 수 있습니다. 버튼과 함께 사용하면 단계 간 이동이 가능합니다."
-              />
-              <Code variant="block" language="tsx">
-                {`import { StepIndicator, useSteps, Button } from '@hanui/react';
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="useSteps 훅"
+                  description="useSteps 훅으로 상태 관리를 간편하게 처리할 수 있습니다. 버튼과 함께 사용하면 단계 간 이동이 가능합니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`import { StepIndicator, useSteps, Button } from '@hanui/react';
 
 const stepper = useSteps({ count: steps.length });
 
@@ -297,40 +300,40 @@ const stepper = useSteps({ count: steps.length });
 stepper.goTo(2);       // 특정 단계로 이동
 stepper.reset();       // 초기 상태로 리셋
 stepper.isCompleted(0) // 해당 단계 완료 여부`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="체크 아이콘 숨김"
-                description="showCheckIcon={false}로 완료 단계에서 숫자를 유지합니다."
-              />
-              <ComponentPreview>
-                <StepIndicator
-                  steps={simpleSteps}
-                  currentStep={2}
-                  showCheckIcon={false}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="체크 아이콘 숨김"
+                  description="showCheckIcon={false}로 완료 단계에서 숫자를 유지합니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<StepIndicator
+                <ComponentPreview>
+                  <StepIndicator
+                    steps={simpleSteps}
+                    currentStep={2}
+                    showCheckIcon={false}
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<StepIndicator
   steps={steps}
   currentStep={2}
   showCheckIcon={false}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Steps (Compound Component)"
-                description="Chakra UI 스타일의 유연한 Compound Component 패턴입니다. 버튼 위치를 자유롭게 커스텀할 수 있습니다."
-              />
-              <StepsExample />
-              <Code variant="block" language="tsx">
-                {`import { Steps, Button } from '@hanui/react';
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Steps (Compound Component)"
+                  description="Chakra UI 스타일의 유연한 Compound Component 패턴입니다. 버튼 위치를 자유롭게 커스텀할 수 있습니다."
+                />
+                <StepsExample />
+                <Code variant="block" language="tsx">
+                  {`import { Steps, Button } from '@hanui/react';
 import { useState } from 'react';
 
 const [step, setStep] = useState(0);
@@ -371,66 +374,67 @@ const steps = [
     </Steps.NextTrigger>
   </div>
 </Steps.Root>`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
-            />
+            {/* 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
+              />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="키보드 지원" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>키</TableHead>
-                    <TableHead>동작</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Tab</Code>
-                    </TableCell>
-                    <TableCell>클릭 가능한 단계로 포커스 이동</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Enter</Code> / <Code>Space</Code>
-                    </TableCell>
-                    <TableCell>해당 단계로 이동 (clickable일 때)</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="키보드 지원" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>키</TableHead>
+                      <TableHead>동작</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Tab</Code>
+                      </TableCell>
+                      <TableCell>클릭 가능한 단계로 포커스 이동</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Enter</Code> / <Code>Space</Code>
+                      </TableCell>
+                      <TableCell>해당 단계로 이동 (clickable일 때)</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="ARIA 속성" />
-              <List>
-                <ListItem>
-                  <Code>&lt;ol&gt;</Code> 요소로 순서 있는 목록 구현
-                </ListItem>
-                <ListItem>
-                  <Code>aria-label=&quot;진행 단계&quot;</Code>로 목록 설명
-                </ListItem>
-                <ListItem>
-                  현재 단계에 <Code>aria-current=&quot;step&quot;</Code> 적용
-                </ListItem>
-                <ListItem>
-                  스크린리더용 &quot;현재단계&quot; 텍스트 (sr-only)
-                </ListItem>
-                <ListItem>
-                  클릭 가능 단계는 <Code>&lt;button&gt;</Code>으로 구현
-                </ListItem>
-              </List>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="ARIA 속성" />
+                <List>
+                  <ListItem>
+                    <Code>&lt;ol&gt;</Code> 요소로 순서 있는 목록 구현
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-label=&quot;진행 단계&quot;</Code>로 목록 설명
+                  </ListItem>
+                  <ListItem>
+                    현재 단계에 <Code>aria-current=&quot;step&quot;</Code> 적용
+                  </ListItem>
+                  <ListItem>
+                    스크린리더용 &quot;현재단계&quot; 텍스트 (sr-only)
+                  </ListItem>
+                  <ListItem>
+                    클릭 가능 단계는 <Code>&lt;button&gt;</Code>으로 구현
+                  </ListItem>
+                </List>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

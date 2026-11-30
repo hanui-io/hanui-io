@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import React from 'react';
@@ -179,24 +180,26 @@ export default function DataTablePage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* 1. 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              description="DataTable은 TanStack Table(React Table v8)을 기반으로 KRDS 스타일을 적용한 고급 데이터 테이블입니다. 컬럼 정의만으로 정렬, 필터링, 페이지네이션을 쉽게 구현할 수 있습니다."
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <DataTable
-                columns={basicColumns}
-                data={sampleData.slice(0, 5)}
-                caption="팀원 목록"
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 1. 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                description="DataTable은 TanStack Table(React Table v8)을 기반으로 KRDS 스타일을 적용한 고급 데이터 테이블입니다. 컬럼 정의만으로 정렬, 필터링, 페이지네이션을 쉽게 구현할 수 있습니다."
+                className="sr-only"
               />
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`import { DataTable } from '@/components/hanui/data-table'
+              <ComponentPreview>
+                <DataTable
+                  columns={basicColumns}
+                  data={sampleData.slice(0, 5)}
+                  caption="팀원 목록"
+                />
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`import { DataTable } from '@/components/hanui/data-table'
 import type { ColumnDef } from '@/components/hanui/data-table'
 
 const columns: ColumnDef<User>[] = [
@@ -206,24 +209,24 @@ const columns: ColumnDef<User>[] = [
 ]
 
 <DataTable columns={columns} data={users} />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 2. 설치 */}
-          <Section level="h2">
-            <Installation componentName="data-table" />
-          </Section>
+            {/* 2. 설치 */}
+            <Section level="h2">
+              <Installation componentName="data-table" />
+            </Section>
 
-          {/* 3. 사용법 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="DataTable과 관련 헬퍼 함수들을 import하여 사용합니다."
-            />
-            <Code variant="block" language="tsx">
-              {`import {
+            {/* 3. 사용법 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="DataTable과 관련 헬퍼 함수들을 import하여 사용합니다."
+              />
+              <Code variant="block" language="tsx">
+                {`import {
   DataTable,
   SortableHeader,
   getSelectionColumn,
@@ -249,28 +252,28 @@ const columns: ColumnDef<User>[] = [
   enablePagination
   enableGlobalFilter
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 4. 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 4. 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="정렬"
-                description="SortableHeader 헬퍼를 사용하여 정렬 가능한 컬럼을 쉽게 구현합니다."
-              />
-              <ComponentPreview>
-                <DataTable
-                  columns={sortableColumns}
-                  data={sampleData.slice(0, 5)}
-                  caption="정렬 가능한 테이블"
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="정렬"
+                  description="SortableHeader 헬퍼를 사용하여 정렬 가능한 컬럼을 쉽게 구현합니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`import { SortableHeader } from '@/components/hanui/data-table'
+                <ComponentPreview>
+                  <DataTable
+                    columns={sortableColumns}
+                    data={sampleData.slice(0, 5)}
+                    caption="정렬 가능한 테이블"
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`import { SortableHeader } from '@/components/hanui/data-table'
 
 const columns: ColumnDef<User>[] = [
   {
@@ -286,87 +289,87 @@ const columns: ColumnDef<User>[] = [
     ),
   },
 ]`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="페이지네이션"
-                description="enablePagination으로 페이지네이션을 활성화합니다. 페이지 크기 옵션도 커스터마이징 가능합니다."
-              />
-              <ComponentPreview>
-                <DataTable
-                  columns={sortableColumns}
-                  data={sampleData}
-                  enablePagination
-                  defaultPageSize={5}
-                  pageSizeOptions={[5, 10, 20]}
-                  caption="페이지네이션 테이블"
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="페이지네이션"
+                  description="enablePagination으로 페이지네이션을 활성화합니다. 페이지 크기 옵션도 커스터마이징 가능합니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DataTable
+                <ComponentPreview>
+                  <DataTable
+                    columns={sortableColumns}
+                    data={sampleData}
+                    enablePagination
+                    defaultPageSize={5}
+                    pageSizeOptions={[5, 10, 20]}
+                    caption="페이지네이션 테이블"
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DataTable
   columns={columns}
   data={users}
   enablePagination
   defaultPageSize={5}
   pageSizeOptions={[5, 10, 20]}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="검색 필터"
-                description="enableGlobalFilter로 전역 검색 기능을 활성화합니다. 모든 컬럼에서 검색합니다."
-              />
-              <ComponentPreview>
-                <DataTable
-                  columns={sortableColumns}
-                  data={sampleData}
-                  enableGlobalFilter
-                  filterPlaceholder="이름, 이메일, 역할 검색..."
-                  caption="검색 가능한 테이블"
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="검색 필터"
+                  description="enableGlobalFilter로 전역 검색 기능을 활성화합니다. 모든 컬럼에서 검색합니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DataTable
+                <ComponentPreview>
+                  <DataTable
+                    columns={sortableColumns}
+                    data={sampleData}
+                    enableGlobalFilter
+                    filterPlaceholder="이름, 이메일, 역할 검색..."
+                    caption="검색 가능한 테이블"
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DataTable
   columns={columns}
   data={users}
   enableGlobalFilter
   filterPlaceholder="이름, 이메일, 역할 검색..."
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="행 선택"
-                description="enableRowSelection으로 체크박스 선택 기능을 활성화합니다. 선택된 행은 onRowSelectionChange 콜백으로 받을 수 있습니다."
-              />
-              <ComponentPreview>
-                <div className="space-y-4">
-                  <DataTable
-                    columns={basicColumns}
-                    data={sampleData.slice(0, 5)}
-                    enableRowSelection
-                    enableGlobalFilter
-                    onRowSelectionChange={setSelectedRows}
-                    caption="선택 가능한 테이블"
-                  />
-                  {selectedRows.length > 0 && (
-                    <div className="p-3 rounded-lg bg-krds-primary-5 text-sm">
-                      선택된 사용자:{' '}
-                      {selectedRows.map((u) => u.name).join(', ')}
-                    </div>
-                  )}
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const [selectedRows, setSelectedRows] = useState<User[]>([])
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="행 선택"
+                  description="enableRowSelection으로 체크박스 선택 기능을 활성화합니다. 선택된 행은 onRowSelectionChange 콜백으로 받을 수 있습니다."
+                />
+                <ComponentPreview>
+                  <div className="space-y-4">
+                    <DataTable
+                      columns={basicColumns}
+                      data={sampleData.slice(0, 5)}
+                      enableRowSelection
+                      enableGlobalFilter
+                      onRowSelectionChange={setSelectedRows}
+                      caption="선택 가능한 테이블"
+                    />
+                    {selectedRows.length > 0 && (
+                      <div className="p-3 rounded-lg bg-krds-primary-5 text-sm">
+                        선택된 사용자:{' '}
+                        {selectedRows.map((u) => u.name).join(', ')}
+                      </div>
+                    )}
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const [selectedRows, setSelectedRows] = useState<User[]>([])
 
 <DataTable
   columns={columns}
@@ -378,62 +381,62 @@ const columns: ColumnDef<User>[] = [
 {selectedRows.length > 0 && (
   <div>선택됨: {selectedRows.map(u => u.name).join(', ')}</div>
 )}`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="커스텀 셀 렌더링"
-                description="컬럼 정의의 cell 속성을 사용하여 셀 내용을 커스터마이징합니다."
-              />
-              <ComponentPreview>
-                <DataTable
-                  columns={[
-                    {
-                      accessorKey: 'name',
-                      header: ({ column }) => (
-                        <SortableHeader column={column}>이름</SortableHeader>
-                      ),
-                      cell: ({ row }) => (
-                        <span className="font-medium">
-                          {row.getValue('name')}
-                        </span>
-                      ),
-                    },
-                    {
-                      accessorKey: 'email',
-                      header: '이메일',
-                      cell: ({ row }) => (
-                        <a
-                          href={`mailto:${row.getValue('email')}`}
-                          className="text-krds-func-info hover:underline"
-                        >
-                          {row.getValue('email')}
-                        </a>
-                      ),
-                    },
-                    {
-                      accessorKey: 'status',
-                      header: '상태',
-                      cell: ({ row }) => {
-                        const status = row.getValue('status') as string;
-                        const variant =
-                          status === '활성'
-                            ? 'success'
-                            : status === '대기'
-                              ? 'warning'
-                              : 'gray';
-                        return <Badge variant={variant}>{status}</Badge>;
-                      },
-                    },
-                  ]}
-                  data={sampleData.slice(0, 4)}
-                  caption="커스텀 셀 렌더링"
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="커스텀 셀 렌더링"
+                  description="컬럼 정의의 cell 속성을 사용하여 셀 내용을 커스터마이징합니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const columns: ColumnDef<User>[] = [
+                <ComponentPreview>
+                  <DataTable
+                    columns={[
+                      {
+                        accessorKey: 'name',
+                        header: ({ column }) => (
+                          <SortableHeader column={column}>이름</SortableHeader>
+                        ),
+                        cell: ({ row }) => (
+                          <span className="font-medium">
+                            {row.getValue('name')}
+                          </span>
+                        ),
+                      },
+                      {
+                        accessorKey: 'email',
+                        header: '이메일',
+                        cell: ({ row }) => (
+                          <a
+                            href={`mailto:${row.getValue('email')}`}
+                            className="text-krds-func-info hover:underline"
+                          >
+                            {row.getValue('email')}
+                          </a>
+                        ),
+                      },
+                      {
+                        accessorKey: 'status',
+                        header: '상태',
+                        cell: ({ row }) => {
+                          const status = row.getValue('status') as string;
+                          const variant =
+                            status === '활성'
+                              ? 'success'
+                              : status === '대기'
+                                ? 'warning'
+                                : 'gray';
+                          return <Badge variant={variant}>{status}</Badge>;
+                        },
+                      },
+                    ]}
+                    data={sampleData.slice(0, 4)}
+                    caption="커스텀 셀 렌더링"
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const columns: ColumnDef<User>[] = [
   {
     accessorKey: 'name',
     header: ({ column }) => <SortableHeader column={column}>이름</SortableHeader>,
@@ -460,29 +463,29 @@ const columns: ColumnDef<User>[] = [
     },
   },
 ]`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="전체 기능"
-                description="정렬, 검색, 페이지네이션, 행 선택을 모두 조합한 완전한 데이터 테이블입니다."
-              />
-              <ComponentPreview>
-                <DataTable
-                  columns={sortableColumns}
-                  data={sampleData}
-                  enableRowSelection
-                  enableGlobalFilter
-                  enablePagination
-                  defaultPageSize={5}
-                  filterPlaceholder="검색..."
-                  caption="전체 기능 테이블"
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="전체 기능"
+                  description="정렬, 검색, 페이지네이션, 행 선택을 모두 조합한 완전한 데이터 테이블입니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DataTable
+                <ComponentPreview>
+                  <DataTable
+                    columns={sortableColumns}
+                    data={sampleData}
+                    enableRowSelection
+                    enableGlobalFilter
+                    enablePagination
+                    defaultPageSize={5}
+                    filterPlaceholder="검색..."
+                    caption="전체 기능 테이블"
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DataTable
   columns={columns}
   data={users}
   enableRowSelection
@@ -492,91 +495,92 @@ const columns: ColumnDef<User>[] = [
   filterPlaceholder="검색..."
   caption="전체 기능 테이블"
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="로딩 상태"
-                description="loading prop으로 데이터 로딩 중임을 표시합니다."
-              />
-              <ComponentPreview>
-                <DataTable
-                  columns={basicColumns}
-                  data={[]}
-                  loading
-                  caption="로딩 중인 테이블"
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="로딩 상태"
+                  description="loading prop으로 데이터 로딩 중임을 표시합니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DataTable
+                <ComponentPreview>
+                  <DataTable
+                    columns={basicColumns}
+                    data={[]}
+                    loading
+                    caption="로딩 중인 테이블"
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DataTable
   columns={columns}
   data={[]}
   loading
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="빈 상태"
-                description="emptyMessage prop으로 데이터가 없을 때 표시할 메시지를 지정합니다."
-              />
-              <ComponentPreview>
-                <DataTable
-                  columns={basicColumns}
-                  data={[]}
-                  emptyMessage="등록된 사용자가 없습니다."
-                  caption="빈 테이블"
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="빈 상태"
+                  description="emptyMessage prop으로 데이터가 없을 때 표시할 메시지를 지정합니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DataTable
+                <ComponentPreview>
+                  <DataTable
+                    columns={basicColumns}
+                    data={[]}
+                    emptyMessage="등록된 사용자가 없습니다."
+                    caption="빈 테이블"
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DataTable
   columns={columns}
   data={[]}
   emptyMessage="등록된 사용자가 없습니다."
 />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 5. 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="DataTable은 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
-            />
-            <List variant="check">
-              <ListItem>
-                <strong>시맨틱 HTML:</strong> 내부적으로 HANUI Table 컴포넌트를
-                사용하여 올바른 테이블 구조를 유지합니다.
-              </ListItem>
-              <ListItem>
-                <strong>Caption:</strong> caption prop으로 테이블의 목적을
-                설명합니다. 스크린리더에서 sr-only로 숨겨져 있습니다.
-              </ListItem>
-              <ListItem>
-                <strong>체크박스 레이블:</strong> 행 선택 체크박스에 적절한
-                aria-label이 제공됩니다.
-              </ListItem>
-              <ListItem>
-                <strong>정렬 상태 표시:</strong> 정렬 가능한 헤더는 시각적
-                아이콘과 함께 정렬 상태를 전달합니다.
-              </ListItem>
-              <ListItem>
-                <strong>페이지네이션 레이블:</strong> 페이지 이동 버튼에 적절한
-                aria-label이 제공됩니다.
-              </ListItem>
-              <ListItem>
-                <strong>키보드 탐색:</strong> Tab 키로 상호작용 요소에 접근하고,
-                Enter/Space 키로 동작을 실행할 수 있습니다.
-              </ListItem>
-            </List>
-          </Section>
+            {/* 5. 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="DataTable은 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
+              />
+              <List variant="check">
+                <ListItem>
+                  <strong>시맨틱 HTML:</strong> 내부적으로 HANUI Table
+                  컴포넌트를 사용하여 올바른 테이블 구조를 유지합니다.
+                </ListItem>
+                <ListItem>
+                  <strong>Caption:</strong> caption prop으로 테이블의 목적을
+                  설명합니다. 스크린리더에서 sr-only로 숨겨져 있습니다.
+                </ListItem>
+                <ListItem>
+                  <strong>체크박스 레이블:</strong> 행 선택 체크박스에 적절한
+                  aria-label이 제공됩니다.
+                </ListItem>
+                <ListItem>
+                  <strong>정렬 상태 표시:</strong> 정렬 가능한 헤더는 시각적
+                  아이콘과 함께 정렬 상태를 전달합니다.
+                </ListItem>
+                <ListItem>
+                  <strong>페이지네이션 레이블:</strong> 페이지 이동 버튼에
+                  적절한 aria-label이 제공됩니다.
+                </ListItem>
+                <ListItem>
+                  <strong>키보드 탐색:</strong> Tab 키로 상호작용 요소에
+                  접근하고, Enter/Space 키로 동작을 실행할 수 있습니다.
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

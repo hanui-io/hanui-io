@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -46,114 +47,116 @@ export default function LinkPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* Overview */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* Overview */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
 
-            <ComponentPreview>
-              <div className="flex flex-col gap-4">
-                <LinkComponent href="/docs">기본 링크</LinkComponent>
-                <LinkComponent variant="primary" href="/primary">
-                  Primary 파란색 링크
-                </LinkComponent>
-                <LinkComponent underline href="/underline">
-                  밑줄 링크
-                </LinkComponent>
-                <LinkComponent href="https://github.com" external>
-                  외부 링크
-                </LinkComponent>
-              </div>
-            </ComponentPreview>
+              <ComponentPreview>
+                <div className="flex flex-col gap-4">
+                  <LinkComponent href="/docs">기본 링크</LinkComponent>
+                  <LinkComponent variant="primary" href="/primary">
+                    Primary 파란색 링크
+                  </LinkComponent>
+                  <LinkComponent underline href="/underline">
+                    밑줄 링크
+                  </LinkComponent>
+                  <LinkComponent href="https://github.com" external>
+                    외부 링크
+                  </LinkComponent>
+                </div>
+              </ComponentPreview>
 
-            <Code variant="block" language="tsx">
-              {`import { Link } from '@/components/hanui/link'
+              <Code variant="block" language="tsx">
+                {`import { Link } from '@/components/hanui/link'
 
 <Link href="/docs">기본 링크</Link>
 <Link variant="primary" href="/primary">Primary 파란색 링크</Link>
 <Link underline href="/underline">밑줄 링크</Link>
 <Link href="https://github.com" external>외부 링크</Link>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Installation componentName="link" />
+            <Installation componentName="link" />
 
-          {/* Usage */}
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { Link } from '@/components/hanui/link'
+            {/* Usage */}
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { Link } from '@/components/hanui/link'
 
 <Link href="/components">컴포넌트 보기</Link>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* Examples */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* Examples */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Variant"
-                description="링크는 두 가지 variant를 지원합니다: default, primary"
-              />
-              <List className="mb-4">
-                <ListItem>
-                  <Code>default</Code> - 검은색 (gray-90)
-                </ListItem>
-                <ListItem>
-                  <Code>primary</Code> - Primary 파란색
-                </ListItem>
-              </List>
-              <ComponentPreview>
-                <div className="flex flex-col gap-4">
-                  <LinkComponent variant="default" href="/home">
-                    Default 링크
-                  </LinkComponent>
-                  <LinkComponent variant="primary" href="/primary">
-                    Primary 링크
-                  </LinkComponent>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// 기본 링크 - 검은색, hover: Primary
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Variant"
+                  description="링크는 두 가지 variant를 지원합니다: default, primary"
+                />
+                <List className="mb-4">
+                  <ListItem>
+                    <Code>default</Code> - 검은색 (gray-90)
+                  </ListItem>
+                  <ListItem>
+                    <Code>primary</Code> - Primary 파란색
+                  </ListItem>
+                </List>
+                <ComponentPreview>
+                  <div className="flex flex-col gap-4">
+                    <LinkComponent variant="default" href="/home">
+                      Default 링크
+                    </LinkComponent>
+                    <LinkComponent variant="primary" href="/primary">
+                      Primary 링크
+                    </LinkComponent>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// 기본 링크 - 검은색, hover: Primary
 <Link variant="default" href="/home">Default 링크</Link>
 
 // Primary 링크 - Primary 파란색, hover: 더 진한 Primary
 <Link variant="primary" href="/primary">Primary 링크</Link>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Underline"
-                description="underline prop을 사용하여 밑줄을 추가할 수 있습니다. 기본적으로 밑줄이 없습니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-col gap-4">
-                  <LinkComponent href="/no-underline">
-                    기본 링크 (밑줄 없음)
-                  </LinkComponent>
-                  <LinkComponent underline href="/underline">
-                    밑줄 링크
-                  </LinkComponent>
-                  <LinkComponent
-                    variant="primary"
-                    underline
-                    href="/primary-underline"
-                  >
-                    Primary 밑줄 링크
-                  </LinkComponent>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// 기본 링크 (밑줄 없음)
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Underline"
+                  description="underline prop을 사용하여 밑줄을 추가할 수 있습니다. 기본적으로 밑줄이 없습니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-col gap-4">
+                    <LinkComponent href="/no-underline">
+                      기본 링크 (밑줄 없음)
+                    </LinkComponent>
+                    <LinkComponent underline href="/underline">
+                      밑줄 링크
+                    </LinkComponent>
+                    <LinkComponent
+                      variant="primary"
+                      underline
+                      href="/primary-underline"
+                    >
+                      Primary 밑줄 링크
+                    </LinkComponent>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// 기본 링크 (밑줄 없음)
 <Link href="/no-underline">기본 링크</Link>
 
 // 밑줄 링크
@@ -161,60 +164,60 @@ export default function LinkPage() {
 
 // Primary 밑줄 링크
 <Link variant="primary" underline href="/primary-underline">Primary 밑줄 링크</Link>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Size"
-                description="링크는 세 가지 크기를 지원합니다: small(15px), medium(17px), large(19px)"
-              />
-              <ComponentPreview>
-                <div className="flex flex-col gap-4">
-                  <LinkComponent size="small" href="/small">
-                    Small 링크 (15px)
-                  </LinkComponent>
-                  <LinkComponent size="medium" href="/medium">
-                    Medium 링크 (17px - 기본)
-                  </LinkComponent>
-                  <LinkComponent size="large" href="/large">
-                    Large 링크 (19px)
-                  </LinkComponent>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Link size="small" href="/small">Small 링크</Link>
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Size"
+                  description="링크는 세 가지 크기를 지원합니다: small(15px), medium(17px), large(19px)"
+                />
+                <ComponentPreview>
+                  <div className="flex flex-col gap-4">
+                    <LinkComponent size="small" href="/small">
+                      Small 링크 (15px)
+                    </LinkComponent>
+                    <LinkComponent size="medium" href="/medium">
+                      Medium 링크 (17px - 기본)
+                    </LinkComponent>
+                    <LinkComponent size="large" href="/large">
+                      Large 링크 (19px)
+                    </LinkComponent>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Link size="small" href="/small">Small 링크</Link>
 <Link size="medium" href="/medium">Medium 링크 (기본)</Link>
 <Link size="large" href="/large">Large 링크</Link>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="외부 링크"
-                description="external prop을 사용하면 자동으로 target='_blank', rel='noopener noreferrer'가 추가되고 새창 열기 아이콘이 자동으로 표시됩니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-col gap-4">
-                  <LinkComponent href="https://github.com" external>
-                    GitHub 바로가기
-                  </LinkComponent>
-                  <LinkComponent href="https://docs.example.com" external>
-                    외부 문서
-                  </LinkComponent>
-                  <LinkComponent
-                    variant="primary"
-                    href="https://example.com"
-                    external
-                  >
-                    Primary 스타일 외부 링크
-                  </LinkComponent>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// 외부 링크 - 아이콘 자동 추가
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="외부 링크"
+                  description="external prop을 사용하면 자동으로 target='_blank', rel='noopener noreferrer'가 추가되고 새창 열기 아이콘이 자동으로 표시됩니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-col gap-4">
+                    <LinkComponent href="https://github.com" external>
+                      GitHub 바로가기
+                    </LinkComponent>
+                    <LinkComponent href="https://docs.example.com" external>
+                      외부 문서
+                    </LinkComponent>
+                    <LinkComponent
+                      variant="primary"
+                      href="https://example.com"
+                      external
+                    >
+                      Primary 스타일 외부 링크
+                    </LinkComponent>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// 외부 링크 - 아이콘 자동 추가
 <Link href="https://github.com" external>
   GitHub 바로가기
 </Link>
@@ -227,134 +230,135 @@ export default function LinkPage() {
 <Link variant="primary" href="https://example.com" external>
   Primary 스타일 외부 링크
 </Link>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="비활성화 상태" />
-              <ComponentPreview>
-                <LinkComponent
-                  href="/disabled"
-                  className="pointer-events-none opacity-50"
-                >
-                  비활성화된 링크
-                </LinkComponent>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Link
+              <Subsection level="h3">
+                <Heading level="h3" title="비활성화 상태" />
+                <ComponentPreview>
+                  <LinkComponent
+                    href="/disabled"
+                    className="pointer-events-none opacity-50"
+                  >
+                    비활성화된 링크
+                  </LinkComponent>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Link
   href="/disabled"
   className="pointer-events-none opacity-50"
 >
   비활성화된 링크
 </Link>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="커스텀 스타일"
-                description="className으로 추가 스타일을 적용할 수 있습니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-col gap-4">
-                  <LinkComponent href="/custom" className="text-lg font-bold">
-                    큰 볼드 링크
-                  </LinkComponent>
-                  <LinkComponent href="/italic" className="italic">
-                    이탤릭 링크
-                  </LinkComponent>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Link href="/custom" className="text-lg font-bold">
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="커스텀 스타일"
+                  description="className으로 추가 스타일을 적용할 수 있습니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-col gap-4">
+                    <LinkComponent href="/custom" className="text-lg font-bold">
+                      큰 볼드 링크
+                    </LinkComponent>
+                    <LinkComponent href="/italic" className="italic">
+                      이탤릭 링크
+                    </LinkComponent>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Link href="/custom" className="text-lg font-bold">
   큰 볼드 링크
 </Link>
 
 <Link href="/italic" className="italic">
   이탤릭 링크
 </Link>`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* Accessibility */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="Link 컴포넌트는 WCAG 2.1 AA 기준을 준수하며 완전한 접근성을 제공합니다."
-            />
-
-            <Subsection level="h3">
-              <Heading level="h3" title="키보드 지원" />
-              <List variant="check" spacing="default">
-                <ListItem>
-                  <Code>Tab</Code> - 링크로 포커스 이동
-                </ListItem>
-                <ListItem>
-                  <Code>Enter</Code> - 링크 활성화 (페이지 이동)
-                </ListItem>
-                <ListItem>
-                  <Code>Shift + Tab</Code> - 이전 요소로 포커스 이동
-                </ListItem>
-              </List>
-            </Subsection>
-
-            <Subsection level="h3">
-              <Heading level="h3" title="스크린 리더 지원" />
-              <List variant="check" spacing="default">
-                <ListItem>
-                  시맨틱 <Code>&lt;a&gt;</Code> 요소 사용으로 스크린 리더가
-                  자동으로 링크임을 인식
-                </ListItem>
-                <ListItem>
-                  외부 링크 아이콘에 <Code>aria-hidden=&quot;true&quot;</Code>{' '}
-                  적용하여 중복 읽기 방지
-                </ListItem>
-                <ListItem>
-                  외부 링크에 <Code>sr-only</Code> 텍스트로 &quot;(새 창
-                  열림)&quot; 안내 제공
-                </ListItem>
-                <ListItem>
-                  <Code>rel=&quot;noopener noreferrer&quot;</Code>로 보안 강화
-                </ListItem>
-                <ListItem>
-                  포커스 링(<Code>focus-visible:ring-2</Code>)으로 포커스 상태를
-                  명확히 표시
-                </ListItem>
-              </List>
-            </Subsection>
-
-            <Subsection level="h3">
+            {/* Accessibility */}
+            <Section level="h2">
               <Heading
-                level="h3"
-                title="링크 vs 버튼"
-                description="언제 링크를 사용하고, 언제 버튼을 사용해야 할까요?"
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="Link 컴포넌트는 WCAG 2.1 AA 기준을 준수하며 완전한 접근성을 제공합니다."
               />
-              <div className="p-4 bg-krds-warning-5 border border-krds-warning-30 rounded-lg mb-4">
-                <List spacing="default">
+
+              <Subsection level="h3">
+                <Heading level="h3" title="키보드 지원" />
+                <List variant="check" spacing="default">
                   <ListItem>
-                    <strong>Link 사용:</strong> 페이지 이동, 외부 리소스 참조
+                    <Code>Tab</Code> - 링크로 포커스 이동
                   </ListItem>
                   <ListItem>
-                    <strong>Button 사용:</strong> 폼 제출, 모달 열기, JavaScript
-                    함수 실행
+                    <Code>Enter</Code> - 링크 활성화 (페이지 이동)
+                  </ListItem>
+                  <ListItem>
+                    <Code>Shift + Tab</Code> - 이전 요소로 포커스 이동
                   </ListItem>
                 </List>
-              </div>
-              <Code variant="block" language="tsx">
-                {`// ✅ 올바른 사용
+              </Subsection>
+
+              <Subsection level="h3">
+                <Heading level="h3" title="스크린 리더 지원" />
+                <List variant="check" spacing="default">
+                  <ListItem>
+                    시맨틱 <Code>&lt;a&gt;</Code> 요소 사용으로 스크린 리더가
+                    자동으로 링크임을 인식
+                  </ListItem>
+                  <ListItem>
+                    외부 링크 아이콘에 <Code>aria-hidden=&quot;true&quot;</Code>{' '}
+                    적용하여 중복 읽기 방지
+                  </ListItem>
+                  <ListItem>
+                    외부 링크에 <Code>sr-only</Code> 텍스트로 &quot;(새 창
+                    열림)&quot; 안내 제공
+                  </ListItem>
+                  <ListItem>
+                    <Code>rel=&quot;noopener noreferrer&quot;</Code>로 보안 강화
+                  </ListItem>
+                  <ListItem>
+                    포커스 링(<Code>focus-visible:ring-2</Code>)으로 포커스
+                    상태를 명확히 표시
+                  </ListItem>
+                </List>
+              </Subsection>
+
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="링크 vs 버튼"
+                  description="언제 링크를 사용하고, 언제 버튼을 사용해야 할까요?"
+                />
+                <div className="p-4 bg-krds-warning-5 border border-krds-warning-30 rounded-lg mb-4">
+                  <List spacing="default">
+                    <ListItem>
+                      <strong>Link 사용:</strong> 페이지 이동, 외부 리소스 참조
+                    </ListItem>
+                    <ListItem>
+                      <strong>Button 사용:</strong> 폼 제출, 모달 열기,
+                      JavaScript 함수 실행
+                    </ListItem>
+                  </List>
+                </div>
+                <Code variant="block" language="tsx">
+                  {`// ✅ 올바른 사용
 <Link href="/profile">프로필 보기</Link>
 <Button onClick={handleSubmit}>제출</Button>
 
 // ❌ 잘못된 사용
 <Button onClick={() => router.push('/profile')}>프로필 보기</Button>
 <Link href="#" onClick={handleSubmit}>제출</Link>`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

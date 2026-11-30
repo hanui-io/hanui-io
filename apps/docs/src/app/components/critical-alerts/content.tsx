@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -50,38 +51,40 @@ export default function CriticalAlertsPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <div className="w-full p-5 bg-krds-gray-10">
-                <CriticalAlerts>
-                  <CriticalAlertItem
-                    variant="danger"
-                    message="긴급 공지 내용 표시"
-                    href="#"
-                  />
-                  <CriticalAlertItem
-                    variant="ok"
-                    message="긴급 공지 내용 표시"
-                    href="#"
-                  />
-                  <CriticalAlertItem
-                    variant="info"
-                    message="긴급 공지 내용 표시"
-                    href="#"
-                  />
-                </CriticalAlerts>
-              </div>
-            </ComponentPreview>
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <div className="w-full p-5 bg-krds-gray-10">
+                  <CriticalAlerts>
+                    <CriticalAlertItem
+                      variant="danger"
+                      message="긴급 공지 내용 표시"
+                      href="#"
+                    />
+                    <CriticalAlertItem
+                      variant="ok"
+                      message="긴급 공지 내용 표시"
+                      href="#"
+                    />
+                    <CriticalAlertItem
+                      variant="info"
+                      message="긴급 공지 내용 표시"
+                      href="#"
+                    />
+                  </CriticalAlerts>
+                </div>
+              </ComponentPreview>
 
-            <Code variant="block" language="tsx">
-              {`import { CriticalAlerts, CriticalAlertItem } from '@/components/hanui/critical-alerts';
+              <Code variant="block" language="tsx">
+                {`import { CriticalAlerts, CriticalAlertItem } from '@/components/hanui/critical-alerts';
 
 <CriticalAlerts>
   <CriticalAlertItem
@@ -100,25 +103,25 @@ export default function CriticalAlertsPage() {
     href="/notice"
   />
 </CriticalAlerts>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 설치 */}
-          <Section level="h2">
-            <Installation componentName="critical-alerts" />
-          </Section>
+            {/* 설치 */}
+            <Section level="h2">
+              <Installation componentName="critical-alerts" />
+            </Section>
 
-          {/* 사용법 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="CriticalAlerts 컨테이너 안에 CriticalAlertItem을 배치합니다. 각 아이템은 variant로 긴급도를 지정합니다."
-            />
+            {/* 사용법 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="CriticalAlerts 컨테이너 안에 CriticalAlertItem을 배치합니다. 각 아이템은 variant로 긴급도를 지정합니다."
+              />
 
-            <Code variant="block" language="tsx">
-              {`import { CriticalAlerts, CriticalAlertItem } from '@/components/hanui/critical-alerts';
+              <Code variant="block" language="tsx">
+                {`import { CriticalAlerts, CriticalAlertItem } from '@/components/hanui/critical-alerts';
 
 <CriticalAlerts>
   <CriticalAlertItem
@@ -127,30 +130,30 @@ export default function CriticalAlertsPage() {
     href="/disaster"
   />
 </CriticalAlerts>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Variant"
-                description="variant prop으로 긴급도를 지정합니다: danger(긴급), ok(안전), info(안내)"
-              />
-              <ComponentPreview>
-                <CriticalAlerts>
-                  <CriticalAlertItem
-                    variant="danger"
-                    message="전산 시스템 장애로 인해 서비스 이용이 일시 중단되었습니다."
-                    href="#"
-                  />
-                </CriticalAlerts>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// 긴급 (danger) - 재난/재해, 예고 없는 서비스 장애
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Variant"
+                  description="variant prop으로 긴급도를 지정합니다: danger(긴급), ok(안전), info(안내)"
+                />
+                <ComponentPreview>
+                  <CriticalAlerts>
+                    <CriticalAlertItem
+                      variant="danger"
+                      message="전산 시스템 장애로 인해 서비스 이용이 일시 중단되었습니다."
+                      href="#"
+                    />
+                  </CriticalAlerts>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// 긴급 (danger) - 재난/재해, 예고 없는 서비스 장애
 <CriticalAlertItem variant="danger" message="서비스 장애 발생" href="#" />
 
 // 안전 (ok) - 재난/재해 상황 종료
@@ -158,108 +161,111 @@ export default function CriticalAlertsPage() {
 
 // 안내 (info) - 사용자가 인지해야 하는 정보
 <CriticalAlertItem variant="info" message="새로운 시스템 적용 안내" href="#" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="커스텀 레이블"
-                description="label prop으로 기본 레이블(긴급/안전/안내)을 변경할 수 있습니다."
-              />
-              <ComponentPreview>
-                <CriticalAlerts>
-                  <CriticalAlertItem
-                    variant="danger"
-                    label="재난경보"
-                    message="지진 발생! 즉시 안전한 곳으로 대피하세요."
-                    href="#"
-                  />
-                </CriticalAlerts>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<CriticalAlertItem
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="커스텀 레이블"
+                  description="label prop으로 기본 레이블(긴급/안전/안내)을 변경할 수 있습니다."
+                />
+                <ComponentPreview>
+                  <CriticalAlerts>
+                    <CriticalAlertItem
+                      variant="danger"
+                      label="재난경보"
+                      message="지진 발생! 즉시 안전한 곳으로 대피하세요."
+                      href="#"
+                    />
+                  </CriticalAlerts>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<CriticalAlertItem
   variant="danger"
   label="재난경보"
   message="지진 발생! 즉시 안전한 곳으로 대피하세요."
   href="/emergency"
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="배너 스타일"
-                description="전체 너비 배너 스타일이 필요한 경우 CriticalAlertBanner를 사용합니다."
-              />
-              <ComponentPreview>
-                <div className="w-full space-y-2">
-                  <CriticalAlertBanner
-                    variant="danger"
-                    message="태풍 경보 발령. 외출을 자제해 주세요."
-                    href="#"
-                  />
-                  <CriticalAlertBanner
-                    variant="ok"
-                    message="태풍 경보 해제. 정상 운영됩니다."
-                    href="#"
-                  />
-                  <CriticalAlertBanner
-                    variant="info"
-                    message="12월 31일 24시간 민원 접수 가능합니다."
-                    href="#"
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`import { CriticalAlertBanner } from '@/components/hanui/critical-alerts';
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="배너 스타일"
+                  description="전체 너비 배너 스타일이 필요한 경우 CriticalAlertBanner를 사용합니다."
+                />
+                <ComponentPreview>
+                  <div className="w-full space-y-2">
+                    <CriticalAlertBanner
+                      variant="danger"
+                      message="태풍 경보 발령. 외출을 자제해 주세요."
+                      href="#"
+                    />
+                    <CriticalAlertBanner
+                      variant="ok"
+                      message="태풍 경보 해제. 정상 운영됩니다."
+                      href="#"
+                    />
+                    <CriticalAlertBanner
+                      variant="info"
+                      message="12월 31일 24시간 민원 접수 가능합니다."
+                      href="#"
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`import { CriticalAlertBanner } from '@/components/hanui/critical-alerts';
 
 <CriticalAlertBanner
   variant="danger"
   message="태풍 경보 발령. 외출을 자제해 주세요."
   href="/weather"
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="클릭 핸들러"
-                description="href 대신 onLinkClick으로 클릭 이벤트를 처리할 수 있습니다."
-              />
-              <Code variant="block" language="tsx">
-                {`<CriticalAlertItem
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="클릭 핸들러"
+                  description="href 대신 onLinkClick으로 클릭 이벤트를 처리할 수 있습니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`<CriticalAlertItem
   variant="info"
   message="새로운 공지가 있습니다."
   onLinkClick={() => openModal('notice')}
 />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
-            />
-            <List>
-              <ListItem>
-                <Code>role=&quot;list&quot;</Code>, <Code>aria-label</Code>로
-                목록 역할 명시
-              </ListItem>
-              <ListItem>
-                배너 스타일은 <Code>role=&quot;alert&quot;</Code>,{' '}
-                <Code>aria-live=&quot;polite&quot;</Code> 적용
-              </ListItem>
-              <ListItem>아이콘은 장식용으로 스크린리더에서 숨김 처리</ListItem>
-              <ListItem>링크/버튼에 키보드 포커스 스타일 제공</ListItem>
-            </List>
-          </Section>
+            {/* 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
+              />
+              <List>
+                <ListItem>
+                  <Code>role=&quot;list&quot;</Code>, <Code>aria-label</Code>로
+                  목록 역할 명시
+                </ListItem>
+                <ListItem>
+                  배너 스타일은 <Code>role=&quot;alert&quot;</Code>,{' '}
+                  <Code>aria-live=&quot;polite&quot;</Code> 적용
+                </ListItem>
+                <ListItem>
+                  아이콘은 장식용으로 스크린리더에서 숨김 처리
+                </ListItem>
+                <ListItem>링크/버튼에 키보드 포커스 스타일 제공</ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

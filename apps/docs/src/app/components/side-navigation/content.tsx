@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -91,25 +92,27 @@ export default function SideNavigationPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview className="bg-krds-gray-5">
-              <div className="w-[320px]">
-                <SideNavigation
-                  title="1Depth-title"
-                  menuItems={exampleMenuItems}
-                />
-              </div>
-            </ComponentPreview>
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview className="bg-krds-gray-5">
+                <div className="w-[320px]">
+                  <SideNavigation
+                    title="1Depth-title"
+                    menuItems={exampleMenuItems}
+                  />
+                </div>
+              </ComponentPreview>
 
-            <Code variant="block" language="tsx">
-              {`import { SideNavigation, SideNavigationSection } from '@/components/hanui/side-navigation';
+              <Code variant="block" language="tsx">
+                {`import { SideNavigation, SideNavigationSection } from '@/components/hanui/side-navigation';
 
 const menuItems: SideNavigationSection[] = [
   {
@@ -123,23 +126,23 @@ const menuItems: SideNavigationSection[] = [
 ];
 
 <SideNavigation title="1Depth-title" menuItems={menuItems} />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 설치 */}
-          <Installation componentName="side-navigation" />
+            {/* 설치 */}
+            <Installation componentName="side-navigation" />
 
-          {/* 사용법 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="title과 menuItems props를 제공하여 사이드 네비게이션을 생성합니다."
-            />
+            {/* 사용법 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="title과 menuItems props를 제공하여 사이드 네비게이션을 생성합니다."
+              />
 
-            <Code variant="block" language="tsx">
-              {`import { SideNavigation, SideNavigationSection } from '@/components/hanui/side-navigation';
+              <Code variant="block" language="tsx">
+                {`import { SideNavigation, SideNavigationSection } from '@/components/hanui/side-navigation';
 
 const menuItems: SideNavigationSection[] = [
   {
@@ -159,21 +162,21 @@ const menuItems: SideNavigationSection[] = [
 ];
 
 <SideNavigation title="주요 메뉴" menuItems={menuItems} />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="4단계 Depth"
-                description="3Depth 링크에 children을 추가하여 4Depth 서브메뉴를 만들 수 있습니다."
-              />
-              <Code variant="block" language="tsx">
-                {`const menuItems: SideNavigationSection[] = [
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="4단계 Depth"
+                  description="3Depth 링크에 children을 추가하여 4Depth 서브메뉴를 만들 수 있습니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`const menuItems: SideNavigationSection[] = [
   {
     label: '건강보험',
     children: [
@@ -191,17 +194,17 @@ const menuItems: SideNavigationSection[] = [
 ];
 
 <SideNavigation title="1Depth-title" menuItems={menuItems} />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Active 상태"
-                description="active: true를 설정하여 현재 페이지를 표시합니다. 부모 섹션도 자동으로 확장됩니다."
-              />
-              <Code variant="block" language="tsx">
-                {`const menuItems: SideNavigationSection[] = [
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Active 상태"
+                  description="active: true를 설정하여 현재 페이지를 표시합니다. 부모 섹션도 자동으로 확장됩니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`const menuItems: SideNavigationSection[] = [
   {
     label: '건강보험',
     active: true,
@@ -213,92 +216,93 @@ const menuItems: SideNavigationSection[] = [
 ];
 
 <SideNavigation title="1Depth-title" menuItems={menuItems} />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="커스텀 스타일"
-                description="className prop으로 추가 스타일을 적용할 수 있습니다."
-              />
-              <Code variant="block" language="tsx">
-                {`<SideNavigation
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="커스텀 스타일"
+                  description="className prop으로 추가 스타일을 적용할 수 있습니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`<SideNavigation
   title="1Depth-title"
   menuItems={menuItems}
   className="shadow-lg rounded-lg"
 />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="WCAG 2.1 / KWCAG 2.2 기준을 준수합니다."
-            />
+            {/* 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="WCAG 2.1 / KWCAG 2.2 기준을 준수합니다."
+              />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="시맨틱 HTML" />
-              <List>
-                <ListItem>
-                  <Code>nav</Code>, <Code>ul</Code>, <Code>li</Code>,{' '}
-                  <Code>button</Code>, <Code>a</Code> 등 시맨틱 요소 사용
-                </ListItem>
-                <ListItem>
-                  네비게이션 제목은 <Code>aria-labelledby</Code>로 연결
-                </ListItem>
-              </List>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="시맨틱 HTML" />
+                <List>
+                  <ListItem>
+                    <Code>nav</Code>, <Code>ul</Code>, <Code>li</Code>,{' '}
+                    <Code>button</Code>, <Code>a</Code> 등 시맨틱 요소 사용
+                  </ListItem>
+                  <ListItem>
+                    네비게이션 제목은 <Code>aria-labelledby</Code>로 연결
+                  </ListItem>
+                </List>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="ARIA 속성" />
-              <List>
-                <ListItem>
-                  <Code>role=&quot;menubar&quot;</Code>,{' '}
-                  <Code>role=&quot;menuitem&quot;</Code>: 메뉴 역할 명시
-                </ListItem>
-                <ListItem>
-                  <Code>aria-expanded</Code>: 토글 상태 전달
-                </ListItem>
-                <ListItem>
-                  <Code>aria-controls</Code>: 제어 대상 연결
-                </ListItem>
-                <ListItem>
-                  <Code>aria-current=&quot;page&quot;</Code>: 현재 페이지 표시
-                </ListItem>
-              </List>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="ARIA 속성" />
+                <List>
+                  <ListItem>
+                    <Code>role=&quot;menubar&quot;</Code>,{' '}
+                    <Code>role=&quot;menuitem&quot;</Code>: 메뉴 역할 명시
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-expanded</Code>: 토글 상태 전달
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-controls</Code>: 제어 대상 연결
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-current=&quot;page&quot;</Code>: 현재 페이지 표시
+                  </ListItem>
+                </List>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="키보드 지원" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>키</TableHead>
-                    <TableHead>동작</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Tab</Code>
-                    </TableCell>
-                    <TableCell>메뉴 항목 간 포커스 이동</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Enter</Code> / <Code>Space</Code>
-                    </TableCell>
-                    <TableCell>토글 버튼 활성화 또는 링크 이동</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="키보드 지원" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>키</TableHead>
+                      <TableHead>동작</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Tab</Code>
+                      </TableCell>
+                      <TableCell>메뉴 항목 간 포커스 이동</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Enter</Code> / <Code>Space</Code>
+                      </TableCell>
+                      <TableCell>토글 버튼 활성화 또는 링크 이동</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

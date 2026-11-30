@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -66,26 +67,28 @@ export default function InPageNavigationPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* Overview */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-
-            <ComponentPreview>
-              <InPageNavigation
-                caption="이 페이지의 구성"
-                title="장애아동수당"
-                links={basicLinks}
-                className="!static"
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* Overview */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
               />
-            </ComponentPreview>
 
-            <Code variant="block" language="tsx">
-              {`import { InPageNavigation } from '@/components/hanui/in-page-navigation'
+              <ComponentPreview>
+                <InPageNavigation
+                  caption="이 페이지의 구성"
+                  title="장애아동수당"
+                  links={basicLinks}
+                  className="!static"
+                />
+              </ComponentPreview>
+
+              <Code variant="block" language="tsx">
+                {`import { InPageNavigation } from '@/components/hanui/in-page-navigation'
 
 const links = [
   { label: '서비스 개요', href: '#section_01', active: true },
@@ -99,18 +102,18 @@ const links = [
   title="장애아동수당"
   links={links}
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Section level="h2">
-            <Installation componentName="in-page-navigation" />
-          </Section>
+            <Section level="h2">
+              <Installation componentName="in-page-navigation" />
+            </Section>
 
-          {/* Usage */}
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { InPageNavigation } from '@/components/hanui/in-page-navigation'
+            {/* Usage */}
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { InPageNavigation } from '@/components/hanui/in-page-navigation'
 
 const links = [
   { label: '서비스 개요', href: '#section_01', active: true },
@@ -123,31 +126,31 @@ const links = [
   title="장애아동수당"
   links={links}
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* Examples */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* Examples */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="액션 버튼 포함" />
-              <ComponentPreview>
-                <InPageNavigation
-                  caption="이 페이지의 구성"
-                  title="장애아동수당"
-                  links={actionLinks}
-                  action={{
-                    label: '온라인 신청하기',
-                    onClick: handleApply,
-                    info: '장애아동수당 외 <strong>1건</strong>',
-                  }}
-                  className="!static"
-                />
-              </ComponentPreview>
+              <Subsection level="h3">
+                <Heading level="h3" title="액션 버튼 포함" />
+                <ComponentPreview>
+                  <InPageNavigation
+                    caption="이 페이지의 구성"
+                    title="장애아동수당"
+                    links={actionLinks}
+                    action={{
+                      label: '온라인 신청하기',
+                      onClick: handleApply,
+                      info: '장애아동수당 외 <strong>1건</strong>',
+                    }}
+                    className="!static"
+                  />
+                </ComponentPreview>
 
-              <Code variant="block" language="tsx">
-                {`<InPageNavigation
+                <Code variant="block" language="tsx">
+                  {`<InPageNavigation
   caption="이 페이지의 구성"
   title="청년 주거지원 사업"
   links={links}
@@ -157,32 +160,33 @@ const links = [
     info: '청년 주거지원 외 <strong>2건</strong>',
   }}
 />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* Accessibility */}
-          <Section level="h2">
-            <Heading level="h2" id="accessibility" title="접근성" />
+            {/* Accessibility */}
+            <Section level="h2">
+              <Heading level="h2" id="accessibility" title="접근성" />
 
-            <List variant="unordered">
-              <ListItem>
-                <strong>시맨틱 HTML:</strong> nav 요소로 네비게이션 영역을
-                명확히 표시
-              </ListItem>
-              <ListItem>
-                <strong>ARIA 레이블:</strong> aria-label과 aria-current로
-                네비게이션 목적 명시
-              </ListItem>
-              <ListItem>
-                <strong>키보드 네비게이션:</strong> Tab 키로 모든 링크 접근,
-                Enter 키로 활성화
-              </ListItem>
-              <ListItem>
-                <strong>고대비 모드:</strong> Windows 고대비 모드 지원
-              </ListItem>
-            </List>
-          </Section>
+              <List variant="unordered">
+                <ListItem>
+                  <strong>시맨틱 HTML:</strong> nav 요소로 네비게이션 영역을
+                  명확히 표시
+                </ListItem>
+                <ListItem>
+                  <strong>ARIA 레이블:</strong> aria-label과 aria-current로
+                  네비게이션 목적 명시
+                </ListItem>
+                <ListItem>
+                  <strong>키보드 네비게이션:</strong> Tab 키로 모든 링크 접근,
+                  Enter 키로 활성화
+                </ListItem>
+                <ListItem>
+                  <strong>고대비 모드:</strong> Windows 고대비 모드 지원
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

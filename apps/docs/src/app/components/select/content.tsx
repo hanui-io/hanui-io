@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -64,31 +65,33 @@ export default function SelectPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* 1. 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <Body className="mb-3">
-              Select는 여러 옵션 중 하나를 선택할 수 있는 컴포넌트입니다. Radix
-              UI를 기반으로 구축되어 완전한 접근성과 키보드 네비게이션을
-              제공합니다.
-            </Body>
-            <ComponentPreview>
-              <div className="max-w-md">
-                <SelectComponent
-                  options={options}
-                  value={selectedValue}
-                  onChange={setSelectedValue}
-                  placeholder="과일을 선택하세요"
-                />
-              </div>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`const options = [
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 1. 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <Body className="mb-3">
+                Select는 여러 옵션 중 하나를 선택할 수 있는 컴포넌트입니다.
+                Radix UI를 기반으로 구축되어 완전한 접근성과 키보드 네비게이션을
+                제공합니다.
+              </Body>
+              <ComponentPreview>
+                <div className="max-w-md">
+                  <SelectComponent
+                    options={options}
+                    value={selectedValue}
+                    onChange={setSelectedValue}
+                    placeholder="과일을 선택하세요"
+                  />
+                </div>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`const options = [
   { value: 'apple', label: '사과' },
   { value: 'banana', label: '바나나' },
   { value: 'orange', label: '오렌지' },
@@ -100,23 +103,23 @@ export default function SelectPage() {
   onChange={setValue}
   placeholder="과일을 선택하세요"
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 2. 설치 */}
-          <Section level="h2">
-            <Installation componentName="select" />
-          </Section>
+            {/* 2. 설치 */}
+            <Section level="h2">
+              <Installation componentName="select" />
+            </Section>
 
-          {/* 3. 사용법 */}
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Body className="mb-3">
-              Select 컴포넌트를 import하여 사용합니다. options prop으로 선택
-              가능한 항목들을 전달하고, value와 onChange로 상태를 관리합니다.
-            </Body>
-            <Code variant="block" language="tsx">
-              {`import { Select } from '@/components/hanui/select'
+            {/* 3. 사용법 */}
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Body className="mb-3">
+                Select 컴포넌트를 import하여 사용합니다. options prop으로 선택
+                가능한 항목들을 전달하고, value와 onChange로 상태를 관리합니다.
+              </Body>
+              <Code variant="block" language="tsx">
+                {`import { Select } from '@/components/hanui/select'
 
 const options = [
   { value: 'seoul', label: '서울' },
@@ -130,43 +133,43 @@ const options = [
   onChange={setValue}
   placeholder="도시를 선택하세요"
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 4. 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 4. 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            {/* FormField와 함께 사용 (권장) */}
-            <Subsection level="h3">
-              <Heading level="h3" title="FormField와 함께 사용 (권장)" />
-              <Body className="mb-3">
-                FormField를 사용하면 label, error, helper text를 일관되게
-                관리하고 접근성 속성이 자동으로 연결됩니다. 폼에서 Select를
-                사용할 때 권장하는 방법입니다.
-              </Body>
-              <ComponentPreview>
-                <div className="max-w-md">
-                  <FormField id="fruit-field" required>
-                    <FormLabel>좋아하는 과일</FormLabel>
-                    <SelectComponent
-                      options={options}
-                      value={selectedValue}
-                      onChange={(value) =>
-                        setSelectedValue(
-                          Array.isArray(value) ? value[0] : value
-                        )
-                      }
-                      placeholder="과일을 선택하세요"
-                    />
-                    <FormHelperText>
-                      가장 좋아하는 과일을 하나 선택해주세요.
-                    </FormHelperText>
-                  </FormField>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`import { Select } from '@/components/hanui/select';
+              {/* FormField와 함께 사용 (권장) */}
+              <Subsection level="h3">
+                <Heading level="h3" title="FormField와 함께 사용 (권장)" />
+                <Body className="mb-3">
+                  FormField를 사용하면 label, error, helper text를 일관되게
+                  관리하고 접근성 속성이 자동으로 연결됩니다. 폼에서 Select를
+                  사용할 때 권장하는 방법입니다.
+                </Body>
+                <ComponentPreview>
+                  <div className="max-w-md">
+                    <FormField id="fruit-field" required>
+                      <FormLabel>좋아하는 과일</FormLabel>
+                      <SelectComponent
+                        options={options}
+                        value={selectedValue}
+                        onChange={(value) =>
+                          setSelectedValue(
+                            Array.isArray(value) ? value[0] : value
+                          )
+                        }
+                        placeholder="과일을 선택하세요"
+                      />
+                      <FormHelperText>
+                        가장 좋아하는 과일을 하나 선택해주세요.
+                      </FormHelperText>
+                    </FormField>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`import { Select } from '@/components/hanui/select';
 import { FormField, FormLabel, FormHelperText } from '@/components/hanui/form-field';
 
 <FormField id="fruit" required>
@@ -181,38 +184,38 @@ import { FormField, FormLabel, FormHelperText } from '@/components/hanui/form-fi
     가장 좋아하는 과일을 하나 선택해주세요.
   </FormHelperText>
 </FormField>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* 에러 상태 */}
-            <Subsection level="h3">
-              <Heading level="h3" title="에러 상태" />
-              <Body className="mb-3">
-                FormField의 status prop과 FormError를 사용하여 필수 선택 항목이
-                선택되지 않았거나 유효하지 않을 때 에러 상태를 표시할 수
-                있습니다. 에러 메시지가 자동으로 aria-describedby에 연결되어
-                스크린 리더가 읽을 수 있습니다.
-              </Body>
-              <ComponentPreview>
-                <div className="max-w-md">
-                  <FormField id="city-field" required status="error">
-                    <FormLabel>도시</FormLabel>
-                    <SelectComponent
-                      options={[
-                        { value: 'seoul', label: '서울' },
-                        { value: 'busan', label: '부산' },
-                        { value: 'daegu', label: '대구' },
-                      ]}
-                      value=""
-                      onChange={() => {}}
-                      placeholder="도시를 선택하세요"
-                    />
-                    <FormError>필수 선택 항목입니다.</FormError>
-                  </FormField>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`import { Select } from '@/components/hanui/select';
+              {/* 에러 상태 */}
+              <Subsection level="h3">
+                <Heading level="h3" title="에러 상태" />
+                <Body className="mb-3">
+                  FormField의 status prop과 FormError를 사용하여 필수 선택
+                  항목이 선택되지 않았거나 유효하지 않을 때 에러 상태를 표시할
+                  수 있습니다. 에러 메시지가 자동으로 aria-describedby에
+                  연결되어 스크린 리더가 읽을 수 있습니다.
+                </Body>
+                <ComponentPreview>
+                  <div className="max-w-md">
+                    <FormField id="city-field" required status="error">
+                      <FormLabel>도시</FormLabel>
+                      <SelectComponent
+                        options={[
+                          { value: 'seoul', label: '서울' },
+                          { value: 'busan', label: '부산' },
+                          { value: 'daegu', label: '대구' },
+                        ]}
+                        value=""
+                        onChange={() => {}}
+                        placeholder="도시를 선택하세요"
+                      />
+                      <FormError>필수 선택 항목입니다.</FormError>
+                    </FormField>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`import { Select } from '@/components/hanui/select';
 import { FormField, FormLabel, FormError } from '@/components/hanui/form-field';
 
 <FormField id="city" required status="error">
@@ -225,190 +228,193 @@ import { FormField, FormLabel, FormError } from '@/components/hanui/form-field';
   />
   <FormError>필수 선택 항목입니다.</FormError>
 </FormField>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* 크기 */}
-            <Subsection level="h3">
-              <Heading level="h3" title="크기" />
-              <Body className="mb-3">
-                size prop으로 Select의 높이를 조절할 수 있습니다. 기본값은
-                lg(56px)입니다.
-              </Body>
-              <ComponentPreview>
-                <div className="max-w-md space-y-4">
-                  <div className="space-y-1">
-                    <Label className="text-sm text-krds-gray-60">
-                      Large (56px) - 기본
-                    </Label>
-                    <SelectComponent
-                      options={options}
-                      value=""
-                      onChange={() => {}}
-                      placeholder="lg 사이즈"
-                      size="lg"
-                    />
+              {/* 크기 */}
+              <Subsection level="h3">
+                <Heading level="h3" title="크기" />
+                <Body className="mb-3">
+                  size prop으로 Select의 높이를 조절할 수 있습니다. 기본값은
+                  lg(56px)입니다.
+                </Body>
+                <ComponentPreview>
+                  <div className="max-w-md space-y-4">
+                    <div className="space-y-1">
+                      <Label className="text-sm text-krds-gray-60">
+                        Large (56px) - 기본
+                      </Label>
+                      <SelectComponent
+                        options={options}
+                        value=""
+                        onChange={() => {}}
+                        placeholder="lg 사이즈"
+                        size="lg"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-sm text-krds-gray-60">
+                        Medium (48px)
+                      </Label>
+                      <SelectComponent
+                        options={options}
+                        value=""
+                        onChange={() => {}}
+                        placeholder="md 사이즈"
+                        size="md"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-sm text-krds-gray-60">
+                        Small (40px)
+                      </Label>
+                      <SelectComponent
+                        options={options}
+                        value=""
+                        onChange={() => {}}
+                        placeholder="sm 사이즈"
+                        size="sm"
+                      />
+                    </div>
                   </div>
-                  <div className="space-y-1">
-                    <Label className="text-sm text-krds-gray-60">
-                      Medium (48px)
-                    </Label>
-                    <SelectComponent
-                      options={options}
-                      value=""
-                      onChange={() => {}}
-                      placeholder="md 사이즈"
-                      size="md"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <Label className="text-sm text-krds-gray-60">
-                      Small (40px)
-                    </Label>
-                    <SelectComponent
-                      options={options}
-                      value=""
-                      onChange={() => {}}
-                      placeholder="sm 사이즈"
-                      size="sm"
-                    />
-                  </div>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Select options={options} size="lg" />  {/* 56px - 기본값 */}
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Select options={options} size="lg" />  {/* 56px - 기본값 */}
 <Select options={options} size="md" />  {/* 48px */}
 <Select options={options} size="sm" />  {/* 40px */}`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* 비활성화 */}
-            <Subsection level="h3">
-              <Heading level="h3" title="비활성화" />
-              <Body className="mb-3">
-                disabled prop으로 특정 조건이 충족되지 않아 선택을 받을 수 없을
-                때 비활성화 상태를 표시할 수 있습니다.
-              </Body>
-              <ComponentPreview>
-                <div className="max-w-md">
-                  <SelectComponent
-                    options={options}
-                    value=""
-                    onChange={() => {}}
-                    placeholder="비활성화된 선택"
-                    disabled
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Select
+              {/* 비활성화 */}
+              <Subsection level="h3">
+                <Heading level="h3" title="비활성화" />
+                <Body className="mb-3">
+                  disabled prop으로 특정 조건이 충족되지 않아 선택을 받을 수
+                  없을 때 비활성화 상태를 표시할 수 있습니다.
+                </Body>
+                <ComponentPreview>
+                  <div className="max-w-md">
+                    <SelectComponent
+                      options={options}
+                      value=""
+                      onChange={() => {}}
+                      placeholder="비활성화된 선택"
+                      disabled
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Select
   options={options}
   value=""
   onChange={() => {}}
   placeholder="비활성화된 선택"
   disabled
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* 사용 가이드 */}
-            <Subsection level="h3">
-              <Heading level="h3" title="사용 가이드" />
-              <Body className="mb-4">
-                Select를 효과적으로 사용하기 위한 가이드입니다:
-              </Body>
-
-              <Card variant="filled" className="mb-4">
-                <Body weight="bold" className="mb-2">
-                  Select를 사용하기 적합한 경우:
+              {/* 사용 가이드 */}
+              <Subsection level="h3">
+                <Heading level="h3" title="사용 가이드" />
+                <Body className="mb-4">
+                  Select를 효과적으로 사용하기 위한 가이드입니다:
                 </Body>
-                <List variant="unordered" spacing="tight">
-                  <ListItem>옵션이 5개 이상인 경우</ListItem>
-                  <ListItem>국가, 도시 등 많은 선택지가 있는 경우</ListItem>
-                  <ListItem>카테고리, 분류를 선택할 때</ListItem>
-                  <ListItem>정렬 옵션 선택 (최신순, 인기순 등)</ListItem>
-                </List>
-              </Card>
 
-              <Card variant="outlined" className="mb-4">
-                <Body weight="bold" className="mb-2">
-                  Select를 사용하지 말아야 하는 경우:
-                </Body>
-                <List variant="unordered" spacing="tight">
-                  <ListItem>
-                    선택지가 3개 이하인 경우 (Radio Button 사용)
-                  </ListItem>
-                  <ListItem>
-                    모든 옵션을 한눈에 비교해야 하는 경우 (Radio Button 사용)
-                  </ListItem>
-                  <ListItem>
-                    텍스트 입력이 필요한 경우 (Input with Autocomplete 사용)
-                  </ListItem>
-                </List>
-              </Card>
+                <Card variant="filled" className="mb-4">
+                  <Body weight="bold" className="mb-2">
+                    Select를 사용하기 적합한 경우:
+                  </Body>
+                  <List variant="unordered" spacing="tight">
+                    <ListItem>옵션이 5개 이상인 경우</ListItem>
+                    <ListItem>국가, 도시 등 많은 선택지가 있는 경우</ListItem>
+                    <ListItem>카테고리, 분류를 선택할 때</ListItem>
+                    <ListItem>정렬 옵션 선택 (최신순, 인기순 등)</ListItem>
+                  </List>
+                </Card>
 
-              <Card variant="filled">
-                <Body weight="bold" className="mb-2">
-                  주의사항:
-                </Body>
-                <List variant="unordered" spacing="tight">
-                  <ListItem>
-                    <strong>논리적 순서:</strong> 알파벳순, 가나다순 등 예측
-                    가능한 순서로 정렬하세요.
-                  </ListItem>
-                  <ListItem>
-                    <strong>명확한 레이블:</strong> "선택하세요"가 아닌 "배송
-                    국가를 선택하세요"처럼 구체적으로 작성하세요.
-                  </ListItem>
-                  <ListItem>
-                    <strong>레이블 필수:</strong> label 요소로 명확한 레이블을
-                    제공하세요.
-                  </ListItem>
-                </List>
-              </Card>
-            </Subsection>
-          </Section>
+                <Card variant="outlined" className="mb-4">
+                  <Body weight="bold" className="mb-2">
+                    Select를 사용하지 말아야 하는 경우:
+                  </Body>
+                  <List variant="unordered" spacing="tight">
+                    <ListItem>
+                      선택지가 3개 이하인 경우 (Radio Button 사용)
+                    </ListItem>
+                    <ListItem>
+                      모든 옵션을 한눈에 비교해야 하는 경우 (Radio Button 사용)
+                    </ListItem>
+                    <ListItem>
+                      텍스트 입력이 필요한 경우 (Input with Autocomplete 사용)
+                    </ListItem>
+                  </List>
+                </Card>
 
-          {/* 5. 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="Select는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
-            />
-            <List variant="check">
-              <ListItem>
-                <strong>Radix UI 기반:</strong> @radix-ui/react-select를
-                사용하여 완전한 접근성과 ARIA 속성을 자동으로 제공합니다.
-              </ListItem>
-              <ListItem>
-                <strong>FormField 통합:</strong> FormField와 함께 사용하면
-                aria-invalid, aria-required, aria-describedby 속성이 자동으로
-                연결되어 에러 메시지와 도움말을 스크린 리더가 읽을 수 있습니다.
-              </ListItem>
-              <ListItem>
-                <strong>키보드 네비게이션:</strong> Arrow Up/Down (옵션 이동),
-                Enter (선택), Escape (닫기), Space (열기) 키로 완전한 키보드
-                탐색을 지원합니다.
-              </ListItem>
-              <ListItem>
-                <strong>스크린 리더:</strong> role="combobox" 및 aria-expanded로
-                드롭다운 상태를 전달하며, 선택된 옵션을 명확히 알립니다.
-              </ListItem>
-              <ListItem>
-                <strong>Focus Management:</strong> 드롭다운 열기/닫기 시 자동
-                포커스 관리 및 focus trap을 제공합니다.
-              </ListItem>
-              <ListItem>
-                <strong>Type-ahead:</strong> 키보드 입력으로 옵션을 빠르게
-                검색할 수 있습니다.
-              </ListItem>
-              <ListItem>
-                명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
-              </ListItem>
-            </List>
-          </Section>
+                <Card variant="filled">
+                  <Body weight="bold" className="mb-2">
+                    주의사항:
+                  </Body>
+                  <List variant="unordered" spacing="tight">
+                    <ListItem>
+                      <strong>논리적 순서:</strong> 알파벳순, 가나다순 등 예측
+                      가능한 순서로 정렬하세요.
+                    </ListItem>
+                    <ListItem>
+                      <strong>명확한 레이블:</strong> "선택하세요"가 아닌 "배송
+                      국가를 선택하세요"처럼 구체적으로 작성하세요.
+                    </ListItem>
+                    <ListItem>
+                      <strong>레이블 필수:</strong> label 요소로 명확한 레이블을
+                      제공하세요.
+                    </ListItem>
+                  </List>
+                </Card>
+              </Subsection>
+            </Section>
+
+            {/* 5. 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="Select는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
+              />
+              <List variant="check">
+                <ListItem>
+                  <strong>Radix UI 기반:</strong> @radix-ui/react-select를
+                  사용하여 완전한 접근성과 ARIA 속성을 자동으로 제공합니다.
+                </ListItem>
+                <ListItem>
+                  <strong>FormField 통합:</strong> FormField와 함께 사용하면
+                  aria-invalid, aria-required, aria-describedby 속성이 자동으로
+                  연결되어 에러 메시지와 도움말을 스크린 리더가 읽을 수
+                  있습니다.
+                </ListItem>
+                <ListItem>
+                  <strong>키보드 네비게이션:</strong> Arrow Up/Down (옵션 이동),
+                  Enter (선택), Escape (닫기), Space (열기) 키로 완전한 키보드
+                  탐색을 지원합니다.
+                </ListItem>
+                <ListItem>
+                  <strong>스크린 리더:</strong> role="combobox" 및
+                  aria-expanded로 드롭다운 상태를 전달하며, 선택된 옵션을 명확히
+                  알립니다.
+                </ListItem>
+                <ListItem>
+                  <strong>Focus Management:</strong> 드롭다운 열기/닫기 시 자동
+                  포커스 관리 및 focus trap을 제공합니다.
+                </ListItem>
+                <ListItem>
+                  <strong>Type-ahead:</strong> 키보드 입력으로 옵션을 빠르게
+                  검색할 수 있습니다.
+                </ListItem>
+                <ListItem>
+                  명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

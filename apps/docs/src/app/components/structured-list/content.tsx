@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import React from 'react';
@@ -105,20 +106,22 @@ export default function StructuredListPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          {/* 1. 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              description="배지, 타이틀, 설명, 날짜, 태그, 액션 버튼 등 다양한 정보를 포함하는 복잡한 콘텐츠를 카드 형식으로 표시합니다."
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <StructuredList items={basicItems} variant="default" />
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<StructuredList
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 1. 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                description="배지, 타이틀, 설명, 날짜, 태그, 액션 버튼 등 다양한 정보를 포함하는 복잡한 콘텐츠를 카드 형식으로 표시합니다."
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <StructuredList items={basicItems} variant="default" />
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<StructuredList
   items={[
     {
       id: '1',
@@ -132,24 +135,24 @@ export default function StructuredListPage() {
     }
   ]}
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 2. 설치 */}
-          <Section level="h2">
-            <Installation componentName="structured-list" />
-          </Section>
+            {/* 2. 설치 */}
+            <Section level="h2">
+              <Installation componentName="structured-list" />
+            </Section>
 
-          {/* 3. 사용법 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="StructuredList 컴포넌트를 import하고 items 배열을 전달하여 사용합니다."
-            />
-            <Code variant="block" language="tsx">
-              {`import { StructuredList } from '@/components/hanui/structured-list'
+            {/* 3. 사용법 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="StructuredList 컴포넌트를 import하고 items 배열을 전달하여 사용합니다."
+              />
+              <Code variant="block" language="tsx">
+                {`import { StructuredList } from '@/components/hanui/structured-list'
 
 const items = [
   {
@@ -167,104 +170,106 @@ const items = [
 ]
 
 <StructuredList items={items} />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 4. 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 4. 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="레이아웃"
-                description="variant prop으로 세로형(default)과 가로형(full) 레이아웃을 선택할 수 있습니다."
-              />
-              <Code variant="block" language="tsx">
-                {`// 세로형 (기본)
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="레이아웃"
+                  description="variant prop으로 세로형(default)과 가로형(full) 레이아웃을 선택할 수 있습니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`// 세로형 (기본)
 <StructuredList items={items} variant="default" />
 
 // 가로형
 <StructuredList items={items} variant="full" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="크기"
-                description="size prop으로 카드 크기를 조절할 수 있습니다."
-              />
-              <Code variant="block" language="tsx">
-                {`<StructuredList items={items} size="sm" />
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="크기"
+                  description="size prop으로 카드 크기를 조절할 수 있습니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`<StructuredList items={items} size="sm" />
 <StructuredList items={items} size="md" />
 <StructuredList items={items} size="lg" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="배지 스타일"
-                description="badge.variant로 primary, success, secondary 스타일을 지정합니다."
-              />
-              <Code variant="block" language="tsx">
-                {`const items = [
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="배지 스타일"
+                  description="badge.variant로 primary, success, secondary 스타일을 지정합니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`const items = [
   { badge: { text: '진행중', variant: 'primary' }, ... },
   { badge: { text: '마감임박', variant: 'success' }, ... },
   { badge: { text: '상시모집', variant: 'secondary' }, ... },
 ]`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="공유/찜 기능"
-                description="showShare, showLike prop과 onShare, onLike 핸들러로 공유/찜 기능을 구현합니다."
-              />
-              <Code variant="block" language="tsx">
-                {`<StructuredList
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="공유/찜 기능"
+                  description="showShare, showLike prop과 onShare, onLike 핸들러로 공유/찜 기능을 구현합니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`<StructuredList
   items={[{ ..., showShare: true, showLike: true }]}
   onShare={(item) => console.log('공유:', item.title)}
   onLike={(item) => console.log('찜:', item.title)}
 />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 5. 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="StructuredList는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
-            />
-            <List variant="check">
-              <ListItem>
-                <strong>Semantic HTML:</strong> &lt;ul&gt;, &lt;li&gt; 요소를
-                사용한 시맨틱 마크업
-              </ListItem>
-              <ListItem>
-                <strong>키보드 접근성:</strong> 모든 링크와 버튼에 Tab으로 접근
-                가능
-              </ListItem>
-              <ListItem>
-                <strong>포커스 표시:</strong> 키보드 포커스 시 명확한 아웃라인
-                표시
-              </ListItem>
-              <ListItem>
-                <strong>명도 대비:</strong> WCAG AA 기준 색상 대비 준수
-              </ListItem>
-              <ListItem>
-                <strong>반응형:</strong> 모바일 환경에서 터치 친화적인 레이아웃
-              </ListItem>
-              <ListItem>
-                버튼에 title 속성으로 스크린리더 사용자를 위한 컨텍스트 제공
-              </ListItem>
-            </List>
-          </Section>
+            {/* 5. 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="StructuredList는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
+              />
+              <List variant="check">
+                <ListItem>
+                  <strong>Semantic HTML:</strong> &lt;ul&gt;, &lt;li&gt; 요소를
+                  사용한 시맨틱 마크업
+                </ListItem>
+                <ListItem>
+                  <strong>키보드 접근성:</strong> 모든 링크와 버튼에 Tab으로
+                  접근 가능
+                </ListItem>
+                <ListItem>
+                  <strong>포커스 표시:</strong> 키보드 포커스 시 명확한 아웃라인
+                  표시
+                </ListItem>
+                <ListItem>
+                  <strong>명도 대비:</strong> WCAG AA 기준 색상 대비 준수
+                </ListItem>
+                <ListItem>
+                  <strong>반응형:</strong> 모바일 환경에서 터치 친화적인
+                  레이아웃
+                </ListItem>
+                <ListItem>
+                  버튼에 title 속성으로 스크린리더 사용자를 위한 컨텍스트 제공
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
@@ -82,27 +83,29 @@ export default function AlertDialogPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          {/* 1. 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              description="Radix UI를 기반으로 구축되어 완전한 키보드 접근성, 포커스 트래핑, Escape 키 닫기를 지원합니다. 삭제, 로그아웃 등 사용자 확인이 필요한 중요한 작업에 사용합니다."
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <SimpleAlertDialog
-                trigger={<Button>파일 삭제</Button>}
-                title="파일을 삭제하시겠습니까?"
-                description="삭제된 파일은 휴지통으로 이동됩니다."
-                confirmText="삭제"
-                cancelText="취소"
-                onConfirm={() => console.log('삭제됨')}
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 1. 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                description="Radix UI를 기반으로 구축되어 완전한 키보드 접근성, 포커스 트래핑, Escape 키 닫기를 지원합니다. 삭제, 로그아웃 등 사용자 확인이 필요한 중요한 작업에 사용합니다."
+                className="sr-only"
               />
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<SimpleAlertDialog
+              <ComponentPreview>
+                <SimpleAlertDialog
+                  trigger={<Button>파일 삭제</Button>}
+                  title="파일을 삭제하시겠습니까?"
+                  description="삭제된 파일은 휴지통으로 이동됩니다."
+                  confirmText="삭제"
+                  cancelText="취소"
+                  onConfirm={() => console.log('삭제됨')}
+                />
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<SimpleAlertDialog
   trigger={<Button>파일 삭제</Button>}
   title="파일을 삭제하시겠습니까?"
   description="삭제된 파일은 휴지통으로 이동됩니다."
@@ -110,24 +113,24 @@ export default function AlertDialogPage() {
   cancelText="취소"
   onConfirm={() => console.log('삭제됨')}
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 2. 설치 */}
-          <Section level="h2">
-            <Installation componentName="alert-dialog" />
-          </Section>
+            {/* 2. 설치 */}
+            <Section level="h2">
+              <Installation componentName="alert-dialog" />
+            </Section>
 
-          {/* 3. 사용법 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="SimpleAlertDialog로 간단히 사용하거나, 개별 컴포넌트를 조합하여 커스텀할 수 있습니다."
-            />
-            <Code variant="block" language="tsx">
-              {`import { SimpleAlertDialog, Button } from '@/components/hanui'
+            {/* 3. 사용법 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="SimpleAlertDialog로 간단히 사용하거나, 개별 컴포넌트를 조합하여 커스텀할 수 있습니다."
+              />
+              <Code variant="block" language="tsx">
+                {`import { SimpleAlertDialog, Button } from '@/components/hanui'
 
 <SimpleAlertDialog
   trigger={<Button>삭제</Button>}
@@ -136,53 +139,53 @@ export default function AlertDialogPage() {
   confirmText="삭제"
   onConfirm={() => handleDelete()}
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 4. 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 4. 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            {/* 유형 */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="유형"
-                description="info, success, warning, danger 등 다양한 유형을 지원합니다. variant에 따라 테두리 색상과 아이콘이 자동 적용됩니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-wrap gap-3">
-                  <SimpleAlertDialog
-                    trigger={<Button variant="tertiary">Info</Button>}
-                    variant="info"
-                    title="정보"
-                    description="이 기능은 새로운 버전에서 업데이트됩니다."
-                  />
-                  <SimpleAlertDialog
-                    trigger={<Button variant="success">Success</Button>}
-                    variant="success"
-                    title="성공"
-                    description="작업이 완료되었습니다."
-                    confirmText="확인"
-                  />
-                  <SimpleAlertDialog
-                    trigger={<Button variant="tertiary">Warning</Button>}
-                    variant="warning"
-                    title="경고"
-                    description="이 작업은 되돌릴 수 없습니다."
-                    confirmText="계속"
-                  />
-                  <SimpleAlertDialog
-                    trigger={<Button variant="danger">Danger</Button>}
-                    variant="danger"
-                    title="삭제 확인"
-                    description="정말 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
-                    confirmText="삭제"
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<SimpleAlertDialog
+              {/* 유형 */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="유형"
+                  description="info, success, warning, danger 등 다양한 유형을 지원합니다. variant에 따라 테두리 색상과 아이콘이 자동 적용됩니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-wrap gap-3">
+                    <SimpleAlertDialog
+                      trigger={<Button variant="tertiary">Info</Button>}
+                      variant="info"
+                      title="정보"
+                      description="이 기능은 새로운 버전에서 업데이트됩니다."
+                    />
+                    <SimpleAlertDialog
+                      trigger={<Button variant="success">Success</Button>}
+                      variant="success"
+                      title="성공"
+                      description="작업이 완료되었습니다."
+                      confirmText="확인"
+                    />
+                    <SimpleAlertDialog
+                      trigger={<Button variant="tertiary">Warning</Button>}
+                      variant="warning"
+                      title="경고"
+                      description="이 작업은 되돌릴 수 없습니다."
+                      confirmText="계속"
+                    />
+                    <SimpleAlertDialog
+                      trigger={<Button variant="danger">Danger</Button>}
+                      variant="danger"
+                      title="삭제 확인"
+                      description="정말 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+                      confirmText="삭제"
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<SimpleAlertDialog
   variant="danger"
   title="삭제 확인"
   description="정말 삭제하시겠습니까?"
@@ -198,21 +201,21 @@ export default function AlertDialogPage() {
   title="정보"
   description="이 기능은 업데이트됩니다."
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* 제어 모드 */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="제어 모드"
-                description="open과 onOpenChange로 다이얼로그의 열림/닫힘 상태를 직접 제어할 수 있습니다."
-              />
-              <ComponentPreview>
-                <ControlledAlertDialog />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const [open, setOpen] = useState(false);
+              {/* 제어 모드 */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="제어 모드"
+                  description="open과 onOpenChange로 다이얼로그의 열림/닫힘 상태를 직접 제어할 수 있습니다."
+                />
+                <ComponentPreview>
+                  <ControlledAlertDialog />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const [open, setOpen] = useState(false);
 
 <Button onClick={() => setOpen(true)}>삭제</Button>
 <SimpleAlertDialog
@@ -225,46 +228,46 @@ export default function AlertDialogPage() {
     setOpen(false);
   }}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* 컴포넌트 조합 */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="컴포넌트 조합"
-                description="개별 컴포넌트를 조합하여 리스트, 폼 등 복잡한 콘텐츠를 포함할 수 있습니다."
-              />
-              <ComponentPreview>
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button>계정 삭제</Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent variant="danger">
-                    <AlertDialogHeader variant="danger">
-                      <AlertDialogTitle>
-                        계정을 삭제하시겠습니까?
-                      </AlertDialogTitle>
-                      <AlertDialogDescription>
-                        계정 삭제 시 다음 데이터가 영구적으로 삭제됩니다:
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <ul className="list-disc pl-6 text-sm text-krds-gray-70 space-y-1">
-                      <li>모든 프로필 정보</li>
-                      <li>저장된 파일 및 문서</li>
-                      <li>결제 내역</li>
-                    </ul>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>취소</AlertDialogCancel>
-                      <AlertDialogAction variant="danger">
-                        계정 삭제
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<AlertDialog>
+              {/* 컴포넌트 조합 */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="컴포넌트 조합"
+                  description="개별 컴포넌트를 조합하여 리스트, 폼 등 복잡한 콘텐츠를 포함할 수 있습니다."
+                />
+                <ComponentPreview>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button>계정 삭제</Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent variant="danger">
+                      <AlertDialogHeader variant="danger">
+                        <AlertDialogTitle>
+                          계정을 삭제하시겠습니까?
+                        </AlertDialogTitle>
+                        <AlertDialogDescription>
+                          계정 삭제 시 다음 데이터가 영구적으로 삭제됩니다:
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <ul className="list-disc pl-6 text-sm text-krds-gray-70 space-y-1">
+                        <li>모든 프로필 정보</li>
+                        <li>저장된 파일 및 문서</li>
+                        <li>결제 내역</li>
+                      </ul>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>취소</AlertDialogCancel>
+                        <AlertDialogAction variant="danger">
+                          계정 삭제
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<AlertDialog>
   <AlertDialogTrigger asChild>
     <Button>계정 삭제</Button>
   </AlertDialogTrigger>
@@ -285,67 +288,68 @@ export default function AlertDialogPage() {
     </AlertDialogFooter>
   </AlertDialogContent>
 </AlertDialog>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* 아이콘 없음 */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="아이콘 없음"
-                description="showIcon={false}로 아이콘 없이 텍스트만 표시할 수 있습니다."
-              />
-              <ComponentPreview>
-                <SimpleAlertDialog
-                  trigger={<Button variant="tertiary">로그아웃</Button>}
-                  title="로그아웃 하시겠습니까?"
-                  description="저장하지 않은 변경사항은 사라집니다."
-                  confirmText="로그아웃"
-                  showIcon={false}
+              {/* 아이콘 없음 */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="아이콘 없음"
+                  description="showIcon={false}로 아이콘 없이 텍스트만 표시할 수 있습니다."
                 />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<SimpleAlertDialog
+                <ComponentPreview>
+                  <SimpleAlertDialog
+                    trigger={<Button variant="tertiary">로그아웃</Button>}
+                    title="로그아웃 하시겠습니까?"
+                    description="저장하지 않은 변경사항은 사라집니다."
+                    confirmText="로그아웃"
+                    showIcon={false}
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<SimpleAlertDialog
   trigger={<Button>로그아웃</Button>}
   title="로그아웃 하시겠습니까?"
   description="저장하지 않은 변경사항은 사라집니다."
   confirmText="로그아웃"
   showIcon={false}
 />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 5. 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="AlertDialog는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
-            />
-            <List variant="check">
-              <ListItem>
-                <strong>Radix UI 기반:</strong> role=&quot;alertdialog&quot;와
-                aria-modal=&quot;true&quot;가 자동 적용됩니다.
-              </ListItem>
-              <ListItem>
-                <strong>포커스 트래핑:</strong> 다이얼로그 열림 시 포커스가
-                내부에 갇히고, 닫힘 시 트리거로 복귀합니다.
-              </ListItem>
-              <ListItem>
-                <strong>키보드 접근:</strong> Escape로 닫기, Tab으로 버튼 간
-                이동이 가능합니다.
-              </ListItem>
-              <ListItem>
-                <strong>스크린리더:</strong> aria-labelledby와
-                aria-describedby로 제목/설명이 연결됩니다.
-              </ListItem>
-              <ListItem>
-                명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
-              </ListItem>
-            </List>
-          </Section>
+            {/* 5. 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="AlertDialog는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
+              />
+              <List variant="check">
+                <ListItem>
+                  <strong>Radix UI 기반:</strong> role=&quot;alertdialog&quot;와
+                  aria-modal=&quot;true&quot;가 자동 적용됩니다.
+                </ListItem>
+                <ListItem>
+                  <strong>포커스 트래핑:</strong> 다이얼로그 열림 시 포커스가
+                  내부에 갇히고, 닫힘 시 트리거로 복귀합니다.
+                </ListItem>
+                <ListItem>
+                  <strong>키보드 접근:</strong> Escape로 닫기, Tab으로 버튼 간
+                  이동이 가능합니다.
+                </ListItem>
+                <ListItem>
+                  <strong>스크린리더:</strong> aria-labelledby와
+                  aria-describedby로 제목/설명이 연결됩니다.
+                </ListItem>
+                <ListItem>
+                  명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

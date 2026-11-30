@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -48,89 +49,93 @@ export default function IdentifierPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* Overview */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* Overview */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
 
-            <ComponentPreview>
-              <Identifier organizationName="행정안전부" />
-            </ComponentPreview>
+              <ComponentPreview>
+                <Identifier organizationName="행정안전부" />
+              </ComponentPreview>
 
-            <Code variant="block" language="tsx">
-              {`import { Identifier } from '@/components/hanui/identifier'
+              <Code variant="block" language="tsx">
+                {`import { Identifier } from '@/components/hanui/identifier'
 
 <Identifier
   organizationName="행정안전부"
   logo="/path/to/logo.svg"
   logoAlt="기관 로고"
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Section level="h2">
-            <Installation componentName="identifier" />
-          </Section>
+            <Section level="h2">
+              <Installation componentName="identifier" />
+            </Section>
 
-          {/* Usage */}
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
+            {/* Usage */}
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="기본 사용" />
-              <Code variant="block" language="tsx">
-                {`import { Identifier } from '@/components/hanui/identifier'
+              <Subsection level="h3">
+                <Heading level="h3" title="기본 사용" />
+                <Code variant="block" language="tsx">
+                  {`import { Identifier } from '@/components/hanui/identifier'
 
 <Identifier organizationName="행정안전부" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="로고와 함께" />
-              <Code variant="block" language="tsx">
-                {`<Identifier
+              <Subsection level="h3">
+                <Heading level="h3" title="로고와 함께" />
+                <Code variant="block" language="tsx">
+                  {`<Identifier
   organizationName="행정안전부"
   logo="/path/to/logo.svg"
   logoAlt="행정안전부 로고"
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="커스텀 텍스트" />
-              <Code variant="block" language="tsx">
-                {`<Identifier
+              <Subsection level="h3">
+                <Heading level="h3" title="커스텀 텍스트" />
+                <Code variant="block" language="tsx">
+                  {`<Identifier
   organizationName="행정안전부"
   text="이 서비스는 {organization}의 공식 누리집입니다"
 />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* Accessibility */}
-          <Section level="h2">
-            <Heading level="h2" id="accessibility" title="접근성" />
+            {/* Accessibility */}
+            <Section level="h2">
+              <Heading level="h2" id="accessibility" title="접근성" />
 
-            <List variant="unordered">
-              <ListItem>
-                <strong>대체 텍스트:</strong> 로고 이미지 alt 텍스트 필수
-                (logoAlt prop)
-              </ListItem>
-              <ListItem>
-                <strong>시맨틱 HTML:</strong> 명확한 구조로 스크린 리더 지원
-              </ListItem>
-              <ListItem>
-                <strong>성능 최적화:</strong> 로고 이미지 lazy loading 자동 적용
-              </ListItem>
-              <ListItem>
-                <strong>WCAG 2.1 준수:</strong> Level A 기준 완전 준수
-              </ListItem>
-            </List>
-          </Section>
+              <List variant="unordered">
+                <ListItem>
+                  <strong>대체 텍스트:</strong> 로고 이미지 alt 텍스트 필수
+                  (logoAlt prop)
+                </ListItem>
+                <ListItem>
+                  <strong>시맨틱 HTML:</strong> 명확한 구조로 스크린 리더 지원
+                </ListItem>
+                <ListItem>
+                  <strong>성능 최적화:</strong> 로고 이미지 lazy loading 자동
+                  적용
+                </ListItem>
+                <ListItem>
+                  <strong>WCAG 2.1 준수:</strong> Level A 기준 완전 준수
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

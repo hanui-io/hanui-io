@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -50,116 +51,119 @@ export default function CenterPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <Center className="bg-blue-100 w-[100px] h-[100px] text-blue-800 rounded-md">
-                Center
-              </Center>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<Center className="bg-blue-100 w-[100px] h-[100px]">
+          <VueOverviewPending />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <Center className="bg-blue-100 w-[100px] h-[100px] text-blue-800 rounded-md">
+                  Center
+                </Center>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<Center className="bg-blue-100 w-[100px] h-[100px]">
   Center
 </Center>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Section level="h2">
-            <Installation componentName="center" />
-          </Section>
+            <Section level="h2">
+              <Installation componentName="center" />
+            </Section>
 
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { Center, Circle, Square } from '@/components/hanui/center'
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { Center, Circle, Square } from '@/components/hanui/center'
 
 <Center>Centered Content</Center>
 <Circle size="40px">A</Circle>
 <Square size="40px">B</Square>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 섹션 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 섹션 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="아이콘과 함께 사용" />
-              <ComponentPreview>
-                <div className="flex gap-4">
-                  <Center className="w-10 h-10 bg-gray-200 rounded-full">
-                    <span className="text-xl">★</span>
-                  </Center>
-                  <Center className="w-10 h-10 bg-blue-500 text-white rounded-md">
-                    <span className="text-xl">✓</span>
-                  </Center>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Center className="w-10 h-10 bg-gray-200 rounded-full">
+              <Subsection level="h3">
+                <Heading level="h3" title="아이콘과 함께 사용" />
+                <ComponentPreview>
+                  <div className="flex gap-4">
+                    <Center className="w-10 h-10 bg-gray-200 rounded-full">
+                      <span className="text-xl">★</span>
+                    </Center>
+                    <Center className="w-10 h-10 bg-blue-500 text-white rounded-md">
+                      <span className="text-xl">✓</span>
+                    </Center>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Center className="w-10 h-10 bg-gray-200 rounded-full">
   <Icon />
 </Center>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Square와 Circle" />
-              <ComponentPreview>
-                <div className="flex gap-4">
-                  <Circle size="40px" className="bg-red-500 text-white">
-                    C
-                  </Circle>
-                  <Square size="40px" className="bg-purple-500 text-white">
-                    S
-                  </Square>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Circle size="40px" className="bg-red-500 text-white">
+              <Subsection level="h3">
+                <Heading level="h3" title="Square와 Circle" />
+                <ComponentPreview>
+                  <div className="flex gap-4">
+                    <Circle size="40px" className="bg-red-500 text-white">
+                      C
+                    </Circle>
+                    <Square size="40px" className="bg-purple-500 text-white">
+                      S
+                    </Square>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Circle size="40px" className="bg-red-500 text-white">
   C
 </Circle>
 
 <Square size="40px" className="bg-purple-500 text-white">
   S
 </Square>`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
-            />
-            <List variant="check" className="text-krds-gray-90">
-              <ListItem>
-                <strong>시맨틱 마크업:</strong> Center, Circle, Square는
-                의미론적으로 중립적인 <Code>&lt;div&gt;</Code> 요소를
-                사용합니다. 내부 콘텐츠에 적절한 시맨틱 태그 사용 권장
-              </ListItem>
-              <ListItem>
-                <strong>장식적 요소:</strong> Circle/Square를 장식 목적으로
-                사용할 경우 <Code>aria-hidden="true"</Code> 추가 고려
-              </ListItem>
-              <ListItem>
-                <strong>아이콘 접근성:</strong> 아이콘을 포함할 때는 적절한
-                레이블이나 대체 텍스트를 제공하여 스크린 리더 사용자가 의미를
-                이해할 수 있도록 함
-              </ListItem>
-              <ListItem>
-                <strong>키보드 네비게이션:</strong> 인터랙티브 요소를 포함할
-                경우 키보드로 접근 가능한지 확인
-              </ListItem>
-            </List>
-          </Section>
+            {/* 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
+              />
+              <List variant="check" className="text-krds-gray-90">
+                <ListItem>
+                  <strong>시맨틱 마크업:</strong> Center, Circle, Square는
+                  의미론적으로 중립적인 <Code>&lt;div&gt;</Code> 요소를
+                  사용합니다. 내부 콘텐츠에 적절한 시맨틱 태그 사용 권장
+                </ListItem>
+                <ListItem>
+                  <strong>장식적 요소:</strong> Circle/Square를 장식 목적으로
+                  사용할 경우 <Code>aria-hidden="true"</Code> 추가 고려
+                </ListItem>
+                <ListItem>
+                  <strong>아이콘 접근성:</strong> 아이콘을 포함할 때는 적절한
+                  레이블이나 대체 텍스트를 제공하여 스크린 리더 사용자가 의미를
+                  이해할 수 있도록 함
+                </ListItem>
+                <ListItem>
+                  <strong>키보드 네비게이션:</strong> 인터랙티브 요소를 포함할
+                  경우 키보드로 접근 가능한지 확인
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState, useEffect } from 'react';
@@ -93,128 +94,130 @@ export default function ProgressPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <div className="w-full max-w-md space-y-4">
-                <Progress value={25} />
-                <Progress value={50} />
-                <Progress value={75} />
-              </div>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<Progress value={25} />
+          <VueOverviewPending />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <div className="w-full max-w-md space-y-4">
+                  <Progress value={25} />
+                  <Progress value={50} />
+                  <Progress value={75} />
+                </div>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<Progress value={25} />
 <Progress value={50} />
 <Progress value={75} />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Section level="h2">
-            <Installation componentName="progress" />
-          </Section>
+            <Section level="h2">
+              <Installation componentName="progress" />
+            </Section>
 
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { Progress } from '@/components/hanui/progress'
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { Progress } from '@/components/hanui/progress'
 
 <Progress value={60} />
 <Progress value={60} showValue label="진행률" />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 섹션 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 섹션 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Interactive"
-                description="버튼을 클릭하여 진행률을 조절할 수 있습니다."
-              />
-              <ComponentPreview>
-                <ProgressDemo />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const [value, setValue] = useState(60);
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Interactive"
+                  description="버튼을 클릭하여 진행률을 조절할 수 있습니다."
+                />
+                <ComponentPreview>
+                  <ProgressDemo />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const [value, setValue] = useState(60);
 
 <Progress value={value} showValue label="진행률" />
 <Button onClick={() => setValue(value + 10)}>+10%</Button>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Size"
-                description="sm, md, lg, xl 4가지 크기를 지원합니다."
-              />
-              <ComponentPreview>
-                <div className="w-full max-w-md space-y-4">
-                  <Progress value={60} size="sm" label="Small" />
-                  <Progress value={60} size="md" label="Medium" />
-                  <Progress value={60} size="lg" label="Large" />
-                  <Progress value={60} size="xl" label="Extra Large" />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Progress value={60} size="sm" />
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Size"
+                  description="sm, md, lg, xl 4가지 크기를 지원합니다."
+                />
+                <ComponentPreview>
+                  <div className="w-full max-w-md space-y-4">
+                    <Progress value={60} size="sm" label="Small" />
+                    <Progress value={60} size="md" label="Medium" />
+                    <Progress value={60} size="lg" label="Large" />
+                    <Progress value={60} size="xl" label="Extra Large" />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Progress value={60} size="sm" />
 <Progress value={60} size="md" />
 <Progress value={60} size="lg" />
 <Progress value={60} size="xl" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Variant"
-                description="default, primary, success, warning, error 5가지 색상 변형을 지원합니다."
-              />
-              <ComponentPreview>
-                <div className="w-full max-w-md space-y-4">
-                  <Progress value={60} variant="default" label="Default" />
-                  <Progress value={60} variant="primary" label="Primary" />
-                  <Progress value={60} variant="success" label="Success" />
-                  <Progress value={60} variant="warning" label="Warning" />
-                  <Progress value={60} variant="error" label="Error" />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Progress value={60} variant="default" />
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Variant"
+                  description="default, primary, success, warning, error 5가지 색상 변형을 지원합니다."
+                />
+                <ComponentPreview>
+                  <div className="w-full max-w-md space-y-4">
+                    <Progress value={60} variant="default" label="Default" />
+                    <Progress value={60} variant="primary" label="Primary" />
+                    <Progress value={60} variant="success" label="Success" />
+                    <Progress value={60} variant="warning" label="Warning" />
+                    <Progress value={60} variant="error" label="Error" />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Progress value={60} variant="default" />
 <Progress value={60} variant="primary" />
 <Progress value={60} variant="success" />
 <Progress value={60} variant="warning" />
 <Progress value={60} variant="error" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Show Value"
-                description="showValue prop을 사용하여 진행률 텍스트를 표시합니다. formatValue로 커스텀 포맷도 가능합니다."
-              />
-              <ComponentPreview>
-                <div className="w-full max-w-md space-y-4">
-                  <Progress value={45} showValue label="파일 업로드" />
-                  <Progress
-                    value={7}
-                    max={10}
-                    showValue
-                    label="단계"
-                    formatValue={(v, m) => `${v}/${m}`}
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Progress value={45} showValue label="파일 업로드" />
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Show Value"
+                  description="showValue prop을 사용하여 진행률 텍스트를 표시합니다. formatValue로 커스텀 포맷도 가능합니다."
+                />
+                <ComponentPreview>
+                  <div className="w-full max-w-md space-y-4">
+                    <Progress value={45} showValue label="파일 업로드" />
+                    <Progress
+                      value={7}
+                      max={10}
+                      showValue
+                      label="단계"
+                      formatValue={(v, m) => `${v}/${m}`}
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Progress value={45} showValue label="파일 업로드" />
 <Progress
   value={7}
   max={10}
@@ -222,89 +225,90 @@ export default function ProgressPage() {
   label="단계"
   formatValue={(v, m) => \`\${v}/\${m}\`}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Indeterminate"
-                description="value를 생략하면 불확정(indeterminate) 상태로 애니메이션이 반복됩니다."
-              />
-              <ComponentPreview>
-                <div className="w-full max-w-md space-y-4">
-                  <Progress label="로딩 중..." />
-                  <Progress variant="success" />
-                  <Progress variant="warning" size="lg" />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// value를 생략하면 indeterminate 상태
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Indeterminate"
+                  description="value를 생략하면 불확정(indeterminate) 상태로 애니메이션이 반복됩니다."
+                />
+                <ComponentPreview>
+                  <div className="w-full max-w-md space-y-4">
+                    <Progress label="로딩 중..." />
+                    <Progress variant="success" />
+                    <Progress variant="warning" size="lg" />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// value를 생략하면 indeterminate 상태
 <Progress label="로딩 중..." />
 <Progress variant="success" />
 <Progress variant="warning" size="lg" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Circular"
-                description="원형 진행 표시기입니다. showValue로 중앙에 값을 표시할 수 있습니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-wrap items-center gap-6">
-                  <CircularProgress value={25} showValue />
-                  <CircularProgress value={50} variant="success" showValue />
-                  <CircularProgress value={75} variant="warning" showValue />
-                  <CircularProgress value={100} variant="error" showValue />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<CircularProgress value={25} showValue />
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Circular"
+                  description="원형 진행 표시기입니다. showValue로 중앙에 값을 표시할 수 있습니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-wrap items-center gap-6">
+                    <CircularProgress value={25} showValue />
+                    <CircularProgress value={50} variant="success" showValue />
+                    <CircularProgress value={75} variant="warning" showValue />
+                    <CircularProgress value={100} variant="error" showValue />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<CircularProgress value={25} showValue />
 <CircularProgress value={50} variant="success" showValue />
 <CircularProgress value={75} variant="warning" showValue />
 <CircularProgress value={100} variant="error" showValue />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Circular Size"
-                description="size와 strokeWidth prop으로 원의 크기와 선 두께를 조절할 수 있습니다."
-              />
-              <ComponentPreview>
-                <div className="flex flex-wrap items-center gap-6">
-                  <CircularProgress value={60} size={32} strokeWidth={3} />
-                  <CircularProgress
-                    value={60}
-                    size={48}
-                    strokeWidth={4}
-                    showValue
-                  />
-                  <CircularProgress
-                    value={60}
-                    size={64}
-                    strokeWidth={5}
-                    showValue
-                  />
-                  <CircularProgress
-                    value={60}
-                    size={80}
-                    strokeWidth={6}
-                    showValue
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<CircularProgress value={60} size={32} strokeWidth={3} />
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Circular Size"
+                  description="size와 strokeWidth prop으로 원의 크기와 선 두께를 조절할 수 있습니다."
+                />
+                <ComponentPreview>
+                  <div className="flex flex-wrap items-center gap-6">
+                    <CircularProgress value={60} size={32} strokeWidth={3} />
+                    <CircularProgress
+                      value={60}
+                      size={48}
+                      strokeWidth={4}
+                      showValue
+                    />
+                    <CircularProgress
+                      value={60}
+                      size={64}
+                      strokeWidth={5}
+                      showValue
+                    />
+                    <CircularProgress
+                      value={60}
+                      size={80}
+                      strokeWidth={6}
+                      showValue
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<CircularProgress value={60} size={32} strokeWidth={3} />
 <CircularProgress value={60} size={48} strokeWidth={4} showValue />
 <CircularProgress value={60} size={64} strokeWidth={5} showValue />
 <CircularProgress value={60} size={80} strokeWidth={6} showValue />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

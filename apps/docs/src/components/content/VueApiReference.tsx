@@ -50,12 +50,9 @@ type VueComponentApi = {
  */
 export function VueApiReference({
   title = 'API 레퍼런스',
-  note = true,
 }: {
   /** 제목을 달리 쓸 때만 넘긴다 */
   title?: string;
-  /** 같은 페이지의 나머지가 React 기준이라는 한 줄 안내 */
-  note?: boolean;
 }) {
   const { framework } = useFramework();
   const pathname = usePathname();
@@ -82,12 +79,6 @@ export function VueApiReference({
       <Heading level="h2" id="vue-api" title={title} />
       {api.description && (
         <Body className="mt-2 text-krds-gray-70">{api.description}</Body>
-      )}
-      {note && (
-        <Body className="mt-2 text-krds-gray-70">
-          이 페이지의 나머지 예제와 코드는 <strong>React 기준</strong>입니다.
-          Vue에서는 아래 표를 보세요.
-        </Body>
       )}
 
       <Heading level="h3" id="vue-api-install" title="설치" />

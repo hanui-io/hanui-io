@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
@@ -83,175 +84,180 @@ export default function SpinnerPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <div className="flex items-center gap-6">
-                <Spinner />
-                <Spinner variant="secondary" />
-                <Spinner variant="default" />
-              </div>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<Spinner />
+          <VueOverviewPending />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <div className="flex items-center gap-6">
+                  <Spinner />
+                  <Spinner variant="secondary" />
+                  <Spinner variant="default" />
+                </div>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<Spinner />
 <Spinner variant="secondary" />
 <Spinner variant="default" />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Section level="h2">
-            <Installation componentName="spinner" />
-          </Section>
+            <Section level="h2">
+              <Installation componentName="spinner" />
+            </Section>
 
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { Spinner, SpinnerInline, SpinnerOverlay } from '@/components/hanui/spinner'
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { Spinner, SpinnerInline, SpinnerOverlay } from '@/components/hanui/spinner'
 
 <Spinner />
 <SpinnerInline>로딩 중...</SpinnerInline>
 <SpinnerOverlay show={isLoading} message="처리 중..." />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 섹션 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 섹션 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Size" />
-              <ComponentPreview>
-                <div className="flex items-center gap-6">
-                  <Spinner size="xs" />
-                  <Spinner size="sm" />
-                  <Spinner size="md" />
-                  <Spinner size="lg" />
-                  <Spinner size="xl" />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Spinner size="xs" />
+              <Subsection level="h3">
+                <Heading level="h3" title="Size" />
+                <ComponentPreview>
+                  <div className="flex items-center gap-6">
+                    <Spinner size="xs" />
+                    <Spinner size="sm" />
+                    <Spinner size="md" />
+                    <Spinner size="lg" />
+                    <Spinner size="xl" />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Spinner size="xs" />
 <Spinner size="sm" />
 <Spinner size="md" />
 <Spinner size="lg" />
 <Spinner size="xl" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Variant" />
-              <ComponentPreview>
-                <div className="flex items-center gap-6">
-                  <div className="text-center">
-                    <Spinner variant="default" size="lg" />
-                    <p className="text-xs mt-2">default</p>
+              <Subsection level="h3">
+                <Heading level="h3" title="Variant" />
+                <ComponentPreview>
+                  <div className="flex items-center gap-6">
+                    <div className="text-center">
+                      <Spinner variant="default" size="lg" />
+                      <p className="text-xs mt-2">default</p>
+                    </div>
+                    <div className="text-center">
+                      <Spinner variant="primary" size="lg" />
+                      <p className="text-xs mt-2">primary</p>
+                    </div>
+                    <div className="text-center">
+                      <Spinner variant="secondary" size="lg" />
+                      <p className="text-xs mt-2">secondary</p>
+                    </div>
+                    <div className="text-center p-4 bg-krds-gray-95 rounded">
+                      <Spinner variant="white" size="lg" />
+                      <p className="text-xs mt-2 text-white">white</p>
+                    </div>
                   </div>
-                  <div className="text-center">
-                    <Spinner variant="primary" size="lg" />
-                    <p className="text-xs mt-2">primary</p>
-                  </div>
-                  <div className="text-center">
-                    <Spinner variant="secondary" size="lg" />
-                    <p className="text-xs mt-2">secondary</p>
-                  </div>
-                  <div className="text-center p-4 bg-krds-gray-95 rounded">
-                    <Spinner variant="white" size="lg" />
-                    <p className="text-xs mt-2 text-white">white</p>
-                  </div>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Spinner variant="default" />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Spinner variant="default" />
 <Spinner variant="primary" />
 <Spinner variant="secondary" />
 <Spinner variant="white" />  {/* 어두운 배경에서 사용 */}
 <Spinner variant="inherit" /> {/* 부모 색상 상속 */}`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Inline" />
-              <ComponentPreview>
-                <div className="space-y-4">
-                  <SpinnerInline>로딩 중...</SpinnerInline>
-                  <SpinnerInline position="right">데이터 처리 중</SpinnerInline>
-                  <SpinnerInline size="xs">불러오는 중</SpinnerInline>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<SpinnerInline>로딩 중...</SpinnerInline>
+              <Subsection level="h3">
+                <Heading level="h3" title="Inline" />
+                <ComponentPreview>
+                  <div className="space-y-4">
+                    <SpinnerInline>로딩 중...</SpinnerInline>
+                    <SpinnerInline position="right">
+                      데이터 처리 중
+                    </SpinnerInline>
+                    <SpinnerInline size="xs">불러오는 중</SpinnerInline>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<SpinnerInline>로딩 중...</SpinnerInline>
 <SpinnerInline position="right">데이터 처리 중</SpinnerInline>
 <SpinnerInline size="xs">불러오는 중</SpinnerInline>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Button Loading" />
-              <ComponentPreview>
-                <ButtonLoadingDemo />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const [loading, setLoading] = useState(false);
+              <Subsection level="h3">
+                <Heading level="h3" title="Button Loading" />
+                <ComponentPreview>
+                  <ButtonLoadingDemo />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const [loading, setLoading] = useState(false);
 
 <Button onClick={handleClick} disabled={loading}>
   {loading ? <SpinnerInline>저장 중...</SpinnerInline> : '저장하기'}
 </Button>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Overlay" />
-              <ComponentPreview>
-                <SpinnerOverlayDemo />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const [show, setShow] = useState(false);
+              <Subsection level="h3">
+                <Heading level="h3" title="Overlay" />
+                <ComponentPreview>
+                  <SpinnerOverlayDemo />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const [show, setShow] = useState(false);
 
 <SpinnerOverlay show={show} message="처리 중입니다..." />
 <Button onClick={() => setShow(true)}>오버레이 표시</Button>`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 5. 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="Spinner는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
-            />
-            <List variant="check">
-              <ListItem>
-                <strong>role=&quot;status&quot;:</strong> 로딩 상태임을
-                스크린리더에 알립니다.
-              </ListItem>
-              <ListItem>
-                <strong>aria-live=&quot;polite&quot;:</strong> 현재 작업을
-                방해하지 않고 로딩 상태를 알립니다.
-              </ListItem>
-              <ListItem>
-                <strong>aria-busy=&quot;true&quot;:</strong> SpinnerOverlay에서
-                로딩 중임을 명시합니다.
-              </ListItem>
-              <ListItem>
-                <strong>sr-only 텍스트:</strong> 시각 장애인을 위한 대체
-                텍스트를 제공합니다.
-              </ListItem>
-              <ListItem>
-                label prop으로 상황에 맞는 명확한 로딩 메시지를 제공하세요.
-              </ListItem>
-              <ListItem>
-                긴 로딩 시에는 Progress 컴포넌트로 진행률을 표시하는 것을
-                권장합니다.
-              </ListItem>
-            </List>
-          </Section>
+            {/* 5. 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="Spinner는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
+              />
+              <List variant="check">
+                <ListItem>
+                  <strong>role=&quot;status&quot;:</strong> 로딩 상태임을
+                  스크린리더에 알립니다.
+                </ListItem>
+                <ListItem>
+                  <strong>aria-live=&quot;polite&quot;:</strong> 현재 작업을
+                  방해하지 않고 로딩 상태를 알립니다.
+                </ListItem>
+                <ListItem>
+                  <strong>aria-busy=&quot;true&quot;:</strong>{' '}
+                  SpinnerOverlay에서 로딩 중임을 명시합니다.
+                </ListItem>
+                <ListItem>
+                  <strong>sr-only 텍스트:</strong> 시각 장애인을 위한 대체
+                  텍스트를 제공합니다.
+                </ListItem>
+                <ListItem>
+                  label prop으로 상황에 맞는 명확한 로딩 메시지를 제공하세요.
+                </ListItem>
+                <ListItem>
+                  긴 로딩 시에는 Progress 컴포넌트로 진행률을 표시하는 것을
+                  권장합니다.
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

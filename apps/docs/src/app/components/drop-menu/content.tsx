@@ -139,7 +139,7 @@ const onSelect = (item, index) => {
           </CardBody>
         </Card>
       </Section>
-      <VueApiReference note={false} />
+      <VueApiReference />
     </>
   );
 }

@@ -133,7 +133,7 @@ export default function CheckAreaPage() {
           </CardBody>
         </Card>
       </Section>
-      <VueApiReference note={false} />
+      <VueApiReference />
     </>
   );
 }

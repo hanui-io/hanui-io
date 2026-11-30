@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -42,48 +43,50 @@ export default function FooterPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* Overview */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <div
-                className="scale-[0.7] origin-top w-[1280px]"
-                style={{ height: '571px' }}
-              >
-                <Footer className="w-[1280px]" />
-              </div>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`import { Footer } from '@/components/hanui/footer';
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* Overview */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <div
+                  className="scale-[0.7] origin-top w-[1280px]"
+                  style={{ height: '571px' }}
+                >
+                  <Footer className="w-[1280px]" />
+                </div>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`import { Footer } from '@/components/hanui/footer';
 
 <Footer />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Installation componentName="footer" />
+            <Installation componentName="footer" />
 
-          <Card variant="info" className="mt-6">
-            <Body className="mb-3">설치 시 다음 파일이 추가됩니다:</Body>
-            <List className="text-krds-gray-90">
-              <ListItem>
-                <Code>components/hanui/footer.tsx</Code> - Footer 컴포넌트
-              </ListItem>
-              <ListItem>
-                <Code>components/hanui/footer.module.scss</Code> - CSS Modules
-                스타일
-              </ListItem>
-            </List>
-          </Card>
+            <Card variant="info" className="mt-6">
+              <Body className="mb-3">설치 시 다음 파일이 추가됩니다:</Body>
+              <List className="text-krds-gray-90">
+                <ListItem>
+                  <Code>components/hanui/footer.tsx</Code> - Footer 컴포넌트
+                </ListItem>
+                <ListItem>
+                  <Code>components/hanui/footer.module.scss</Code> - CSS Modules
+                  스타일
+                </ListItem>
+              </List>
+            </Card>
 
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { Footer } from '@/components/hanui/footer';
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { Footer } from '@/components/hanui/footer';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -95,61 +98,62 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="레이아웃 구조" />
-              <Body className="mb-4">
-                Footer는 KRDS 표준 레이아웃 구조를 따릅니다:
-              </Body>
-              <List variant="check" className="mb-4">
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    Quick Links (footQuick)
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 상단 관련 사이트 영역
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    Logo (fLogo)
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 조직 로고 영역
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    Content (fCnt)
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 메인 콘텐츠 (주소, 연락처, 링크)
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    Bottom (fBtm)
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 하단 메뉴 및 저작권 정보
-                  </Body>
-                </ListItem>
-              </List>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="레이아웃 구조" />
+                <Body className="mb-4">
+                  Footer는 KRDS 표준 레이아웃 구조를 따릅니다:
+                </Body>
+                <List variant="check" className="mb-4">
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      Quick Links (footQuick)
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 상단 관련 사이트 영역
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      Logo (fLogo)
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 조직 로고 영역
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      Content (fCnt)
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 메인 콘텐츠 (주소, 연락처, 링크)
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      Bottom (fBtm)
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 하단 메뉴 및 저작권 정보
+                    </Body>
+                  </ListItem>
+                </List>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="커스터마이징" />
-              <Body className="mb-4">
-                조직 정보를 수정하려면 <Code>components/hanui/footer.tsx</Code>{' '}
-                파일을 직접 편집합니다:
-              </Body>
-              <Code variant="block" language="tsx">
-                {`// components/hanui/footer.tsx
+              <Subsection level="h3">
+                <Heading level="h3" title="커스터마이징" />
+                <Body className="mb-4">
+                  조직 정보를 수정하려면{' '}
+                  <Code>components/hanui/footer.tsx</Code> 파일을 직접
+                  편집합니다:
+                </Body>
+                <Code variant="block" language="tsx">
+                  {`// components/hanui/footer.tsx
 export function Footer({ className }: FooterProps) {
   return (
     <footer id="krds-footer" className={\`\${styles.footer} \${className || ''}\`}>
@@ -198,59 +202,59 @@ export function Footer({ className }: FooterProps) {
     </footer>
   );
 }`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="반응형 동작" />
-              <Body className="mb-4">
-                Footer는 4단계 브레이크포인트에서 자동으로 레이아웃을
-                조정합니다:
-              </Body>
-              <List spacing="tight" className="mb-4">
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    Desktop (1280px+)
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 전체 레이아웃, 최대 간격 적용
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    Large (1024px~1279px)
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 좌우 패딩 추가
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    Tablet (768px~1023px)
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 세로 방향 레이아웃
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    Mobile (~767px)
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 축소된 폰트 및 간격
-                  </Body>
-                </ListItem>
-              </List>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="반응형 동작" />
+                <Body className="mb-4">
+                  Footer는 4단계 브레이크포인트에서 자동으로 레이아웃을
+                  조정합니다:
+                </Body>
+                <List spacing="tight" className="mb-4">
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      Desktop (1280px+)
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 전체 레이아웃, 최대 간격 적용
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      Large (1024px~1279px)
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 좌우 패딩 추가
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      Tablet (768px~1023px)
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 세로 방향 레이아웃
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      Mobile (~767px)
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 축소된 폰트 및 간격
+                    </Body>
+                  </ListItem>
+                </List>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="스타일 커스터마이징" />
-              <Body className="mb-4">
-                <Code>footer.module.scss</Code>에서 KRDS 디자인 토큰을 활용하여
-                스타일을 수정할 수 있습니다:
-              </Body>
-              <Code variant="block" language="scss">
-                {`.footer {
+              <Subsection level="h3">
+                <Heading level="h3" title="스타일 커스터마이징" />
+                <Body className="mb-4">
+                  <Code>footer.module.scss</Code>에서 KRDS 디자인 토큰을
+                  활용하여 스타일을 수정할 수 있습니다:
+                </Body>
+                <Code variant="block" language="scss">
+                  {`.footer {
   background-color: var(--krds-color-light-gray-5);
 
   .footQuick {
@@ -275,64 +279,65 @@ export function Footer({ className }: FooterProps) {
     background-image: url('...ico_logo_krds_dark.svg');
   }
 }`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          <Section level="h2">
-            <Heading level="h2" id="accessibility" title="접근성" />
+            <Section level="h2">
+              <Heading level="h2" id="accessibility" title="접근성" />
 
-            <List variant="check">
-              <ListItem>
-                <Body size="sm" weight="bold" as="span">
-                  시맨틱 HTML
-                </Body>
-                <Body size="sm" as="span">
-                  : footer 요소를 사용하여 페이지 구조를 명확히 합니다
-                </Body>
-              </ListItem>
-              <ListItem>
-                <Body size="sm" weight="bold" as="span">
-                  필수 ID
-                </Body>
-                <Body size="sm" as="span">
-                  : #krds-footer ID로 직접 접근 가능합니다
-                </Body>
-              </ListItem>
-              <ListItem>
-                <Body size="sm" weight="bold" as="span">
-                  ARIA 속성
-                </Body>
-                <Body size="sm" as="span">
-                  : 관련 사이트 버튼에 aria-expanded를 자동 관리합니다
-                </Body>
-              </ListItem>
-              <ListItem>
-                <Body size="sm" weight="bold" as="span">
-                  키보드 네비게이션
-                </Body>
-                <Body size="sm" as="span">
-                  : 모든 링크와 버튼에 키보드로 접근할 수 있습니다
-                </Body>
-              </ListItem>
-              <ListItem>
-                <Body size="sm" weight="bold" as="span">
-                  명도 대비
-                </Body>
-                <Body size="sm" as="span">
-                  : 모든 텍스트가 WCAG AA 기준 4.5:1 이상을 충족합니다
-                </Body>
-              </ListItem>
-              <ListItem>
-                <Body size="sm" weight="bold" as="span">
-                  외부 링크 보안
-                </Body>
-                <Body size="sm" as="span">
-                  : rel="noopener noreferrer" 자동 설정으로 보안을 강화합니다
-                </Body>
-              </ListItem>
-            </List>
-          </Section>
+              <List variant="check">
+                <ListItem>
+                  <Body size="sm" weight="bold" as="span">
+                    시맨틱 HTML
+                  </Body>
+                  <Body size="sm" as="span">
+                    : footer 요소를 사용하여 페이지 구조를 명확히 합니다
+                  </Body>
+                </ListItem>
+                <ListItem>
+                  <Body size="sm" weight="bold" as="span">
+                    필수 ID
+                  </Body>
+                  <Body size="sm" as="span">
+                    : #krds-footer ID로 직접 접근 가능합니다
+                  </Body>
+                </ListItem>
+                <ListItem>
+                  <Body size="sm" weight="bold" as="span">
+                    ARIA 속성
+                  </Body>
+                  <Body size="sm" as="span">
+                    : 관련 사이트 버튼에 aria-expanded를 자동 관리합니다
+                  </Body>
+                </ListItem>
+                <ListItem>
+                  <Body size="sm" weight="bold" as="span">
+                    키보드 네비게이션
+                  </Body>
+                  <Body size="sm" as="span">
+                    : 모든 링크와 버튼에 키보드로 접근할 수 있습니다
+                  </Body>
+                </ListItem>
+                <ListItem>
+                  <Body size="sm" weight="bold" as="span">
+                    명도 대비
+                  </Body>
+                  <Body size="sm" as="span">
+                    : 모든 텍스트가 WCAG AA 기준 4.5:1 이상을 충족합니다
+                  </Body>
+                </ListItem>
+                <ListItem>
+                  <Body size="sm" weight="bold" as="span">
+                    외부 링크 보안
+                  </Body>
+                  <Body size="sm" as="span">
+                    : rel="noopener noreferrer" 자동 설정으로 보안을 강화합니다
+                  </Body>
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -45,27 +46,29 @@ export default function CodePage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <div className="flex flex-col gap-4">
-                <Body>
-                  파일을 저장하려면 <Code>Ctrl+S</Code>를 누르세요.
-                </Body>
-                <Code variant="block" language="typescript">
-                  {`function hello() {
+          <VueOverviewPending />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <div className="flex flex-col gap-4">
+                  <Body>
+                    파일을 저장하려면 <Code>Ctrl+S</Code>를 누르세요.
+                  </Body>
+                  <Code variant="block" language="typescript">
+                    {`function hello() {
   console.log("Hello, World!");
 }`}
-                </Code>
-              </div>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<Body>
+                  </Code>
+                </div>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<Body>
   파일을 저장하려면 <Code>Ctrl+S</Code>를 누르세요.
 </Body>
 
@@ -74,17 +77,17 @@ export default function CodePage() {
     console.log("Hello, World!");
   }\`}
 </Code>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Section level="h2">
-            <Installation componentName="code" />
-          </Section>
+            <Section level="h2">
+              <Installation componentName="code" />
+            </Section>
 
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { Code } from '@/components/hanui/code'
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { Code } from '@/components/hanui/code'
 
 // Inline code
 <Code>npm install</Code>
@@ -98,86 +101,86 @@ export default function CodePage() {
 <Code variant="block" language="typescript">
   const hello = 'world';
 </Code>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 섹션 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 섹션 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Inline Code" />
-              <ComponentPreview>
-                <div className="flex flex-col gap-3">
-                  <Body>
-                    React에서 상태를 관리하려면 <Code>useState</Code> 훅을
-                    사용하세요.
-                  </Body>
-                  <Body>
-                    환경 변수는 <Code>process.env.NODE_ENV</Code>로 접근할 수
-                    있습니다.
-                  </Body>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Body>
+              <Subsection level="h3">
+                <Heading level="h3" title="Inline Code" />
+                <ComponentPreview>
+                  <div className="flex flex-col gap-3">
+                    <Body>
+                      React에서 상태를 관리하려면 <Code>useState</Code> 훅을
+                      사용하세요.
+                    </Body>
+                    <Body>
+                      환경 변수는 <Code>process.env.NODE_ENV</Code>로 접근할 수
+                      있습니다.
+                    </Body>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Body>
   React에서 상태를 관리하려면 <Code>useState</Code> 훅을 사용하세요.
 </Body>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Size" />
-              <ComponentPreview>
-                <div className="flex flex-col gap-3">
-                  <Body>
-                    작은 크기: <Code size="sm">npm install</Code>
-                  </Body>
-                  <Body>
-                    기본 크기: <Code>npm install</Code>
-                  </Body>
-                  <Body>
-                    큰 크기: <Code size="lg">npm install</Code>
-                  </Body>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Code size="sm">npm install</Code>
+              <Subsection level="h3">
+                <Heading level="h3" title="Size" />
+                <ComponentPreview>
+                  <div className="flex flex-col gap-3">
+                    <Body>
+                      작은 크기: <Code size="sm">npm install</Code>
+                    </Body>
+                    <Body>
+                      기본 크기: <Code>npm install</Code>
+                    </Body>
+                    <Body>
+                      큰 크기: <Code size="lg">npm install</Code>
+                    </Body>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Code size="sm">npm install</Code>
 <Code>npm install</Code>
 <Code size="lg">npm install</Code>`}
-              </Code>
-            </Subsection>
-
-            <Subsection level="h3">
-              <Heading level="h3" title="Block Code (Simple)" />
-              <ComponentPreview>
-                <Code variant="block">
-                  {`npm install @hanui/react
-npm run dev`}
                 </Code>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Code variant="block">
+              </Subsection>
+
+              <Subsection level="h3">
+                <Heading level="h3" title="Block Code (Simple)" />
+                <ComponentPreview>
+                  <Code variant="block">
+                    {`npm install @hanui/react
+npm run dev`}
+                  </Code>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Code variant="block">
   {\`npm install @hanui/react
 npm run dev\`}
 </Code>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="With Syntax Highlighting" />
-              <ComponentPreview>
-                <Code variant="block" language="typescript">
-                  {`function greet(name: string) {
+              <Subsection level="h3">
+                <Heading level="h3" title="With Syntax Highlighting" />
+                <ComponentPreview>
+                  <Code variant="block" language="typescript">
+                    {`function greet(name: string) {
   return \`Hello, \${name}!\`;
 }
 
 const message = greet('World');
 console.log(message);`}
-                </Code>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Code variant="block" language="typescript">
+                  </Code>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Code variant="block" language="typescript">
   {\`function greet(name: string) {
     return \\\`Hello, \\\${name}!\\\`;
   }
@@ -185,24 +188,24 @@ console.log(message);`}
   const message = greet('World');
   console.log(message);\`}
 </Code>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="With Filename" />
-              <ComponentPreview>
-                <Code
-                  variant="block"
-                  language="typescript"
-                  fileName="example.ts"
-                >
-                  {`export function add(a: number, b: number) {
+              <Subsection level="h3">
+                <Heading level="h3" title="With Filename" />
+                <ComponentPreview>
+                  <Code
+                    variant="block"
+                    language="typescript"
+                    fileName="example.ts"
+                  >
+                    {`export function add(a: number, b: number) {
   return a + b;
 }`}
-                </Code>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Code
+                  </Code>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Code
   variant="block"
   language="typescript"
   fileName="example.ts"
@@ -211,44 +214,45 @@ console.log(message);`}
     return a + b;
   }\`}
 </Code>`}
-              </Code>
-            </Subsection>
-
-            <Subsection level="h3">
-              <Heading level="h3" title="Without Line Numbers" />
-              <ComponentPreview>
-                <Code variant="block" language="bash" showLineNumbers={false}>
-                  npx hanui add code
                 </Code>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Code
+              </Subsection>
+
+              <Subsection level="h3">
+                <Heading level="h3" title="Without Line Numbers" />
+                <ComponentPreview>
+                  <Code variant="block" language="bash" showLineNumbers={false}>
+                    npx hanui add code
+                  </Code>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Code
   variant="block"
   language="bash"
   showLineNumbers={false}
 >
   npx hanui add code
 </Code>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Custom Styling" />
-              <ComponentPreview>
-                <Body>
-                  Primary 색상:{' '}
-                  <Code className="text-krds-primary-base bg-krds-primary-5 border-krds-primary-20">
-                    primary code
-                  </Code>
-                </Body>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Code className="text-krds-primary-base bg-krds-primary-5 border-krds-primary-20">
+              <Subsection level="h3">
+                <Heading level="h3" title="Custom Styling" />
+                <ComponentPreview>
+                  <Body>
+                    Primary 색상:{' '}
+                    <Code className="text-krds-primary-base bg-krds-primary-5 border-krds-primary-20">
+                      primary code
+                    </Code>
+                  </Body>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Code className="text-krds-primary-base bg-krds-primary-5 border-krds-primary-20">
   primary code
 </Code>`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 레퍼런스 탭 */}

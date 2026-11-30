@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
@@ -91,61 +92,64 @@ export default function TabBarsPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <Body className="mb-3">
-              Tab Bars는 모바일 및 태블릿에서 화면 하단에 고정되어 주요 서비스
-              화면 간 빠른 이동을 제공하는 네비게이션 컴포넌트입니다.{' '}
-              <strong>KRDS(한국형 웹 콘텐츠 접근성 지침)</strong>을 준수하여
-              공공 모바일 서비스에 최적화된 접근성과 사용성을 제공합니다.
-            </Body>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Body size="sm" className="mb-2 text-krds-gray-60">
-                  <strong>Default</strong> - 활성화: 면 아이콘 + gray-95 + bold
-                </Body>
-                <ComponentPreview className="pb-20">
-                  <TabBars
-                    items={basicItems}
-                    variant="default"
-                    onItemClick={handleItemClick}
-                    className="!absolute !bottom-0"
-                  />
-                </ComponentPreview>
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <Body className="mb-3">
+                Tab Bars는 모바일 및 태블릿에서 화면 하단에 고정되어 주요 서비스
+                화면 간 빠른 이동을 제공하는 네비게이션 컴포넌트입니다.{' '}
+                <strong>KRDS(한국형 웹 콘텐츠 접근성 지침)</strong>을 준수하여
+                공공 모바일 서비스에 최적화된 접근성과 사용성을 제공합니다.
+              </Body>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Body size="sm" className="mb-2 text-krds-gray-60">
+                    <strong>Default</strong> - 활성화: 면 아이콘 + gray-95 +
+                    bold
+                  </Body>
+                  <ComponentPreview className="pb-20">
+                    <TabBars
+                      items={basicItems}
+                      variant="default"
+                      onItemClick={handleItemClick}
+                      className="!absolute !bottom-0"
+                    />
+                  </ComponentPreview>
+                </div>
+                <div>
+                  <Body size="sm" className="mb-2 text-krds-gray-60">
+                    <strong>Border</strong> - 활성화: 선 아이콘 + gray-95 + bold
+                    + border-top
+                  </Body>
+                  <ComponentPreview className="pb-20">
+                    <TabBars
+                      items={basicItems}
+                      variant="border"
+                      onItemClick={handleItemClick}
+                      className="!absolute !bottom-0"
+                    />
+                  </ComponentPreview>
+                </div>
               </div>
-              <div>
-                <Body size="sm" className="mb-2 text-krds-gray-60">
-                  <strong>Border</strong> - 활성화: 선 아이콘 + gray-95 + bold +
-                  border-top
-                </Body>
-                <ComponentPreview className="pb-20">
-                  <TabBars
-                    items={basicItems}
-                    variant="border"
-                    onItemClick={handleItemClick}
-                    className="!absolute !bottom-0"
-                  />
-                </ComponentPreview>
-              </div>
-            </div>
-          </Section>
+            </Section>
 
-          {/* 설치 */}
-          <Section level="h2">
-            <Installation componentName="tab-bars" />
-          </Section>
+            {/* 설치 */}
+            <Section level="h2">
+              <Installation componentName="tab-bars" />
+            </Section>
 
-          {/* 사용법 */}
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { TabBars, TabBarItem } from '@hanui/react';
+            {/* 사용법 */}
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { TabBars, TabBarItem } from '@hanui/react';
 import { Home, Search, Bell } from 'lucide-react';
 
 const items: TabBarItem[] = [
@@ -171,122 +175,123 @@ const items: TabBarItem[] = [
 ];
 
 <TabBars items={items} onItemClick={(item, index) => console.log(item)} />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="기본 사용"
-                description="아이콘과 라벨을 함께 사용하며, 최대 5개의 메뉴를 권장합니다."
-              />
-              <ComponentPreview className="pb-20">
-                <TabBars
-                  items={basicItems}
-                  onItemClick={handleItemClick}
-                  className="!absolute !bottom-0"
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="기본 사용"
+                  description="아이콘과 라벨을 함께 사용하며, 최대 5개의 메뉴를 권장합니다."
                 />
-              </ComponentPreview>
-            </Subsection>
+                <ComponentPreview className="pb-20">
+                  <TabBars
+                    items={basicItems}
+                    onItemClick={handleItemClick}
+                    className="!absolute !bottom-0"
+                  />
+                </ComponentPreview>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="Badge 표시"
-                description="알림 개수 등을 표시할 수 있습니다. 99 이상은 '99+'로 표시됩니다."
-              />
-              <Code variant="block" language="tsx">
-                {`{
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="Badge 표시"
+                  description="알림 개수 등을 표시할 수 있습니다. 99 이상은 '99+'로 표시됩니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`{
   label: '알림',
   icon: <Bell size={24} strokeWidth={1.5} />,
   activeIcon: <Bell size={24} strokeWidth={2.5} />,
   href: '/notifications',
   badge: 3, // Badge 숫자
 }`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="활성 아이콘"
-                description="선택 상태에서 다른 스타일의 아이콘을 표시하려면 activeIcon을 설정합니다."
-              />
-              <Code variant="block" language="tsx">
-                {`{
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="활성 아이콘"
+                  description="선택 상태에서 다른 스타일의 아이콘을 표시하려면 activeIcon을 설정합니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`{
   label: '홈',
   icon: <Home size={24} strokeWidth={1.5} />,        // 기본 아이콘
   activeIcon: <Home size={24} strokeWidth={2.5} />, // 활성화 아이콘 (더 굵게)
   href: '/',
   active: true,
 }`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 주요 기능 */}
-          <Section level="h2">
-            <Heading level="h2" id="key-features" title="주요 기능" />
-            <List>
-              <ListItem>
-                <strong>하단 고정:</strong> 화면 하단에 고정되어 스크롤 시에도
-                항상 접근 가능합니다
-              </ListItem>
-              <ListItem>
-                <strong>최대 5개 메뉴:</strong> KRDS 가이드라인에 따라 최대 5개
-                메뉴를 권장합니다
-              </ListItem>
-              <ListItem>
-                <strong>아이콘 + 라벨:</strong> 아이콘과 라벨을 함께 사용하여
-                명확한 의미 전달
-              </ListItem>
-              <ListItem>
-                <strong>선택 상태 표시:</strong> 활성 메뉴는 더 굵은 아이콘과
-                색상 변화로 구분됩니다
-              </ListItem>
-              <ListItem>
-                <strong>Badge 지원:</strong> 알림 개수 등을 표시할 수 있는 배지
-                기능
-              </ListItem>
-            </List>
-          </Section>
+            {/* 주요 기능 */}
+            <Section level="h2">
+              <Heading level="h2" id="key-features" title="주요 기능" />
+              <List>
+                <ListItem>
+                  <strong>하단 고정:</strong> 화면 하단에 고정되어 스크롤 시에도
+                  항상 접근 가능합니다
+                </ListItem>
+                <ListItem>
+                  <strong>최대 5개 메뉴:</strong> KRDS 가이드라인에 따라 최대
+                  5개 메뉴를 권장합니다
+                </ListItem>
+                <ListItem>
+                  <strong>아이콘 + 라벨:</strong> 아이콘과 라벨을 함께 사용하여
+                  명확한 의미 전달
+                </ListItem>
+                <ListItem>
+                  <strong>선택 상태 표시:</strong> 활성 메뉴는 더 굵은 아이콘과
+                  색상 변화로 구분됩니다
+                </ListItem>
+                <ListItem>
+                  <strong>Badge 지원:</strong> 알림 개수 등을 표시할 수 있는
+                  배지 기능
+                </ListItem>
+              </List>
+            </Section>
 
-          {/* 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="WCAG 2.1 / KWCAG 2.2 AA 레벨을 준수합니다."
-            />
-            <List variant="check">
-              <ListItem>
-                <strong>Semantic HTML:</strong> <Code>&lt;nav&gt;</Code> 요소를
-                사용하여 네비게이션 영역을 명확히 표시합니다
-              </ListItem>
-              <ListItem>
-                <strong>ARIA Current:</strong>{' '}
-                <Code>aria-current=&quot;page&quot;</Code>로 현재 선택된 메뉴를
-                표시합니다
-              </ListItem>
-              <ListItem>
-                <strong>키보드 네비게이션:</strong> Tab 키로 모든 메뉴에 접근
-                가능하며, Enter 키로 활성화합니다
-              </ListItem>
-              <ListItem>
-                <strong>포커스 표시:</strong> 키보드 포커스 시 명확한 아웃라인을
-                표시합니다
-              </ListItem>
-              <ListItem>
-                <strong>Badge 접근성:</strong> 배지 숫자는{' '}
-                <Code>aria-label</Code>로 스크린 리더에 전달됩니다
-              </ListItem>
-            </List>
-          </Section>
+            {/* 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="WCAG 2.1 / KWCAG 2.2 AA 레벨을 준수합니다."
+              />
+              <List variant="check">
+                <ListItem>
+                  <strong>Semantic HTML:</strong> <Code>&lt;nav&gt;</Code>{' '}
+                  요소를 사용하여 네비게이션 영역을 명확히 표시합니다
+                </ListItem>
+                <ListItem>
+                  <strong>ARIA Current:</strong>{' '}
+                  <Code>aria-current=&quot;page&quot;</Code>로 현재 선택된
+                  메뉴를 표시합니다
+                </ListItem>
+                <ListItem>
+                  <strong>키보드 네비게이션:</strong> Tab 키로 모든 메뉴에 접근
+                  가능하며, Enter 키로 활성화합니다
+                </ListItem>
+                <ListItem>
+                  <strong>포커스 표시:</strong> 키보드 포커스 시 명확한
+                  아웃라인을 표시합니다
+                </ListItem>
+                <ListItem>
+                  <strong>Badge 접근성:</strong> 배지 숫자는{' '}
+                  <Code>aria-label</Code>로 스크린 리더에 전달됩니다
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

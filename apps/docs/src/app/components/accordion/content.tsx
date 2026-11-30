@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -48,33 +49,35 @@ export default function AccordionPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="item-1">
-                  <AccordionTrigger>접근성이란 무엇인가요?</AccordionTrigger>
-                  <AccordionContent>
-                    접근성은 모든 사람이 웹 콘텐츠와 서비스를 동등하게 이용할 수
-                    있도록 보장하는 것입니다.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-2">
-                  <AccordionTrigger>KRDS는 무엇인가요?</AccordionTrigger>
-                  <AccordionContent>
-                    KRDS는 대한민국 정부 웹사이트의 일관된 사용자 경험을
-                    제공하기 위한 디자인 시스템입니다.
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<Accordion type="single" collapsible>
+          <VueOverviewPending />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem value="item-1">
+                    <AccordionTrigger>접근성이란 무엇인가요?</AccordionTrigger>
+                    <AccordionContent>
+                      접근성은 모든 사람이 웹 콘텐츠와 서비스를 동등하게 이용할
+                      수 있도록 보장하는 것입니다.
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="item-2">
+                    <AccordionTrigger>KRDS는 무엇인가요?</AccordionTrigger>
+                    <AccordionContent>
+                      KRDS는 대한민국 정부 웹사이트의 일관된 사용자 경험을
+                      제공하기 위한 디자인 시스템입니다.
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<Accordion type="single" collapsible>
   <AccordionItem value="item-1">
     <AccordionTrigger>접근성이란 무엇인가요?</AccordionTrigger>
     <AccordionContent>
@@ -88,17 +91,17 @@ export default function AccordionPage() {
     </AccordionContent>
   </AccordionItem>
 </Accordion>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          <Section level="h2">
-            <Installation componentName="accordion" />
-          </Section>
+            <Section level="h2">
+              <Installation componentName="accordion" />
+            </Section>
 
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import {
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import {
   Accordion,
   AccordionItem,
   AccordionTrigger,
@@ -111,71 +114,71 @@ export default function AccordionPage() {
     <AccordionContent>내용</AccordionContent>
   </AccordionItem>
 </Accordion>`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 섹션 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 섹션 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Type" />
-              <ComponentPreview className="max-w-full">
-                <div className="flex flex-col gap-6 w-full">
-                  <div className="w-full">
-                    <div className="mb-2 text-sm font-medium text-krds-gray-70">
-                      Single (한 번에 하나만 열기)
+              <Subsection level="h3">
+                <Heading level="h3" title="Type" />
+                <ComponentPreview className="max-w-full">
+                  <div className="flex flex-col gap-6 w-full">
+                    <div className="w-full">
+                      <div className="mb-2 text-sm font-medium text-krds-gray-70">
+                        Single (한 번에 하나만 열기)
+                      </div>
+                      <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="item-1">
+                          <AccordionTrigger>개인정보</AccordionTrigger>
+                          <AccordionContent>
+                            이름, 이메일, 전화번호 등을 관리합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-2">
+                          <AccordionTrigger>보안 설정</AccordionTrigger>
+                          <AccordionContent>
+                            비밀번호 변경, 2단계 인증 등을 설정합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-3">
+                          <AccordionTrigger>알림 설정</AccordionTrigger>
+                          <AccordionContent>
+                            이메일 및 푸시 알림 수신 여부를 관리합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
                     </div>
-                    <Accordion type="single" collapsible className="w-full">
-                      <AccordionItem value="item-1">
-                        <AccordionTrigger>개인정보</AccordionTrigger>
-                        <AccordionContent>
-                          이름, 이메일, 전화번호 등을 관리합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="item-2">
-                        <AccordionTrigger>보안 설정</AccordionTrigger>
-                        <AccordionContent>
-                          비밀번호 변경, 2단계 인증 등을 설정합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="item-3">
-                        <AccordionTrigger>알림 설정</AccordionTrigger>
-                        <AccordionContent>
-                          이메일 및 푸시 알림 수신 여부를 관리합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Accordion>
-                  </div>
-                  <div className="w-full">
-                    <div className="mb-2 text-sm font-medium text-krds-gray-70">
-                      Multiple (여러 개 동시 열기)
+                    <div className="w-full">
+                      <div className="mb-2 text-sm font-medium text-krds-gray-70">
+                        Multiple (여러 개 동시 열기)
+                      </div>
+                      <Accordion type="multiple" className="w-full">
+                        <AccordionItem value="item-1">
+                          <AccordionTrigger>개인정보</AccordionTrigger>
+                          <AccordionContent>
+                            이름, 이메일, 전화번호 등을 관리합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-2">
+                          <AccordionTrigger>보안 설정</AccordionTrigger>
+                          <AccordionContent>
+                            비밀번호 변경, 2단계 인증 등을 설정합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-3">
+                          <AccordionTrigger>알림 설정</AccordionTrigger>
+                          <AccordionContent>
+                            이메일 및 푸시 알림 수신 여부를 관리합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
                     </div>
-                    <Accordion type="multiple" className="w-full">
-                      <AccordionItem value="item-1">
-                        <AccordionTrigger>개인정보</AccordionTrigger>
-                        <AccordionContent>
-                          이름, 이메일, 전화번호 등을 관리합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="item-2">
-                        <AccordionTrigger>보안 설정</AccordionTrigger>
-                        <AccordionContent>
-                          비밀번호 변경, 2단계 인증 등을 설정합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="item-3">
-                        <AccordionTrigger>알림 설정</AccordionTrigger>
-                        <AccordionContent>
-                          이메일 및 푸시 알림 수신 여부를 관리합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Accordion>
                   </div>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// Single: 한 번에 하나의 패널만 열림
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// Single: 한 번에 하나의 패널만 열림
 <Accordion type="single" collapsible>
   <AccordionItem value="item-1">
     <AccordionTrigger>개인정보</AccordionTrigger>
@@ -192,64 +195,64 @@ export default function AccordionPage() {
   </AccordionItem>
   {/* ... */}
 </Accordion>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Variant" />
-              <ComponentPreview className="max-w-full">
-                <div className="flex flex-col gap-6 w-full">
-                  <div className="w-full">
-                    <div className="mb-2 text-sm font-medium text-krds-gray-70">
-                      Default (박스형)
+              <Subsection level="h3">
+                <Heading level="h3" title="Variant" />
+                <ComponentPreview className="max-w-full">
+                  <div className="flex flex-col gap-6 w-full">
+                    <div className="w-full">
+                      <div className="mb-2 text-sm font-medium text-krds-gray-70">
+                        Default (박스형)
+                      </div>
+                      <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="item-1">
+                          <AccordionTrigger>배송 정책</AccordionTrigger>
+                          <AccordionContent>
+                            국내 배송은 주문 후 2-3일 소요되며, 50,000원 이상
+                            구매 시 무료배송입니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-2">
+                          <AccordionTrigger>환불 정책</AccordionTrigger>
+                          <AccordionContent>
+                            제품 수령 후 7일 이내 미개봉 상태에서 환불이
+                            가능합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
                     </div>
-                    <Accordion type="single" collapsible className="w-full">
-                      <AccordionItem value="item-1">
-                        <AccordionTrigger>배송 정책</AccordionTrigger>
-                        <AccordionContent>
-                          국내 배송은 주문 후 2-3일 소요되며, 50,000원 이상 구매
-                          시 무료배송입니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="item-2">
-                        <AccordionTrigger>환불 정책</AccordionTrigger>
-                        <AccordionContent>
-                          제품 수령 후 7일 이내 미개봉 상태에서 환불이
-                          가능합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Accordion>
-                  </div>
-                  <div className="w-full">
-                    <div className="mb-2 text-sm font-medium text-krds-gray-70">
-                      Line (구분선형)
+                    <div className="w-full">
+                      <div className="mb-2 text-sm font-medium text-krds-gray-70">
+                        Line (구분선형)
+                      </div>
+                      <Accordion
+                        type="single"
+                        collapsible
+                        variant="line"
+                        className="w-full"
+                      >
+                        <AccordionItem value="item-1">
+                          <AccordionTrigger>배송 정책</AccordionTrigger>
+                          <AccordionContent>
+                            국내 배송은 주문 후 2-3일 소요되며, 50,000원 이상
+                            구매 시 무료배송입니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-2">
+                          <AccordionTrigger>환불 정책</AccordionTrigger>
+                          <AccordionContent>
+                            제품 수령 후 7일 이내 미개봉 상태에서 환불이
+                            가능합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
                     </div>
-                    <Accordion
-                      type="single"
-                      collapsible
-                      variant="line"
-                      className="w-full"
-                    >
-                      <AccordionItem value="item-1">
-                        <AccordionTrigger>배송 정책</AccordionTrigger>
-                        <AccordionContent>
-                          국내 배송은 주문 후 2-3일 소요되며, 50,000원 이상 구매
-                          시 무료배송입니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="item-2">
-                        <AccordionTrigger>환불 정책</AccordionTrigger>
-                        <AccordionContent>
-                          제품 수령 후 7일 이내 미개봉 상태에서 환불이
-                          가능합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Accordion>
                   </div>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// Default: 박스형 스타일
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// Default: 박스형 스타일
 <Accordion type="single" collapsible variant="default">
   <AccordionItem value="item-1">
     <AccordionTrigger>배송 정책</AccordionTrigger>
@@ -266,60 +269,60 @@ export default function AccordionPage() {
   </AccordionItem>
   {/* ... */}
 </Accordion>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Collapsible" />
-              <ComponentPreview className="max-w-full">
-                <div className="flex flex-col gap-6 w-full">
-                  <div className="w-full">
-                    <div className="mb-2 text-sm font-medium text-krds-gray-70">
-                      collapsible=true (열린 패널을 다시 닫을 수 있음)
+              <Subsection level="h3">
+                <Heading level="h3" title="Collapsible" />
+                <ComponentPreview className="max-w-full">
+                  <div className="flex flex-col gap-6 w-full">
+                    <div className="w-full">
+                      <div className="mb-2 text-sm font-medium text-krds-gray-70">
+                        collapsible=true (열린 패널을 다시 닫을 수 있음)
+                      </div>
+                      <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="item-1">
+                          <AccordionTrigger>개인정보</AccordionTrigger>
+                          <AccordionContent>
+                            이름, 이메일, 전화번호 등을 관리합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-2">
+                          <AccordionTrigger>보안 설정</AccordionTrigger>
+                          <AccordionContent>
+                            비밀번호 변경, 2단계 인증 등을 설정합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
                     </div>
-                    <Accordion type="single" collapsible className="w-full">
-                      <AccordionItem value="item-1">
-                        <AccordionTrigger>개인정보</AccordionTrigger>
-                        <AccordionContent>
-                          이름, 이메일, 전화번호 등을 관리합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="item-2">
-                        <AccordionTrigger>보안 설정</AccordionTrigger>
-                        <AccordionContent>
-                          비밀번호 변경, 2단계 인증 등을 설정합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Accordion>
-                  </div>
-                  <div className="w-full">
-                    <div className="mb-2 text-sm font-medium text-krds-gray-70">
-                      collapsible=false (항상 하나가 열려 있음)
+                    <div className="w-full">
+                      <div className="mb-2 text-sm font-medium text-krds-gray-70">
+                        collapsible=false (항상 하나가 열려 있음)
+                      </div>
+                      <Accordion
+                        type="single"
+                        collapsible={false}
+                        defaultValue="item-1"
+                        className="w-full"
+                      >
+                        <AccordionItem value="item-1">
+                          <AccordionTrigger>개인정보</AccordionTrigger>
+                          <AccordionContent>
+                            이름, 이메일, 전화번호 등을 관리합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-2">
+                          <AccordionTrigger>보안 설정</AccordionTrigger>
+                          <AccordionContent>
+                            비밀번호 변경, 2단계 인증 등을 설정합니다.
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
                     </div>
-                    <Accordion
-                      type="single"
-                      collapsible={false}
-                      defaultValue="item-1"
-                      className="w-full"
-                    >
-                      <AccordionItem value="item-1">
-                        <AccordionTrigger>개인정보</AccordionTrigger>
-                        <AccordionContent>
-                          이름, 이메일, 전화번호 등을 관리합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                      <AccordionItem value="item-2">
-                        <AccordionTrigger>보안 설정</AccordionTrigger>
-                        <AccordionContent>
-                          비밀번호 변경, 2단계 인증 등을 설정합니다.
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Accordion>
                   </div>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// collapsible=true: 열린 패널을 다시 클릭하면 닫힘
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// collapsible=true: 열린 패널을 다시 클릭하면 닫힘
 <Accordion type="single" collapsible>
   <AccordionItem value="item-1">
     <AccordionTrigger>개인정보</AccordionTrigger>
@@ -336,40 +339,40 @@ export default function AccordionPage() {
   </AccordionItem>
   {/* ... */}
 </Accordion>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Default Value" />
-              <ComponentPreview>
-                <Accordion
-                  type="single"
-                  collapsible
-                  defaultValue="item-2"
-                  className="w-full"
-                >
-                  <AccordionItem value="item-1">
-                    <AccordionTrigger>Step 1: 계정 생성</AccordionTrigger>
-                    <AccordionContent>
-                      이메일과 비밀번호로 계정을 생성합니다.
-                    </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-2">
-                    <AccordionTrigger>Step 2: 프로필 작성</AccordionTrigger>
-                    <AccordionContent>
-                      이름, 프로필 사진, 자기소개를 입력합니다.
-                    </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-3">
-                    <AccordionTrigger>Step 3: 인증 완료</AccordionTrigger>
-                    <AccordionContent>
-                      이메일 인증을 완료하면 서비스 이용이 가능합니다.
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Accordion type="single" collapsible defaultValue="item-2">
+              <Subsection level="h3">
+                <Heading level="h3" title="Default Value" />
+                <ComponentPreview>
+                  <Accordion
+                    type="single"
+                    collapsible
+                    defaultValue="item-2"
+                    className="w-full"
+                  >
+                    <AccordionItem value="item-1">
+                      <AccordionTrigger>Step 1: 계정 생성</AccordionTrigger>
+                      <AccordionContent>
+                        이메일과 비밀번호로 계정을 생성합니다.
+                      </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-2">
+                      <AccordionTrigger>Step 2: 프로필 작성</AccordionTrigger>
+                      <AccordionContent>
+                        이름, 프로필 사진, 자기소개를 입력합니다.
+                      </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-3">
+                      <AccordionTrigger>Step 3: 인증 완료</AccordionTrigger>
+                      <AccordionContent>
+                        이메일 인증을 완료하면 서비스 이용이 가능합니다.
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Accordion type="single" collapsible defaultValue="item-2">
   <AccordionItem value="item-1">
     <AccordionTrigger>Step 1: 계정 생성</AccordionTrigger>
     <AccordionContent>이메일과 비밀번호로 계정을 생성합니다.</AccordionContent>
@@ -383,9 +386,10 @@ export default function AccordionPage() {
     <AccordionContent>이메일 인증을 완료하면 서비스 이용이 가능합니다.</AccordionContent>
   </AccordionItem>
 </Accordion>`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

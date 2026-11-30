@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import React, { useState } from 'react';
@@ -116,62 +117,64 @@ export default function DropdownMenuPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <PageSection level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              description="DropdownMenu는 Radix UI 기반의 접근성이 보장된 드롭다운 메뉴입니다. 키보드 탐색, 체크박스/라디오 선택, 하위 메뉴를 지원합니다."
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <div className="flex items-center gap-10">
-                <DropdownMenu>
-                  <DropdownMenuTrigger>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      iconLeft={<Globe className="h-4 w-4" />}
-                    >
-                      {languages.find((l) => l.value === language)?.label}
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent showArrow className="w-48">
-                    {languages.map((lang) => (
-                      <DropdownMenuItem
-                        key={lang.value}
-                        onSelect={() => setLanguage(lang.value)}
-                        selected={language === lang.value}
+          <VueOverviewPending />
+          <UnlessVueApi>
+            <PageSection level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                description="DropdownMenu는 Radix UI 기반의 접근성이 보장된 드롭다운 메뉴입니다. 키보드 탐색, 체크박스/라디오 선택, 하위 메뉴를 지원합니다."
+                className="sr-only"
+              />
+              <ComponentPreview>
+                <div className="flex items-center gap-10">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        iconLeft={<Globe className="h-4 w-4" />}
                       >
-                        {lang.label}
+                        {languages.find((l) => l.value === language)?.label}
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent showArrow className="w-48">
+                      {languages.map((lang) => (
+                        <DropdownMenuItem
+                          key={lang.value}
+                          onSelect={() => setLanguage(lang.value)}
+                          selected={language === lang.value}
+                        >
+                          {lang.label}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <Button variant="outline">메뉴 열기</Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56">
+                      <DropdownMenuItem icon={<User className="h-4 w-4" />}>
+                        프로필
                       </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-                <DropdownMenu>
-                  <DropdownMenuTrigger>
-                    <Button variant="outline">메뉴 열기</Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-56">
-                    <DropdownMenuItem icon={<User className="h-4 w-4" />}>
-                      프로필
-                    </DropdownMenuItem>
-                    <DropdownMenuItem icon={<Settings className="h-4 w-4" />}>
-                      설정
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      icon={<LogOut className="h-4 w-4" />}
-                      destructive
-                    >
-                      로그아웃
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<DropdownMenu>
+                      <DropdownMenuItem icon={<Settings className="h-4 w-4" />}>
+                        설정
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        icon={<LogOut className="h-4 w-4" />}
+                        destructive
+                      >
+                        로그아웃
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<DropdownMenu>
   <DropdownMenuTrigger>
     <Button variant="outline">메뉴 열기</Button>
   </DropdownMenuTrigger>
@@ -184,22 +187,22 @@ export default function DropdownMenuPage() {
     <DropdownMenuItem icon={<LogOut />} destructive>로그아웃</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`}
-            </Code>
-          </PageSection>
+              </Code>
+            </PageSection>
 
-          <PageSection level="h2">
-            <Installation componentName="dropdown-menu" />
-          </PageSection>
+            <PageSection level="h2">
+              <Installation componentName="dropdown-menu" />
+            </PageSection>
 
-          <PageSection level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="DropdownMenu 컴포넌트들을 import하여 사용합니다. Button을 Trigger의 자식으로 사용하면 화살표가 자동으로 추가됩니다."
-            />
-            <Code variant="block" language="tsx">
-              {`import {
+            <PageSection level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="DropdownMenu 컴포넌트들을 import하여 사용합니다. Button을 Trigger의 자식으로 사용하면 화살표가 자동으로 추가됩니다."
+              />
+              <Code variant="block" language="tsx">
+                {`import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
@@ -221,39 +224,39 @@ export default function DropdownMenuPage() {
     <DropdownMenuItem>설정</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`}
-            </Code>
-          </PageSection>
+              </Code>
+            </PageSection>
 
-          {/* 예제 섹션 */}
-          <PageSection level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 섹션 */}
+            <PageSection level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="기본 트리거 (자동 화살표)"
-                description="asChild 없이 사용하면 화살표가 자동으로 추가됩니다."
-              />
-              <ComponentPreview>
-                <DropdownMenu>
-                  <DropdownMenuTrigger className="rounded-md border border-krds-gray-30 px-4 py-2 hover:bg-krds-gray-5">
-                    {options.find((o) => o.value === selectedOption)?.label}
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-56">
-                    {options.map((opt) => (
-                      <DropdownMenuItem
-                        key={opt.value}
-                        onSelect={() => setSelectedOption(opt.value)}
-                        selected={selectedOption === opt.value}
-                      >
-                        {opt.label}
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`{/* asChild 없이 사용하면 화살표가 자동으로 추가됩니다 */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="기본 트리거 (자동 화살표)"
+                  description="asChild 없이 사용하면 화살표가 자동으로 추가됩니다."
+                />
+                <ComponentPreview>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger className="rounded-md border border-krds-gray-30 px-4 py-2 hover:bg-krds-gray-5">
+                      {options.find((o) => o.value === selectedOption)?.label}
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56">
+                      {options.map((opt) => (
+                        <DropdownMenuItem
+                          key={opt.value}
+                          onSelect={() => setSelectedOption(opt.value)}
+                          selected={selectedOption === opt.value}
+                        >
+                          {opt.label}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`{/* asChild 없이 사용하면 화살표가 자동으로 추가됩니다 */}
 <DropdownMenu>
   <DropdownMenuTrigger className="...">
     메뉴 선택
@@ -271,83 +274,83 @@ export default function DropdownMenuPage() {
 <DropdownMenuTrigger asChild>
   <Button iconRight={<ChevronDown />}>메뉴</Button>
 </DropdownMenuTrigger>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Shortcut" />
-              <ComponentPreview>
-                <DropdownMenu>
-                  <DropdownMenuTrigger>
-                    <Button variant="outline">편집</Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-56">
-                    <DropdownMenuItem>
-                      복사
-                      <DropdownMenuShortcut>⌘C</DropdownMenuShortcut>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>
-                      붙여넣기
-                      <DropdownMenuShortcut>⌘V</DropdownMenuShortcut>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>
-                      잘라내기
-                      <DropdownMenuShortcut>⌘X</DropdownMenuShortcut>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>
-                      실행 취소
-                      <DropdownMenuShortcut>⌘Z</DropdownMenuShortcut>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DropdownMenuItem>
+              <Subsection level="h3">
+                <Heading level="h3" title="Shortcut" />
+                <ComponentPreview>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <Button variant="outline">편집</Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56">
+                      <DropdownMenuItem>
+                        복사
+                        <DropdownMenuShortcut>⌘C</DropdownMenuShortcut>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        붙여넣기
+                        <DropdownMenuShortcut>⌘V</DropdownMenuShortcut>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        잘라내기
+                        <DropdownMenuShortcut>⌘X</DropdownMenuShortcut>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem>
+                        실행 취소
+                        <DropdownMenuShortcut>⌘Z</DropdownMenuShortcut>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DropdownMenuItem>
   복사
   <DropdownMenuShortcut>⌘C</DropdownMenuShortcut>
 </DropdownMenuItem>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Checkbox" />
-              <ComponentPreview>
-                <div className="flex flex-col items-center gap-2">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger>
-                      <Button variant="outline">보기 설정</Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-56">
-                      <DropdownMenuCheckboxItem
-                        checked={showStatusBar}
-                        onCheckedChange={setShowStatusBar}
-                      >
-                        상태 표시줄
-                      </DropdownMenuCheckboxItem>
-                      <DropdownMenuCheckboxItem
-                        checked={showActivityBar}
-                        onCheckedChange={setShowActivityBar}
-                      >
-                        활동 표시줄
-                      </DropdownMenuCheckboxItem>
-                      <DropdownMenuCheckboxItem
-                        checked={showPanel}
-                        onCheckedChange={setShowPanel}
-                      >
-                        패널
-                      </DropdownMenuCheckboxItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                  <span className="text-sm text-krds-gray-50">
-                    상태: {showStatusBar ? '✓' : '✗'} 상태 표시줄,{' '}
-                    {showActivityBar ? '✓' : '✗'} 활동 표시줄,{' '}
-                    {showPanel ? '✓' : '✗'} 패널
-                  </span>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const [showStatusBar, setShowStatusBar] = useState(true);
+              <Subsection level="h3">
+                <Heading level="h3" title="Checkbox" />
+                <ComponentPreview>
+                  <div className="flex flex-col items-center gap-2">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger>
+                        <Button variant="outline">보기 설정</Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="w-56">
+                        <DropdownMenuCheckboxItem
+                          checked={showStatusBar}
+                          onCheckedChange={setShowStatusBar}
+                        >
+                          상태 표시줄
+                        </DropdownMenuCheckboxItem>
+                        <DropdownMenuCheckboxItem
+                          checked={showActivityBar}
+                          onCheckedChange={setShowActivityBar}
+                        >
+                          활동 표시줄
+                        </DropdownMenuCheckboxItem>
+                        <DropdownMenuCheckboxItem
+                          checked={showPanel}
+                          onCheckedChange={setShowPanel}
+                        >
+                          패널
+                        </DropdownMenuCheckboxItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                    <span className="text-sm text-krds-gray-50">
+                      상태: {showStatusBar ? '✓' : '✗'} 상태 표시줄,{' '}
+                      {showActivityBar ? '✓' : '✗'} 활동 표시줄,{' '}
+                      {showPanel ? '✓' : '✗'} 패널
+                    </span>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const [showStatusBar, setShowStatusBar] = useState(true);
 
 <DropdownMenuCheckboxItem
   checked={showStatusBar}
@@ -355,40 +358,40 @@ export default function DropdownMenuPage() {
 >
   상태 표시줄
 </DropdownMenuCheckboxItem>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Radio Group" />
-              <ComponentPreview>
-                <div className="flex flex-col items-center gap-2">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger>
-                      <Button variant="outline">
-                        패널 위치:{' '}
-                        {positions.find((p) => p.value === position)?.label}
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-56">
-                      <DropdownMenuRadioGroup
-                        value={position}
-                        onValueChange={setPosition}
-                      >
-                        {positions.map((pos) => (
-                          <DropdownMenuRadioItem
-                            key={pos.value}
-                            value={pos.value}
-                          >
-                            {pos.label}
-                          </DropdownMenuRadioItem>
-                        ))}
-                      </DropdownMenuRadioGroup>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`const [position, setPosition] = useState('bottom');
+              <Subsection level="h3">
+                <Heading level="h3" title="Radio Group" />
+                <ComponentPreview>
+                  <div className="flex flex-col items-center gap-2">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger>
+                        <Button variant="outline">
+                          패널 위치:{' '}
+                          {positions.find((p) => p.value === position)?.label}
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="w-56">
+                        <DropdownMenuRadioGroup
+                          value={position}
+                          onValueChange={setPosition}
+                        >
+                          {positions.map((pos) => (
+                            <DropdownMenuRadioItem
+                              key={pos.value}
+                              value={pos.value}
+                            >
+                              {pos.label}
+                            </DropdownMenuRadioItem>
+                          ))}
+                        </DropdownMenuRadioGroup>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`const [position, setPosition] = useState('bottom');
 
 <DropdownMenuRadioGroup value={position} onValueChange={setPosition}>
   <DropdownMenuRadioItem value="top">상단</DropdownMenuRadioItem>
@@ -396,43 +399,47 @@ export default function DropdownMenuPage() {
   <DropdownMenuRadioItem value="left">왼쪽</DropdownMenuRadioItem>
   <DropdownMenuRadioItem value="right">오른쪽</DropdownMenuRadioItem>
 </DropdownMenuRadioGroup>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Submenu" />
-              <ComponentPreview>
-                <DropdownMenu>
-                  <DropdownMenuTrigger>
-                    <Button variant="outline">더 보기</Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-56">
-                    <DropdownMenuItem icon={<PlusCircle className="h-4 w-4" />}>
-                      새로 만들기
-                    </DropdownMenuItem>
-                    <DropdownMenuSub>
-                      <DropdownMenuSubTrigger>
-                        <UserPlus className="mr-2 h-4 w-4" />
-                        사용자 초대
-                      </DropdownMenuSubTrigger>
-                      <DropdownMenuSubContent>
-                        <DropdownMenuItem icon={<Mail className="h-4 w-4" />}>
-                          이메일로 초대
-                        </DropdownMenuItem>
-                        <DropdownMenuItem icon={<Cloud className="h-4 w-4" />}>
-                          링크 공유
-                        </DropdownMenuItem>
-                      </DropdownMenuSubContent>
-                    </DropdownMenuSub>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem icon={<Settings className="h-4 w-4" />}>
-                      설정
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DropdownMenuSub>
+              <Subsection level="h3">
+                <Heading level="h3" title="Submenu" />
+                <ComponentPreview>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <Button variant="outline">더 보기</Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56">
+                      <DropdownMenuItem
+                        icon={<PlusCircle className="h-4 w-4" />}
+                      >
+                        새로 만들기
+                      </DropdownMenuItem>
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger>
+                          <UserPlus className="mr-2 h-4 w-4" />
+                          사용자 초대
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent>
+                          <DropdownMenuItem icon={<Mail className="h-4 w-4" />}>
+                            이메일로 초대
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            icon={<Cloud className="h-4 w-4" />}
+                          >
+                            링크 공유
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem icon={<Settings className="h-4 w-4" />}>
+                        설정
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DropdownMenuSub>
   <DropdownMenuSubTrigger>
     <UserPlus className="mr-2 h-4 w-4" />
     사용자 초대
@@ -446,46 +453,48 @@ export default function DropdownMenuPage() {
     </DropdownMenuItem>
   </DropdownMenuSubContent>
 </DropdownMenuSub>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Group" />
-              <ComponentPreview>
-                <DropdownMenu>
-                  <DropdownMenuTrigger>
-                    <Button variant="outline">계정</Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-56">
-                    <DropdownMenuGroup>
-                      <DropdownMenuItem icon={<User className="h-4 w-4" />}>
-                        프로필
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        icon={<CreditCard className="h-4 w-4" />}
-                      >
-                        결제
-                      </DropdownMenuItem>
-                      <DropdownMenuItem icon={<Keyboard className="h-4 w-4" />}>
-                        단축키
-                      </DropdownMenuItem>
-                    </DropdownMenuGroup>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuGroup>
-                      <DropdownMenuItem
-                        icon={<HelpCircle className="h-4 w-4" />}
-                      >
-                        도움말
-                      </DropdownMenuItem>
-                      <DropdownMenuItem icon={<Mail className="h-4 w-4" />}>
-                        문의하기
-                      </DropdownMenuItem>
-                    </DropdownMenuGroup>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DropdownMenuGroup>
+              <Subsection level="h3">
+                <Heading level="h3" title="Group" />
+                <ComponentPreview>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <Button variant="outline">계정</Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56">
+                      <DropdownMenuGroup>
+                        <DropdownMenuItem icon={<User className="h-4 w-4" />}>
+                          프로필
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          icon={<CreditCard className="h-4 w-4" />}
+                        >
+                          결제
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          icon={<Keyboard className="h-4 w-4" />}
+                        >
+                          단축키
+                        </DropdownMenuItem>
+                      </DropdownMenuGroup>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuGroup>
+                        <DropdownMenuItem
+                          icon={<HelpCircle className="h-4 w-4" />}
+                        >
+                          도움말
+                        </DropdownMenuItem>
+                        <DropdownMenuItem icon={<Mail className="h-4 w-4" />}>
+                          문의하기
+                        </DropdownMenuItem>
+                      </DropdownMenuGroup>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DropdownMenuGroup>
   <DropdownMenuLabel>계정</DropdownMenuLabel>
   <DropdownMenuItem icon={<User className="h-4 w-4" />}>
     프로필
@@ -494,46 +503,46 @@ export default function DropdownMenuPage() {
     결제
   </DropdownMenuItem>
 </DropdownMenuGroup>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Action Menu" />
-              <ComponentPreview>
-                <div className="flex items-center justify-between p-4 border border-krds-gray-20 rounded-lg min-w-80">
-                  <div>
-                    <div className="font-medium">프로젝트 문서</div>
-                    <div className="text-sm text-krds-gray-50">
-                      2024년 1월 15일
+              <Subsection level="h3">
+                <Heading level="h3" title="Action Menu" />
+                <ComponentPreview>
+                  <div className="flex items-center justify-between p-4 border border-krds-gray-20 rounded-lg min-w-80">
+                    <div>
+                      <div className="font-medium">프로젝트 문서</div>
+                      <div className="text-sm text-krds-gray-50">
+                        2024년 1월 15일
+                      </div>
                     </div>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="sm">
+                          <MoreHorizontal className="h-4 w-4" />
+                          <span className="sr-only">액션 메뉴</span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem icon={<Edit className="h-4 w-4" />}>
+                          수정
+                        </DropdownMenuItem>
+                        <DropdownMenuItem icon={<Copy className="h-4 w-4" />}>
+                          복제
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          icon={<Trash2 className="h-4 w-4" />}
+                          destructive
+                        >
+                          삭제
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm">
-                        <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">액션 메뉴</span>
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem icon={<Edit className="h-4 w-4" />}>
-                        수정
-                      </DropdownMenuItem>
-                      <DropdownMenuItem icon={<Copy className="h-4 w-4" />}>
-                        복제
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        icon={<Trash2 className="h-4 w-4" />}
-                        destructive
-                      >
-                        삭제
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DropdownMenu>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DropdownMenu>
   <DropdownMenuTrigger asChild>
     <Button variant="ghost" size="sm">
       <MoreHorizontal className="h-4 w-4" />
@@ -549,41 +558,41 @@ export default function DropdownMenuPage() {
     </DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="언어 변경"
-                description="언어 선택 드롭다운 예제입니다. showArrow prop으로 화살표를 표시합니다."
-              />
-              <ComponentPreview>
-                <DropdownMenu>
-                  <DropdownMenuTrigger>
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      iconLeft={<Globe className="h-4 w-4" />}
-                    >
-                      {languages.find((l) => l.value === language)?.label}
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent showArrow className="w-48">
-                    {languages.map((lang) => (
-                      <DropdownMenuItem
-                        key={lang.value}
-                        onSelect={() => setLanguage(lang.value)}
-                        selected={language === lang.value}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="언어 변경"
+                  description="언어 선택 드롭다운 예제입니다. showArrow prop으로 화살표를 표시합니다."
+                />
+                <ComponentPreview>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <Button
+                        variant="ghost"
+                        size="xs"
+                        iconLeft={<Globe className="h-4 w-4" />}
                       >
-                        {lang.label}
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DropdownMenu>
+                        {languages.find((l) => l.value === language)?.label}
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent showArrow className="w-48">
+                      {languages.map((lang) => (
+                        <DropdownMenuItem
+                          key={lang.value}
+                          onSelect={() => setLanguage(lang.value)}
+                          selected={language === lang.value}
+                        >
+                          {lang.label}
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DropdownMenu>
   <DropdownMenuTrigger>
     <Button variant="ghost" size="xs" iconLeft={<Globe className="h-4 w-4" />}>
       언어 변경
@@ -599,54 +608,54 @@ export default function DropdownMenuPage() {
     <DropdownMenuItem>français (프랑스어)</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="화면크기 조정"
-                description="화면 크기/글꼴 크기 조정 드롭다운 예제입니다."
-              />
-              <ComponentPreview>
-                <DropdownMenu>
-                  <DropdownMenuTrigger>
-                    <Button variant="ghost" size="xs">
-                      화면크기
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent showArrow className="w-36">
-                    {fontSizes.map((size) => (
-                      <DropdownMenuItem
-                        key={size.value}
-                        onSelect={() => setFontSize(size.value)}
-                        className="gap-3"
-                      >
-                        <span
-                          className={`flex h-6 w-6 items-center justify-center rounded border text-sm font-medium ${
-                            fontSize === size.value
-                              ? 'border-krds-primary-base bg-krds-primary-5 text-krds-primary-base'
-                              : 'border-krds-gray-30 text-krds-gray-70'
-                          }`}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="화면크기 조정"
+                  description="화면 크기/글꼴 크기 조정 드롭다운 예제입니다."
+                />
+                <ComponentPreview>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <Button variant="ghost" size="xs">
+                        화면크기
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent showArrow className="w-36">
+                      {fontSizes.map((size) => (
+                        <DropdownMenuItem
+                          key={size.value}
+                          onSelect={() => setFontSize(size.value)}
+                          className="gap-3"
                         >
-                          가
-                        </span>
-                        {size.label}
+                          <span
+                            className={`flex h-6 w-6 items-center justify-center rounded border text-sm font-medium ${
+                              fontSize === size.value
+                                ? 'border-krds-primary-base bg-krds-primary-5 text-krds-primary-base'
+                                : 'border-krds-gray-30 text-krds-gray-70'
+                            }`}
+                          >
+                            가
+                          </span>
+                          {size.label}
+                        </DropdownMenuItem>
+                      ))}
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        onSelect={() => setFontSize('medium')}
+                        className="gap-2 text-krds-gray-50"
+                      >
+                        <RefreshCw className="h-4 w-4" />
+                        초기화
                       </DropdownMenuItem>
-                    ))}
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      onSelect={() => setFontSize('medium')}
-                      className="gap-2 text-krds-gray-50"
-                    >
-                      <RefreshCw className="h-4 w-4" />
-                      초기화
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<DropdownMenu>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<DropdownMenu>
   <DropdownMenuTrigger>
     <Button variant="ghost" size="xs">
       화면크기
@@ -669,9 +678,10 @@ export default function DropdownMenuPage() {
     </DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>`}
-              </Code>
-            </Subsection>
-          </PageSection>
+                </Code>
+              </Subsection>
+            </PageSection>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

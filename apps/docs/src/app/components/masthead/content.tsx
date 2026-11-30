@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { Masthead as MastheadComponent } from '@hanui/react';
@@ -51,43 +52,45 @@ export default function MastheadPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* Overview */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* Overview */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
+              />
 
-            <ComponentPreview>
-              <div className="w-full">
-                <MastheadComponent />
-              </div>
-            </ComponentPreview>
+              <ComponentPreview>
+                <div className="w-full">
+                  <MastheadComponent />
+                </div>
+              </ComponentPreview>
 
-            <Body className="mt-4">
-              <strong>Masthead(공식 배너)</strong>는 정부 웹사이트의 가장
-              최상단에 위치하여 대한민국 공식 전자정부 누리집임을 명시하는
-              컴포넌트입니다. KRDS 표준에 따라 모든 정부 웹사이트에서 일관된
-              형태로 표시되며, SkipLink 다음, Header보다 상위에 배치되어 정부
-              서비스 전체의 통일성을 제공합니다.
-            </Body>
-          </Section>
+              <Body className="mt-4">
+                <strong>Masthead(공식 배너)</strong>는 정부 웹사이트의 가장
+                최상단에 위치하여 대한민국 공식 전자정부 누리집임을 명시하는
+                컴포넌트입니다. KRDS 표준에 따라 모든 정부 웹사이트에서 일관된
+                형태로 표시되며, SkipLink 다음, Header보다 상위에 배치되어 정부
+                서비스 전체의 통일성을 제공합니다.
+              </Body>
+            </Section>
 
-          <Installation componentName="masthead" />
+            <Installation componentName="masthead" />
 
-          {/* Usage */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="Masthead는 페이지 레이아웃의 최상단에 배치하며, SkipLink 다음, Header보다 앞에 위치해야 합니다."
-            />
+            {/* Usage */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="Masthead는 페이지 레이아웃의 최상단에 배치하며, SkipLink 다음, Header보다 앞에 위치해야 합니다."
+              />
 
-            <Code variant="block" language="tsx">
-              {`import { SkipLink } from '@/components/hanui/skiplink';
+              <Code variant="block" language="tsx">
+                {`import { SkipLink } from '@/components/hanui/skiplink';
 import { Masthead } from '@/components/hanui/masthead';
 import { Header } from '@/components/hanui/header';
 
@@ -116,53 +119,53 @@ export default function Layout({ children }) {
     </body>
   );
 }`}
-            </Code>
-          </Section>
-
-          {/* Examples */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
-
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="기본 사용"
-                description="기본 Masthead는 대한민국 국기 아이콘과 함께 표준 텍스트를 표시합니다."
-              />
-              <ComponentPreview>
-                <div className="w-full">
-                  <MastheadComponent />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Masthead />`}
               </Code>
-            </Subsection>
+            </Section>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="커스텀 텍스트"
-                description="필요한 경우 텍스트를 커스터마이징할 수 있습니다. 국기 아이콘은 자동으로 표시됩니다."
-              />
-              <ComponentPreview>
-                <div className="w-full">
-                  <MastheadComponent text="대한민국 정부 공식 누리집" />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`<Masthead text="대한민국 정부 공식 누리집" />`}
-              </Code>
-            </Subsection>
+            {/* Examples */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="페이지 레이아웃 예제"
-                description="실제 페이지 레이아웃에서의 Masthead 배치 예제입니다."
-              />
-              <Code variant="block" language="tsx">
-                {`import { SkipLink } from '@/components/hanui/skiplink';
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="기본 사용"
+                  description="기본 Masthead는 대한민국 국기 아이콘과 함께 표준 텍스트를 표시합니다."
+                />
+                <ComponentPreview>
+                  <div className="w-full">
+                    <MastheadComponent />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Masthead />`}
+                </Code>
+              </Subsection>
+
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="커스텀 텍스트"
+                  description="필요한 경우 텍스트를 커스터마이징할 수 있습니다. 국기 아이콘은 자동으로 표시됩니다."
+                />
+                <ComponentPreview>
+                  <div className="w-full">
+                    <MastheadComponent text="대한민국 정부 공식 누리집" />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`<Masthead text="대한민국 정부 공식 누리집" />`}
+                </Code>
+              </Subsection>
+
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="페이지 레이아웃 예제"
+                  description="실제 페이지 레이아웃에서의 Masthead 배치 예제입니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`import { SkipLink } from '@/components/hanui/skiplink';
 import { Masthead } from '@/components/hanui/masthead';
 import { Header } from '@/components/hanui/header';
 import { Footer } from '@/components/hanui/footer';
@@ -201,9 +204,10 @@ export default function RootLayout({ children }) {
     </html>
   );
 }`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">

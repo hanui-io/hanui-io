@@ -1,5 +1,6 @@
 'use client';
 
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -169,70 +170,76 @@ export default function CarouselPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          {/* 1. 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              description="용도에 따라 3가지 타입을 제공합니다."
-              className="sr-only"
-            />
-            <Table className="mb-8">
-              <TableHeader>
-                <TableRow>
-                  <TableHead>컴포넌트</TableHead>
-                  <TableHead>용도</TableHead>
-                  <TableHead>설치</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <strong>HeroCarousel</strong>
-                  </TableCell>
-                  <TableCell>메인 비주얼 배너 (텍스트 + 이미지)</TableCell>
-                  <TableCell>
-                    <Code variant="inline">npx hanui add carousel-hero</Code>
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <strong>ContentCarousel</strong>
-                  </TableCell>
-                  <TableCell>섹션 배너, 공지 슬라이더</TableCell>
-                  <TableCell>
-                    <Code variant="inline">npx hanui add carousel-content</Code>
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <strong>PreviewCarousel</strong>
-                  </TableCell>
-                  <TableCell>카드 목록, 부분 슬라이드 노출</TableCell>
-                  <TableCell>
-                    <Code variant="inline">npx hanui add carousel-preview</Code>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 1. 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                description="용도에 따라 3가지 타입을 제공합니다."
+                className="sr-only"
+              />
+              <Table className="mb-8">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>컴포넌트</TableHead>
+                    <TableHead>용도</TableHead>
+                    <TableHead>설치</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <strong>HeroCarousel</strong>
+                    </TableCell>
+                    <TableCell>메인 비주얼 배너 (텍스트 + 이미지)</TableCell>
+                    <TableCell>
+                      <Code variant="inline">npx hanui add carousel-hero</Code>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <strong>ContentCarousel</strong>
+                    </TableCell>
+                    <TableCell>섹션 배너, 공지 슬라이더</TableCell>
+                    <TableCell>
+                      <Code variant="inline">
+                        npx hanui add carousel-content
+                      </Code>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <strong>PreviewCarousel</strong>
+                    </TableCell>
+                    <TableCell>카드 목록, 부분 슬라이드 노출</TableCell>
+                    <TableCell>
+                      <Code variant="inline">
+                        npx hanui add carousel-preview
+                      </Code>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* 2. 설치 */}
-          <Section level="h2">
-            <Installation componentName="carousel-hero" />
-          </Section>
+            {/* 2. 설치 */}
+            <Section level="h2">
+              <Installation componentName="carousel-hero" />
+            </Section>
 
-          {/* 3. 사용법 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="usage"
-              title="사용법"
-              description="용도에 맞는 Carousel 컴포넌트를 import하여 사용합니다."
-            />
-            <Code variant="block" language="tsx" showLineNumbers={false}>
-              {`import { HeroCarousel, ContentCarousel, PreviewCarousel } from '@hanui/react';
+            {/* 3. 사용법 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="usage"
+                title="사용법"
+                description="용도에 맞는 Carousel 컴포넌트를 import하여 사용합니다."
+              />
+              <Code variant="block" language="tsx" showLineNumbers={false}>
+                {`import { HeroCarousel, ContentCarousel, PreviewCarousel } from '@hanui/react';
 
 // 메인 비주얼 배너
 <HeroCarousel slides={heroSlides} autoPlay showPlayPause loop />
@@ -247,25 +254,30 @@ export default function CarouselPage() {
   showArrows
   showPagination
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 4. 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 4. 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            {/* HeroCarousel */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="HeroCarousel"
-                description="메인 페이지 상단에 사용하는 히어로 배너입니다. 텍스트는 왼쪽, 이미지는 오른쪽에 배치됩니다."
-              />
-              <div className="w-full">
-                <HeroCarousel slides={heroSlides} autoPlay showPlayPause loop />
-              </div>
-              <Code variant="block" language="tsx" showLineNumbers={false}>
-                {`const slides: HeroCarouselSlide[] = [
+              {/* HeroCarousel */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="HeroCarousel"
+                  description="메인 페이지 상단에 사용하는 히어로 배너입니다. 텍스트는 왼쪽, 이미지는 오른쪽에 배치됩니다."
+                />
+                <div className="w-full">
+                  <HeroCarousel
+                    slides={heroSlides}
+                    autoPlay
+                    showPlayPause
+                    loop
+                  />
+                </div>
+                <Code variant="block" language="tsx" showLineNumbers={false}>
+                  {`const slides: HeroCarouselSlide[] = [
   {
     id: 1,
     title: '대한민국 정책브리핑',
@@ -278,29 +290,29 @@ export default function CarouselPage() {
 ];
 
 <HeroCarousel slides={slides} autoPlay showPlayPause loop />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* ContentCarousel */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="ContentCarousel"
-                description="카드형 섹션 배너입니다. 분수형 페이지네이션, 더보기 버튼을 지원합니다."
-              />
-              <ComponentPreview>
-                <div className="w-full max-w-md">
-                  <ContentCarousel
-                    slides={contentSlides}
-                    paginationType="fraction"
-                    autoPlay
-                    showPlayPause
-                    moreHref="#"
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx" showLineNumbers={false}>
-                {`const slides: ContentCarouselSlide[] = [
+              {/* ContentCarousel */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="ContentCarousel"
+                  description="카드형 섹션 배너입니다. 분수형 페이지네이션, 더보기 버튼을 지원합니다."
+                />
+                <ComponentPreview>
+                  <div className="w-full max-w-md">
+                    <ContentCarousel
+                      slides={contentSlides}
+                      paginationType="fraction"
+                      autoPlay
+                      showPlayPause
+                      moreHref="#"
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx" showLineNumbers={false}>
+                  {`const slides: ContentCarouselSlide[] = [
   {
     id: 1,
     subtitle: '공지사항',
@@ -318,30 +330,30 @@ export default function CarouselPage() {
   showPlayPause
   moreHref="/notices"
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* PreviewCarousel */}
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="PreviewCarousel"
-                description="부분적으로 다음 슬라이드가 보이는 카드형 캐러셀입니다. 이미지, 제목, 설명을 포함한 슬라이드를 표시합니다."
-              />
-              <ComponentPreview>
-                <div className="w-full">
-                  <PreviewCarousel
-                    slides={previewSlides}
-                    slidesPerView={{ mobile: 1.2, tablet: 2.2, desktop: 3.2 }}
-                    spaceBetween={16}
-                    showArrows
-                    showPagination
-                    loop
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx" showLineNumbers={false}>
-                {`const slides: PreviewCarouselSlide[] = [
+              {/* PreviewCarousel */}
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="PreviewCarousel"
+                  description="부분적으로 다음 슬라이드가 보이는 카드형 캐러셀입니다. 이미지, 제목, 설명을 포함한 슬라이드를 표시합니다."
+                />
+                <ComponentPreview>
+                  <div className="w-full">
+                    <PreviewCarousel
+                      slides={previewSlides}
+                      slidesPerView={{ mobile: 1.2, tablet: 2.2, desktop: 3.2 }}
+                      spaceBetween={16}
+                      showArrows
+                      showPagination
+                      loop
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx" showLineNumbers={false}>
+                  {`const slides: PreviewCarouselSlide[] = [
   {
     id: 1,
     title: "정책 안내",
@@ -358,36 +370,38 @@ export default function CarouselPage() {
   showArrows
   showPagination
 />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
 
-          {/* 5. 접근성 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="accessibility"
-              title="접근성"
-              description="모든 Carousel은 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
-            />
-            <List variant="check">
-              <ListItem>
-                <strong>Swiper A11y 모듈:</strong> 스크린 리더용 안내 메시지
-                자동 제공
-              </ListItem>
-              <ListItem>
-                <strong>키보드 네비게이션:</strong> 좌/우 화살표로 슬라이드 이동
-              </ListItem>
-              <ListItem>
-                <strong>자동 재생 제어:</strong> 재생/정지 버튼으로 사용자 제어
-                가능
-              </ListItem>
-              <ListItem>
-                <strong>aria-label:</strong> 모든 컨트롤 버튼에 명확한 레이블
-                제공
-              </ListItem>
-            </List>
-          </Section>
+            {/* 5. 접근성 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="accessibility"
+                title="접근성"
+                description="모든 Carousel은 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
+              />
+              <List variant="check">
+                <ListItem>
+                  <strong>Swiper A11y 모듈:</strong> 스크린 리더용 안내 메시지
+                  자동 제공
+                </ListItem>
+                <ListItem>
+                  <strong>키보드 네비게이션:</strong> 좌/우 화살표로 슬라이드
+                  이동
+                </ListItem>
+                <ListItem>
+                  <strong>자동 재생 제어:</strong> 재생/정지 버튼으로 사용자
+                  제어 가능
+                </ListItem>
+                <ListItem>
+                  <strong>aria-label:</strong> 모든 컨트롤 버튼에 명확한 레이블
+                  제공
+                </ListItem>
+              </List>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         {/* API 탭 */}

@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { VueOverviewPending } from '@/components/content/VueOverviewPending';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -44,44 +45,46 @@ export default function BreadcrumbPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          {/* 개요 */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="overview"
-              title="개요"
-              className="sr-only"
-            />
-            <ComponentPreview>
-              <Breadcrumb
-                items={[
-                  { label: '홈', href: '/' },
-                  { label: 'Components', href: '/components' },
-                  { label: 'Breadcrumb', isCurrent: true },
-                ]}
+          <VueOverviewPending />
+          <UnlessVueApi>
+            {/* 개요 */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="overview"
+                title="개요"
+                className="sr-only"
               />
-            </ComponentPreview>
-            <Code variant="block" language="tsx">
-              {`<Breadcrumb
+              <ComponentPreview>
+                <Breadcrumb
+                  items={[
+                    { label: '홈', href: '/' },
+                    { label: 'Components', href: '/components' },
+                    { label: 'Breadcrumb', isCurrent: true },
+                  ]}
+                />
+              </ComponentPreview>
+              <Code variant="block" language="tsx">
+                {`<Breadcrumb
   items={[
     { label: '홈', href: '/' },
     { label: 'Components', href: '/components' },
     { label: 'Breadcrumb', isCurrent: true }
   ]}
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 설치 */}
-          <Section level="h2">
-            <Installation componentName="breadcrumb" />
-          </Section>
+            {/* 설치 */}
+            <Section level="h2">
+              <Installation componentName="breadcrumb" />
+            </Section>
 
-          {/* 사용법 */}
-          <Section level="h2">
-            <Heading level="h2" id="usage" title="사용법" />
-            <Code variant="block" language="tsx">
-              {`import { Breadcrumb } from '@/components/hanui/breadcrumb'
+            {/* 사용법 */}
+            <Section level="h2">
+              <Heading level="h2" id="usage" title="사용법" />
+              <Code variant="block" language="tsx">
+                {`import { Breadcrumb } from '@/components/hanui/breadcrumb'
 import Link from 'next/link'
 
 // Next.js에서는 LinkComponent를 지정하여 클라이언트 사이드 네비게이션 활성화
@@ -93,45 +96,45 @@ import Link from 'next/link'
   ]}
   LinkComponent={Link}
 />`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* 예제 */}
-          <Section level="h2">
-            <Heading level="h2" id="examples" title="예제" />
+            {/* 예제 */}
+            <Section level="h2">
+              <Heading level="h2" id="examples" title="예제" />
 
-            {/* Separator */}
-            <Subsection level="h3">
-              <Heading level="h3" title="Separator" />
-              <ComponentPreview>
-                <div className="flex flex-col gap-6">
-                  <Breadcrumb
-                    items={[
-                      { label: '홈', href: '/' },
-                      { label: 'Docs', href: '/docs' },
-                      { label: 'Installation', isCurrent: true },
-                    ]}
-                  />
-                  <Breadcrumb
-                    items={[
-                      { label: '홈', href: '/' },
-                      { label: 'Docs', href: '/docs' },
-                      { label: 'Installation', isCurrent: true },
-                    ]}
-                    separator=">"
-                  />
-                  <Breadcrumb
-                    items={[
-                      { label: '홈', href: '/' },
-                      { label: 'Docs', href: '/docs' },
-                      { label: 'Installation', isCurrent: true },
-                    ]}
-                    separator="→"
-                  />
-                </div>
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// 기본 구분자 (/)
+              {/* Separator */}
+              <Subsection level="h3">
+                <Heading level="h3" title="Separator" />
+                <ComponentPreview>
+                  <div className="flex flex-col gap-6">
+                    <Breadcrumb
+                      items={[
+                        { label: '홈', href: '/' },
+                        { label: 'Docs', href: '/docs' },
+                        { label: 'Installation', isCurrent: true },
+                      ]}
+                    />
+                    <Breadcrumb
+                      items={[
+                        { label: '홈', href: '/' },
+                        { label: 'Docs', href: '/docs' },
+                        { label: 'Installation', isCurrent: true },
+                      ]}
+                      separator=">"
+                    />
+                    <Breadcrumb
+                      items={[
+                        { label: '홈', href: '/' },
+                        { label: 'Docs', href: '/docs' },
+                        { label: 'Installation', isCurrent: true },
+                      ]}
+                      separator="→"
+                    />
+                  </div>
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// 기본 구분자 (/)
 <Breadcrumb items={items} />
 
 // 꺽쇠 구분자 (>)
@@ -139,32 +142,32 @@ import Link from 'next/link'
 
 // 화살표 구분자 (→)
 <Breadcrumb items={items} separator="→" />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* Max Items */}
-            <Subsection level="h3">
-              <Heading level="h3" title="Max Items" />
-              <ComponentPreview>
-                <Breadcrumb
-                  items={[
-                    { label: '홈', href: '/' },
-                    { label: 'Products', href: '/products' },
-                    {
-                      label: 'Electronics',
-                      href: '/products/electronics',
-                    },
-                    {
-                      label: 'Computers',
-                      href: '/products/electronics/computers',
-                    },
-                    { label: 'Laptops', isCurrent: true },
-                  ]}
-                  maxItems={4}
-                />
-              </ComponentPreview>
-              <Code variant="block" language="tsx">
-                {`// maxItems={4}: '...'를 포함해서 총 4개 항목 표시
+              {/* Max Items */}
+              <Subsection level="h3">
+                <Heading level="h3" title="Max Items" />
+                <ComponentPreview>
+                  <Breadcrumb
+                    items={[
+                      { label: '홈', href: '/' },
+                      { label: 'Products', href: '/products' },
+                      {
+                        label: 'Electronics',
+                        href: '/products/electronics',
+                      },
+                      {
+                        label: 'Computers',
+                        href: '/products/electronics/computers',
+                      },
+                      { label: 'Laptops', isCurrent: true },
+                    ]}
+                    maxItems={4}
+                  />
+                </ComponentPreview>
+                <Code variant="block" language="tsx">
+                  {`// maxItems={4}: '...'를 포함해서 총 4개 항목 표시
 // 결과: 홈 / ... / Computers / Laptops
 <Breadcrumb
   items={[
@@ -176,14 +179,14 @@ import Link from 'next/link'
   ]}
   maxItems={4}
 />`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            {/* Custom Link Component */}
-            <Subsection level="h3">
-              <Heading level="h3" title="Custom Link Component" />
-              <Code variant="block" language="tsx">
-                {`// Next.js Link 사용 (클라이언트 사이드 네비게이션)
+              {/* Custom Link Component */}
+              <Subsection level="h3">
+                <Heading level="h3" title="Custom Link Component" />
+                <Code variant="block" language="tsx">
+                  {`// Next.js Link 사용 (클라이언트 사이드 네비게이션)
 import Link from 'next/link'
 
 <Breadcrumb
@@ -198,9 +201,10 @@ import { Link } from 'react-router-dom'
   items={items}
   LinkComponent={Link}
 />`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
 
         <TabsContent value="api">
