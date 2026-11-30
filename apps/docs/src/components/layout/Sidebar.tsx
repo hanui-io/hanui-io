@@ -109,7 +109,11 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
     //
     // 항목이 다 빠진 묶음은 **제목까지 지운다.** 안 그러면 "인증 / 결제·폼 / …"
     // 제목만 줄줄이 남아 뭔가 접혀 있는 것처럼 보인다.
-    const narrow = (sections, available, section) =>
+    const narrow = (
+      sections: NavigationSection[],
+      available: Record<string, unknown>,
+      section: string
+    ): NavigationSection[] =>
       sections
         .map((s) => ({
           ...s,

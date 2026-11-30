@@ -8,8 +8,12 @@
  *
  * 목록은 데이터일 뿐이라 `.mjs`로 둔다 — `component-links.test.mjs`가
  * 빌드 없이 바로 읽어 죽은 링크를 잡는다.
+ *
+ * @typedef {{ title: string, href: string }} NavItem
+ * @typedef {{ title: string, items: NavItem[] }} NavGroup
  */
 
+/** @type {NavGroup[]} */
 export const getStartedNavigation = [
   {
     title: 'Getting Started',
@@ -30,6 +34,7 @@ export const getStartedNavigation = [
   },
 ];
 
+/** @type {NavGroup[]} */
 export const designSystemNavigation = [
   {
     title: 'Design System',
@@ -43,6 +48,7 @@ export const designSystemNavigation = [
   },
 ];
 
+/** @type {NavGroup[]} */
 export const componentsNavigation = [
   {
     title: 'Components',
@@ -129,6 +135,7 @@ export const componentsNavigation = [
   },
 ];
 
+/** @type {NavGroup[]} */
 export const blocksNavigation = [
   {
     title: 'Blocks',
@@ -223,6 +230,7 @@ export const blocksNavigation = [
   },
 ];
 
+/** @type {NavGroup[]} */
 export const templatesNavigation = [
   {
     title: 'Templates',
