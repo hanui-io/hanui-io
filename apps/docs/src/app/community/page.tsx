@@ -14,7 +14,7 @@ export default function CommunityPage() {
         <Stack gap="lg">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <a
-              href="https://github.com/hanui-o/hanui/issues"
+              href="https://github.com/hanui-io/hanui-io/issues"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-start gap-4 p-4 border border-krds-gray-20 rounded-lg hover:border-krds-gray-30 hover:bg-krds-gray-5 transition-colors group"
@@ -63,7 +63,7 @@ export default function CommunityPage() {
             </a>
 
             <a
-              href="https://github.com/hanui-o/hanui/discussions"
+              href="https://github.com/hanui-io/hanui-io/discussions"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-start gap-4 p-4 border border-krds-gray-20 rounded-lg hover:border-krds-gray-30 hover:bg-krds-gray-5 transition-colors group"
@@ -110,7 +110,7 @@ export default function CommunityPage() {
             </a>
 
             <a
-              href="https://github.com/hanui-o/hanui"
+              href="https://github.com/hanui-io/hanui-io"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-start gap-4 p-4 border border-krds-gray-20 rounded-lg hover:border-krds-gray-30 hover:bg-krds-gray-5 transition-colors group"
@@ -158,7 +158,7 @@ export default function CommunityPage() {
             </a>
 
             <a
-              href="https://github.com/hanui-o/hanui/stargazers"
+              href="https://github.com/hanui-io/hanui-io/stargazers"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-start gap-4 p-4 border border-krds-gray-20 rounded-lg hover:border-krds-gray-30 hover:bg-krds-gray-5 transition-colors group"

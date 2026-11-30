@@ -320,7 +320,7 @@ chore: 기타 작업
 ## 참고 링크
 
 - **문서**: https://hanui.io
-- **GitHub**: https://github.com/hanui-o/hanui
+- **GitHub**: https://github.com/hanui-io/hanui-io
 - **NPM**: https://www.npmjs.com/package/@hanui/react
 - **KRDS 가이드**: https://www.gov.kr/portal/krds
 - **전자정부프레임워크**: https://www.egovframe.go.kr

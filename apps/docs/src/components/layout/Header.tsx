@@ -204,7 +204,7 @@ export function Header() {
 
             {/* GitHub */}
             <Link
-              href="https://github.com/hanui-o/hanui"
+              href="https://github.com/hanui-io/hanui-io"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub 저장소 (새 탭에서 열림)"

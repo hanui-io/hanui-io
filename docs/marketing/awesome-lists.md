@@ -41,7 +41,7 @@ HANUI is a React component library that implements KRDS (Korean Government Desig
 **Links:**
 
 - Website: https://hanui.io
-- GitHub: https://github.com/hanui-o/hanui
+- GitHub: https://github.com/hanui-io/hanui-io
 - npm: https://www.npmjs.com/package/@hanui/react
 
 ## Checklist
@@ -77,7 +77,7 @@ HANUI is a React component library that implements KRDS (Korean Government Desig
 **PR 내용:**
 
 ```markdown
-- [HANUI (KRDS)](https://hanui.io) - React implementation of Korean Government Design System. [[GitHub](https://github.com/hanui-o/hanui)]
+- [HANUI (KRDS)](https://hanui.io) - React implementation of Korean Government Design System. [[GitHub](https://github.com/hanui-io/hanui-io)]
 ```
 
 ---

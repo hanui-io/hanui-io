@@ -35,7 +35,7 @@ export default function BlogPage() {
         </p>
         <div className="flex items-center gap-3 text-sm">
           <a
-            href="https://github.com/hanui-o/hanui"
+            href="https://github.com/hanui-io/hanui-io"
             target="_blank"
             rel="noopener noreferrer"
             className="text-krds-gray-50 hover:text-krds-primary-base transition-colors"

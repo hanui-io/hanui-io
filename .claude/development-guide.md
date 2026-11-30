@@ -14,7 +14,7 @@ nvm use 20
 npm install -g pnpm@10.17.1
 
 # 저장소 클론
-git clone https://github.com/hanui-o/hanui.git
+git clone https://github.com/hanui-io/hanui-io.git
 cd hanui
 
 # 의존성 설치

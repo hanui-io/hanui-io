@@ -18,11 +18,11 @@
   "homepage": "https://hanui.io",
   "repository": {
     "type": "git",
-    "url": "https://github.com/oddodd-io/hanui.git",
+    "url": "https://github.com/hanui-io/hanui-io.git",
     "directory": "packages/vue"
   },
   "bugs": {
-    "url": "https://github.com/oddodd-io/hanui/issues"
+    "url": "https://github.com/hanui-io/hanui-io/issues"
   },
   "author": "hanui-o",
   "license": "MIT",

@@ -11,12 +11,12 @@ const getRegistryUrl = (framework: Framework = 'react') => {
   }
   const registryFile =
     framework === 'vue' ? 'registry-vue.json' : 'registry.json';
-  return `https://raw.githubusercontent.com/hanui-o/hanui/main/packages/registry/${registryFile}`;
+  return `https://raw.githubusercontent.com/hanui-io/hanui-io/main/packages/registry/${registryFile}`;
 };
 
 export const getSourceBaseUrl = (framework: Framework = 'react') => {
   const packageDir = framework === 'vue' ? 'vue' : 'react';
-  return `https://raw.githubusercontent.com/hanui-o/hanui/main/packages/${packageDir}/src`;
+  return `https://raw.githubusercontent.com/hanui-io/hanui-io/main/packages/${packageDir}/src`;
 };
 
 export interface RegistryFile {

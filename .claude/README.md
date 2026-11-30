@@ -10,11 +10,13 @@ HANUI 프로젝트를 위한 Claude Code 설정 및 가이드입니다.
 - **HANUI** = **프론트엔드 컴포넌트 표준**
 
 ### 핵심 가치
+
 1. **KRDS 2.2 준수** - 한국 정부 디자인 시스템 100%
 2. **접근성 내장** - KWCAG 2.2 / WCAG 2.1 AA 등급
 3. **최적화** - Tree-shaking, 번들 최소화, 성능 최적화
 
 ### 기술 스택
+
 - Monorepo: Turborepo + pnpm workspace
 - React 18+ / Vue 3 + TypeScript
 - Radix UI + Tailwind CSS 4.1
@@ -52,18 +54,22 @@ HANUI 프로젝트를 위한 Claude Code 설정 및 가이드입니다.
 상세한 프로젝트 정보는 다음 문서를 참조하세요:
 
 ### [project-overview.md](./project-overview.md)
+
 프로젝트 정의, 포지셔닝, Monorepo 구조, 개발 환경 설정
 
 **주요 내용:**
+
 - HANUI = 중소기업을 위한 KRDS 프론트엔드 컴포넌트
 - 7개 패키지 + 1개 앱 구조
 - 55+ 컴포넌트 현황
 - 개발 환경 설정 (Node 20+, pnpm 10.17.1)
 
 ### [architecture.md](./architecture.md)
+
 설계 원칙, 컴포넌트 아키텍처, 디자인 토큰, CLI 구조
 
 **주요 내용:**
+
 - 복사-붙여넣기 우선 (shadcn/ui 방식)
 - 접근성 우선 설계
 - React/Vue 컴포넌트 구조 템플릿
@@ -71,9 +77,11 @@ HANUI 프로젝트를 위한 Claude Code 설정 및 가이드입니다.
 - CLI 레지스트리 구조
 
 ### [development-guide.md](./development-guide.md)
+
 개발 환경 설정, 새 컴포넌트 추가, 코딩 컨벤션, Git 워크플로우
 
 **주요 내용:**
+
 - 새 컴포넌트 개발 단계별 가이드
 - 코딩 컨벤션 (파일 명명, KRDS 토큰 사용)
 - 접근성 필수 요소
@@ -85,6 +93,7 @@ HANUI 프로젝트를 위한 Claude Code 설정 및 가이드입니다.
 명시적으로 호출하여 사용하는 전문 에이전트들:
 
 ### component-doc-generator
+
 컴포넌트 소스 코드를 분석하여 문서 페이지 자동 생성
 
 ```
@@ -92,6 +101,7 @@ HANUI 프로젝트를 위한 Claude Code 설정 및 가이드입니다.
 ```
 
 ### a11y-auditor
+
 KWCAG 2.2 준수 여부 검사 및 개선사항 제안
 
 ```
@@ -99,6 +109,7 @@ KWCAG 2.2 준수 여부 검사 및 개선사항 제안
 ```
 
 ### code-reviewer
+
 코드 품질, HANUI 컨벤션, 접근성 검토
 
 ```
@@ -110,15 +121,18 @@ KWCAG 2.2 준수 여부 검사 및 개선사항 제안
 조건에 따라 자동 활성화되는 스킬들:
 
 ### project-context ⚡ (자동)
+
 - **자동 활성화**: 대화 시작 시, 프로젝트 관련 질문 시
 - **역할**: 핵심 프로젝트 컨텍스트 제공
 
 ### hanui-component-dev ⚡ (조건부)
+
 - **자동 활성화**: 컴포넌트 개발 관련 작업 시
 - **트리거**: "컴포넌트 만들어줘", "Button 추가", 컴포넌트 파일 수정
 - **역할**: React/Vue 컴포넌트 구조, KRDS 토큰 사용법 제공
 
 ### krds-compliance ⚡ (조건부)
+
 - **자동 활성화**: 접근성, KRDS, ARIA 관련 작업 시
 - **트리거**: "접근성", "KRDS", "ARIA", "키보드 네비게이션"
 - **역할**: KRDS 2.2 색상/타이포/간격, KWCAG 체크리스트
@@ -128,10 +142,12 @@ KWCAG 2.2 준수 여부 검사 및 개선사항 제안
 특정 이벤트 발생 시 자동 실행:
 
 ### a11y-reminder
+
 - **트리거**: 컴포넌트 파일 수정 시
 - **역할**: 접근성 체크리스트 상기
 
 ### tsc-check.sh
+
 - **트리거**: TypeScript 파일 수정 후
 - **역할**: 패키지별 타입 체크 자동 실행
 
@@ -171,12 +187,14 @@ pnpm --filter @hanui/react build
 ## 📝 코딩 컨벤션 요약
 
 ### 파일 명명
+
 ```
 React: kebab-case.tsx (button.tsx)
 Vue: PascalCase.vue (Button.vue)
 ```
 
 ### KRDS 토큰 사용
+
 ```tsx
 ✅ 'bg-krds-primary-60'
 ✅ 'text-krds-gray-90'
@@ -184,6 +202,7 @@ Vue: PascalCase.vue (Button.vue)
 ```
 
 ### 접근성 필수
+
 ```tsx
 ✅ ARIA 속성 (role, aria-label, aria-disabled)
 ✅ 키보드 네비게이션 (Enter, Space, Escape, Arrow)
@@ -193,7 +212,7 @@ Vue: PascalCase.vue (Button.vue)
 ## 🔗 유용한 링크
 
 - **문서 사이트**: https://hanui.io
-- **GitHub**: https://github.com/hanui-o/hanui
+- **GitHub**: https://github.com/hanui-io/hanui-io
 - **NPM**: https://www.npmjs.com/package/@hanui/react
 - **KRDS 가이드**: https://www.gov.kr/portal/krds
 

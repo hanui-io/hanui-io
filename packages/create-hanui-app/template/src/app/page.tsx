@@ -42,7 +42,7 @@ export default function Home() {
               <li>
                 ✓{' '}
                 <a
-                  href="https://github.com/hanui-o/hanui"
+                  href="https://github.com/hanui-io/hanui-io"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary-60 hover:underline"

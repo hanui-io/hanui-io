@@ -10,7 +10,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@hanui/react.svg?style=flat-square&color=0052CC)](https://www.npmjs.com/package/@hanui/react)
 [![license](https://img.shields.io/npm/l/@hanui/react.svg?style=flat-square)](./LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/hanui-o/hanui?style=flat-square)](https://github.com/hanui-o/hanui/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/hanui-io/hanui-io?style=flat-square)](https://github.com/hanui-io/hanui-io/stargazers)
 
 [Documentation](https://hanui.io) · [Components](https://hanui.io/components) · [Quick Start](https://hanui.io/docs/quick-start)
 
@@ -176,15 +176,15 @@ export default function LoginForm() {
 
 HANUI는 오픈소스입니다. 기여를 환영합니다!
 
-- 🐛 [버그 제보](https://github.com/hanui-o/hanui/issues/new)
-- 💡 [기능 제안](https://github.com/hanui-o/hanui/discussions/new)
-- ⭐ [Star 주기](https://github.com/hanui-o/hanui)
+- 🐛 [버그 제보](https://github.com/hanui-io/hanui-io/issues/new)
+- 💡 [기능 제안](https://github.com/hanui-io/hanui-io/discussions/new)
+- ⭐ [Star 주기](https://github.com/hanui-io/hanui-io)
 
 <br />
 
 ## 커뮤니티
 
-- [GitHub Discussions](https://github.com/hanui-o/hanui/discussions)
+- [GitHub Discussions](https://github.com/hanui-io/hanui-io/discussions)
 - [Dev Blog](https://dev.to/hanui)
 - [Velog (한국어)](https://velog.io/@hanui/)
 - Email: mia@hanui.io
@@ -201,6 +201,6 @@ MIT © [hanui-o](https://github.com/hanui-o)
 
 **Build better public websites with HANUI 🇰🇷**
 
-[Get Started](https://hanui.io/docs/quick-start) · [Components](https://hanui.io/components) · [Star ⭐](https://github.com/hanui-o/hanui)
+[Get Started](https://hanui.io/docs/quick-start) · [Components](https://hanui.io/components) · [Star ⭐](https://github.com/hanui-io/hanui-io)
 
 </div>

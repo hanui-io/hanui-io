@@ -19,7 +19,7 @@
  * 필요한 환경 변수 (Vercel 프로젝트 설정)
  *   CRON_SECRET               Vercel이 Authorization: Bearer 로 보내는 값. 없으면 503으로 거부한다.
  *   BLOG_WATCH_GITHUB_TOKEN   이슈를 열 권한(issues: write). 없으면 503 — 조용히 넘어가지 않는다.
- *   BLOG_WATCH_REPO           기본 'oddodd-io/hanui'
+ *   BLOG_WATCH_REPO           기본 'hanui-io/hanui-io'
  *   BLOG_WATCH_REF            큐를 읽을 브랜치. 기본은 저장소 기본 브랜치.
  *                             알람이 실제로 울리는지 시험할 때, 발행일을 과거로 돌린 글을
  *                             시험용 브랜치에 올려 두고 이 값만 바꿔 쓴다 — main을 더럽히지 않는다.
@@ -362,7 +362,7 @@ async function syncAlarm(opts: {
 export async function GET(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
   const token = process.env.BLOG_WATCH_GITHUB_TOKEN;
-  const repo = process.env.BLOG_WATCH_REPO ?? 'oddodd-io/hanui';
+  const repo = process.env.BLOG_WATCH_REPO ?? 'hanui-io/hanui-io';
   const ref = process.env.BLOG_WATCH_REF;
 
   // 숫자가 아니거나 음수면 기본값으로 떨어진다. 오타 하나로 감시가 꺼지면 안 된다

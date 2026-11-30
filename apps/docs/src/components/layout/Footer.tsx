@@ -16,7 +16,7 @@ export function Footer() {
           </a>
           . The source code is available on{' '}
           <a
-            href="https://github.com/hanui-o/hanui"
+            href="https://github.com/hanui-io/hanui-io"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium underline underline-offset-4 hover:text-krds-gray-95"

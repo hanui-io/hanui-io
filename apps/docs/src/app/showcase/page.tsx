@@ -200,7 +200,7 @@ export default function ShowcasePage() {
           </Body>
           <Button variant="primary" asChild>
             <a
-              href="https://github.com/hanui-o/hanui/issues/new?title=Showcase:%20[프로젝트명]&labels=showcase"
+              href="https://github.com/hanui-io/hanui-io/issues/new?title=Showcase:%20[프로젝트명]&labels=showcase"
               target="_blank"
               rel="noopener noreferrer"
             >

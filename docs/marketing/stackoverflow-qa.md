@@ -83,7 +83,7 @@ Then you can use KRDS classes like `text-krds-body-md`, `bg-krds-primary-base`, 
 
 **Links:**
 
-- GitHub: https://github.com/hanui-o/hanui
+- GitHub: https://github.com/hanui-io/hanui-io
 - Documentation: https://hanui.io
 - npm: https://www.npmjs.com/package/@hanui/react
 
