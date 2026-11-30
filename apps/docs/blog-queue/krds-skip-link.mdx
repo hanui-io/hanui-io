@@ -1,0 +1,144 @@
+---
+title: '건너뛰기 링크가 실제로는 안 건너뛰어요 — krds.go.kr에서 눌러본 결과'
+description: '접근성 점검의 첫 항목인 건너뛰기 링크. 마크업은 멀쩡한데 눌러보면 초점이 그 자리에 남아 있습니다. `href="#대상"`만으로는 부족한 이유와, 한 줄로 고치는 방법이에요.'
+date: '2026-11-30'
+tags: ['개발자', '접근성', 'KRDS', 'KWCAG', 'Vue']
+author: 'odada'
+series: 'KRDS 원본 보완'
+seriesOrder: 6
+---
+
+[5편](/blog/contrast-661-manual)에서 자동 검사가 못 잡는 걸 봤어요. 오늘은 **자동 검사가 통과시키는 결함**입니다.
+
+건너뛰기 링크예요. 공공 웹 접근성 점검의 첫 항목이고(KWCAG 2.4.1 반복 영역 건너뛰기), 마크업만 보면 아무 문제가 없습니다.
+
+```html
+<div id="krds-skip-link">
+  <a href="#breadcrumb-home">본문 바로가기</a>
+</div>
+```
+
+자동 검사기는 **통과**시킵니다. 링크가 있고, 대상 id도 페이지에 있으니까요.
+
+**그런데 눌러보면 아무 데도 안 갑니다.**
+
+> **확인 기준: krds.go.kr 실제 페이지, 2026-11-30.** 아래 수치는 그 페이지에서 직접 재서 나온 것입니다.
+
+## 눌러봤어요
+
+krds.go.kr의 건너뛰기 링크를 그대로 클릭하고 초점이 어디 있는지 봤습니다.
+
+```js
+link.click();
+// 300ms 뒤
+document.activeElement
+```
+
+결과입니다.
+
+| | 누르기 전 | 누른 뒤 |
+| --- | --- | --- |
+| 초점 | `BODY` | **`A`** (건너뛰기 링크 자신) |
+| 초점이 대상인가 | — | **false** |
+| 스크롤 | 0 | 0 |
+
+**초점이 그 자리에 남아 있습니다.** 건너뛰기 링크를 눌렀는데 건너뛰어지지 않아요. 키보드 사용자는 Tab을 다시 눌러 메뉴를 처음부터 지나가야 합니다.
+
+## 왜 안 가나
+
+대상을 보면 답이 나옵니다.
+
+```
+href       #breadcrumb-home
+대상 태그   LI
+tabindex   없음
+초점 가능   false
+```
+
+**`<li>`입니다.** 그리고 `tabindex`가 없어요.
+
+브라우저는 `href="#id"`를 따라갈 때 **스크롤은 옮기지만 초점은 대상이 받을 수 있을 때만 옮깁니다.** `<a>`, `<button>`, 입력칸처럼 원래 초점을 받는 요소이거나, `tabindex`가 붙어 있어야 해요.
+
+`<li>`, `<div>`, `<main>`, `<section>`은 **기본적으로 초점을 못 받습니다.** 그래서 주소만 바뀌고 초점은 제자리예요.
+
+이게 왜 자동 검사를 통과하냐면, 검사기는 **"링크가 있고 대상 id가 존재하는가"**까지만 보기 때문입니다. **초점이 실제로 옮겨졌는지는 눌러봐야 아는 것**이고, 그건 정적 검사의 범위 밖이에요.
+
+## 고치는 건 한 줄
+
+대상이 초점을 못 받으면 **받을 수 있게 만들고 초점을 줍니다.**
+
+```ts
+const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]';
+
+const onClick = (event: MouseEvent, target: string) => {
+  const el = document.getElementById(target);
+  if (!el) return;
+  event.preventDefault();
+  if (!el.matches(FOCUSABLE)) el.setAttribute('tabindex', '-1');
+  el.focus();
+  el.scrollIntoView?.({ block: 'start' });
+};
+```
+
+같은 페이지에서 이 처리를 그대로 해봤습니다.
+
+| | 전 | 후 |
+| --- | --- | --- |
+| `tabindex` | 없음 | **`-1`** |
+| 초점 가능 | false | **true** |
+| 초점 위치 | — | **`LI#breadcrumb-home`** |
+
+**초점이 대상으로 갑니다.**
+
+### `-1`인 이유
+
+`tabindex="0"`이 아니라 **`-1`**입니다. 차이가 중요해요.
+
+- **`0`** — Tab 순서에 **끼어듭니다.** 본문 영역이 Tab으로 걸리는 정거장이 돼요. 건너뛰기를 안 쓰는 사람에게는 쓸데없는 정지점이 하나 생깁니다
+- **`-1`** — Tab 순서에는 안 들어가고, **코드로 초점을 줄 때만** 받습니다
+
+건너뛰기 링크의 대상은 "눌렀을 때만 가는 곳"이니 `-1`이 맞아요.
+
+### 미리 안 붙이고 누를 때 붙이는 이유
+
+`tabindex="-1"`을 마크업에 미리 써둘 수도 있습니다. 그런데 그러면 **건너뛰기 링크를 쓰는 쪽이 대상 마크업까지 고쳐야** 해요. 대상이 레이아웃이나 다른 컴포넌트 안에 있으면 손이 많이 갑니다.
+
+누를 때 붙이면 **대상이 무엇이든 동작합니다.** 이미 초점을 받을 수 있는 요소면(`matches(FOCUSABLE)`) 건드리지 않고요.
+
+## `preventDefault`도 필요했어요
+
+`event.preventDefault()`가 있는데, 이것도 이유가 있습니다.
+
+기본 동작을 두면 주소창에 `#대상`이 남습니다. 그 자체는 괜찮은데, **해시 라우터를 쓰는 앱에서는 라우트가 바뀌어요.** 건너뛰기를 눌렀는데 페이지가 이동합니다.
+
+그래서 기본 동작을 막고 초점만 직접 옮깁니다. `scrollIntoView`로 스크롤도 같이 처리하고요.
+
+## 왜 vendor를 안 고쳤나
+
+[1편](/blog/krds-source-defects-part1)의 원칙 그대로예요. KRDS CSS는 `#krds-skip-link` **id 선택자**라 그대로 두고, Vue 컴포넌트가 클릭 처리만 더합니다. 마크업과 클래스는 원본 그대로예요.
+
+그래서 **페이지(레이아웃)에 하나만 둬야 합니다.** id 선택자니까요. 컴포넌트 머리에 그 제약을 적어뒀습니다.
+
+## 오늘 정리
+
+1. **`href="#id"`는 스크롤만 옮깁니다.** 초점은 대상이 받을 수 있을 때만 따라가요. `<li>`·`<div>`·`<main>`은 기본적으로 못 받습니다.
+2. **자동 검사가 통과시킵니다.** "링크가 있고 대상이 있는가"까지만 보거든요. 눌러봐야 아는 결함이에요.
+3. **`-1`이지 `0`이 아닙니다.** `0`을 쓰면 본문이 Tab 정거장이 돼서, 건너뛰기를 안 쓰는 사람에게 방해가 됩니다.
+
+본인 사이트에서 확인하실 거라면 20초면 됩니다. **건너뛰기 링크를 누르고 개발자도구에 `document.activeElement`를 찍어보세요.** 링크 자신이 나오면 안 건너뛰어진 겁니다.
+
+## 관련 링크
+
+- [WCAG 2.4.1 Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html)
+- [`tabindex` — MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex) — `0`과 `-1`의 차이
+- [KRDS-uiux/krds-uiux](https://github.com/KRDS-uiux/krds-uiux) — 원본 저장소
+- [@hanui/vue](https://www.npmjs.com/package/@hanui/vue)
+
+## 시리즈: KRDS 원본 보완
+
+- 1편: [KRDS를 그대로 가져다 쓰면 검수에 걸려요 — 원본은 안 고치고 보완한 기록](/blog/krds-source-defects-part1)
+- 2편: [Modal JS를 다시 쓴 이유 — Esc가 안 먹는 리스너와 350ms의 정체](/blog/krds-modal-rewrite)
+- 3편: [모바일 전체메뉴 하나에서 결함 9건](/blog/krds-mobile-menu-nine)
+- 4편: [`menubar` 역할을 버렸어요 — SideNavigation을 APG 권고로 되돌린 판단](/blog/krds-side-nav-roles)
+- 5편: [axe가 "판단 불가"로 남긴 661곳을 직접 계산했어요](/blog/contrast-661-manual)
+- **6편: 건너뛰기 링크가 실제로는 안 건너뛰어요** ← 현재 글
