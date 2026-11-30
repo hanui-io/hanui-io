@@ -4,7 +4,7 @@ import LayoutPage from './content';
 export const metadata: Metadata = {
   title: 'Layout 레이아웃 시스템',
   description:
-    'KRDS 디자인 시스템의 레이아웃 가이드. Container, Grid, 반응형 브레이크포인트 설정.',
+    'KRDS 레이아웃 가이드. 콘텐츠 폭 1200px, .inner 클래스, 브레이크포인트 다섯 개.',
   alternates: {
     canonical: '/docs/layout',
   },

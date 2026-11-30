@@ -1,230 +1,273 @@
 'use client';
 
-// Docs content components
+// Vue 기준으로 썼다. Tailwind·Radix·Reka UI 언급을 모두 뺐다 —
+// @hanui/vue의 peerDependencies는 `vue` 하나이고, 스타일은 KRDS 원본 CSS다.
+// 숫자(27개, CSS 용량)는 2026-11-30에 실제로 측정한 값이다.
+
 import {
   PageSection as Section,
   Heading,
   Subsection,
   PageNavigation,
 } from '@/components/content';
-
-// UI components from @hanui/react
-import { Body, Card, Code, List, ListItem } from '@hanui/react';
-import { useFramework } from '@/components/FrameworkTabs';
+import {
+  Body,
+  Card,
+  CardBody,
+  Code,
+  List,
+  ListItem,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '@hanui/react';
 
 export default function IntroductionPage() {
-  const { framework } = useFramework();
-  const isVue = framework === 'vue';
-
   return (
     <>
       <Heading
         level="h1"
         title="Introduction"
-        description="공공기관 웹사이트 만들 때마다 KRDS 가이드 찾아보고, 접근성 체크하고, 디자인 시스템 구축하느라 지치셨죠? HANUI가 대신 해드립니다."
+        description="공공기관 웹사이트를 만들 때마다 KRDS 가이드를 뒤지고, 접근성을 점검하고, 같은 컴포넌트를 다시 만드셨죠. HANUI는 그걸 한 번만 하자고 만든 것입니다."
       />
 
-      {/* 문제 제기 */}
       <Section>
-        <Heading
-          level="h2"
-          id="the-problem"
-          title="공공기관 웹 개발, 뭐가 문제인가요?"
-        />
-
-        <Card variant="filled">
-          <List variant="dash" className="text-krds-gray-90">
-            <ListItem>KRDS 가이드 읽다가 하루가 끝남</ListItem>
-            <ListItem>색상, 타이포그래피, 간격... 매번 처음부터 설정</ListItem>
-            <ListItem>
-              &quot;이거 접근성 통과해요?&quot; 불안한 마음으로 납품
-            </ListItem>
-            <ListItem>프로젝트마다 똑같은 컴포넌트 또 만들기</ListItem>
-            <ListItem>
-              디자이너: &quot;KRDS 따라 해주세요&quot; / 개발자:
-              &quot;...네&quot;
-            </ListItem>
-          </List>
-        </Card>
-      </Section>
-
-      {/* HANUI 소개 */}
-      <Section>
-        <Heading
-          level="h2"
-          id="what-is-hanui"
-          title="HANUI가 뭔데요?"
-          description={`KRDS 표준 + KWCAG 2.2 접근성이 기본 탑재된 ${isVue ? 'Vue' : 'React'} 컴포넌트 라이브러리입니다. 그냥 가져다 쓰면 됩니다.`}
-        />
-
-        <Subsection level="h3">
-          <Heading level="h3" title="핵심만 말하면" />
-
-          <List variant="check">
-            <ListItem>
-              <strong>KRDS 2.2 표준 준수</strong> — 색상, 타이포, 간격, 컴포넌트
-              다 맞춰놨음
-            </ListItem>
-            <ListItem>
-              <strong>KWCAG 2.2 접근성 기본 탑재</strong> — 키보드 네비게이션,
-              ARIA, 포커스 관리 자동
-            </ListItem>
-            <ListItem>
-              <strong>소스 코드 복사 방식</strong> — npm 의존성 걱정 없이 내
-              프로젝트에 복사해서 자유롭게 수정
-            </ListItem>
-            <ListItem>
-              <strong>TypeScript + Tailwind</strong> — 요즘 프론트엔드 스택
-              그대로
-            </ListItem>
-          </List>
-        </Subsection>
-      </Section>
-
-      {/* 왜 만들었나 */}
-      <Section>
-        <Heading level="h2" id="why-hanui" title="왜 만들었나요?" />
-
+        <Heading level="h2" id="what-is-hanui" title="HANUI가 무엇인가요" />
         <Body className="leading-relaxed mb-4">
-          공공기관 SI 프로젝트 해본 분들은 아실 거예요. 매번 KRDS 가이드 뒤지고,
-          접근성 체크리스트 확인하고, 비슷한 컴포넌트 또 만들고... 이 반복
-          작업이 너무 비효율적이었습니다.
+          <strong>KRDS 마크업과 CSS를 그대로 쓰는 Vue 3 컴포넌트</strong>
+          입니다. 디자인을 새로 그리지 않았습니다 — 정부 디자인 시스템(KRDS)
+          v1.1.0이 배포한 HTML과 스타일시트를 받아, 그 구조를 유지한 채 Vue
+          컴포넌트로 감쌌습니다.
         </Body>
-
-        <Body className="leading-relaxed mb-4">
-          그래서 만들었습니다.{' '}
-          <strong>한 번 제대로 만들어서, 다 같이 쓰자.</strong>
-        </Body>
-
         <Card variant="filled">
-          <Body>
-            <strong>솔직히 말하면:</strong> 아직 베타입니다. 모든 KRDS
-            컴포넌트가 완성된 건 아니에요. 하지만 있는 것들은 제대로 만들었고,
-            계속 추가하고 있습니다.
-          </Body>
-        </Card>
-      </Section>
-
-      {/* 기술 스택 */}
-      <Section>
-        <Heading level="h2" id="tech-stack" title="기술 스택" />
-
-        <Subsection level="h3">
-          <Heading
-            level="h3"
-            title={isVue ? 'Vue 3 + TypeScript' : 'React + TypeScript'}
-          />
-          <Body className="leading-relaxed">
-            타입 안정성과 자동완성으로 개발 생산성을 높입니다. 모든 컴포넌트에
-            완벽한 타입 정의가 제공됩니다.
-          </Body>
-          {/* 주소별 분기 없이 두 프레임워크를 함께 안내한다.
-              hanui.io는 인트로·블로그 전용이라 문서 주소로 쓰지 않는다. */}
-          <Card variant="filled" className="mt-4">
-            <Body>
-              <strong>React와 Vue 3를 모두 지원합니다.</strong> React 문서는{' '}
-              <a
-                href="https://react.hanui.io/docs/introduction"
-                className="underline"
-              >
-                react.hanui.io
-              </a>
-              , Vue 문서는{' '}
-              <a
-                href="https://vue.hanui.io/docs/introduction"
-                className="underline"
-              >
-                vue.hanui.io
-              </a>
-              에서 확인하세요.
-            </Body>
-          </Card>
-        </Subsection>
-
-        <Subsection level="h3">
-          <Heading level="h3" title="Tailwind CSS" />
-          <Body className="leading-relaxed">
-            KRDS 색상, 타이포그래피, 간격 시스템이 Tailwind 설정에 녹아
-            있습니다.
-            <Code>text-krds-primary-60</Code>, <Code>bg-krds-gray-10</Code> 같은
-            클래스로 바로 사용 가능합니다.
-          </Body>
-        </Subsection>
-
-        <Subsection level="h3">
-          <Heading
-            level="h3"
-            title={
-              isVue ? 'Reka UI (일부 컴포넌트)' : 'Radix UI (일부 컴포넌트)'
-            }
-          />
-          <Body className="leading-relaxed">
-            {isVue ? (
-              <>
-                Dialog, Tabs 같은 복잡한 인터랙션이 필요한 컴포넌트는 Reka UI
-                (Radix Vue)를 기반으로 만들었습니다. 접근성 로직이 자동으로
-                처리되어 ARIA, 키보드 네비게이션을 신경 쓸 필요가 없습니다.
-              </>
-            ) : (
-              <>
-                Dialog, Tabs 같은 복잡한 인터랙션이 필요한 컴포넌트는 Radix UI
-                Primitives를 기반으로 만들었습니다. 접근성 로직이 자동으로
-                처리되어 ARIA, 키보드 네비게이션을 신경 쓸 필요가 없습니다.
-              </>
-            )}
-          </Body>
-        </Subsection>
-
-        <Subsection level="h3">
-          <Heading level="h3" title="소스 코드 복사 방식" />
-          <Body className="leading-relaxed mb-4">
-            shadcn/ui 스타일입니다. CLI로 컴포넌트를 내 프로젝트에 복사해서
-            사용합니다.
-          </Body>
-          <Card variant="filled">
-            <List variant="check" className="text-krds-gray-90">
-              <ListItem>npm 패키지 버전 충돌 걱정 없음</ListItem>
-              <ListItem>내 프로젝트에 맞게 자유롭게 수정 가능</ListItem>
-              <ListItem>필요한 컴포넌트만 가져가서 번들 사이즈 최적화</ListItem>
+          <CardBody>
+            <List variant="check">
+              <ListItem>
+                <strong>화면이 KRDS 원본과 같습니다.</strong> 클래스 이름도{' '}
+                <Code>.krds-btn</Code>, <Code>.krds-tab-area</Code>처럼 원본
+                그대로입니다.
+              </ListItem>
+              <ListItem>
+                <strong>접근성은 고쳐서 넣었습니다.</strong> 원본의 동작·ARIA
+                결함을 찾아 바로잡았습니다 — 뒤에서 설명합니다.
+              </ListItem>
+              <ListItem>
+                <strong>의존성이 Vue 하나입니다.</strong> UI 라이브러리를 더
+                끌어오지 않습니다.
+              </ListItem>
             </List>
-          </Card>
-        </Subsection>
+          </CardBody>
+        </Card>
       </Section>
 
-      {/* 누가 쓰면 좋나 */}
       <Section>
-        <Heading level="h2" id="who-should-use" title="이런 분들에게 추천" />
+        <Heading
+          level="h2"
+          id="why-krds-original"
+          title="왜 KRDS 원본을 그대로 쓰나요"
+          description="검수를 통과하는 것이 목적이기 때문입니다."
+        />
+        <Body className="leading-relaxed mb-4">
+          공공기관 납품에는 웹 접근성 심사와 KRDS 준수 점검이 따라옵니다. 디자인
+          시스템을 새로 만들면 &quot;KRDS를 따랐다&quot;를 매번 증명해야 합니다.
+          원본 마크업과 CSS를 그대로 쓰면{' '}
+          <strong>증명할 것이 줄어듭니다</strong> — 다른 점만 설명하면 됩니다.
+        </Body>
+        <Body className="leading-relaxed">
+          대신 원본의 결함도 같이 들어옵니다. 그래서 고친 곳은 컴포넌트마다
+          문서에 적어둡니다. 점검에서 &quot;왜 원본과 다른가&quot;를 물으면 그
+          문서가 답입니다.
+        </Body>
+      </Section>
 
+      <Section>
+        <Heading
+          level="h2"
+          id="krds-fixes"
+          title="원본에서 고친 것"
+          description="예를 들면 이런 것들입니다."
+        />
+        <Card variant="filled">
+          <CardBody>
+            <List variant="dash">
+              <ListItem>
+                <strong>Tab</strong> — 원본은 <Code>role=&quot;tab&quot;</Code>
+                을 <Code>&lt;li&gt;</Code>에 두는데 초점은 안쪽{' '}
+                <Code>&lt;button&gt;</Code>이 받습니다. 그래서 스크린리더가
+                &quot;탭 1/2&quot;이 아니라 &quot;버튼&quot;으로 읽습니다.
+                역할을 초점 받는 요소로 옮겼습니다.
+              </ListItem>
+              <ListItem>
+                <strong>CheckArea</strong> — 원본에는 진짜{' '}
+                <Code>&lt;fieldset&gt;</Code>도 <Code>&lt;legend&gt;</Code>도
+                없습니다(<Code>div.fieldset</Code>만 있습니다). 라디오 그룹에
+                접근 가능한 이름이 없어서, 스크린리더가 선택지만 읽고 무엇을
+                고르는 중인지는 알려주지 못합니다.
+              </ListItem>
+              <ListItem>
+                <strong>MobileMenu</strong> — 원본 스크립트가 바깥 요소를{' '}
+                <Code>inert</Code>로 만들 때 <Code>#footer</Code>를 찾는데, KRDS
+                푸터 id는 <Code>krds-footer</Code>입니다. 그래서 적용되지
+                않았습니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
+        <Body className="leading-relaxed mt-4">
+          고친 내용은 각 컴포넌트 문서의 <strong>접근성</strong> 절에 있습니다.
+        </Body>
+      </Section>
+
+      <Section>
+        <Heading level="h2" id="status" title="지금 어디까지 왔나" />
+        <Table small>
+          <TableHeader>
+            <TableRow>
+              <TableHead>항목</TableHead>
+              <TableHead>현재</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>컴포넌트</TableCell>
+              <TableCell>
+                <strong>27개</strong> / KRDS 공식 55종
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>기준 KRDS 버전</TableCell>
+              <TableCell>v1.1.0 (HTML Component Kit)</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>Vue</TableCell>
+              <TableCell>
+                <Code>^3.5.0</Code> — 유일한 peer dependency
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>스타일시트</TableCell>
+              <TableCell>
+                1,015 kB (gzip 102 kB) — KRDS 전체를 한 파일로
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+
+        <Card variant="filled" className="mt-4">
+          <CardBody>
+            <Body>
+              <strong>CSS가 1MB입니다.</strong> KRDS 스타일시트가 컴포넌트별로
+              쪼개지지 않아서, 버튼 하나만 써도 전체를 받습니다. gzip으로 102
+              kB이고 한 번 받으면 캐시에 남지만, 작게 만들 방법은 아직 없습니다.
+              숨기지 않고 적어둡니다.
+            </Body>
+          </CardBody>
+        </Card>
+
+        <Body className="leading-relaxed mt-4">
+          <strong>아직 베타입니다.</strong> KRDS 55종 중 28종이 남았고, 그중
+          12종은 KRDS가 HTML 원본을 주지 않아 직접 만들어야 합니다. 있는 것들은
+          접근성까지 점검해서 넣었습니다.
+        </Body>
+      </Section>
+
+      <Section>
+        <Heading level="h2" id="how-to-use" title="쓰는 방법" />
+        <Subsection level="h3">
+          <Heading level="h3" title="패키지로 설치" />
+          <Body className="leading-relaxed">
+            <Code>@hanui/vue</Code>를 설치하고 스타일시트를 한 번 불러옵니다.
+            KRDS가 갱신되면 버전만 올리면 됩니다.{' '}
+            <strong>권장하는 길입니다.</strong>
+          </Body>
+        </Subsection>
+        <Subsection level="h3">
+          <Heading level="h3" title="소스를 복사해서" />
+          <Body className="leading-relaxed">
+            CLI로 컴포넌트 파일을 내 프로젝트에 복사해 직접 고쳐 쓸 수도
+            있습니다. 다만 <strong>스타일시트는 복사되지 않습니다</strong> — 1MB
+            단일 파일이라 쪼갤 수 없어서, 복사해 쓸 때도 <Code>@hanui/vue</Code>
+            를 함께 설치해 CSS를 받습니다.
+          </Body>
+        </Subsection>
+        <Body className="leading-relaxed mt-4">
+          두 방법의 명령과 설정은{' '}
+          <a href="/docs/installation" className="underline">
+            Installation
+          </a>
+          에 있습니다.
+        </Body>
+      </Section>
+
+      <Section>
+        <Heading level="h2" id="styling" title="스타일을 바꾸려면" />
+        <Body className="leading-relaxed mb-4">
+          <strong>CSS 변수를 덮어씁니다.</strong> KRDS는 모든 색·간격·글자
+          크기를 <Code>--krds-*</Code> 변수로 내놓습니다. 기관 색을 바꾸려면{' '}
+          <Code>--krds-color-light-primary-50</Code>을 바꾸면, 그걸 참조하는
+          버튼·링크·테두리가 함께 따라옵니다.
+        </Body>
+        <Card variant="filled">
+          <CardBody>
+            <Body>
+              <strong>유틸리티 클래스는 없습니다.</strong> KRDS는{' '}
+              <Code>p-4</Code>·<Code>bg-primary</Code> 같은 클래스를 주지
+              않습니다. 내가 만든 요소의 스타일은 내 CSS에서 KRDS 변수를 써서
+              적습니다 — <Code>gap: var(--krds-gap-5)</Code>처럼. 자세한 토큰
+              목록은{' '}
+              <a href="/docs/colors" className="underline">
+                Colors
+              </a>
+              ·
+              <a href="/docs/spacing" className="underline">
+                Spacing
+              </a>
+              ·
+              <a href="/docs/typography" className="underline">
+                Typography
+              </a>
+              에 있습니다.
+            </Body>
+          </CardBody>
+        </Card>
+      </Section>
+
+      <Section>
+        <Heading level="h2" id="who-should-use" title="이런 분들에게" />
         <List variant="check">
           <ListItem>
-            <strong>공공기관 SI 프로젝트</strong>를 진행하는 개발팀
+            <strong>공공기관 SI 프로젝트</strong>를 하는 개발팀
           </ListItem>
           <ListItem>
-            <strong>KRDS 준수</strong>가 필수인 정부/지자체 웹사이트 개발
+            <strong>KRDS 준수</strong>가 계약 조건인 정부·지자체 사이트
           </ListItem>
           <ListItem>
-            <strong>웹 접근성</strong>을 제대로 지원해야 하는 프로젝트
+            <strong>웹 접근성 심사</strong>를 통과해야 하는 프로젝트
           </ListItem>
           <ListItem>
-            매번 똑같은 컴포넌트 만들기 <strong>지친</strong> 프론트엔드 개발자
+            KRDS 원본을 받아 쓰다가 <strong>접근성 결함을 발견한</strong> 개발자
           </ListItem>
         </List>
       </Section>
 
-      {/* 브라우저 지원 */}
       <Section>
-        <Heading level="h2" id="browser-support" title="브라우저 지원" />
-
+        <Heading level="h2" id="browser-support" title="브라우저" />
         <Body className="mb-4">
-          최신 브라우저를 지원합니다. IE는 지원하지 않습니다. (2025년이니까요)
+          최신 브라우저를 지원합니다. IE는 지원하지 않습니다.
         </Body>
-
         <List variant="dash">
           <ListItem>Chrome, Edge, Safari, Firefox — 최신 2개 버전</ListItem>
         </List>
+        <Body className="leading-relaxed mt-4">
+          KRDS 원본 CSS가 요구하는 범위와 같습니다. 공공기관 환경에서 구형
+          브라우저 지원이 필요하면 KRDS 쪽 기준을 먼저 확인하세요 — hanui가 따로
+          넓히지 않습니다.
+        </Body>
       </Section>
 
-      {/* Next Steps */}
       <PageNavigation
         next={{ title: 'Installation', href: '/docs/installation' }}
       />
