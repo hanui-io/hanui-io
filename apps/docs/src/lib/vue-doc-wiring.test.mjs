@@ -1,6 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { componentsNavigation } from './docs-navigation.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -27,6 +28,35 @@ const pages = readdirSync(componentsDir, { withFileTypes: true })
   }))
   .filter((p) => existsSync(p.file))
   .map((p) => ({ ...p, src: readFileSync(p.file, 'utf8') }));
+
+// 왼쪽 메뉴에 **살아 있는** 항목. 주석 처리된 줄은 import 결과에 없다 —
+// 정규식으로 소스를 읽는 component-links.test.mjs와 달리 실제 값을 본다.
+const menuSlugs = componentsNavigation
+  .flatMap((group) => group.items)
+  .map((item) => item.href.replace('/components/', ''))
+  .filter((slug) => slug && !slug.startsWith('/'));
+
+describe('컴포넌트와 페이지는 세트로 나간다', () => {
+  test('메뉴에 보이는 것은 모두 Vue 컴포넌트가 있다', () => {
+    const ghosts = menuSlugs.filter(
+      (slug) => !Object.prototype.hasOwnProperty.call(vueApi, slug)
+    );
+    assert.deepEqual(
+      ghosts,
+      [],
+      `Vue 컴포넌트가 없는데 메뉴에 있다: ${ghosts.join(', ')}`
+    );
+  });
+
+  test('만든 Vue 컴포넌트가 주석 안에 갇혀 있지 않다', () => {
+    const hidden = Object.keys(vueApi).filter((s) => !menuSlugs.includes(s));
+    assert.deepEqual(
+      hidden,
+      [],
+      `컴포넌트는 있는데 메뉴에서 빠졌다: ${hidden.join(', ')}`
+    );
+  });
+});
 
 describe('Vue API 배선', () => {
   test('문서가 하나라도 읽혔다 — 경로가 바뀌면 이 검사가 조용히 비어버린다', () => {
