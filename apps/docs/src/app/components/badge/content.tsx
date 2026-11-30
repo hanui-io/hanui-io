@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -408,237 +409,239 @@ export default function BadgePage() {
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Badge Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'gray' | 'primary' | 'secondary' | 'success' | 'warning'
-                        | 'error' | 'info' | 'solid-*' | 'outline-*'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'primary'</TableCell>
-                    <TableCell>뱃지 스타일 (Subtle/Solid/Outline)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'md' | 'lg'</Code>
-                    </TableCell>
-                    <TableCell>'md'</TableCell>
-                    <TableCell>뱃지 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>shape</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'rounded' | 'pill' | 'square'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'rounded'</TableCell>
-                    <TableCell>뱃지 모양</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>icon</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">React.ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>아이콘</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>iconPosition</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'left' | 'right'</Code>
-                    </TableCell>
-                    <TableCell>'left'</TableCell>
-                    <TableCell>아이콘 위치</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Badge Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'gray' | 'primary' | 'secondary' | 'success' |
+                          'warning' | 'error' | 'info' | 'solid-*' | 'outline-*'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'primary'</TableCell>
+                      <TableCell>뱃지 스타일 (Subtle/Solid/Outline)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'md' | 'lg'</Code>
+                      </TableCell>
+                      <TableCell>'md'</TableCell>
+                      <TableCell>뱃지 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>shape</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'rounded' | 'pill' | 'square'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'rounded'</TableCell>
+                      <TableCell>뱃지 모양</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>icon</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">React.ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>아이콘</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>iconPosition</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'left' | 'right'</Code>
+                      </TableCell>
+                      <TableCell>'left'</TableCell>
+                      <TableCell>아이콘 위치</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="NumberBadge Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>count</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>필수</TableCell>
-                    <TableCell>표시할 숫자</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>max</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>99</TableCell>
-                    <TableCell>최대 표시 숫자 (초과 시 max+ 표시)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>showZero</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>0일 때도 표시할지 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'gray' | 'primary' | 'secondary' | 'success' | 'warning'
-                        | 'error' | 'info'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'primary'</TableCell>
-                    <TableCell>뱃지 색상</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'md' | 'lg'</Code>
-                    </TableCell>
-                    <TableCell>'md'</TableCell>
-                    <TableCell>뱃지 크기</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="NumberBadge Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>count</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>필수</TableCell>
+                      <TableCell>표시할 숫자</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>max</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>99</TableCell>
+                      <TableCell>최대 표시 숫자 (초과 시 max+ 표시)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>showZero</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>0일 때도 표시할지 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'gray' | 'primary' | 'secondary' | 'success' |
+                          'warning' | 'error' | 'info'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'primary'</TableCell>
+                      <TableCell>뱃지 색상</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'md' | 'lg'</Code>
+                      </TableCell>
+                      <TableCell>'md'</TableCell>
+                      <TableCell>뱃지 크기</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="DotBadge Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>show</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>true</TableCell>
-                    <TableCell>표시 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>pulse</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>펄스 애니메이션</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'gray' | 'primary' | 'secondary' | 'success' | 'warning'
-                        | 'error' | 'info'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'primary'</TableCell>
-                    <TableCell>도트 색상</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'md' | 'lg'</Code>
-                    </TableCell>
-                    <TableCell>'md'</TableCell>
-                    <TableCell>도트 크기</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="DotBadge Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>show</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>true</TableCell>
+                      <TableCell>표시 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>pulse</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>펄스 애니메이션</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'gray' | 'primary' | 'secondary' | 'success' |
+                          'warning' | 'error' | 'info'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'primary'</TableCell>
+                      <TableCell>도트 색상</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'md' | 'lg'</Code>
+                      </TableCell>
+                      <TableCell>'md'</TableCell>
+                      <TableCell>도트 크기</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="BadgeGroup Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>position</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'top-right' | 'top-left' | 'bottom-right' |
-                        'bottom-left'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'top-right'</TableCell>
-                    <TableCell>뱃지 위치</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="BadgeGroup Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>position</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'top-right' | 'top-left' | 'bottom-right' |
+                          'bottom-left'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'top-right'</TableCell>
+                      <TableCell>뱃지 위치</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

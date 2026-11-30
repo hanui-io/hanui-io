@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -569,228 +570,230 @@ import { FormField, FormLabel, FormError, Input } from '@hanui/react'
 
         <TabsContent value="api">
           <VueApiReference />
-          {/* Props */}
-          <Section level="h2">
-            <Heading level="h2" id="props" title="Props" />
+          <UnlessVueApi>
+            {/* Props */}
+            <Section level="h2">
+              <Heading level="h2" id="props" title="Props" />
 
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>타입</TableHead>
-                  <TableHead>기본값</TableHead>
-                  <TableHead>설명</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>type</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;text&quot; | &quot;email&quot; |
-                      &quot;password&quot; | ...
-                    </Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&quot;text&quot;</Code>
-                  </TableCell>
-                  <TableCell>입력 필드 타입</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>size</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
-                    </Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&quot;md&quot;</Code>
-                  </TableCell>
-                  <TableCell>입력 필드 크기 (32px / 40px / 48px)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>variant</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&quot;default&quot; | &quot;filled&quot;</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&quot;default&quot;</Code>
-                  </TableCell>
-                  <TableCell>입력 필드 스타일</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>status</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;error&quot; | &quot;success&quot; | &quot;info&quot;
-                    </Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>입력 상태 표시 (border 색상 변경)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>error</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>false</Code>
-                  </TableCell>
-                  <TableCell>
-                    <strong>(Deprecated)</strong> 에러 상태 표시.{' '}
-                    <Code>status=&quot;error&quot;</Code> 사용 권장
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>disabled</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>false</Code>
-                  </TableCell>
-                  <TableCell>비활성화 상태</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>readOnly</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>false</Code>
-                  </TableCell>
-                  <TableCell>읽기 전용 상태 (값 수정 불가)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>clearable</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>false</Code>
-                  </TableCell>
-                  <TableCell>
-                    입력값이 있을 때 지우기(X) 버튼 표시 (password 제외)
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>onClear</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>() =&gt; void</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>지우기 버튼 클릭 시 콜백</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>leftAddon</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>ReactNode</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>왼쪽에 표시할 아이콘/요소</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>rightAddon</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>ReactNode</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>오른쪽에 표시할 아이콘/요소</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>placeholder</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>플레이스홀더 텍스트</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>className</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>추가 CSS 클래스 (layout only)</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>타입</TableHead>
+                    <TableHead>기본값</TableHead>
+                    <TableHead>설명</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>type</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;text&quot; | &quot;email&quot; |
+                        &quot;password&quot; | ...
+                      </Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&quot;text&quot;</Code>
+                    </TableCell>
+                    <TableCell>입력 필드 타입</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>size</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
+                      </Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&quot;md&quot;</Code>
+                    </TableCell>
+                    <TableCell>입력 필드 크기 (32px / 40px / 48px)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>variant</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&quot;default&quot; | &quot;filled&quot;</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&quot;default&quot;</Code>
+                    </TableCell>
+                    <TableCell>입력 필드 스타일</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>status</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;error&quot; | &quot;success&quot; |
+                        &quot;info&quot;
+                      </Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>입력 상태 표시 (border 색상 변경)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>error</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>false</Code>
+                    </TableCell>
+                    <TableCell>
+                      <strong>(Deprecated)</strong> 에러 상태 표시.{' '}
+                      <Code>status=&quot;error&quot;</Code> 사용 권장
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>disabled</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>false</Code>
+                    </TableCell>
+                    <TableCell>비활성화 상태</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>readOnly</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>false</Code>
+                    </TableCell>
+                    <TableCell>읽기 전용 상태 (값 수정 불가)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>clearable</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>false</Code>
+                    </TableCell>
+                    <TableCell>
+                      입력값이 있을 때 지우기(X) 버튼 표시 (password 제외)
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>onClear</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>() =&gt; void</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>지우기 버튼 클릭 시 콜백</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>leftAddon</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>ReactNode</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>왼쪽에 표시할 아이콘/요소</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>rightAddon</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>ReactNode</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>오른쪽에 표시할 아이콘/요소</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>placeholder</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>플레이스홀더 텍스트</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>className</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>추가 CSS 클래스 (layout only)</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* Size Variants */}
-          <Section level="h2">
-            <Heading level="h2" id="size-variants" title="Size Variants" />
+            {/* Size Variants */}
+            <Section level="h2">
+              <Heading level="h2" id="size-variants" title="Size Variants" />
 
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>크기</TableHead>
-                  <TableHead>높이</TableHead>
-                  <TableHead>폰트 크기</TableHead>
-                  <TableHead>패딩</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>sm</Code>
-                  </TableCell>
-                  <TableCell>40px</TableCell>
-                  <TableCell>15px (body-sm)</TableCell>
-                  <TableCell>16px (horizontal)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>md</Code>
-                  </TableCell>
-                  <TableCell>48px</TableCell>
-                  <TableCell>17px (body-md)</TableCell>
-                  <TableCell>16px (horizontal)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>lg</Code>
-                  </TableCell>
-                  <TableCell>56px</TableCell>
-                  <TableCell>19px (body-lg)</TableCell>
-                  <TableCell>16px (horizontal)</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>크기</TableHead>
+                    <TableHead>높이</TableHead>
+                    <TableHead>폰트 크기</TableHead>
+                    <TableHead>패딩</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>sm</Code>
+                    </TableCell>
+                    <TableCell>40px</TableCell>
+                    <TableCell>15px (body-sm)</TableCell>
+                    <TableCell>16px (horizontal)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>md</Code>
+                    </TableCell>
+                    <TableCell>48px</TableCell>
+                    <TableCell>17px (body-md)</TableCell>
+                    <TableCell>16px (horizontal)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>lg</Code>
+                    </TableCell>
+                    <TableCell>56px</TableCell>
+                    <TableCell>19px (body-lg)</TableCell>
+                    <TableCell>16px (horizontal)</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* CSS Classes */}
-          <Section level="h2">
-            <Heading level="h2" id="css-classes" title="CSS 클래스" />
+            {/* CSS Classes */}
+            <Section level="h2">
+              <Heading level="h2" id="css-classes" title="CSS 클래스" />
 
-            <Code variant="block" language="css">
-              {`/* KRDS 색상 변수 */
+              <Code variant="block" language="css">
+                {`/* KRDS 색상 변수 */
 --krds-color-light-gray-5     /* ReadOnly background */
 --krds-color-light-gray-10    /* Disabled background */
 --krds-color-light-gray-50    /* Placeholder text */
@@ -813,8 +816,9 @@ import { FormField, FormLabel, FormError, Input } from '@hanui/react'
 .border-krds-danger-60            /* Error status */
 .border-krds-success-60           /* Success status */
 .border-krds-info-60              /* Info status */`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

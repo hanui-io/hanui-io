@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -391,158 +392,160 @@ export default function SimpleGridPage() {
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API Reference" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API Reference" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="SimpleGrid Props" />
+              <Subsection level="h3">
+                <Heading level="h3" title="SimpleGrid Props" />
 
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>속성</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>columns</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">1-12</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">1</Code>
-                    </TableCell>
-                    <TableCell>
-                      그리드 열 개수 (minChildWidth 설정 시 무시됨)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>minChildWidth</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      각 자식 요소의 최소 너비 (예: &quot;200px&quot;). 설정 시
-                      auto-fit으로 자동 열 개수 조정
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>gap</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;none&apos; | &apos;xs&apos; | &apos;sm&apos; |
-                        &apos;md&apos; | &apos;lg&apos; | &apos;xl&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">&apos;md&apos;</Code>
-                    </TableCell>
-                    <TableCell>그리드 아이템 간 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>children</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>그리드 내부에 표시할 요소들</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>속성</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>columns</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">1-12</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">1</Code>
+                      </TableCell>
+                      <TableCell>
+                        그리드 열 개수 (minChildWidth 설정 시 무시됨)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>minChildWidth</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        각 자식 요소의 최소 너비 (예: &quot;200px&quot;). 설정
+                        시 auto-fit으로 자동 열 개수 조정
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>gap</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;none&apos; | &apos;xs&apos; | &apos;sm&apos; |
+                          &apos;md&apos; | &apos;lg&apos; | &apos;xl&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">&apos;md&apos;</Code>
+                      </TableCell>
+                      <TableCell>그리드 아이템 간 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>children</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>그리드 내부에 표시할 요소들</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Gap 크기" />
+              <Subsection level="h3">
+                <Heading level="h3" title="Gap 크기" />
 
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>크기</TableHead>
-                    <TableHead>픽셀 값</TableHead>
-                    <TableHead>Tailwind 클래스</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>none</Code>
-                    </TableCell>
-                    <TableCell>0px</TableCell>
-                    <TableCell>
-                      <Code>gap-0</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>xs</Code>
-                    </TableCell>
-                    <TableCell>8px</TableCell>
-                    <TableCell>
-                      <Code>gap-2</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>sm</Code>
-                    </TableCell>
-                    <TableCell>16px</TableCell>
-                    <TableCell>
-                      <Code>gap-4</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>md</Code>
-                    </TableCell>
-                    <TableCell>24px</TableCell>
-                    <TableCell>
-                      <Code>gap-6</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>lg</Code>
-                    </TableCell>
-                    <TableCell>32px</TableCell>
-                    <TableCell>
-                      <Code>gap-8</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>xl</Code>
-                    </TableCell>
-                    <TableCell>40px</TableCell>
-                    <TableCell>
-                      <Code>gap-10</Code>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>크기</TableHead>
+                      <TableHead>픽셀 값</TableHead>
+                      <TableHead>Tailwind 클래스</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>none</Code>
+                      </TableCell>
+                      <TableCell>0px</TableCell>
+                      <TableCell>
+                        <Code>gap-0</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>xs</Code>
+                      </TableCell>
+                      <TableCell>8px</TableCell>
+                      <TableCell>
+                        <Code>gap-2</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>sm</Code>
+                      </TableCell>
+                      <TableCell>16px</TableCell>
+                      <TableCell>
+                        <Code>gap-4</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>md</Code>
+                      </TableCell>
+                      <TableCell>24px</TableCell>
+                      <TableCell>
+                        <Code>gap-6</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>lg</Code>
+                      </TableCell>
+                      <TableCell>32px</TableCell>
+                      <TableCell>
+                        <Code>gap-8</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>xl</Code>
+                      </TableCell>
+                      <TableCell>40px</TableCell>
+                      <TableCell>
+                        <Code>gap-10</Code>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

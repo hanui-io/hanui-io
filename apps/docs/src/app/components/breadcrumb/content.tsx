@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -204,147 +205,149 @@ import { Link } from 'react-router-dom'
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Breadcrumb" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>items</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">BreadcrumbItem[]</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>Breadcrumb 항목 배열</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>separator</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode</Code>
-                    </TableCell>
-                    <TableCell>'/'</TableCell>
-                    <TableCell>항목 사이의 구분자</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>maxItems</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>표시할 최대 항목 수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>itemsBeforeCollapse</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>1</TableCell>
-                    <TableCell>생략 표시 전 표시할 항목 수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>itemsAfterCollapse</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>1</TableCell>
-                    <TableCell>생략 표시 후 표시할 항목 수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>LinkComponent</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ComponentType</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>커스텀 링크 컴포넌트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>ariaLabel</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>'Breadcrumb'</TableCell>
-                    <TableCell>ARIA 레이블</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Breadcrumb" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>items</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">BreadcrumbItem[]</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>Breadcrumb 항목 배열</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>separator</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode</Code>
+                      </TableCell>
+                      <TableCell>'/'</TableCell>
+                      <TableCell>항목 사이의 구분자</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>maxItems</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>표시할 최대 항목 수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>itemsBeforeCollapse</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>1</TableCell>
+                      <TableCell>생략 표시 전 표시할 항목 수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>itemsAfterCollapse</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>1</TableCell>
+                      <TableCell>생략 표시 후 표시할 항목 수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>LinkComponent</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ComponentType</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>커스텀 링크 컴포넌트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>ariaLabel</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>'Breadcrumb'</TableCell>
+                      <TableCell>ARIA 레이블</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="BreadcrumbItem" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Property</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>표시할 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>href</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>링크 URL (선택)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>isCurrent</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>현재 페이지 여부 (선택)</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="BreadcrumbItem" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Property</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>표시할 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>href</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>링크 URL (선택)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>isCurrent</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>현재 페이지 여부 (선택)</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

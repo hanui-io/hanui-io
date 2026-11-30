@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -326,188 +327,192 @@ export default function HeadingPage() {
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API Reference" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API Reference" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Heading Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>level</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;h1&apos; | &apos;h2&apos; | &apos;h3&apos; |
-                        &apos;h4&apos; | &apos;h5&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell className="font-mono">
-                      <Code>&apos;h2&apos;</Code>
-                    </TableCell>
-                    <TableCell>제목 레벨 (시맨틱 태그)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>id</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell className="font-mono">auto-generated</TableCell>
-                    <TableCell>
-                      제목 ID (children에서 자동 생성, 커스텀 지정 가능)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>children</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>제목 내용</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Heading Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>level</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;h1&apos; | &apos;h2&apos; | &apos;h3&apos; |
+                          &apos;h4&apos; | &apos;h5&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell className="font-mono">
+                        <Code>&apos;h2&apos;</Code>
+                      </TableCell>
+                      <TableCell>제목 레벨 (시맨틱 태그)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>id</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell className="font-mono">
+                        auto-generated
+                      </TableCell>
+                      <TableCell>
+                        제목 ID (children에서 자동 생성, 커스텀 지정 가능)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>children</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>제목 내용</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="레벨별 스타일" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Level</TableHead>
-                    <TableHead>PC</TableHead>
-                    <TableHead>Mobile</TableHead>
-                    <TableHead>Font Weight</TableHead>
-                    <TableHead>Line Height</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>h1</Code>
-                    </TableCell>
-                    <TableCell>40px</TableCell>
-                    <TableCell>28px</TableCell>
-                    <TableCell>700 (Bold)</TableCell>
-                    <TableCell>150%</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>h2</Code>
-                    </TableCell>
-                    <TableCell>32px</TableCell>
-                    <TableCell>24px</TableCell>
-                    <TableCell>700 (Bold)</TableCell>
-                    <TableCell>150%</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>h3</Code>
-                    </TableCell>
-                    <TableCell>24px</TableCell>
-                    <TableCell>22px</TableCell>
-                    <TableCell>700 (Bold)</TableCell>
-                    <TableCell>150%</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>h4</Code>
-                    </TableCell>
-                    <TableCell>19px</TableCell>
-                    <TableCell>19px</TableCell>
-                    <TableCell>700 (Bold)</TableCell>
-                    <TableCell>150%</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>h5</Code>
-                    </TableCell>
-                    <TableCell>17px</TableCell>
-                    <TableCell>17px</TableCell>
-                    <TableCell>700 (Bold)</TableCell>
-                    <TableCell>150%</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="레벨별 스타일" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Level</TableHead>
+                      <TableHead>PC</TableHead>
+                      <TableHead>Mobile</TableHead>
+                      <TableHead>Font Weight</TableHead>
+                      <TableHead>Line Height</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>h1</Code>
+                      </TableCell>
+                      <TableCell>40px</TableCell>
+                      <TableCell>28px</TableCell>
+                      <TableCell>700 (Bold)</TableCell>
+                      <TableCell>150%</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>h2</Code>
+                      </TableCell>
+                      <TableCell>32px</TableCell>
+                      <TableCell>24px</TableCell>
+                      <TableCell>700 (Bold)</TableCell>
+                      <TableCell>150%</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>h3</Code>
+                      </TableCell>
+                      <TableCell>24px</TableCell>
+                      <TableCell>22px</TableCell>
+                      <TableCell>700 (Bold)</TableCell>
+                      <TableCell>150%</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>h4</Code>
+                      </TableCell>
+                      <TableCell>19px</TableCell>
+                      <TableCell>19px</TableCell>
+                      <TableCell>700 (Bold)</TableCell>
+                      <TableCell>150%</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>h5</Code>
+                      </TableCell>
+                      <TableCell>17px</TableCell>
+                      <TableCell>17px</TableCell>
+                      <TableCell>700 (Bold)</TableCell>
+                      <TableCell>150%</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="KRDS 준수사항" />
-              <List variant="check" spacing="default">
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    폰트 굵기
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 모든 Heading은 Bold (700) 폰트 굵기 사용
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    줄 간격
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 150% 줄 간격으로 가독성 확보
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    반응형 크기
-                  </Body>
-                  <Body size="sm" as="span">
-                    : h1-h3는 PC/모바일 최적화, h4-h5는 고정 크기
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    폰트
-                  </Body>
-                  <Body size="sm" as="span">
-                    : Pretendard GOV 폰트 적용
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    명도 대비
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 4.5:1 이상 (WCAG 2.1 / KWCAG 2.2 Level AA)
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    시맨틱 HTML
-                  </Body>
-                  <Body size="sm" as="span">
-                    : h1-h5 태그 사용
-                  </Body>
-                </ListItem>
-              </List>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="KRDS 준수사항" />
+                <List variant="check" spacing="default">
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      폰트 굵기
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 모든 Heading은 Bold (700) 폰트 굵기 사용
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      줄 간격
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 150% 줄 간격으로 가독성 확보
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      반응형 크기
+                    </Body>
+                    <Body size="sm" as="span">
+                      : h1-h3는 PC/모바일 최적화, h4-h5는 고정 크기
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      폰트
+                    </Body>
+                    <Body size="sm" as="span">
+                      : Pretendard GOV 폰트 적용
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      명도 대비
+                    </Body>
+                    <Body size="sm" as="span">
+                      : 4.5:1 이상 (WCAG 2.1 / KWCAG 2.2 Level AA)
+                    </Body>
+                  </ListItem>
+                  <ListItem>
+                    <Body size="sm" weight="bold" as="span">
+                      시맨틱 HTML
+                    </Body>
+                    <Body size="sm" as="span">
+                      : h1-h5 태그 사용
+                    </Body>
+                  </ListItem>
+                </List>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
 import {
@@ -380,345 +381,349 @@ export default function CheckboxPage() {
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <PageSection level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <PageSection level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Checkbox Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">React.ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      레이블 텍스트 (제공 시 label과 함께 렌더링)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>labelPosition</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'right' | 'left'</Code>
-                    </TableCell>
-                    <TableCell>'right'</TableCell>
-                    <TableCell>레이블 위치</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'sm' | 'md' | 'lg'</Code>
-                    </TableCell>
-                    <TableCell>'md'</TableCell>
-                    <TableCell>체크박스 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>status</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'error' | 'success' | 'info'
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>상태 표시</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>checked</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>선택 상태 (제어)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>defaultChecked</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>초기 선택 상태 (비제어)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>onCheckedChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (checked: boolean) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>상태 변경 콜백</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>비활성화</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Checkbox Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">React.ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        레이블 텍스트 (제공 시 label과 함께 렌더링)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>labelPosition</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'right' | 'left'</Code>
+                      </TableCell>
+                      <TableCell>'right'</TableCell>
+                      <TableCell>레이블 위치</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'sm' | 'md' | 'lg'</Code>
+                      </TableCell>
+                      <TableCell>'md'</TableCell>
+                      <TableCell>체크박스 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>status</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'error' | 'success' | 'info'
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>상태 표시</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>checked</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>선택 상태 (제어)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>defaultChecked</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>초기 선택 상태 (비제어)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>onCheckedChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (checked: boolean) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>상태 변경 콜백</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>비활성화</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="CheckboxGroup Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>value</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string[]</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>선택된 값 배열 (제어)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>defaultValue</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string[]</Code>
-                    </TableCell>
-                    <TableCell>[]</TableCell>
-                    <TableCell>초기 선택 값 (비제어)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>onValueChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (value: string[]) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>값 변경 콜백</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>orientation</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'vertical' | 'horizontal'</Code>
-                    </TableCell>
-                    <TableCell>'vertical'</TableCell>
-                    <TableCell>배치 방향</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'sm' | 'md' | 'lg'</Code>
-                    </TableCell>
-                    <TableCell>'md'</TableCell>
-                    <TableCell>그룹 내 체크박스 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>전체 그룹 비활성화</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="CheckboxGroup Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>value</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string[]</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>선택된 값 배열 (제어)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>defaultValue</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string[]</Code>
+                      </TableCell>
+                      <TableCell>[]</TableCell>
+                      <TableCell>초기 선택 값 (비제어)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>onValueChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (value: string[]) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>값 변경 콜백</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>orientation</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'vertical' | 'horizontal'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'vertical'</TableCell>
+                      <TableCell>배치 방향</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'sm' | 'md' | 'lg'</Code>
+                      </TableCell>
+                      <TableCell>'md'</TableCell>
+                      <TableCell>그룹 내 체크박스 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>전체 그룹 비활성화</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="CheckboxGroupItem Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>value</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>체크박스 값 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">React.ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>라벨 텍스트 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>개별 항목 비활성화</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="CheckboxGroupItem Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>value</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>체크박스 값 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">React.ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>라벨 텍스트 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>개별 항목 비활성화</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="ChipCheckbox Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">React.ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>체크박스 레이블 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>checked</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>선택 상태 (제어)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>defaultChecked</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>기본 선택 상태 (비제어)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>onCheckedChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (checked: boolean) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>상태 변경 콜백</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>비활성화</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>value</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>폼 제출용 값</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="ChipCheckbox Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">React.ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>체크박스 레이블 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>checked</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>선택 상태 (제어)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>defaultChecked</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>기본 선택 상태 (비제어)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>onCheckedChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (checked: boolean) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>상태 변경 콜백</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>비활성화</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>value</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>폼 제출용 값</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="키보드 접근성" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>키</TableHead>
-                    <TableHead>동작</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Space</Code>
-                    </TableCell>
-                    <TableCell>체크박스 선택/해제</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Tab</Code>
-                    </TableCell>
-                    <TableCell>다음 요소로 포커스 이동</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Shift + Tab</Code>
-                    </TableCell>
-                    <TableCell>이전 요소로 포커스 이동</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </PageSection>
+              <Subsection level="h3">
+                <Heading level="h3" title="키보드 접근성" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>키</TableHead>
+                      <TableHead>동작</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Space</Code>
+                      </TableCell>
+                      <TableCell>체크박스 선택/해제</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Tab</Code>
+                      </TableCell>
+                      <TableCell>다음 요소로 포커스 이동</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Shift + Tab</Code>
+                      </TableCell>
+                      <TableCell>이전 요소로 포커스 이동</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </PageSection>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

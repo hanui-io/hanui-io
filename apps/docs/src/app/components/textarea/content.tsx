@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -342,109 +343,111 @@ import { FormField, FormLabel, FormError, Textarea } from '@hanui/react'
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="props" title="Props" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="props" title="Props" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Textarea Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>속성</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'default' | 'filled'</Code>
-                    </TableCell>
-                    <TableCell>'default'</TableCell>
-                    <TableCell>입력 필드 스타일</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>status</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'error' | 'success' | 'info'
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>입력 상태 표시 (border 색상 변경)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>autoResize</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>입력 내용에 따라 높이 자동 조절</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>maxRows</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      최대 행 수 (autoResize 사용 시에만 적용)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>비활성화 상태</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>readOnly</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>읽기 전용 상태 (값 수정 불가)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>rows</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>초기 행 수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>placeholder</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>플레이스홀더 텍스트</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="Textarea Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>속성</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'default' | 'filled'</Code>
+                      </TableCell>
+                      <TableCell>'default'</TableCell>
+                      <TableCell>입력 필드 스타일</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>status</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'error' | 'success' | 'info'
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>입력 상태 표시 (border 색상 변경)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>autoResize</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>입력 내용에 따라 높이 자동 조절</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>maxRows</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        최대 행 수 (autoResize 사용 시에만 적용)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>비활성화 상태</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>readOnly</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>읽기 전용 상태 (값 수정 불가)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>rows</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>초기 행 수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>placeholder</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>플레이스홀더 텍스트</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

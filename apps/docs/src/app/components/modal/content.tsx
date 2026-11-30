@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -371,123 +372,125 @@ export default function ModalPage() {
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>open</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>모달 표시 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>onClose</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (value: boolean) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>모달 닫기 콜백</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'sm' | 'md' | 'lg' | 'xl' | 'full'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'md'</TableCell>
-                    <TableCell>모달 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>children</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">React.ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>모달 콘텐츠</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>모달 패널 추가 className</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>open</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>모달 표시 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>onClose</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (value: boolean) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>모달 닫기 콜백</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'sm' | 'md' | 'lg' | 'xl' | 'full'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'md'</TableCell>
+                      <TableCell>모달 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>children</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">React.ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>모달 콘텐츠</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>모달 패널 추가 className</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="하위 컴포넌트" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>컴포넌트</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>ModalTitle</Code>
-                    </TableCell>
-                    <TableCell>
-                      모달의 제목을 표시합니다. ARIA labeling이 자동으로
-                      적용됩니다.
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>ModalBody</Code>
-                    </TableCell>
-                    <TableCell>모달의 본문 콘텐츠 영역입니다.</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>ModalFooter</Code>
-                    </TableCell>
-                    <TableCell>모달의 하단 액션 버튼 영역입니다.</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>ModalDescription</Code>
-                    </TableCell>
-                    <TableCell>
-                      모달의 설명을 표시합니다. ARIA description이 자동으로
-                      적용됩니다.
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="하위 컴포넌트" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>컴포넌트</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>ModalTitle</Code>
+                      </TableCell>
+                      <TableCell>
+                        모달의 제목을 표시합니다. ARIA labeling이 자동으로
+                        적용됩니다.
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>ModalBody</Code>
+                      </TableCell>
+                      <TableCell>모달의 본문 콘텐츠 영역입니다.</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>ModalFooter</Code>
+                      </TableCell>
+                      <TableCell>모달의 하단 액션 버튼 영역입니다.</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>ModalDescription</Code>
+                      </TableCell>
+                      <TableCell>
+                        모달의 설명을 표시합니다. ARIA description이 자동으로
+                        적용됩니다.
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -251,134 +252,146 @@ export default function ContainerPage() {
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API Reference" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API Reference" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Container Props" />
+              <Subsection level="h3">
+                <Heading level="h3" title="Container Props" />
 
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">maxWidth</TableCell>
-                    <TableCell className="text-krds-gray-70">
-                      &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos; |
-                      &apos;xl&apos; | &apos;2xl&apos; | &apos;full&apos; |
-                      false
-                    </TableCell>
-                    <TableCell className="font-mono">&apos;lg&apos;</TableCell>
-                    <TableCell>최대 너비 설정</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">disablePadding</TableCell>
-                    <TableCell className="text-krds-gray-70">boolean</TableCell>
-                    <TableCell className="font-mono">false</TableCell>
-                    <TableCell>좌우 패딩 제거 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">as</TableCell>
-                    <TableCell className="text-krds-gray-70">
-                      &apos;div&apos; | &apos;section&apos; |
-                      &apos;article&apos; | &apos;main&apos; | ...
-                    </TableCell>
-                    <TableCell className="font-mono">&apos;div&apos;</TableCell>
-                    <TableCell>렌더링할 HTML 요소</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">className</TableCell>
-                    <TableCell className="text-krds-gray-70">string</TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">maxWidth</TableCell>
+                      <TableCell className="text-krds-gray-70">
+                        &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos; |
+                        &apos;xl&apos; | &apos;2xl&apos; | &apos;full&apos; |
+                        false
+                      </TableCell>
+                      <TableCell className="font-mono">
+                        &apos;lg&apos;
+                      </TableCell>
+                      <TableCell>최대 너비 설정</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        disablePadding
+                      </TableCell>
+                      <TableCell className="text-krds-gray-70">
+                        boolean
+                      </TableCell>
+                      <TableCell className="font-mono">false</TableCell>
+                      <TableCell>좌우 패딩 제거 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">as</TableCell>
+                      <TableCell className="text-krds-gray-70">
+                        &apos;div&apos; | &apos;section&apos; |
+                        &apos;article&apos; | &apos;main&apos; | ...
+                      </TableCell>
+                      <TableCell className="font-mono">
+                        &apos;div&apos;
+                      </TableCell>
+                      <TableCell>렌더링할 HTML 요소</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">className</TableCell>
+                      <TableCell className="text-krds-gray-70">
+                        string
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Max Width 값" />
+              <Subsection level="h3">
+                <Heading level="h3" title="Max Width 값" />
 
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>값</TableHead>
-                    <TableHead>최대 너비</TableHead>
-                    <TableHead>용도</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">sm</TableCell>
-                    <TableCell>640px</TableCell>
-                    <TableCell>로그인 폼, 간단한 콘텐츠</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">md</TableCell>
-                    <TableCell>768px</TableCell>
-                    <TableCell>블로그 포스트, 기사</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">lg</TableCell>
-                    <TableCell>1024px</TableCell>
-                    <TableCell>일반 페이지 (기본값, 권장)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">xl</TableCell>
-                    <TableCell>1280px</TableCell>
-                    <TableCell>대시보드, 데이터 테이블</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">2xl</TableCell>
-                    <TableCell>1440px</TableCell>
-                    <TableCell>매우 넓은 레이아웃</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">full</TableCell>
-                    <TableCell>100%</TableCell>
-                    <TableCell>전체 너비 + 여백 유지</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>값</TableHead>
+                      <TableHead>최대 너비</TableHead>
+                      <TableHead>용도</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">sm</TableCell>
+                      <TableCell>640px</TableCell>
+                      <TableCell>로그인 폼, 간단한 콘텐츠</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">md</TableCell>
+                      <TableCell>768px</TableCell>
+                      <TableCell>블로그 포스트, 기사</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">lg</TableCell>
+                      <TableCell>1024px</TableCell>
+                      <TableCell>일반 페이지 (기본값, 권장)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">xl</TableCell>
+                      <TableCell>1280px</TableCell>
+                      <TableCell>대시보드, 데이터 테이블</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">2xl</TableCell>
+                      <TableCell>1440px</TableCell>
+                      <TableCell>매우 넓은 레이아웃</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">full</TableCell>
+                      <TableCell>100%</TableCell>
+                      <TableCell>전체 너비 + 여백 유지</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="KRDS 스크린 마진 (Screen Margin)" />
+              <Subsection level="h3">
+                <Heading level="h3" title="KRDS 스크린 마진 (Screen Margin)" />
 
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>브레이크포인트</TableHead>
-                    <TableHead>화면 크기</TableHead>
-                    <TableHead>좌우 패딩</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>Mobile (기본)</TableCell>
-                    <TableCell>~640px</TableCell>
-                    <TableCell className="font-mono">16px (px-4)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>Tablet (sm)</TableCell>
-                    <TableCell>640px~</TableCell>
-                    <TableCell className="font-mono">24px (px-6)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>Desktop (lg)</TableCell>
-                    <TableCell>1024px~</TableCell>
-                    <TableCell className="font-mono">32px (px-8)</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>브레이크포인트</TableHead>
+                      <TableHead>화면 크기</TableHead>
+                      <TableHead>좌우 패딩</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>Mobile (기본)</TableCell>
+                      <TableCell>~640px</TableCell>
+                      <TableCell className="font-mono">16px (px-4)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>Tablet (sm)</TableCell>
+                      <TableCell>640px~</TableCell>
+                      <TableCell className="font-mono">24px (px-6)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>Desktop (lg)</TableCell>
+                      <TableCell>1024px~</TableCell>
+                      <TableCell className="font-mono">32px (px-8)</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

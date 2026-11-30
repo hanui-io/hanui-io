@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -315,130 +316,134 @@ import { Button } from '@/components/hanui/button';
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Tooltip Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>속성</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>content</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>React.ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>툴팁에 표시할 콘텐츠 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>children</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>React.ReactElement</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>툴팁을 트리거할 요소 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&quot;default&quot; | &quot;light&quot;</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&quot;default&quot;</Code>
-                    </TableCell>
-                    <TableCell>툴팁 스타일 변형</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>position</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>
-                        &quot;top&quot; | &quot;right&quot; | &quot;bottom&quot;
-                        | &quot;left&quot;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&quot;right&quot;</Code>
-                    </TableCell>
-                    <TableCell>
-                      툴팁 표시 위치 (autoPosition 시 자동 조절)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>autoPosition</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>true</Code>
-                    </TableCell>
-                    <TableCell>화면 위치에 따라 left/right 자동 선택</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>delay</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>200</Code>
-                    </TableCell>
-                    <TableCell>툴팁 표시 지연 시간 (ms)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>false</Code>
-                    </TableCell>
-                    <TableCell>툴팁 비활성화 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>툴팁 컨테이너 추가 CSS 클래스</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>wrapperClassName</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>래퍼 추가 CSS 클래스</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="Tooltip Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>속성</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>content</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>React.ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>툴팁에 표시할 콘텐츠 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>children</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>React.ReactElement</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>툴팁을 트리거할 요소 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&quot;default&quot; | &quot;light&quot;</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&quot;default&quot;</Code>
+                      </TableCell>
+                      <TableCell>툴팁 스타일 변형</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>position</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>
+                          &quot;top&quot; | &quot;right&quot; |
+                          &quot;bottom&quot; | &quot;left&quot;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&quot;right&quot;</Code>
+                      </TableCell>
+                      <TableCell>
+                        툴팁 표시 위치 (autoPosition 시 자동 조절)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>autoPosition</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>true</Code>
+                      </TableCell>
+                      <TableCell>
+                        화면 위치에 따라 left/right 자동 선택
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>delay</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>200</Code>
+                      </TableCell>
+                      <TableCell>툴팁 표시 지연 시간 (ms)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>false</Code>
+                      </TableCell>
+                      <TableCell>툴팁 비활성화 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>툴팁 컨테이너 추가 CSS 클래스</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>wrapperClassName</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>래퍼 추가 CSS 클래스</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -392,243 +393,245 @@ export default function CarouselPage() {
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="HeroCarouselProps" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>slides</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">HeroCarouselSlide[]</Code>
-                    </TableCell>
-                    <TableCell>필수</TableCell>
-                    <TableCell>슬라이드 데이터</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>autoPlay</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>자동 재생</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>interval</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>5000</TableCell>
-                    <TableCell>자동 재생 간격 (ms)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>loop</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>true</TableCell>
-                    <TableCell>무한 루프</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showArrows</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>true</TableCell>
-                    <TableCell>화살표 표시</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showPagination</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>true</TableCell>
-                    <TableCell>페이지네이션 표시</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showPlayPause</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>재생/정지 버튼</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="HeroCarouselProps" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>slides</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">HeroCarouselSlide[]</Code>
+                      </TableCell>
+                      <TableCell>필수</TableCell>
+                      <TableCell>슬라이드 데이터</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>autoPlay</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>자동 재생</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>interval</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>5000</TableCell>
+                      <TableCell>자동 재생 간격 (ms)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>loop</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>true</TableCell>
+                      <TableCell>무한 루프</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showArrows</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>true</TableCell>
+                      <TableCell>화살표 표시</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showPagination</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>true</TableCell>
+                      <TableCell>페이지네이션 표시</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showPlayPause</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>재생/정지 버튼</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="ContentCarouselProps" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>slides</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ContentCarouselSlide[]</Code>
-                    </TableCell>
-                    <TableCell>필수</TableCell>
-                    <TableCell>슬라이드 데이터</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>paginationType</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;bullets&apos; | &apos;fraction&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>&apos;fraction&apos;</TableCell>
-                    <TableCell>페이지네이션 타입</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>autoPlay</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>자동 재생</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showPlayPause</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>재생/정지 버튼</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>moreHref</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>더보기 버튼 링크</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="ContentCarouselProps" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>slides</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ContentCarouselSlide[]</Code>
+                      </TableCell>
+                      <TableCell>필수</TableCell>
+                      <TableCell>슬라이드 데이터</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>paginationType</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;bullets&apos; | &apos;fraction&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>&apos;fraction&apos;</TableCell>
+                      <TableCell>페이지네이션 타입</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>autoPlay</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>자동 재생</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showPlayPause</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>재생/정지 버튼</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>moreHref</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>더보기 버튼 링크</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="PreviewCarouselProps" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>slides</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">PreviewCarouselSlide[]</Code>
-                    </TableCell>
-                    <TableCell>필수</TableCell>
-                    <TableCell>슬라이드 데이터</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>slidesPerView</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        number | &#123; mobile, tablet, desktop &#125;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      &#123; mobile: 1.2, tablet: 2.2, desktop: 3.2 &#125;
-                    </TableCell>
-                    <TableCell>표시할 슬라이드 수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>spaceBetween</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>16</TableCell>
-                    <TableCell>슬라이드 간격 (px)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>loop</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>무한 루프</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showArrows</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>화살표 표시</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showPagination</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>페이지네이션 표시</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="PreviewCarouselProps" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>slides</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">PreviewCarouselSlide[]</Code>
+                      </TableCell>
+                      <TableCell>필수</TableCell>
+                      <TableCell>슬라이드 데이터</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>slidesPerView</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          number | &#123; mobile, tablet, desktop &#125;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        &#123; mobile: 1.2, tablet: 2.2, desktop: 3.2 &#125;
+                      </TableCell>
+                      <TableCell>표시할 슬라이드 수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>spaceBetween</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>16</TableCell>
+                      <TableCell>슬라이드 간격 (px)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>loop</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>무한 루프</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showArrows</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>화살표 표시</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showPagination</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>페이지네이션 표시</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

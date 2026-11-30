@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -654,296 +655,312 @@ interface FormFieldContextValue {
 
         <TabsContent value="api">
           <VueApiReference />
-          {/* FormField Props */}
-          <Section level="h2">
-            <Heading level="h2" id="formfield-props" title="FormField Props" />
+          <UnlessVueApi>
+            {/* FormField Props */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="formfield-props"
+                title="FormField Props"
+              />
 
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Default</TableHead>
-                  <TableHead>Description</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>id</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>auto-generated</Code>
-                  </TableCell>
-                  <TableCell>필드 고유 식별자 (자동 생성 가능)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>status</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;error&quot; | &quot;success&quot; | &quot;info&quot;
-                    </Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>
-                    상태 표시 (Input border 및 FormHelperText 색상/아이콘 자동
-                    변경)
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>error</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>false</Code>
-                  </TableCell>
-                  <TableCell>
-                    <strong>(Deprecated)</strong> 에러 상태.{' '}
-                    <Code>status=&quot;error&quot;</Code> 사용 권장
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>disabled</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>false</Code>
-                  </TableCell>
-                  <TableCell>비활성화 상태 (Input에 자동 전달)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>required</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>false</Code>
-                  </TableCell>
-                  <TableCell>
-                    필수 필드 여부 (Label에 * 표시, Input에 aria-required 전달)
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>clearable</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>false</Code>
-                  </TableCell>
-                  <TableCell>
-                    입력값이 있을 때 지우기(X) 버튼 표시 (Input에 자동 전달)
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>children</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>ReactNode</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>
-                    자식 컴포넌트 (FormLabel, Input, FormError, FormHelperText)
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>className</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>추가 CSS 클래스</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead>Default</TableHead>
+                    <TableHead>Description</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>id</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>auto-generated</Code>
+                    </TableCell>
+                    <TableCell>필드 고유 식별자 (자동 생성 가능)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>status</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;error&quot; | &quot;success&quot; |
+                        &quot;info&quot;
+                      </Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>
+                      상태 표시 (Input border 및 FormHelperText 색상/아이콘 자동
+                      변경)
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>error</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>false</Code>
+                    </TableCell>
+                    <TableCell>
+                      <strong>(Deprecated)</strong> 에러 상태.{' '}
+                      <Code>status=&quot;error&quot;</Code> 사용 권장
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>disabled</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>false</Code>
+                    </TableCell>
+                    <TableCell>비활성화 상태 (Input에 자동 전달)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>required</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>false</Code>
+                    </TableCell>
+                    <TableCell>
+                      필수 필드 여부 (Label에 * 표시, Input에 aria-required
+                      전달)
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>clearable</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>false</Code>
+                    </TableCell>
+                    <TableCell>
+                      입력값이 있을 때 지우기(X) 버튼 표시 (Input에 자동 전달)
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>children</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>ReactNode</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>
+                      자식 컴포넌트 (FormLabel, Input, FormError,
+                      FormHelperText)
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>className</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>추가 CSS 클래스</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* FormLabel Props */}
-          <Section level="h2">
-            <Heading level="h2" id="formlabel-props" title="FormLabel Props" />
+            {/* FormLabel Props */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="formlabel-props"
+                title="FormLabel Props"
+              />
 
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Default</TableHead>
-                  <TableHead>Description</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>children</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>ReactNode</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>레이블 텍스트</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>className</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>추가 CSS 클래스</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell colSpan={4}>
-                    <Body className="text-krds-gray-70">
-                      + 모든 HTML label 속성 지원
-                    </Body>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead>Default</TableHead>
+                    <TableHead>Description</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>children</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>ReactNode</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>레이블 텍스트</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>className</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>추가 CSS 클래스</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell colSpan={4}>
+                      <Body className="text-krds-gray-70">
+                        + 모든 HTML label 속성 지원
+                      </Body>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
 
-            <Body className="mt-4">
-              <strong>자동 설정:</strong> <Code>htmlFor</Code>는 FormField의
-              id로 자동 설정되며, required일 때 <Code>*</Code> 표시가 자동으로
-              추가됩니다.
-            </Body>
-          </Section>
+              <Body className="mt-4">
+                <strong>자동 설정:</strong> <Code>htmlFor</Code>는 FormField의
+                id로 자동 설정되며, required일 때 <Code>*</Code> 표시가 자동으로
+                추가됩니다.
+              </Body>
+            </Section>
 
-          {/* FormError Props */}
-          <Section level="h2">
-            <Heading level="h2" id="formerror-props" title="FormError Props" />
+            {/* FormError Props */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="formerror-props"
+                title="FormError Props"
+              />
 
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Default</TableHead>
-                  <TableHead>Description</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>children</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>ReactNode</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>에러 메시지</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>className</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>추가 CSS 클래스</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell colSpan={4}>
-                    <Body className="text-krds-gray-70">
-                      + 모든 HTML div 속성 지원
-                    </Body>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead>Default</TableHead>
+                    <TableHead>Description</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>children</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>ReactNode</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>에러 메시지</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>className</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>추가 CSS 클래스</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell colSpan={4}>
+                      <Body className="text-krds-gray-70">
+                        + 모든 HTML div 속성 지원
+                      </Body>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
 
-            <Body className="mt-4">
-              <strong>자동 설정:</strong> <Code>id</Code>,{' '}
-              <Code>role=&quot;alert&quot;</Code>,{' '}
-              <Code>aria-live=&quot;polite&quot;</Code>가 자동으로 설정되며,{' '}
-              <Code>&lt;CircleX /&gt;</Code> 아이콘 (lucide-react)이 자동으로
-              추가됩니다.
-            </Body>
-          </Section>
+              <Body className="mt-4">
+                <strong>자동 설정:</strong> <Code>id</Code>,{' '}
+                <Code>role=&quot;alert&quot;</Code>,{' '}
+                <Code>aria-live=&quot;polite&quot;</Code>가 자동으로 설정되며,{' '}
+                <Code>&lt;CircleX /&gt;</Code> 아이콘 (lucide-react)이 자동으로
+                추가됩니다.
+              </Body>
+            </Section>
 
-          {/* FormHelperText Props */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="formhelpertext-props"
-              title="FormHelperText Props"
-            />
+            {/* FormHelperText Props */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="formhelpertext-props"
+                title="FormHelperText Props"
+              />
 
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Default</TableHead>
-                  <TableHead>Description</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>children</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>ReactNode</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>도움말 텍스트</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>className</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>추가 CSS 클래스</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell colSpan={4}>
-                    <Body className="text-krds-gray-70">
-                      + 모든 HTML div 속성 지원
-                    </Body>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead>Default</TableHead>
+                    <TableHead>Description</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>children</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>ReactNode</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>도움말 텍스트</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>className</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>추가 CSS 클래스</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell colSpan={4}>
+                      <Body className="text-krds-gray-70">
+                        + 모든 HTML div 속성 지원
+                      </Body>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
 
-            <Body className="mt-4">
-              <strong>자동 설정:</strong> <Code>id</Code>가 자동으로 설정되며,{' '}
-              FormField의 <Code>status</Code> prop에 따라 색상과 아이콘이
-              자동으로 변경됩니다 (success: <Code>&lt;Check /&gt;</Code>, info:{' '}
-              <Code>&lt;Info /&gt;</Code>).
-            </Body>
-          </Section>
+              <Body className="mt-4">
+                <strong>자동 설정:</strong> <Code>id</Code>가 자동으로 설정되며,{' '}
+                FormField의 <Code>status</Code> prop에 따라 색상과 아이콘이
+                자동으로 변경됩니다 (success: <Code>&lt;Check /&gt;</Code>,
+                info: <Code>&lt;Info /&gt;</Code>).
+              </Body>
+            </Section>
 
-          {/* Styling */}
-          <Section level="h2">
-            <Heading level="h2" id="styling" title="스타일링" />
+            {/* Styling */}
+            <Section level="h2">
+              <Heading level="h2" id="styling" title="스타일링" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="FormLabel 스타일" />
-              <Code variant="block" language="css">
-                {`/* 기본 스타일 */
+              <Subsection level="h3">
+                <Heading level="h3" title="FormLabel 스타일" />
+                <Code variant="block" language="css">
+                  {`/* 기본 스타일 */
 font-size: 17px;           /* KRDS body-md */
 font-weight: 500;          /* Medium */
 color: var(--krds-gray-90);
@@ -952,13 +969,13 @@ line-height: 140%;
 /* 필수 표시 (*) */
 color: var(--krds-danger-50);
 margin-left: 4px;`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="FormError 스타일" />
-              <Code variant="block" language="css">
-                {`/* 기본 스타일 */
+              <Subsection level="h3">
+                <Heading level="h3" title="FormError 스타일" />
+                <Code variant="block" language="css">
+                  {`/* 기본 스타일 */
 font-size: 15px;           /* KRDS body-sm */
 color: var(--krds-danger-60);
 line-height: 150%;
@@ -969,13 +986,13 @@ gap: 4px;
 /* 아이콘 (lucide-react) */
 <CircleX className="w-4 h-4" />
 color: var(--krds-danger-60);`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="FormHelperText 스타일" />
-              <Code variant="block" language="css">
-                {`/* 기본 스타일 */
+              <Subsection level="h3">
+                <Heading level="h3" title="FormHelperText 스타일" />
+                <Code variant="block" language="css">
+                  {`/* 기본 스타일 */
 font-size: 15px;           /* KRDS body-sm */
 line-height: 150%;
 
@@ -988,19 +1005,20 @@ color: var(--krds-info-60);        /* status="info" */
 /* 상태별 아이콘 (lucide-react) */
 <Check className="w-4 h-4" />      /* status="success" */
 <Info className="w-4 h-4" />       /* status="info" */`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="FormField 레이아웃" />
-              <Code variant="block" language="css">
-                {`/* 기본 레이아웃 */
+              <Subsection level="h3">
+                <Heading level="h3" title="FormField 레이아웃" />
+                <Code variant="block" language="css">
+                  {`/* 기본 레이아웃 */
 display: flex;
 flex-direction: column;
 gap: 8px;                  /* 요소 간 간격 */`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

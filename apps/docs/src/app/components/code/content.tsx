@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -253,109 +254,111 @@ console.log(message);`}
         {/* API 레퍼런스 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API Reference" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API Reference" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Code Props" />
+              <Subsection level="h3">
+                <Heading level="h3" title="Code Props" />
 
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&apos;inline&apos; | &apos;block&apos;</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&apos;inline&apos;</Code>
-                    </TableCell>
-                    <TableCell>코드 표시 방식</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>
-                        &apos;sm&apos; | &apos;default&apos; | &apos;lg&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&apos;default&apos;</Code>
-                    </TableCell>
-                    <TableCell>크기 (inline만 적용)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>language</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>string</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>undefined</Code>
-                    </TableCell>
-                    <TableCell>
-                      프로그래밍 언어 (block variant에서 syntax highlighting
-                      활성화)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showLineNumbers</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>true</Code>
-                    </TableCell>
-                    <TableCell>
-                      줄 번호 표시 여부 (block with language만 적용)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>fileName</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>string</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>undefined</Code>
-                    </TableCell>
-                    <TableCell>
-                      파일명 표시 (block with language만 적용)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>theme</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>string</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&apos;github-dark&apos;</Code>
-                    </TableCell>
-                    <TableCell>
-                      Shiki 테마 (block with language만 적용)
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&apos;inline&apos; | &apos;block&apos;</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&apos;inline&apos;</Code>
+                      </TableCell>
+                      <TableCell>코드 표시 방식</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>
+                          &apos;sm&apos; | &apos;default&apos; | &apos;lg&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&apos;default&apos;</Code>
+                      </TableCell>
+                      <TableCell>크기 (inline만 적용)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>language</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>string</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>undefined</Code>
+                      </TableCell>
+                      <TableCell>
+                        프로그래밍 언어 (block variant에서 syntax highlighting
+                        활성화)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showLineNumbers</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>true</Code>
+                      </TableCell>
+                      <TableCell>
+                        줄 번호 표시 여부 (block with language만 적용)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>fileName</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>string</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>undefined</Code>
+                      </TableCell>
+                      <TableCell>
+                        파일명 표시 (block with language만 적용)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>theme</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>string</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&apos;github-dark&apos;</Code>
+                      </TableCell>
+                      <TableCell>
+                        Shiki 테마 (block with language만 적용)
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

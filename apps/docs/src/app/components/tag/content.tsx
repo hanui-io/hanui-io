@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import * as React from 'react';
 
@@ -441,248 +442,250 @@ const clearAllFilters = () => {
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Tag Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;default&apos; | &apos;primary&apos; |
-                        &apos;secondary&apos; | &apos;success&apos; |
-                        &apos;warning&apos; | &apos;error&apos; |
-                        &apos;info&apos; | &apos;outline-*&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>&apos;default&apos;</TableCell>
-                    <TableCell>태그 스타일</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>&apos;md&apos;</TableCell>
-                    <TableCell>태그 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>icon</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">React.ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>아이콘 (왼쪽)</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Tag Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;default&apos; | &apos;primary&apos; |
+                          &apos;secondary&apos; | &apos;success&apos; |
+                          &apos;warning&apos; | &apos;error&apos; |
+                          &apos;info&apos; | &apos;outline-*&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>&apos;default&apos;</TableCell>
+                      <TableCell>태그 스타일</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>&apos;md&apos;</TableCell>
+                      <TableCell>태그 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>icon</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">React.ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>아이콘 (왼쪽)</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="SelectableTag Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>selected</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>선택 상태</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (selected: boolean) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>선택 상태 변경 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showCheckIcon</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>true</TableCell>
-                    <TableCell>체크 아이콘 표시 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">TagVariant</Code>
-                    </TableCell>
-                    <TableCell>&apos;outline&apos;</TableCell>
-                    <TableCell>태그 스타일</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>&apos;md&apos;</TableCell>
-                    <TableCell>태그 크기</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="SelectableTag Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>selected</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>선택 상태</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (selected: boolean) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>선택 상태 변경 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showCheckIcon</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>true</TableCell>
+                      <TableCell>체크 아이콘 표시 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">TagVariant</Code>
+                      </TableCell>
+                      <TableCell>&apos;outline&apos;</TableCell>
+                      <TableCell>태그 스타일</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>&apos;md&apos;</TableCell>
+                      <TableCell>태그 크기</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="RemovableTag Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onRemove</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">() =&gt; void</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>삭제 버튼 클릭 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>removeLabel</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>&apos;삭제&apos;</TableCell>
-                    <TableCell>삭제 버튼 aria-label</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">TagVariant</Code>
-                    </TableCell>
-                    <TableCell>&apos;outline&apos;</TableCell>
-                    <TableCell>태그 스타일</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>&apos;md&apos;</TableCell>
-                    <TableCell>태그 크기</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="RemovableTag Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onRemove</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">() =&gt; void</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>삭제 버튼 클릭 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>removeLabel</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>&apos;삭제&apos;</TableCell>
+                      <TableCell>삭제 버튼 aria-label</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">TagVariant</Code>
+                      </TableCell>
+                      <TableCell>&apos;outline&apos;</TableCell>
+                      <TableCell>태그 스타일</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>&apos;md&apos;</TableCell>
+                      <TableCell>태그 크기</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="TagGroup Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showClearAll</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>전체 삭제 버튼 표시 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>clearAllText</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>&apos;전체 삭제&apos;</TableCell>
-                    <TableCell>전체 삭제 버튼 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onClearAll</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">() =&gt; void</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>전체 삭제 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>spacing</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>&apos;md&apos;</TableCell>
-                    <TableCell>태그 간격</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="TagGroup Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showClearAll</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>전체 삭제 버튼 표시 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>clearAllText</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>&apos;전체 삭제&apos;</TableCell>
+                      <TableCell>전체 삭제 버튼 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onClearAll</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">() =&gt; void</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>전체 삭제 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>spacing</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>&apos;md&apos;</TableCell>
+                      <TableCell>태그 간격</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

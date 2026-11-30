@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -358,191 +359,193 @@ export default function LinkPage() {
 
         <TabsContent value="api">
           <VueApiReference />
-          {/* Props */}
-          <Section level="h2">
-            <Heading level="h2" id="props" title="Props" />
+          <UnlessVueApi>
+            {/* Props */}
+            <Section level="h2">
+              <Heading level="h2" id="props" title="Props" />
 
-            <Table small>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>타입</TableHead>
-                  <TableHead>기본값</TableHead>
-                  <TableHead>설명</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>href</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>링크 URL (필수)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>variant</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&quot;default&quot; | &quot;primary&quot;</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&quot;default&quot;</Code>
-                  </TableCell>
-                  <TableCell>링크 스타일</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>size</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;small&quot; | &quot;medium&quot; | &quot;large&quot;
-                    </Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&quot;medium&quot;</Code>
-                  </TableCell>
-                  <TableCell>링크 크기</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>underline</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>false</Code>
-                  </TableCell>
-                  <TableCell>밑줄 표시 여부</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>external</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>false</Code>
-                  </TableCell>
-                  <TableCell>
-                    외부 링크 여부 (true 시 새 탭 + 아이콘 자동 추가)
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>className</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>추가 CSS 클래스</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>children</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>ReactNode</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>링크 내용 (필수)</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table small>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>타입</TableHead>
+                    <TableHead>기본값</TableHead>
+                    <TableHead>설명</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>href</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>링크 URL (필수)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>variant</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&quot;default&quot; | &quot;primary&quot;</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&quot;default&quot;</Code>
+                    </TableCell>
+                    <TableCell>링크 스타일</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>size</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;small&quot; | &quot;medium&quot; |
+                        &quot;large&quot;
+                      </Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&quot;medium&quot;</Code>
+                    </TableCell>
+                    <TableCell>링크 크기</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>underline</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>false</Code>
+                    </TableCell>
+                    <TableCell>밑줄 표시 여부</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>external</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>false</Code>
+                    </TableCell>
+                    <TableCell>
+                      외부 링크 여부 (true 시 새 탭 + 아이콘 자동 추가)
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>className</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>추가 CSS 클래스</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>children</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>ReactNode</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>링크 내용 (필수)</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* Variant Details */}
-          <Section level="h2">
-            <Heading level="h2" id="variant-details" title="Variant 상세" />
+            {/* Variant Details */}
+            <Section level="h2">
+              <Heading level="h2" id="variant-details" title="Variant 상세" />
 
-            <Table small>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Variant</TableHead>
-                  <TableHead>색상</TableHead>
-                  <TableHead>Hover</TableHead>
-                  <TableHead>사용 사례</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>default</Code>
-                  </TableCell>
-                  <TableCell>검은색 (gray-90)</TableCell>
-                  <TableCell>Primary 파란색</TableCell>
-                  <TableCell>일반적인 모든 링크 (기본값)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>primary</Code>
-                  </TableCell>
-                  <TableCell>Primary 파란색</TableCell>
-                  <TableCell>더 진한 Primary</TableCell>
-                  <TableCell>강조되어야 하는 Primary 링크</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
+              <Table small>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Variant</TableHead>
+                    <TableHead>색상</TableHead>
+                    <TableHead>Hover</TableHead>
+                    <TableHead>사용 사례</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>default</Code>
+                    </TableCell>
+                    <TableCell>검은색 (gray-90)</TableCell>
+                    <TableCell>Primary 파란색</TableCell>
+                    <TableCell>일반적인 모든 링크 (기본값)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>primary</Code>
+                    </TableCell>
+                    <TableCell>Primary 파란색</TableCell>
+                    <TableCell>더 진한 Primary</TableCell>
+                    <TableCell>강조되어야 하는 Primary 링크</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
 
-            <div className="mt-4 p-4 bg-krds-gray-5 border border-krds-gray-20 rounded-lg">
-              <p className="text-sm text-krds-gray-70">
-                <strong>참고:</strong> 밑줄은 기본적으로 없으며,{' '}
-                <Code>underline</Code> prop을 사용하여 추가할 수 있습니다.
-              </p>
-            </div>
-          </Section>
+              <div className="mt-4 p-4 bg-krds-gray-5 border border-krds-gray-20 rounded-lg">
+                <p className="text-sm text-krds-gray-70">
+                  <strong>참고:</strong> 밑줄은 기본적으로 없으며,{' '}
+                  <Code>underline</Code> prop을 사용하여 추가할 수 있습니다.
+                </p>
+              </div>
+            </Section>
 
-          {/* Size Details */}
-          <Section level="h2">
-            <Heading level="h2" id="size-details" title="Size 상세" />
+            {/* Size Details */}
+            <Section level="h2">
+              <Heading level="h2" id="size-details" title="Size 상세" />
 
-            <Table small>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>크기</TableHead>
-                  <TableHead>폰트 크기</TableHead>
-                  <TableHead>사용 사례</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>small</Code>
-                  </TableCell>
-                  <TableCell>15px</TableCell>
-                  <TableCell>작은 텍스트 영역의 링크</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>medium</Code>
-                  </TableCell>
-                  <TableCell>17px</TableCell>
-                  <TableCell>일반 본문 링크 (기본)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>large</Code>
-                  </TableCell>
-                  <TableCell>19px</TableCell>
-                  <TableCell>강조되어야 하는 큰 링크</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table small>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>크기</TableHead>
+                    <TableHead>폰트 크기</TableHead>
+                    <TableHead>사용 사례</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>small</Code>
+                    </TableCell>
+                    <TableCell>15px</TableCell>
+                    <TableCell>작은 텍스트 영역의 링크</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>medium</Code>
+                    </TableCell>
+                    <TableCell>17px</TableCell>
+                    <TableCell>일반 본문 링크 (기본)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>large</Code>
+                    </TableCell>
+                    <TableCell>19px</TableCell>
+                    <TableCell>강조되어야 하는 큰 링크</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* CSS Classes */}
-          <Section level="h2">
-            <Heading level="h2" id="css-classes" title="CSS 클래스" />
+            {/* CSS Classes */}
+            <Section level="h2">
+              <Heading level="h2" id="css-classes" title="CSS 클래스" />
 
-            <Code variant="block" language="css">
-              {`/* KRDS 색상 변수 - Variant */
+              <Code variant="block" language="css">
+                {`/* KRDS 색상 변수 - Variant */
 --krds-color-light-gray-90     /* Default 기본 색상 (검은색) */
 --krds-color-light-primary-50  /* Primary 기본 색상, Default hover 색상 (파란색) */
 --krds-color-light-primary-60  /* Primary hover 색상 (더 진한 파란색) */
@@ -568,8 +571,9 @@ hover:[color:var(--krds-color-light-primary-60)] /* hover 더 진한 Primary */
 /* Accessibility */
 .focus-visible:ring-2          /* 포커스 링 */
 .focus-visible:ring-offset-2   /* 포커스 링 오프셋 */`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

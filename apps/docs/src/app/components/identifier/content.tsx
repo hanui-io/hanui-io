@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -134,123 +135,124 @@ export default function IdentifierPage() {
 
         <TabsContent value="api">
           <VueApiReference />
-          {/* Props */}
-          <Section level="h2">
-            <Heading level="h2" id="props" title="Props" />
+          <UnlessVueApi>
+            {/* Props */}
+            <Section level="h2">
+              <Heading level="h2" id="props" title="Props" />
 
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Default</TableHead>
-                  <TableHead>Description</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>organizationName</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>운영 기관 이름 (필수)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>logo</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string | ReactNode</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>
-                    기관 로고 (이미지 URL 또는 React 엘리먼트)
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>logoAlt</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>
-                    로고 alt 텍스트 (logo가 string일 때 필수)
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>variant</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&apos;light&apos; | &apos;dark&apos;</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&apos;light&apos;</Code>
-                  </TableCell>
-                  <TableCell>시각적 테마 변형</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>text</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;이 누리집은 {'{organization}'} 누리집입니다.&quot;
-                    </Code>
-                  </TableCell>
-                  <TableCell>
-                    커스텀 텍스트 (<Code>{'{organization}'}</Code> 플레이스홀더
-                    사용 가능)
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>className</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>추가 CSS 클래스</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead>Default</TableHead>
+                    <TableHead>Description</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>organizationName</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>운영 기관 이름 (필수)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>logo</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string | ReactNode</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>
+                      기관 로고 (이미지 URL 또는 React 엘리먼트)
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>logoAlt</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>
+                      로고 alt 텍스트 (logo가 string일 때 필수)
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>variant</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&apos;light&apos; | &apos;dark&apos;</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&apos;light&apos;</Code>
+                    </TableCell>
+                    <TableCell>시각적 테마 변형</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>text</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;이 누리집은 {'{organization}'} 누리집입니다.&quot;
+                      </Code>
+                    </TableCell>
+                    <TableCell>
+                      커스텀 텍스트 (<Code>{'{organization}'}</Code>{' '}
+                      플레이스홀더 사용 가능)
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>className</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>추가 CSS 클래스</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* CSS Classes */}
-          <Section level="h2">
-            <Heading level="h2" id="css-classes" title="CSS 클래스" />
+            {/* CSS Classes */}
+            <Section level="h2">
+              <Heading level="h2" id="css-classes" title="CSS 클래스" />
 
-            <List variant="unordered">
-              <ListItem>
-                <Code>.identifier</Code> - 메인 컨테이너
-              </ListItem>
-              <ListItem>
-                <Code>.logo</Code> - 로고 영역
-              </ListItem>
-              <ListItem>
-                <Code>.text</Code> - 텍스트 영역
-              </ListItem>
-              <ListItem>
-                <Code>.dark</Code> - Dark variant 클래스
-              </ListItem>
-            </List>
-          </Section>
+              <List variant="unordered">
+                <ListItem>
+                  <Code>.identifier</Code> - 메인 컨테이너
+                </ListItem>
+                <ListItem>
+                  <Code>.logo</Code> - 로고 영역
+                </ListItem>
+                <ListItem>
+                  <Code>.text</Code> - 텍스트 영역
+                </ListItem>
+                <ListItem>
+                  <Code>.dark</Code> - Dark variant 클래스
+                </ListItem>
+              </List>
+            </Section>
 
-          {/* CSS Variables */}
-          <Section level="h2">
-            <Heading level="h2" id="css-variables" title="CSS 변수" />
+            {/* CSS Variables */}
+            <Section level="h2">
+              <Heading level="h2" id="css-variables" title="CSS 변수" />
 
-            <Code variant="block" language="css">
-              {`/* 간격 */
+              <Code variant="block" language="css">
+                {`/* 간격 */
 --krds-gap-3              /* 0.75rem */
 
 /* 색상 - Light Variant */
@@ -258,8 +260,9 @@ export default function IdentifierPage() {
 
 /* 색상 - Dark Variant */
 --krds-color-light-gray-30`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

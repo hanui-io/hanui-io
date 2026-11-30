@@ -49,10 +49,10 @@ type VueComponentApi = {
  * 자리라 넘길 값이 적을수록 빠뜨릴 데가 없다.
  */
 export function VueApiReference({
-  title = 'Vue API 레퍼런스',
+  title = 'API 레퍼런스',
   note = true,
 }: {
-  /** 문서 전체가 이미 Vue 기준이면 'API 레퍼런스'로 덮어쓴다 */
+  /** 제목을 달리 쓸 때만 넘긴다 */
   title?: string;
   /** 같은 페이지의 나머지가 React 기준이라는 한 줄 안내 */
   note?: boolean;
@@ -90,7 +90,7 @@ export function VueApiReference({
         </Body>
       )}
 
-      <Body className="mt-4">설치</Body>
+      <Heading level="h3" id="vue-api-install" title="설치" />
       <CodeBlock
         code={`npx hanui add ${api.install} --framework vue`}
         language="bash"
@@ -99,7 +99,7 @@ export function VueApiReference({
 
       {api.props.length > 0 && (
         <>
-          <Body className="mt-6">Props</Body>
+          <Heading level="h3" id="vue-api-props" title="Props" />
           <Table>
             {/* TableHeader가 <thead>, TableHead가 <th>다. 뒤집어 쓰면
                 머리글이 한 줄이 아니라 세로로 쌓인다. */}
@@ -136,7 +136,7 @@ export function VueApiReference({
 
       {api.emits.length > 0 && (
         <>
-          <Body className="mt-6">이벤트</Body>
+          <Heading level="h3" id="vue-api-emits" title="이벤트" />
           <Table>
             <TableHeader>
               <TableRow>
@@ -163,15 +163,17 @@ export function VueApiReference({
       )}
 
       {api.slots.length > 0 && (
-        <Body className="mt-6">
-          슬롯:{' '}
-          {api.slots.map((s, i) => (
-            <span key={s}>
-              {i > 0 && ', '}
-              <Code>{s}</Code>
-            </span>
-          ))}
-        </Body>
+        <>
+          <Heading level="h3" id="vue-api-slots" title="슬롯" />
+          <Body>
+            {api.slots.map((s, i) => (
+              <span key={s}>
+                {i > 0 && ', '}
+                <Code>{s}</Code>
+              </span>
+            ))}
+          </Body>
+        </>
       )}
     </div>
   );

@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
 import {
@@ -397,457 +398,459 @@ const [endDate, setEndDate] = useState('');
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="DateInput Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>value</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>입력 값</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (value: string) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>값 변경 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>라벨 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>helperText</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>도움말 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>errorMessage</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      에러 메시지 (hasError가 true일 때 표시)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>required</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>필수 입력 여부 (* 표시)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>placeholder</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>&quot;YYYY-MM-DD&quot;</TableCell>
-                    <TableCell>플레이스홀더</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>hasError</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>에러 상태</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showCalendarButton</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>달력 버튼 표시</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onCalendarClick</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">() =&gt; void</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      달력 버튼 클릭 핸들러 (미설정 시 내장 달력 표시)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>비활성화 상태</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="DateInput Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>value</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>입력 값</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (value: string) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>값 변경 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>라벨 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>helperText</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>도움말 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>errorMessage</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        에러 메시지 (hasError가 true일 때 표시)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>required</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>필수 입력 여부 (* 표시)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>placeholder</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>&quot;YYYY-MM-DD&quot;</TableCell>
+                      <TableCell>플레이스홀더</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>hasError</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>에러 상태</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showCalendarButton</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>달력 버튼 표시</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onCalendarClick</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">() =&gt; void</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        달력 버튼 클릭 핸들러 (미설정 시 내장 달력 표시)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>비활성화 상태</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="DateInputMultiple Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>year</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>년도 값</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>month</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>월 값</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>day</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>일 값</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onYearChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (value: string) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>년도 변경 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onMonthChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (value: string) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>월 변경 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onDayChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (value: string) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>일 변경 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>라벨 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>helperText</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>도움말 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>errorMessage</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      에러 메시지 (hasError가 true일 때 표시)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>required</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>필수 입력 여부 (* 표시)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>hideYear</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>년도 필드 숨김</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>hideDay</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>일 필드 숨김</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>hasError</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>에러 상태</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>비활성화 상태</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="DateInputMultiple Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>year</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>년도 값</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>month</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>월 값</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>day</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>일 값</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onYearChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (value: string) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>년도 변경 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onMonthChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (value: string) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>월 변경 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onDayChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (value: string) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>일 변경 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>라벨 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>helperText</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>도움말 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>errorMessage</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        에러 메시지 (hasError가 true일 때 표시)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>required</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>필수 입력 여부 (* 표시)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>hideYear</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>년도 필드 숨김</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>hideDay</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>일 필드 숨김</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>hasError</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>에러 상태</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>비활성화 상태</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="DateInputRange Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>startDate</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>시작일 값</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>endDate</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>종료일 값</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onStartDateChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (value: string) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>시작일 변경 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onEndDateChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (value: string) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>종료일 변경 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>라벨 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>helperText</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>도움말 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>errorMessage</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      에러 메시지 (hasError가 true일 때 표시)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>required</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>필수 입력 여부 (* 표시)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>startPlaceholder</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>&quot;YYYY-MM-DD&quot;</TableCell>
-                    <TableCell>시작일 플레이스홀더</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>endPlaceholder</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>&quot;YYYY-MM-DD&quot;</TableCell>
-                    <TableCell>종료일 플레이스홀더</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showCalendarButton</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>달력 버튼 표시</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>hasError</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>에러 상태</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>비활성화 상태</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="DateInputRange Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>startDate</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>시작일 값</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>endDate</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>종료일 값</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onStartDateChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (value: string) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>시작일 변경 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onEndDateChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (value: string) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>종료일 변경 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>라벨 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>helperText</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>도움말 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>errorMessage</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        에러 메시지 (hasError가 true일 때 표시)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>required</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>필수 입력 여부 (* 표시)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>startPlaceholder</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>&quot;YYYY-MM-DD&quot;</TableCell>
+                      <TableCell>시작일 플레이스홀더</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>endPlaceholder</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>&quot;YYYY-MM-DD&quot;</TableCell>
+                      <TableCell>종료일 플레이스홀더</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showCalendarButton</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>달력 버튼 표시</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>hasError</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>에러 상태</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>비활성화 상태</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

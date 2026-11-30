@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -183,128 +184,130 @@ export default function DisplayPage() {
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API Reference" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API Reference" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Display Props" />
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>
-                        &quot;xl&quot; | &quot;lg&quot; | &quot;md&quot; |
-                        &quot;sm&quot;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&quot;md&quot;</Code>
-                    </TableCell>
-                    <TableCell>Display 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>as</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>
-                        &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; |
-                        &quot;div&quot; | &quot;p&quot;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&quot;h1&quot;</Code>
-                    </TableCell>
-                    <TableCell>렌더링할 HTML 태그</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>children</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>텍스트 내용</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Display Props" />
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>
+                          &quot;xl&quot; | &quot;lg&quot; | &quot;md&quot; |
+                          &quot;sm&quot;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&quot;md&quot;</Code>
+                      </TableCell>
+                      <TableCell>Display 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>as</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>
+                          &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; |
+                          &quot;div&quot; | &quot;p&quot;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&quot;h1&quot;</Code>
+                      </TableCell>
+                      <TableCell>렌더링할 HTML 태그</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>children</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>텍스트 내용</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Size Variants" />
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Size</TableHead>
-                    <TableHead>Mobile</TableHead>
-                    <TableHead>Desktop (md+)</TableHead>
-                    <TableHead>Font Weight</TableHead>
-                    <TableHead>Line Height</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>xl</Code>
-                    </TableCell>
-                    <TableCell>32px</TableCell>
-                    <TableCell>48px</TableCell>
-                    <TableCell>700 (Bold)</TableCell>
-                    <TableCell>130%</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>lg</Code>
-                    </TableCell>
-                    <TableCell>28px</TableCell>
-                    <TableCell>42px</TableCell>
-                    <TableCell>700 (Bold)</TableCell>
-                    <TableCell>130%</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>md</Code>
-                    </TableCell>
-                    <TableCell>24px</TableCell>
-                    <TableCell>36px</TableCell>
-                    <TableCell>700 (Bold)</TableCell>
-                    <TableCell>130%</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>sm</Code>
-                    </TableCell>
-                    <TableCell>20px</TableCell>
-                    <TableCell>32px</TableCell>
-                    <TableCell>700 (Bold)</TableCell>
-                    <TableCell>130%</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="Size Variants" />
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Size</TableHead>
+                      <TableHead>Mobile</TableHead>
+                      <TableHead>Desktop (md+)</TableHead>
+                      <TableHead>Font Weight</TableHead>
+                      <TableHead>Line Height</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>xl</Code>
+                      </TableCell>
+                      <TableCell>32px</TableCell>
+                      <TableCell>48px</TableCell>
+                      <TableCell>700 (Bold)</TableCell>
+                      <TableCell>130%</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>lg</Code>
+                      </TableCell>
+                      <TableCell>28px</TableCell>
+                      <TableCell>42px</TableCell>
+                      <TableCell>700 (Bold)</TableCell>
+                      <TableCell>130%</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>md</Code>
+                      </TableCell>
+                      <TableCell>24px</TableCell>
+                      <TableCell>36px</TableCell>
+                      <TableCell>700 (Bold)</TableCell>
+                      <TableCell>130%</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>sm</Code>
+                      </TableCell>
+                      <TableCell>20px</TableCell>
+                      <TableCell>32px</TableCell>
+                      <TableCell>700 (Bold)</TableCell>
+                      <TableCell>130%</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

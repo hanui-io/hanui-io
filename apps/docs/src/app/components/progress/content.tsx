@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState, useEffect } from 'react';
 
@@ -309,194 +310,200 @@ export default function ProgressPage() {
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Progress Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>value</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number | null</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>진행률 (null/undefined: 불확정)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>max</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>100</TableCell>
-                    <TableCell>최대값</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'sm' | 'md' | 'lg' | 'xl'</Code>
-                    </TableCell>
-                    <TableCell>'md'</TableCell>
-                    <TableCell>높이</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'default' | 'primary' | 'success' | 'warning' | 'error'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'primary'</TableCell>
-                    <TableCell>색상 변형</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>레이블 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>showValue</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>진행률 텍스트 표시</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>formatValue</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">(v, max) =&gt; string</Code>
-                    </TableCell>
-                    <TableCell>percentage%</TableCell>
-                    <TableCell>값 포맷 함수</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Progress Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>value</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number | null</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>진행률 (null/undefined: 불확정)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>max</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>100</TableCell>
+                      <TableCell>최대값</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'sm' | 'md' | 'lg' | 'xl'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'md'</TableCell>
+                      <TableCell>높이</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'default' | 'primary' | 'success' | 'warning' |
+                          'error'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'primary'</TableCell>
+                      <TableCell>색상 변형</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>레이블 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>showValue</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>진행률 텍스트 표시</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>formatValue</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">(v, max) =&gt; string</Code>
+                      </TableCell>
+                      <TableCell>percentage%</TableCell>
+                      <TableCell>값 포맷 함수</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="CircularProgress Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>value</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number | null</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>진행률</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>48</TableCell>
-                    <TableCell>원 크기 (px)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>strokeWidth</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>4</TableCell>
-                    <TableCell>선 두께 (px)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'default' | 'primary' | 'success' | 'warning' | 'error'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'primary'</TableCell>
-                    <TableCell>색상 변형</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>showValue</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>중앙에 값 표시</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="CircularProgress Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>value</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number | null</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>진행률</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>48</TableCell>
+                      <TableCell>원 크기 (px)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>strokeWidth</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>4</TableCell>
+                      <TableCell>선 두께 (px)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'default' | 'primary' | 'success' | 'warning' |
+                          'error'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'primary'</TableCell>
+                      <TableCell>색상 변형</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>showValue</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>중앙에 값 표시</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="접근성"
-                description="Progress 컴포넌트는 Radix UI Progress primitive를 기반으로 ARIA 속성이 자동 적용됩니다."
-              />
-              <List>
-                <ListItem>
-                  <Code>role=&quot;progressbar&quot;</Code>: 진행률 표시기임을
-                  명시
-                </ListItem>
-                <ListItem>
-                  <Code>aria-valuenow</Code>: 현재 값
-                </ListItem>
-                <ListItem>
-                  <Code>aria-valuemin</Code>: 최소값 (0)
-                </ListItem>
-                <ListItem>
-                  <Code>aria-valuemax</Code>: 최대값 (기본 100)
-                </ListItem>
-                <ListItem>
-                  <Code>aria-busy=&quot;true&quot;</Code>: 불확정 상태일 때
-                </ListItem>
-                <ListItem>
-                  <Code>aria-label</Code>: 스크린리더용 레이블
-                </ListItem>
-              </List>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="접근성"
+                  description="Progress 컴포넌트는 Radix UI Progress primitive를 기반으로 ARIA 속성이 자동 적용됩니다."
+                />
+                <List>
+                  <ListItem>
+                    <Code>role=&quot;progressbar&quot;</Code>: 진행률 표시기임을
+                    명시
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-valuenow</Code>: 현재 값
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-valuemin</Code>: 최소값 (0)
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-valuemax</Code>: 최대값 (기본 100)
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-busy=&quot;true&quot;</Code>: 불확정 상태일 때
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-label</Code>: 스크린리더용 레이블
+                  </ListItem>
+                </List>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

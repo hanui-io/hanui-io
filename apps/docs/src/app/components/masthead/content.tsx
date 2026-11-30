@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { Masthead as MastheadComponent } from '@hanui/react';
 
@@ -207,110 +208,111 @@ export default function RootLayout({ children }) {
 
         <TabsContent value="api">
           <VueApiReference />
-          {/* MastheadProps */}
-          <Section level="h2">
-            <Heading level="h2" id="masthead-props" title="Masthead Props" />
+          <UnlessVueApi>
+            {/* MastheadProps */}
+            <Section level="h2">
+              <Heading level="h2" id="masthead-props" title="Masthead Props" />
 
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>속성</TableHead>
-                  <TableHead>타입</TableHead>
-                  <TableHead>기본값</TableHead>
-                  <TableHead>설명</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>text</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;이 누리집은 대한민국 공식 전자정부
-                      누리집입니다&quot;
-                    </Code>
-                  </TableCell>
-                  <TableCell>Masthead에 표시할 텍스트</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>className</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>추가 CSS 클래스</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>속성</TableHead>
+                    <TableHead>타입</TableHead>
+                    <TableHead>기본값</TableHead>
+                    <TableHead>설명</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>text</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;이 누리집은 대한민국 공식 전자정부
+                        누리집입니다&quot;
+                      </Code>
+                    </TableCell>
+                    <TableCell>Masthead에 표시할 텍스트</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>className</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>추가 CSS 클래스</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
 
-            <Body className="mt-4">
-              <strong>참고:</strong> Masthead는 모든 표준 HTML div 속성을
-              지원합니다 (
-              <Code>React.HTMLAttributes&lt;HTMLDivElement&gt;</Code>).
-            </Body>
-          </Section>
+              <Body className="mt-4">
+                <strong>참고:</strong> Masthead는 모든 표준 HTML div 속성을
+                지원합니다 (
+                <Code>React.HTMLAttributes&lt;HTMLDivElement&gt;</Code>).
+              </Body>
+            </Section>
 
-          {/* KRDS Standards */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="krds-standards"
-              title="KRDS 표준"
-              description="Masthead 컴포넌트가 자동으로 처리하는 KRDS 필수 요구사항입니다."
-            />
+            {/* KRDS Standards */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="krds-standards"
+                title="KRDS 표준"
+                description="Masthead 컴포넌트가 자동으로 처리하는 KRDS 필수 요구사항입니다."
+              />
 
-            <List variant="check" spacing="default">
-              <ListItem>
-                <strong>KRDS 필수 ID:</strong> <Code>#krds-masthead</Code> ID가
-                자동으로 적용됩니다
-              </ListItem>
-              <ListItem>
-                <strong>국기 아이콘:</strong> 대한민국 국기 아이콘이 텍스트 앞에
-                자동으로 표시됩니다
-              </ListItem>
-              <ListItem>
-                <strong>표준 텍스트:</strong> &quot;이 누리집은 대한민국 공식
-                전자정부 누리집입니다&quot; 텍스트가 기본으로 제공됩니다
-              </ListItem>
-              <ListItem>
-                <strong>KRDS 색상:</strong> bg-krds-gray-5, border-krds-gray-20,
-                text-krds-gray-90 사용
-              </ListItem>
-              <ListItem>
-                <strong>KRDS 타이포그래피:</strong> 15px (KRDS body-sm), 150%
-                line-height, font-medium
-              </ListItem>
-              <ListItem>
-                <strong>반응형 디자인:</strong> 모든 화면 크기에서 최적화된
-                표시를 제공합니다
-              </ListItem>
-              <ListItem>
-                <strong>접근성:</strong> role=&quot;banner&quot;,
-                aria-label=&quot;대한민국 공식 전자정부 배너&quot; 자동 적용
-              </ListItem>
-            </List>
+              <List variant="check" spacing="default">
+                <ListItem>
+                  <strong>KRDS 필수 ID:</strong> <Code>#krds-masthead</Code>{' '}
+                  ID가 자동으로 적용됩니다
+                </ListItem>
+                <ListItem>
+                  <strong>국기 아이콘:</strong> 대한민국 국기 아이콘이 텍스트
+                  앞에 자동으로 표시됩니다
+                </ListItem>
+                <ListItem>
+                  <strong>표준 텍스트:</strong> &quot;이 누리집은 대한민국 공식
+                  전자정부 누리집입니다&quot; 텍스트가 기본으로 제공됩니다
+                </ListItem>
+                <ListItem>
+                  <strong>KRDS 색상:</strong> bg-krds-gray-5,
+                  border-krds-gray-20, text-krds-gray-90 사용
+                </ListItem>
+                <ListItem>
+                  <strong>KRDS 타이포그래피:</strong> 15px (KRDS body-sm), 150%
+                  line-height, font-medium
+                </ListItem>
+                <ListItem>
+                  <strong>반응형 디자인:</strong> 모든 화면 크기에서 최적화된
+                  표시를 제공합니다
+                </ListItem>
+                <ListItem>
+                  <strong>접근성:</strong> role=&quot;banner&quot;,
+                  aria-label=&quot;대한민국 공식 전자정부 배너&quot; 자동 적용
+                </ListItem>
+              </List>
 
-            <Body className="mt-4">
-              <strong>중요:</strong> Masthead는 정부 기관 웹사이트에만 사용해야
-              합니다. 모든 페이지에서 일관된 Masthead를 사용하여 정부 서비스
-              전체의 통일성을 유지하세요.
-            </Body>
-          </Section>
+              <Body className="mt-4">
+                <strong>중요:</strong> Masthead는 정부 기관 웹사이트에만
+                사용해야 합니다. 모든 페이지에서 일관된 Masthead를 사용하여 정부
+                서비스 전체의 통일성을 유지하세요.
+              </Body>
+            </Section>
 
-          {/* Styling */}
-          <Section level="h2">
-            <Heading level="h2" id="styling" title="스타일링" />
+            {/* Styling */}
+            <Section level="h2">
+              <Heading level="h2" id="styling" title="스타일링" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="기본 스타일" />
-              <Code variant="block" language="css">
-                {`/* 배경 및 테두리 */
+              <Subsection level="h3">
+                <Heading level="h3" title="기본 스타일" />
+                <Code variant="block" language="css">
+                  {`/* 배경 및 테두리 */
 background-color: var(--krds-color-light-gray-5);
 border-bottom: 1px solid var(--krds-color-light-gray-20);
 
@@ -329,13 +331,13 @@ width: 20px;
 height: 20px;
 flex-shrink: 0;
 gap: 8px;                  /* 아이콘과 텍스트 사이 간격 */`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Tailwind 클래스" />
-              <Code variant="block" language="css">
-                {`/* 컨테이너 */
+              <Subsection level="h3">
+                <Heading level="h3" title="Tailwind 클래스" />
+                <Code variant="block" language="css">
+                  {`/* 컨테이너 */
 .w-full
 .bg-krds-gray-5
 .border-b .border-krds-gray-20
@@ -350,9 +352,10 @@ gap: 8px;                  /* 아이콘과 텍스트 사이 간격 */`}
 
 /* 텍스트 */
 .text-[15px] .text-krds-gray-90 .font-medium .leading-[150%]`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

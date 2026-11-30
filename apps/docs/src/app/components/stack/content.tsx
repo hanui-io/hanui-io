@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -326,208 +327,211 @@ export default function StackPage() {
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Stack Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>gap</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>StackGap | number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&quot;none&quot;</Code>
-                    </TableCell>
-                    <TableCell>요소 간 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>direction</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&quot;row&quot; | &quot;column&quot;</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&quot;column&quot;</Code>
-                    </TableCell>
-                    <TableCell>스택 방향</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>align</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>
-                        &quot;start&quot; | &quot;center&quot; | &quot;end&quot;
-                        | &quot;stretch&quot;
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>교차축 정렬</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>justify</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>
-                        &quot;start&quot; | &quot;center&quot; | &quot;end&quot;
-                        | &quot;between&quot; | &quot;around&quot;
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>주축 정렬</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>as</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>
-                        &quot;div&quot; | &quot;section&quot; |
-                        &quot;article&quot; | ...
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>&quot;div&quot;</Code>
-                    </TableCell>
-                    <TableCell>렌더링할 HTML 요소</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Stack Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>gap</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>StackGap | number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&quot;none&quot;</Code>
+                      </TableCell>
+                      <TableCell>요소 간 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>direction</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&quot;row&quot; | &quot;column&quot;</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&quot;column&quot;</Code>
+                      </TableCell>
+                      <TableCell>스택 방향</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>align</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>
+                          &quot;start&quot; | &quot;center&quot; |
+                          &quot;end&quot; | &quot;stretch&quot;
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>교차축 정렬</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>justify</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>
+                          &quot;start&quot; | &quot;center&quot; |
+                          &quot;end&quot; | &quot;between&quot; |
+                          &quot;around&quot;
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>주축 정렬</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>as</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>
+                          &quot;div&quot; | &quot;section&quot; |
+                          &quot;article&quot; | ...
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>&quot;div&quot;</Code>
+                      </TableCell>
+                      <TableCell>렌더링할 HTML 요소</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Gap Options" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>값</TableHead>
-                    <TableHead>간격</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>none</Code>
-                    </TableCell>
-                    <TableCell>0px</TableCell>
-                    <TableCell>간격 없음</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>xs</Code>
-                    </TableCell>
-                    <TableCell>4px</TableCell>
-                    <TableCell>매우 작은 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>sm</Code>
-                    </TableCell>
-                    <TableCell>8px</TableCell>
-                    <TableCell>작은 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>md</Code>
-                    </TableCell>
-                    <TableCell>16px</TableCell>
-                    <TableCell>중간 간격 (권장)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>lg</Code>
-                    </TableCell>
-                    <TableCell>24px</TableCell>
-                    <TableCell>큰 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>xl</Code>
-                    </TableCell>
-                    <TableCell>32px</TableCell>
-                    <TableCell>매우 큰 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>2xl</Code>
-                    </TableCell>
-                    <TableCell>40px</TableCell>
-                    <TableCell>2배 큰 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>3xl</Code>
-                    </TableCell>
-                    <TableCell>48px</TableCell>
-                    <TableCell>3배 큰 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>4xl</Code>
-                    </TableCell>
-                    <TableCell>64px</TableCell>
-                    <TableCell>4배 큰 간격</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Gap Options" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>값</TableHead>
+                      <TableHead>간격</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>none</Code>
+                      </TableCell>
+                      <TableCell>0px</TableCell>
+                      <TableCell>간격 없음</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>xs</Code>
+                      </TableCell>
+                      <TableCell>4px</TableCell>
+                      <TableCell>매우 작은 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>sm</Code>
+                      </TableCell>
+                      <TableCell>8px</TableCell>
+                      <TableCell>작은 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>md</Code>
+                      </TableCell>
+                      <TableCell>16px</TableCell>
+                      <TableCell>중간 간격 (권장)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>lg</Code>
+                      </TableCell>
+                      <TableCell>24px</TableCell>
+                      <TableCell>큰 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>xl</Code>
+                      </TableCell>
+                      <TableCell>32px</TableCell>
+                      <TableCell>매우 큰 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>2xl</Code>
+                      </TableCell>
+                      <TableCell>40px</TableCell>
+                      <TableCell>2배 큰 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>3xl</Code>
+                      </TableCell>
+                      <TableCell>48px</TableCell>
+                      <TableCell>3배 큰 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>4xl</Code>
+                      </TableCell>
+                      <TableCell>64px</TableCell>
+                      <TableCell>4배 큰 간격</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="컴포넌트 비교" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>컴포넌트</TableHead>
-                    <TableHead>방향</TableHead>
-                    <TableHead>기본 align</TableHead>
-                    <TableHead>사용 시점</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Stack</Code>
-                    </TableCell>
-                    <TableCell>수직 (변경 가능)</TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>방향이 동적으로 변경될 때</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>VStack</Code>
-                    </TableCell>
-                    <TableCell>항상 수직</TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>수직 레이아웃임을 명확히 표현</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>HStack</Code>
-                    </TableCell>
-                    <TableCell>항상 수평</TableCell>
-                    <TableCell>center</TableCell>
-                    <TableCell>버튼 그룹 등 수평 정렬</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="컴포넌트 비교" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>컴포넌트</TableHead>
+                      <TableHead>방향</TableHead>
+                      <TableHead>기본 align</TableHead>
+                      <TableHead>사용 시점</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Stack</Code>
+                      </TableCell>
+                      <TableCell>수직 (변경 가능)</TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>방향이 동적으로 변경될 때</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>VStack</Code>
+                      </TableCell>
+                      <TableCell>항상 수직</TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>수직 레이아웃임을 명확히 표현</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>HStack</Code>
+                      </TableCell>
+                      <TableCell>항상 수평</TableCell>
+                      <TableCell>center</TableCell>
+                      <TableCell>버튼 그룹 등 수평 정렬</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

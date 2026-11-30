@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
 import {
@@ -328,208 +329,210 @@ const [range, setRange] = useState([20, 80]);
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API Reference" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API Reference" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>속성</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>value</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number | number[]</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>현재 값 (제어 컴포넌트)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>defaultValue</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number | number[]</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">min</Code>
-                    </TableCell>
-                    <TableCell>기본 값 (비제어 컴포넌트)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onValueChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (value: number | number[]) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>값 변경 시 호출되는 콜백</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>min</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">0</Code>
-                    </TableCell>
-                    <TableCell>최소값</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>max</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">100</Code>
-                    </TableCell>
-                    <TableCell>최대값</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>step</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">1</Code>
-                    </TableCell>
-                    <TableCell>증가 단위</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">&apos;md&apos;</Code>
-                    </TableCell>
-                    <TableCell>크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>color</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;primary&apos; | &apos;secondary&apos; |
-                        &apos;success&apos; | &apos;danger&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">&apos;primary&apos;</Code>
-                    </TableCell>
-                    <TableCell>색상</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showValue</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">false</Code>
-                    </TableCell>
-                    <TableCell>값 표시 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>formatValue</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (value: number) =&gt; string
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>값 표시 포맷 함수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>슬라이더 라벨</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">false</Code>
-                    </TableCell>
-                    <TableCell>비활성화 상태</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>속성</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>value</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number | number[]</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>현재 값 (제어 컴포넌트)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>defaultValue</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number | number[]</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">min</Code>
+                      </TableCell>
+                      <TableCell>기본 값 (비제어 컴포넌트)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onValueChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (value: number | number[]) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>값 변경 시 호출되는 콜백</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>min</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">0</Code>
+                      </TableCell>
+                      <TableCell>최소값</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>max</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">100</Code>
+                      </TableCell>
+                      <TableCell>최대값</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>step</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">1</Code>
+                      </TableCell>
+                      <TableCell>증가 단위</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">&apos;md&apos;</Code>
+                      </TableCell>
+                      <TableCell>크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>color</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;primary&apos; | &apos;secondary&apos; |
+                          &apos;success&apos; | &apos;danger&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">&apos;primary&apos;</Code>
+                      </TableCell>
+                      <TableCell>색상</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showValue</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">false</Code>
+                      </TableCell>
+                      <TableCell>값 표시 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>formatValue</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (value: number) =&gt; string
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>값 표시 포맷 함수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>슬라이더 라벨</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">false</Code>
+                      </TableCell>
+                      <TableCell>비활성화 상태</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="키보드 단축키" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>키</TableHead>
-                    <TableHead>동작</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>←</Code> / <Code>→</Code>
-                    </TableCell>
-                    <TableCell>값을 step만큼 감소/증가</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Home</Code>
-                    </TableCell>
-                    <TableCell>최소값으로 이동</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>End</Code>
-                    </TableCell>
-                    <TableCell>최대값으로 이동</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Page Up</Code> / <Code>Page Down</Code>
-                    </TableCell>
-                    <TableCell>값을 큰 단위로 증가/감소</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="키보드 단축키" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>키</TableHead>
+                      <TableHead>동작</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>←</Code> / <Code>→</Code>
+                      </TableCell>
+                      <TableCell>값을 step만큼 감소/증가</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Home</Code>
+                      </TableCell>
+                      <TableCell>최소값으로 이동</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>End</Code>
+                      </TableCell>
+                      <TableCell>최대값으로 이동</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Page Up</Code> / <Code>Page Down</Code>
+                      </TableCell>
+                      <TableCell>값을 큰 단위로 증가/감소</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

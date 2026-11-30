@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -345,12 +346,13 @@ const megaColumns: MegaMenuColumn[] = [
       </Section>
 
       {/* 공통 Props */}
-      <Section level="h2">
-        <Heading level="h2" id="common-props" title="공통 Props" />
+      <UnlessVueApi>
+        <Section level="h2">
+          <Heading level="h2" id="common-props" title="공통 Props" />
 
-        <Card className="p-4">
-          <Code variant="block" language="tsx">
-            {`// 모든 Header 컴포넌트에서 사용 가능한 공통 props
+          <Card className="p-4">
+            <Code variant="block" language="tsx">
+              {`// 모든 Header 컴포넌트에서 사용 가능한 공통 props
 interface HeaderProps {
   logo?: string;                    // 로고 이미지 URL
   logoAlt?: string;                 // 로고 대체 텍스트 (기본: "대한민국정부")
@@ -360,9 +362,10 @@ interface HeaderProps {
   stickyBehavior?: 'always' | 'auto' | 'never';  // 스크롤 시 헤더 동작
   className?: string;               // 추가 CSS 클래스
 }`}
-          </Code>
-        </Card>
-      </Section>
+            </Code>
+          </Card>
+        </Section>
+      </UnlessVueApi>
 
       <VueApiReference />
 

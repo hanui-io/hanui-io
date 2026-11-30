@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -146,77 +147,82 @@ export default function BodyPage() {
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Body" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'lg' | 'md' | 'sm' | 'xs'</Code>
-                    </TableCell>
-                    <TableCell>'md'</TableCell>
-                    <TableCell>텍스트 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>weight</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'normal' | 'bold'</Code>
-                    </TableCell>
-                    <TableCell>'normal'</TableCell>
-                    <TableCell>폰트 굵기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>as</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'p' | 'span' | 'div' | 'article' | 'section' | 'strong'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'p'</TableCell>
-                    <TableCell>렌더링할 HTML 태그</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>children</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>텍스트 내용</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="Body" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'lg' | 'md' | 'sm' | 'xs'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'md'</TableCell>
+                      <TableCell>텍스트 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>weight</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'normal' | 'bold'</Code>
+                      </TableCell>
+                      <TableCell>'normal'</TableCell>
+                      <TableCell>폰트 굵기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>as</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'p' | 'span' | 'div' | 'article' | 'section' |
+                          'strong'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'p'</TableCell>
+                      <TableCell>렌더링할 HTML 태그</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>children</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>텍스트 내용</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

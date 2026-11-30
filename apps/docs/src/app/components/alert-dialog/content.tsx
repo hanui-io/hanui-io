@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
 
@@ -350,200 +351,202 @@ export default function AlertDialogPage() {
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="SimpleAlertDialog Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>trigger</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>트리거 요소</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'default' | 'warning' | 'danger' | 'info' | 'success'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'default'</TableCell>
-                    <TableCell>다이얼로그 유형</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>title</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>필수</TableCell>
-                    <TableCell>제목</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>description</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>설명</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>confirmText</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>'확인'</TableCell>
-                    <TableCell>확인 버튼 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>cancelText</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>'취소'</TableCell>
-                    <TableCell>취소 버튼 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>onConfirm</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">() =&gt; void</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>확인 버튼 클릭 콜백</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>onCancel</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">() =&gt; void</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>취소 버튼 클릭 콜백</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>showIcon</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>true</TableCell>
-                    <TableCell>아이콘 표시 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>open</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>제어 모드: 열림 상태</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>onOpenChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (open: boolean) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>열림 상태 변경 콜백</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="SimpleAlertDialog Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>trigger</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>트리거 요소</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'default' | 'warning' | 'danger' | 'info' | 'success'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'default'</TableCell>
+                      <TableCell>다이얼로그 유형</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>title</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>필수</TableCell>
+                      <TableCell>제목</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>description</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>설명</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>confirmText</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>'확인'</TableCell>
+                      <TableCell>확인 버튼 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>cancelText</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>'취소'</TableCell>
+                      <TableCell>취소 버튼 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>onConfirm</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">() =&gt; void</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>확인 버튼 클릭 콜백</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>onCancel</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">() =&gt; void</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>취소 버튼 클릭 콜백</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>showIcon</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>true</TableCell>
+                      <TableCell>아이콘 표시 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>open</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>제어 모드: 열림 상태</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>onOpenChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (open: boolean) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>열림 상태 변경 콜백</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="키보드 접근성" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>키</TableHead>
-                    <TableHead>동작</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Tab</Code>
-                    </TableCell>
-                    <TableCell>버튼 간 이동</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Shift + Tab</Code>
-                    </TableCell>
-                    <TableCell>역방향 이동</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Escape</Code>
-                    </TableCell>
-                    <TableCell>다이얼로그 닫기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>Enter</Code> / <Code>Space</Code>
-                    </TableCell>
-                    <TableCell>버튼 활성화</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="키보드 접근성" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>키</TableHead>
+                      <TableHead>동작</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Tab</Code>
+                      </TableCell>
+                      <TableCell>버튼 간 이동</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Shift + Tab</Code>
+                      </TableCell>
+                      <TableCell>역방향 이동</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Escape</Code>
+                      </TableCell>
+                      <TableCell>다이얼로그 닫기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>Enter</Code> / <Code>Space</Code>
+                      </TableCell>
+                      <TableCell>버튼 활성화</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="ARIA 속성" />
-              <List variant="check">
-                <ListItem>
-                  <Code>role=&quot;alertdialog&quot;</Code> - 중요한 알림
-                  다이얼로그임을 명시
-                </ListItem>
-                <ListItem>
-                  <Code>aria-modal=&quot;true&quot;</Code> - 모달 다이얼로그임을
-                  명시
-                </ListItem>
-                <ListItem>
-                  <Code>aria-labelledby</Code> - 제목과 연결
-                </ListItem>
-                <ListItem>
-                  <Code>aria-describedby</Code> - 설명과 연결
-                </ListItem>
-                <ListItem>
-                  포커스 트래핑 - 다이얼로그 외부로 포커스 이동 방지
-                </ListItem>
-              </List>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="ARIA 속성" />
+                <List variant="check">
+                  <ListItem>
+                    <Code>role=&quot;alertdialog&quot;</Code> - 중요한 알림
+                    다이얼로그임을 명시
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-modal=&quot;true&quot;</Code> - 모달
+                    다이얼로그임을 명시
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-labelledby</Code> - 제목과 연결
+                  </ListItem>
+                  <ListItem>
+                    <Code>aria-describedby</Code> - 설명과 연결
+                  </ListItem>
+                  <ListItem>
+                    포커스 트래핑 - 다이얼로그 외부로 포커스 이동 방지
+                  </ListItem>
+                </List>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

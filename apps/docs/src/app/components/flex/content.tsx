@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -233,94 +234,96 @@ export default function FlexPage() {
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>속성</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>direction</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'row' | 'column' | 'row-reverse' | 'column-reverse'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'row'</TableCell>
-                    <TableCell>flex-direction 속성</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>align</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'start' | 'center' | 'end' | 'stretch' | 'baseline'
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>align-items 속성</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>justify</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'start' | 'center' | 'end' | 'between' | 'around' |
-                        'evenly'
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>justify-content 속성</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>wrap</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'nowrap' | 'wrap' | 'wrap-reverse'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'nowrap'</TableCell>
-                    <TableCell>flex-wrap 속성</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>gap</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string | number</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>아이템 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>inline</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>inline-flex 사용 여부</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>속성</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>direction</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'row' | 'column' | 'row-reverse' | 'column-reverse'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'row'</TableCell>
+                      <TableCell>flex-direction 속성</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>align</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'start' | 'center' | 'end' | 'stretch' | 'baseline'
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>align-items 속성</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>justify</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'start' | 'center' | 'end' | 'between' | 'around' |
+                          'evenly'
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>justify-content 속성</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>wrap</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'nowrap' | 'wrap' | 'wrap-reverse'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'nowrap'</TableCell>
+                      <TableCell>flex-wrap 속성</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>gap</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string | number</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>아이템 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>inline</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>inline-flex 사용 여부</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

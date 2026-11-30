@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -412,197 +413,199 @@ import { FormField, FormLabel, FormError } from '@/components/hanui/form-field';
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API Reference" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API Reference" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>속성</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>options</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        {`Array<{value: T, label: string}>`}
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>선택 가능한 옵션 목록 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>value</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">T</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>현재 선택된 값</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">{`(value: T) => void`}</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>값 변경 시 호출되는 함수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>placeholder</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">&apos;선택하세요&apos;</Code>
-                    </TableCell>
-                    <TableCell>
-                      값이 선택되지 않았을 때 표시되는 텍스트
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">false</Code>
-                    </TableCell>
-                    <TableCell>비활성화 상태</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;lg&apos; | &apos;md&apos; | &apos;sm&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">&apos;lg&apos;</Code>
-                    </TableCell>
-                    <TableCell>크기 (lg: 56px, md: 48px, sm: 40px)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>status</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;error&apos; | &apos;success&apos; |
-                        &apos;info&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      상태 표시 (error: 에러, success: 성공, info: 정보)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>error</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">false</Code>
-                    </TableCell>
-                    <TableCell>
-                      <span className="line-through opacity-60">
-                        에러 상태 표시
-                      </span>{' '}
-                      <Code className="text-xs">deprecated</Code> -
-                      status=&quot;error&quot; 사용 권장
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      <span className="line-through opacity-60">
-                        선택 목록의 레이블
-                      </span>{' '}
-                      <Code className="text-xs">deprecated</Code> - FormLabel
-                      컴포넌트 사용 권장
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>속성</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>options</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          {`Array<{value: T, label: string}>`}
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>선택 가능한 옵션 목록 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>value</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">T</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>현재 선택된 값</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">{`(value: T) => void`}</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>값 변경 시 호출되는 함수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>placeholder</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">&apos;선택하세요&apos;</Code>
+                      </TableCell>
+                      <TableCell>
+                        값이 선택되지 않았을 때 표시되는 텍스트
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">false</Code>
+                      </TableCell>
+                      <TableCell>비활성화 상태</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;lg&apos; | &apos;md&apos; | &apos;sm&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">&apos;lg&apos;</Code>
+                      </TableCell>
+                      <TableCell>크기 (lg: 56px, md: 48px, sm: 40px)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>status</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;error&apos; | &apos;success&apos; |
+                          &apos;info&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        상태 표시 (error: 에러, success: 성공, info: 정보)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>error</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">false</Code>
+                      </TableCell>
+                      <TableCell>
+                        <span className="line-through opacity-60">
+                          에러 상태 표시
+                        </span>{' '}
+                        <Code className="text-xs">deprecated</Code> -
+                        status=&quot;error&quot; 사용 권장
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        <span className="line-through opacity-60">
+                          선택 목록의 레이블
+                        </span>{' '}
+                        <Code className="text-xs">deprecated</Code> - FormLabel
+                        컴포넌트 사용 권장
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="SelectOption Type" />
-              <Code variant="block" language="tsx">
-                {`interface SelectOption<T = string> {
+              <Subsection level="h3">
+                <Heading level="h3" title="SelectOption Type" />
+                <Code variant="block" language="tsx">
+                  {`interface SelectOption<T = string> {
   value: T;           // 옵션 값
   label: string;      // 표시될 텍스트
   disabled?: boolean; // 비활성화 여부
   group?: string;     // 그룹 이름 (선택사항)
 }`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Radix UI 기능" />
-              <Body className="mb-3">
-                Select 컴포넌트는 @radix-ui/react-select를 기반으로 다음
-                기능들을 자동으로 제공합니다:
-              </Body>
-              <List variant="unordered" spacing="tight">
-                <ListItem>
-                  <strong>자동 ARIA:</strong> role, aria-expanded, aria-controls
-                  등이 자동으로 적용됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 관리:</strong> 드롭다운 열기/닫기 시 자동
-                  포커스 관리
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 단축키:</strong> Arrow Up/Down (옵션 이동),
-                  Enter (선택), Escape (닫기), Space (열기)
-                </ListItem>
-                <ListItem>
-                  <strong>Type-ahead:</strong> 키보드 입력으로 옵션 검색
-                </ListItem>
-                <ListItem>
-                  <strong>Portal 렌더링:</strong> 드롭다운이 올바른 z-index로
-                  표시됨
-                </ListItem>
-              </List>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="Radix UI 기능" />
+                <Body className="mb-3">
+                  Select 컴포넌트는 @radix-ui/react-select를 기반으로 다음
+                  기능들을 자동으로 제공합니다:
+                </Body>
+                <List variant="unordered" spacing="tight">
+                  <ListItem>
+                    <strong>자동 ARIA:</strong> role, aria-expanded,
+                    aria-controls 등이 자동으로 적용됩니다.
+                  </ListItem>
+                  <ListItem>
+                    <strong>포커스 관리:</strong> 드롭다운 열기/닫기 시 자동
+                    포커스 관리
+                  </ListItem>
+                  <ListItem>
+                    <strong>키보드 단축키:</strong> Arrow Up/Down (옵션 이동),
+                    Enter (선택), Escape (닫기), Space (열기)
+                  </ListItem>
+                  <ListItem>
+                    <strong>Type-ahead:</strong> 키보드 입력으로 옵션 검색
+                  </ListItem>
+                  <ListItem>
+                    <strong>Portal 렌더링:</strong> 드롭다운이 올바른 z-index로
+                    표시됨
+                  </ListItem>
+                </List>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

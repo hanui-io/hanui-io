@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import React from 'react';
 
@@ -269,93 +270,94 @@ const items = [
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="StructuredList Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>items</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">StructuredListItem[]</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>표시할 아이템 배열</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'default' | 'full'</Code>
-                    </TableCell>
-                    <TableCell>'default'</TableCell>
-                    <TableCell>레이아웃 타입</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'sm' | 'md' | 'lg'</Code>
-                    </TableCell>
-                    <TableCell>'md'</TableCell>
-                    <TableCell>카드 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>onShare</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (item: StructuredListItem) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>공유 버튼 클릭 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>onLike</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (item: StructuredListItem) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>찜 버튼 클릭 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="StructuredList Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>items</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">StructuredListItem[]</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>표시할 아이템 배열</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'default' | 'full'</Code>
+                      </TableCell>
+                      <TableCell>'default'</TableCell>
+                      <TableCell>레이아웃 타입</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'sm' | 'md' | 'lg'</Code>
+                      </TableCell>
+                      <TableCell>'md'</TableCell>
+                      <TableCell>카드 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>onShare</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (item: StructuredListItem) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>공유 버튼 클릭 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>onLike</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (item: StructuredListItem) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>찜 버튼 클릭 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="StructuredListItem Type" />
-              <Code variant="block" language="tsx">
-                {`interface StructuredListItem {
+              <Subsection level="h3">
+                <Heading level="h3" title="StructuredListItem Type" />
+                <Code variant="block" language="tsx">
+                  {`interface StructuredListItem {
   id: string
   badge?: {
     text: string
@@ -376,9 +378,10 @@ const items = [
   showShare?: boolean
   showLike?: boolean
 }`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

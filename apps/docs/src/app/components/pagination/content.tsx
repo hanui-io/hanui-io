@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { Pagination } from '@hanui/react';
 import { useState } from 'react';
@@ -420,170 +421,172 @@ return (
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api-reference" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api-reference" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>'default' | 'direct-input' | 'load-more'</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>'default'</Code>
-                    </TableCell>
-                    <TableCell>페이지네이션 타입</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>currentPage</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>number</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>현재 활성 페이지 (1부터 시작, 필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>totalPages</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>number</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>전체 페이지 수 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onPageChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>{`(page: number) => void`}</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>페이지 변경 시 호출되는 콜백 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>siblingCount</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>1</Code>
-                    </TableCell>
-                    <TableCell>현재 페이지 양쪽에 표시할 페이지 수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showFirstLast</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>true</Code>
-                    </TableCell>
-                    <TableCell>처음/마지막 버튼 표시 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showPreviousNext</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>true</Code>
-                    </TableCell>
-                    <TableCell>이전/다음 버튼 표시 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>string</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>undefined</Code>
-                    </TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>labels</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>{`{ first?: string; previous?: string; next?: string; last?: string; page?: string; goTo?: string; loadMore?: string; invalidInput?: string; loading?: string; }`}</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>{`{ first: '처음', previous: '이전', next: '다음', last: '마지막', page: '페이지', goTo: '이동', loadMore: '더 보기', invalidInput: '유효하지 않은 페이지 번호입니다', loading: '콘텐츠를 불러오는 중' }`}</Code>
-                    </TableCell>
-                    <TableCell>접근성 레이블 커스터마이징</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onLoadMore</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>{`() => void`}</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>undefined</Code>
-                    </TableCell>
-                    <TableCell>
-                      load-more variant에서 더 보기 버튼 클릭 시 호출되는 콜백
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>hasMore</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>true</Code>
-                    </TableCell>
-                    <TableCell>
-                      load-more variant에서 더 보기 버튼 활성화 여부
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>isLoading</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code>false</Code>
-                    </TableCell>
-                    <TableCell>
-                      load-more variant에서 로딩 상태 표시. 로딩 중에는 버튼
-                      비활성화 및 aria-busy 적용
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>'default' | 'direct-input' | 'load-more'</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>'default'</Code>
+                      </TableCell>
+                      <TableCell>페이지네이션 타입</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>currentPage</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>number</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>현재 활성 페이지 (1부터 시작, 필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>totalPages</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>number</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>전체 페이지 수 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onPageChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>{`(page: number) => void`}</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>페이지 변경 시 호출되는 콜백 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>siblingCount</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>1</Code>
+                      </TableCell>
+                      <TableCell>현재 페이지 양쪽에 표시할 페이지 수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showFirstLast</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>true</Code>
+                      </TableCell>
+                      <TableCell>처음/마지막 버튼 표시 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showPreviousNext</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>true</Code>
+                      </TableCell>
+                      <TableCell>이전/다음 버튼 표시 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>string</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>undefined</Code>
+                      </TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>labels</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>{`{ first?: string; previous?: string; next?: string; last?: string; page?: string; goTo?: string; loadMore?: string; invalidInput?: string; loading?: string; }`}</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>{`{ first: '처음', previous: '이전', next: '다음', last: '마지막', page: '페이지', goTo: '이동', loadMore: '더 보기', invalidInput: '유효하지 않은 페이지 번호입니다', loading: '콘텐츠를 불러오는 중' }`}</Code>
+                      </TableCell>
+                      <TableCell>접근성 레이블 커스터마이징</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onLoadMore</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>{`() => void`}</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>undefined</Code>
+                      </TableCell>
+                      <TableCell>
+                        load-more variant에서 더 보기 버튼 클릭 시 호출되는 콜백
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>hasMore</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>true</Code>
+                      </TableCell>
+                      <TableCell>
+                        load-more variant에서 더 보기 버튼 활성화 여부
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>isLoading</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code>false</Code>
+                      </TableCell>
+                      <TableCell>
+                        load-more variant에서 로딩 상태 표시. 로딩 중에는 버튼
+                        비활성화 및 aria-busy 적용
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

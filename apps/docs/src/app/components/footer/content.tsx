@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -336,154 +337,156 @@ export function Footer({ className }: FooterProps) {
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API Reference" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API Reference" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Footer Props" />
-              <Body className="mb-4">
-                <Code>className</Code> - 추가 CSS 클래스명 (선택)
-              </Body>
-              <Code variant="block" language="tsx">
-                {`<Footer className="custom-footer-class" />`}
-              </Code>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Footer Props" />
+                <Body className="mb-4">
+                  <Code>className</Code> - 추가 CSS 클래스명 (선택)
+                </Body>
+                <Code variant="block" language="tsx">
+                  {`<Footer className="custom-footer-class" />`}
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="CSS Modules 클래스" />
-              <Body className="mb-4">
-                Footer 컴포넌트는 다음 CSS Modules 클래스를 사용합니다:
-              </Body>
+              <Subsection level="h3">
+                <Heading level="h3" title="CSS Modules 클래스" />
+                <Body className="mb-4">
+                  Footer 컴포넌트는 다음 CSS Modules 클래스를 사용합니다:
+                </Body>
 
-              <Card>
-                <Body className="font-semibold mb-2">레이아웃 구조</Body>
-                <List spacing="tight" className="mb-4">
+                <Card>
+                  <Body className="font-semibold mb-2">레이아웃 구조</Body>
+                  <List spacing="tight" className="mb-4">
+                    <ListItem>
+                      <Code>.footer</Code> - 메인 푸터 컨테이너
+                    </ListItem>
+                    <ListItem>
+                      <Code>.inner</Code> - 내부 컨텐츠 래퍼 (max-width 적용)
+                    </ListItem>
+                    <ListItem>
+                      <Code>.footQuick</Code> - 상단 Quick Links 영역
+                    </ListItem>
+                    <ListItem>
+                      <Code>.fLogo</Code> - 조직 로고 영역
+                    </ListItem>
+                    <ListItem>
+                      <Code>.fCnt</Code> - 메인 컨텐츠 영역
+                    </ListItem>
+                    <ListItem>
+                      <Code>.fInfo</Code> - 조직 정보 (주소, 연락처)
+                    </ListItem>
+                    <ListItem>
+                      <Code>.fLink</Code> - 링크 섹션 (유틸리티, 소셜)
+                    </ListItem>
+                    <ListItem>
+                      <Code>.fBtm</Code> - 하단 영역 (메뉴, 저작권)
+                    </ListItem>
+                  </List>
+
+                  <Body className="font-semibold mb-2">세부 클래스</Body>
+                  <List spacing="tight">
+                    <ListItem>
+                      <Code>.link</Code> - Quick Links 버튼
+                    </ListItem>
+                    <ListItem>
+                      <Code>.infoAddr</Code> - 주소
+                    </ListItem>
+                    <ListItem>
+                      <Code>.infoCs</Code> - 연락처 리스트
+                    </ListItem>
+                    <ListItem>
+                      <Code>.strong</Code> - 굵은 텍스트 (전화번호 등)
+                    </ListItem>
+                    <ListItem>
+                      <Code>.span</Code> - 보조 텍스트 (영업 시간 등)
+                    </ListItem>
+                    <ListItem>
+                      <Code>.fMenu</Code> - 하단 메뉴
+                    </ListItem>
+                    <ListItem>
+                      <Code>.point</Code> - 강조 링크 (개인정보처리방침 등)
+                    </ListItem>
+                    <ListItem>
+                      <Code>.fCopy</Code> - 저작권 텍스트
+                    </ListItem>
+                    <ListItem>
+                      <Code>.krdsIdentifier</Code> - KRDS Identifier 영역
+                    </ListItem>
+                    <ListItem>
+                      <Code>.srOnly</Code> - 스크린 리더 전용 텍스트
+                    </ListItem>
+                  </List>
+                </Card>
+              </Subsection>
+
+              <Subsection level="h3">
+                <Heading level="h3" title="KRDS 준수사항" />
+                <List variant="check">
                   <ListItem>
-                    <Code>.footer</Code> - 메인 푸터 컨테이너
+                    <Body size="sm" weight="bold" as="span">
+                      필수 ID
+                    </Body>
+                    <Body size="sm" as="span">
+                      : <Code>#krds-footer</Code> ID 적용 (KRDS 필수 요구사항)
+                    </Body>
                   </ListItem>
                   <ListItem>
-                    <Code>.inner</Code> - 내부 컨텐츠 래퍼 (max-width 적용)
+                    <Body size="sm" weight="bold" as="span">
+                      레이아웃 구조
+                    </Body>
+                    <Body size="sm" as="span">
+                      : Quick Links → Logo → Content → Bottom 순서의 표준 구조
+                    </Body>
                   </ListItem>
                   <ListItem>
-                    <Code>.footQuick</Code> - 상단 Quick Links 영역
+                    <Body size="sm" weight="bold" as="span">
+                      시맨틱 HTML
+                    </Body>
+                    <Body size="sm" as="span">
+                      : footer, nav, ul, li 등 시맨틱 요소 사용
+                    </Body>
                   </ListItem>
                   <ListItem>
-                    <Code>.fLogo</Code> - 조직 로고 영역
+                    <Body size="sm" weight="bold" as="span">
+                      반응형 디자인
+                    </Body>
+                    <Body size="sm" as="span">
+                      : Desktop(1280px+) / Large(1024px+) / Tablet(768px+) /
+                      Mobile 4단계 대응
+                    </Body>
                   </ListItem>
                   <ListItem>
-                    <Code>.fCnt</Code> - 메인 컨텐츠 영역
+                    <Body size="sm" weight="bold" as="span">
+                      다크 모드
+                    </Body>
+                    <Body size="sm" as="span">
+                      : .dark 클래스를 통한 자동 테마 전환
+                    </Body>
                   </ListItem>
                   <ListItem>
-                    <Code>.fInfo</Code> - 조직 정보 (주소, 연락처)
+                    <Body size="sm" weight="bold" as="span">
+                      디자인 토큰
+                    </Body>
+                    <Body size="sm" as="span">
+                      : KRDS CSS 변수 활용 (--krds-color-*, --krds-gap-*,
+                      --krds-padding-*)
+                    </Body>
                   </ListItem>
                   <ListItem>
-                    <Code>.fLink</Code> - 링크 섹션 (유틸리티, 소셜)
-                  </ListItem>
-                  <ListItem>
-                    <Code>.fBtm</Code> - 하단 영역 (메뉴, 저작권)
+                    <Body size="sm" weight="bold" as="span">
+                      Identifier
+                    </Body>
+                    <Body size="sm" as="span">
+                      : KRDS 로고 및 인증 문구 포함
+                    </Body>
                   </ListItem>
                 </List>
-
-                <Body className="font-semibold mb-2">세부 클래스</Body>
-                <List spacing="tight">
-                  <ListItem>
-                    <Code>.link</Code> - Quick Links 버튼
-                  </ListItem>
-                  <ListItem>
-                    <Code>.infoAddr</Code> - 주소
-                  </ListItem>
-                  <ListItem>
-                    <Code>.infoCs</Code> - 연락처 리스트
-                  </ListItem>
-                  <ListItem>
-                    <Code>.strong</Code> - 굵은 텍스트 (전화번호 등)
-                  </ListItem>
-                  <ListItem>
-                    <Code>.span</Code> - 보조 텍스트 (영업 시간 등)
-                  </ListItem>
-                  <ListItem>
-                    <Code>.fMenu</Code> - 하단 메뉴
-                  </ListItem>
-                  <ListItem>
-                    <Code>.point</Code> - 강조 링크 (개인정보처리방침 등)
-                  </ListItem>
-                  <ListItem>
-                    <Code>.fCopy</Code> - 저작권 텍스트
-                  </ListItem>
-                  <ListItem>
-                    <Code>.krdsIdentifier</Code> - KRDS Identifier 영역
-                  </ListItem>
-                  <ListItem>
-                    <Code>.srOnly</Code> - 스크린 리더 전용 텍스트
-                  </ListItem>
-                </List>
-              </Card>
-            </Subsection>
-
-            <Subsection level="h3">
-              <Heading level="h3" title="KRDS 준수사항" />
-              <List variant="check">
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    필수 ID
-                  </Body>
-                  <Body size="sm" as="span">
-                    : <Code>#krds-footer</Code> ID 적용 (KRDS 필수 요구사항)
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    레이아웃 구조
-                  </Body>
-                  <Body size="sm" as="span">
-                    : Quick Links → Logo → Content → Bottom 순서의 표준 구조
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    시맨틱 HTML
-                  </Body>
-                  <Body size="sm" as="span">
-                    : footer, nav, ul, li 등 시맨틱 요소 사용
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    반응형 디자인
-                  </Body>
-                  <Body size="sm" as="span">
-                    : Desktop(1280px+) / Large(1024px+) / Tablet(768px+) /
-                    Mobile 4단계 대응
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    다크 모드
-                  </Body>
-                  <Body size="sm" as="span">
-                    : .dark 클래스를 통한 자동 테마 전환
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    디자인 토큰
-                  </Body>
-                  <Body size="sm" as="span">
-                    : KRDS CSS 변수 활용 (--krds-color-*, --krds-gap-*,
-                    --krds-padding-*)
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    Identifier
-                  </Body>
-                  <Body size="sm" as="span">
-                    : KRDS 로고 및 인증 문구 포함
-                  </Body>
-                </ListItem>
-              </List>
-            </Subsection>
-          </Section>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

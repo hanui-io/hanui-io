@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -302,95 +303,97 @@ const menuItems: SideNavigationSection[] = [
 
         <TabsContent value="api">
           <VueApiReference />
-          {/* Props */}
-          <Section level="h2">
-            <Heading level="h2" id="props" title="SideNavigation Props" />
+          <UnlessVueApi>
+            {/* Props */}
+            <Section level="h2">
+              <Heading level="h2" id="props" title="SideNavigation Props" />
 
-            <Table small>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>타입</TableHead>
-                  <TableHead>기본값</TableHead>
-                  <TableHead>설명</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>title</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>네비게이션 제목 (1Depth)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>menuItems</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>SideNavigationSection[]</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>메뉴 아이템 배열 (2Depth)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>className</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>추가 CSS 클래스</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table small>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>타입</TableHead>
+                    <TableHead>기본값</TableHead>
+                    <TableHead>설명</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>title</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>네비게이션 제목 (1Depth)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>menuItems</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>SideNavigationSection[]</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>메뉴 아이템 배열 (2Depth)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>className</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>추가 CSS 클래스</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* Types */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="types"
-              title="TypeScript 타입"
-              description="Side Navigation의 TypeScript 인터페이스입니다."
-            />
-
-            <Subsection level="h3">
+            {/* Types */}
+            <Section level="h2">
               <Heading
-                level="h3"
-                title="SideNavigationSection"
-                description="2Depth 섹션의 타입 정의입니다."
+                level="h2"
+                id="types"
+                title="TypeScript 타입"
+                description="Side Navigation의 TypeScript 인터페이스입니다."
               />
-              <Code variant="block" language="tsx">
-                {`interface SideNavigationSection {
+
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="SideNavigationSection"
+                  description="2Depth 섹션의 타입 정의입니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`interface SideNavigationSection {
   label: string;                    // 섹션 라벨
   href?: string;                    // 링크 URL (선택)
   active?: boolean;                 // 활성화 상태
   children?: SideNavigationMenuItem[];// 하위 링크 (3Depth)
 }`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="SideNavigationMenuItem"
-                description="3/4 Depth 링크의 타입 정의입니다."
-              />
-              <Code variant="block" language="tsx">
-                {`interface SideNavigationMenuItem {
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="SideNavigationMenuItem"
+                  description="3/4 Depth 링크의 타입 정의입니다."
+                />
+                <Code variant="block" language="tsx">
+                  {`interface SideNavigationMenuItem {
   label: string;                    // 링크 라벨
   href?: string;                    // 링크 URL
   active?: boolean;                 // 활성화 상태
   children?: SideNavigationMenuItem[];// 하위 링크 (4Depth)
 }`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

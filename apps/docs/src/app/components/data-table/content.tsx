@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import React from 'react';
 
@@ -580,300 +581,302 @@ const columns: ColumnDef<User>[] = [
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="DataTable Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>columns</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        ColumnDef&lt;TData, TValue&gt;[]
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>컬럼 정의 배열 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>data</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">TData[]</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>테이블 데이터 배열 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>enableRowSelection</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>행 선택 기능 활성화</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>enableGlobalFilter</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>전역 검색 필터 활성화</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>enablePagination</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>페이지네이션 활성화</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>pageSizeOptions</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number[]</Code>
-                    </TableCell>
-                    <TableCell>[10, 20, 30, 50]</TableCell>
-                    <TableCell>페이지당 행 수 옵션</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>defaultPageSize</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>10</TableCell>
-                    <TableCell>기본 페이지 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>emptyMessage</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>&apos;데이터가 없습니다.&apos;</TableCell>
-                    <TableCell>데이터 없음 메시지</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>filterPlaceholder</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>&apos;검색...&apos;</TableCell>
-                    <TableCell>검색 입력 플레이스홀더</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>onRowSelectionChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (rows: TData[]) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>행 선택 변경 콜백</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>loading</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>로딩 상태 표시</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>caption</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>테이블 캡션 (접근성)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="DataTable Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>columns</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          ColumnDef&lt;TData, TValue&gt;[]
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>컬럼 정의 배열 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>data</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">TData[]</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>테이블 데이터 배열 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>enableRowSelection</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>행 선택 기능 활성화</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>enableGlobalFilter</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>전역 검색 필터 활성화</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>enablePagination</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>페이지네이션 활성화</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>pageSizeOptions</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number[]</Code>
+                      </TableCell>
+                      <TableCell>[10, 20, 30, 50]</TableCell>
+                      <TableCell>페이지당 행 수 옵션</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>defaultPageSize</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>10</TableCell>
+                      <TableCell>기본 페이지 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>emptyMessage</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>&apos;데이터가 없습니다.&apos;</TableCell>
+                      <TableCell>데이터 없음 메시지</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>filterPlaceholder</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>&apos;검색...&apos;</TableCell>
+                      <TableCell>검색 입력 플레이스홀더</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>onRowSelectionChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (rows: TData[]) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>행 선택 변경 콜백</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>loading</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>로딩 상태 표시</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>caption</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>테이블 캡션 (접근성)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="SortableHeader Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>column</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">Column</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>TanStack Table 컬럼 객체 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>children</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>헤더 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="SortableHeader Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>column</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">Column</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>TanStack Table 컬럼 객체 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>children</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>헤더 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="getSelectionColumn" />
-              <p className="text-krds-gray-70 mb-4">
-                체크박스 선택 컬럼을 생성하는 헬퍼 함수입니다.
-                enableRowSelection을 사용하면 자동으로 추가되지만, 커스텀 컬럼
-                배열에서 선택 컬럼의 위치를 조정하고 싶을 때 직접 사용할 수
-                있습니다.
-              </p>
-              <Code variant="block" language="tsx">
-                {`import { getSelectionColumn } from '@/components/hanui/data-table'
+              <Subsection level="h3">
+                <Heading level="h3" title="getSelectionColumn" />
+                <p className="text-krds-gray-70 mb-4">
+                  체크박스 선택 컬럼을 생성하는 헬퍼 함수입니다.
+                  enableRowSelection을 사용하면 자동으로 추가되지만, 커스텀 컬럼
+                  배열에서 선택 컬럼의 위치를 조정하고 싶을 때 직접 사용할 수
+                  있습니다.
+                </p>
+                <Code variant="block" language="tsx">
+                  {`import { getSelectionColumn } from '@/components/hanui/data-table'
 
 const columns: ColumnDef<User>[] = [
   getSelectionColumn<User>(),
   { accessorKey: 'name', header: '이름' },
   { accessorKey: 'email', header: '이메일' },
 ]`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="ColumnDef" />
-              <p className="text-krds-gray-70 mb-4">
-                TanStack Table의 ColumnDef 타입을 re-export합니다. 주요 속성:
-              </p>
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>속성</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>accessorKey</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>데이터 객체의 키</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>header</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        string | (props) =&gt; ReactNode
-                      </Code>
-                    </TableCell>
-                    <TableCell>헤더 텍스트 또는 렌더 함수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>cell</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">(props) =&gt; ReactNode</Code>
-                    </TableCell>
-                    <TableCell>셀 렌더링 함수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>enableSorting</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>정렬 활성화 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>컬럼 너비</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>meta</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        {"{ align?: 'left' | 'center' | 'right' }"}
-                      </Code>
-                    </TableCell>
-                    <TableCell>메타데이터 (정렬 등)</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="ColumnDef" />
+                <p className="text-krds-gray-70 mb-4">
+                  TanStack Table의 ColumnDef 타입을 re-export합니다. 주요 속성:
+                </p>
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>속성</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>accessorKey</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>데이터 객체의 키</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>header</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          string | (props) =&gt; ReactNode
+                        </Code>
+                      </TableCell>
+                      <TableCell>헤더 텍스트 또는 렌더 함수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>cell</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">(props) =&gt; ReactNode</Code>
+                      </TableCell>
+                      <TableCell>셀 렌더링 함수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>enableSorting</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>정렬 활성화 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>컬럼 너비</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>meta</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          {"{ align?: 'left' | 'center' | 'right' }"}
+                        </Code>
+                      </TableCell>
+                      <TableCell>메타데이터 (정렬 등)</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import React, { useState } from 'react';
 
@@ -552,230 +553,234 @@ import { RadioGroup, Radio } from '@/components/hanui/radio';
 
         <TabsContent value="api">
           <VueApiReference />
-          {/* RadioGroup Props */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="radiogroup-props"
-              title="RadioGroup Props"
-            />
+          <UnlessVueApi>
+            {/* RadioGroup Props */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="radiogroup-props"
+                title="RadioGroup Props"
+              />
 
-            <Table small>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>타입</TableHead>
-                  <TableHead>기본값</TableHead>
-                  <TableHead>설명</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>value</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>선택된 값 (제어 컴포넌트)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>defaultValue</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>초기 선택 값 (비제어 컴포넌트)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>onValueChange</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>(value: string) =&gt; void</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>값 변경 시 호출</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>orientation</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&quot;horizontal&quot; | &quot;vertical&quot;</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&quot;horizontal&quot;</Code>
-                  </TableCell>
-                  <TableCell>배치 방향</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>size</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
-                    </Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>&quot;md&quot;</Code>
-                  </TableCell>
-                  <TableCell>라디오 크기</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>status</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;error&quot; | &quot;success&quot; | &quot;info&quot;
-                    </Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>상태 표시</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>disabled</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>false</TableCell>
-                  <TableCell>전체 그룹 비활성화</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table small>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>타입</TableHead>
+                    <TableHead>기본값</TableHead>
+                    <TableHead>설명</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>value</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>선택된 값 (제어 컴포넌트)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>defaultValue</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>초기 선택 값 (비제어 컴포넌트)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>onValueChange</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>(value: string) =&gt; void</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>값 변경 시 호출</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>orientation</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&quot;horizontal&quot; | &quot;vertical&quot;</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&quot;horizontal&quot;</Code>
+                    </TableCell>
+                    <TableCell>배치 방향</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>size</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
+                      </Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>&quot;md&quot;</Code>
+                    </TableCell>
+                    <TableCell>라디오 크기</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>status</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;error&quot; | &quot;success&quot; |
+                        &quot;info&quot;
+                      </Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>상태 표시</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>disabled</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>false</TableCell>
+                    <TableCell>전체 그룹 비활성화</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* Radio Props */}
-          <Section level="h2">
-            <Heading level="h2" id="radio-props" title="Radio Props" />
+            {/* Radio Props */}
+            <Section level="h2">
+              <Heading level="h2" id="radio-props" title="Radio Props" />
 
-            <Table small>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>타입</TableHead>
-                  <TableHead>기본값</TableHead>
-                  <TableHead>설명</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>value</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>라디오 값 (필수)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>label</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>React.ReactNode</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>라벨 텍스트 (필수)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>disabled</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>false</TableCell>
-                  <TableCell>개별 항목 비활성화</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table small>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>타입</TableHead>
+                    <TableHead>기본값</TableHead>
+                    <TableHead>설명</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>value</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>라디오 값 (필수)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>label</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>React.ReactNode</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>라벨 텍스트 (필수)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>disabled</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>false</TableCell>
+                    <TableCell>개별 항목 비활성화</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* RadioGroupItem Props */}
-          <Section level="h2">
-            <Heading
-              level="h2"
-              id="radiogroupitem-props"
-              title="RadioGroupItem Props"
-              description="커스텀 라벨이 필요한 경우 사용하는 저수준 컴포넌트입니다."
-            />
+            {/* RadioGroupItem Props */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="radiogroupitem-props"
+                title="RadioGroupItem Props"
+                description="커스텀 라벨이 필요한 경우 사용하는 저수준 컴포넌트입니다."
+              />
 
-            <Table small>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>타입</TableHead>
-                  <TableHead>기본값</TableHead>
-                  <TableHead>설명</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>value</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>라디오 값 (필수)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>id</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>라디오 ID (label 연결용)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>size</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
-                    </Code>
-                  </TableCell>
-                  <TableCell>그룹 상속</TableCell>
-                  <TableCell>개별 크기 설정</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>status</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      &quot;error&quot; | &quot;success&quot; | &quot;info&quot;
-                    </Code>
-                  </TableCell>
-                  <TableCell>그룹 상속</TableCell>
-                  <TableCell>개별 상태 설정</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>disabled</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>boolean</Code>
-                  </TableCell>
-                  <TableCell>false</TableCell>
-                  <TableCell>개별 항목 비활성화</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table small>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>타입</TableHead>
+                    <TableHead>기본값</TableHead>
+                    <TableHead>설명</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>value</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>라디오 값 (필수)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>id</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>라디오 ID (label 연결용)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>size</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
+                      </Code>
+                    </TableCell>
+                    <TableCell>그룹 상속</TableCell>
+                    <TableCell>개별 크기 설정</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>status</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        &quot;error&quot; | &quot;success&quot; |
+                        &quot;info&quot;
+                      </Code>
+                    </TableCell>
+                    <TableCell>그룹 상속</TableCell>
+                    <TableCell>개별 상태 설정</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>disabled</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>boolean</Code>
+                    </TableCell>
+                    <TableCell>false</TableCell>
+                    <TableCell>개별 항목 비활성화</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

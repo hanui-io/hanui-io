@@ -192,7 +192,7 @@ const items = [
           </Body>
         </Subsection>
       </Section>
-      <VueApiReference title="API 레퍼런스" note={false} />
+      <VueApiReference note={false} />
     </>
   );
 }

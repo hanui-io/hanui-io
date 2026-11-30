@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -350,12 +351,13 @@ const megaColumns: MegaMenuColumn[] = [
       </Section>
 
       {/* 공통 Props */}
-      <Section level="h2">
-        <Heading level="h2" id="common-props" title="공통 Props" />
+      <UnlessVueApi>
+        <Section level="h2">
+          <Heading level="h2" id="common-props" title="공통 Props" />
 
-        <Card className="p-4">
-          <Code variant="block" language="tsx">
-            {`// PanelMenu
+          <Card className="p-4">
+            <Code variant="block" language="tsx">
+              {`// PanelMenu
 interface PanelMenuProps {
   items: PanelMenuItem[];           // 1Depth 메뉴 항목 배열 (필수)
   panelMinHeight?: number;          // 패널 최소 높이 (기본: 262px)
@@ -375,9 +377,10 @@ interface MegaMenuProps {
   dropdownBgColor?: string;         // 드롭다운 배경색
   currentPath?: string;             // 현재 활성 경로
 }`}
-          </Code>
-        </Card>
-      </Section>
+            </Code>
+          </Card>
+        </Section>
+      </UnlessVueApi>
 
       <VueApiReference />
 

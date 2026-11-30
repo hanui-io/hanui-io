@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -419,230 +420,232 @@ pnpm optimize-images ./src/assets/images ./public/optimized`}
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>src</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>이미지 URL (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>alt</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>대체 텍스트 (필수)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>width</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>이미지 너비</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>height</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>이미지 높이</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>loading</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'eager' | 'lazy'</Code>
-                    </TableCell>
-                    <TableCell>'lazy'</TableCell>
-                    <TableCell>로딩 전략</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>fit</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'contain' | 'cover' | 'fill' | 'none' | 'scale-down'
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>object-fit 스타일</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>align</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      object-position 스타일 ('center', 'top', 'bottom' 등)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>srcSet</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      반응형 이미지 srcset (일반 React 환경)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>sizes</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>자동 설정</TableCell>
-                    <TableCell>
-                      반응형 sizes 속성 (srcSet 사용 시 자동 기본값 적용)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>fallbackSrc</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>에러 시 대체 이미지 URL</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>fallback</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">React.ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>에러 시 대체 UI 컴포넌트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>priority</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>
-                      Next.js: LCP 이미지에 사용 (지연 로딩 비활성화)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>quality</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>85</TableCell>
-                    <TableCell>Next.js: 이미지 품질 (1-100)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>fill</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>Next.js: 부모 요소 크기에 맞춤</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>useNextImage</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>auto</TableCell>
-                    <TableCell>
-                      Next.js Image 사용 여부 (false로 설정 시 일반 img 태그
-                      사용)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>src</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>이미지 URL (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>alt</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>대체 텍스트 (필수)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>width</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>이미지 너비</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>height</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>이미지 높이</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>loading</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'eager' | 'lazy'</Code>
+                      </TableCell>
+                      <TableCell>'lazy'</TableCell>
+                      <TableCell>로딩 전략</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>fit</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'contain' | 'cover' | 'fill' | 'none' | 'scale-down'
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>object-fit 스타일</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>align</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        object-position 스타일 ('center', 'top', 'bottom' 등)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>srcSet</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        반응형 이미지 srcset (일반 React 환경)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>sizes</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>자동 설정</TableCell>
+                      <TableCell>
+                        반응형 sizes 속성 (srcSet 사용 시 자동 기본값 적용)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>fallbackSrc</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>에러 시 대체 이미지 URL</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>fallback</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">React.ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>에러 시 대체 UI 컴포넌트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>priority</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>
+                        Next.js: LCP 이미지에 사용 (지연 로딩 비활성화)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>quality</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>85</TableCell>
+                      <TableCell>Next.js: 이미지 품질 (1-100)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>fill</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>Next.js: 부모 요소 크기에 맞춤</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>useNextImage</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>auto</TableCell>
+                      <TableCell>
+                        Next.js Image 사용 여부 (false로 설정 시 일반 img 태그
+                        사용)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="환경별 동작"
-                description="Next.js와 일반 React 환경에서 자동으로 다르게 동작합니다."
-              />
-              <div className="space-y-4">
-                <div className="p-4 bg-krds-info-5 border border-krds-info-30 rounded-lg">
-                  <h4 className="font-semibold mb-2">
-                    Next.js 환경 (자동 감지)
-                  </h4>
-                  <ul className="list-disc list-inside space-y-1 text-sm">
-                    <li>자동으로 next/image 사용</li>
-                    <li>여러 크기의 이미지 자동 생성</li>
-                    <li>WebP/AVIF 자동 변환</li>
-                    <li>sizes 기본값 자동 적용</li>
-                    <li>quality 기본값: 85%</li>
-                  </ul>
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="환경별 동작"
+                  description="Next.js와 일반 React 환경에서 자동으로 다르게 동작합니다."
+                />
+                <div className="space-y-4">
+                  <div className="p-4 bg-krds-info-5 border border-krds-info-30 rounded-lg">
+                    <h4 className="font-semibold mb-2">
+                      Next.js 환경 (자동 감지)
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm">
+                      <li>자동으로 next/image 사용</li>
+                      <li>여러 크기의 이미지 자동 생성</li>
+                      <li>WebP/AVIF 자동 변환</li>
+                      <li>sizes 기본값 자동 적용</li>
+                      <li>quality 기본값: 85%</li>
+                    </ul>
+                  </div>
+                  <div className="p-4 bg-krds-gray-5 border border-krds-gray-20 rounded-lg">
+                    <h4 className="font-semibold mb-2">일반 React 환경</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm">
+                      <li>표준 {'<img>'} 태그 사용</li>
+                      <li>srcSet prop으로 반응형 지원</li>
+                      <li>sizes 기본값 자동 적용 (srcSet 사용 시)</li>
+                      <li>decoding="async" 자동 추가</li>
+                      <li>여러 크기 이미지는 수동 제공 필요</li>
+                    </ul>
+                  </div>
                 </div>
-                <div className="p-4 bg-krds-gray-5 border border-krds-gray-20 rounded-lg">
-                  <h4 className="font-semibold mb-2">일반 React 환경</h4>
-                  <ul className="list-disc list-inside space-y-1 text-sm">
-                    <li>표준 {'<img>'} 태그 사용</li>
-                    <li>srcSet prop으로 반응형 지원</li>
-                    <li>sizes 기본값 자동 적용 (srcSet 사용 시)</li>
-                    <li>decoding="async" 자동 추가</li>
-                    <li>여러 크기 이미지는 수동 제공 필요</li>
-                  </ul>
-                </div>
-              </div>
-            </Subsection>
-          </Section>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

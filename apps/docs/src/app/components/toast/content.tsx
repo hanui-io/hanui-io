@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -452,130 +453,131 @@ toast({
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="ToastProvider Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>position</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'top-left' | 'top-center' | 'top-right' | 'bottom-left'
-                        | 'bottom-center' | 'bottom-right'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'bottom-right'</TableCell>
-                    <TableCell>Toast 표시 위치</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>hotkey</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string[]</Code>
-                    </TableCell>
-                    <TableCell>['F8']</TableCell>
-                    <TableCell>Toast 영역으로 포커스 이동 단축키</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="ToastProvider Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>position</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'top-left' | 'top-center' | 'top-right' |
+                          'bottom-left' | 'bottom-center' | 'bottom-right'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'bottom-right'</TableCell>
+                      <TableCell>Toast 표시 위치</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>hotkey</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string[]</Code>
+                      </TableCell>
+                      <TableCell>['F8']</TableCell>
+                      <TableCell>Toast 영역으로 포커스 이동 단축키</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Toast Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'default' | 'info' | 'success' | 'warning' | 'error'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'default'</TableCell>
-                    <TableCell>알림 유형</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>title</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>알림 제목</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>description</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>알림 설명</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>icon</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode | false</Code>
-                    </TableCell>
-                    <TableCell>variant별 기본</TableCell>
-                    <TableCell>커스텀 아이콘</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>action</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>액션 버튼</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>duration</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>5000</TableCell>
-                    <TableCell>표시 시간 (ms)</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Toast Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'default' | 'info' | 'success' | 'warning' | 'error'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'default'</TableCell>
+                      <TableCell>알림 유형</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>title</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>알림 제목</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>description</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>알림 설명</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>icon</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode | false</Code>
+                      </TableCell>
+                      <TableCell>variant별 기본</TableCell>
+                      <TableCell>커스텀 아이콘</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>action</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>액션 버튼</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>duration</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>5000</TableCell>
+                      <TableCell>표시 시간 (ms)</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="useToast Hook" />
-              <Code variant="block" language="typescript">
-                {`const { toast, toasts, dismiss } = useToast();
+              <Subsection level="h3">
+                <Heading level="h3" title="useToast Hook" />
+                <Code variant="block" language="typescript">
+                  {`const { toast, toasts, dismiss } = useToast();
 
 // Toast 표시
 const { id, dismiss, update } = toast({
@@ -586,9 +588,10 @@ const { id, dismiss, update } = toast({
 
 // Toast 닫기
 dismiss(id);`}
-              </Code>
-            </Subsection>
-          </Section>
+                </Code>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

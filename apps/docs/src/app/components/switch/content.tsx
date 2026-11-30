@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
 
@@ -375,119 +376,121 @@ export default function SwitchPage() {
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Switch Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>속성</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'lg' | 'md'</Code>
-                    </TableCell>
-                    <TableCell>'lg'</TableCell>
-                    <TableCell>스위치 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>status</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'error' | 'success' | 'info'
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>스위치 상태</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>checked</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>켜짐 상태 (제어 컴포넌트)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>defaultChecked</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>초기 켜짐 상태 (비제어 컴포넌트)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onCheckedChange</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (checked: boolean) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>상태 변경 시 호출</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">React.ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>라벨 텍스트</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>labelPosition</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">'left' | 'right'</Code>
-                    </TableCell>
-                    <TableCell>'right'</TableCell>
-                    <TableCell>라벨 위치</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>disabled</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>비활성화 상태</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>id</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>스위치 ID (label 연결용)</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="Switch Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>속성</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'lg' | 'md'</Code>
+                      </TableCell>
+                      <TableCell>'lg'</TableCell>
+                      <TableCell>스위치 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>status</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'error' | 'success' | 'info'
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>스위치 상태</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>checked</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>켜짐 상태 (제어 컴포넌트)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>defaultChecked</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>초기 켜짐 상태 (비제어 컴포넌트)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onCheckedChange</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (checked: boolean) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>상태 변경 시 호출</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">React.ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>라벨 텍스트</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>labelPosition</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">'left' | 'right'</Code>
+                      </TableCell>
+                      <TableCell>'right'</TableCell>
+                      <TableCell>라벨 위치</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>disabled</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>비활성화 상태</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>id</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>스위치 ID (label 연결용)</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

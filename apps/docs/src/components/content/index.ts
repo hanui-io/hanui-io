@@ -11,3 +11,4 @@ export { GuidelineSection } from './GuidelineSection';
 export { Installation } from './Installation';
 export { PageHeader } from './PageHeader';
 export { VueApiReference } from './VueApiReference';
+export { UnlessVueApi } from './UnlessVueApi';

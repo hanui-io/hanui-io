@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
 import {
@@ -290,80 +291,81 @@ const items: TabBarItem[] = [
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API Reference" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API Reference" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="TabBars Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>속성</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>items</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">TabBarItem[]</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>
-                      탭 바 메뉴 아이템 배열 (최대 5개 권장)
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onItemClick</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        (item: TabBarItem, index: number) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>아이템 클릭 시 호출되는 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;default&apos; | &apos;border&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">&apos;default&apos;</Code>
-                    </TableCell>
-                    <TableCell>
-                      스타일 변형. default: 활성화 시 면 아이콘, border: 활성화
-                      시 선 아이콘 + 상단 보더
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="TabBars Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>속성</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>items</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">TabBarItem[]</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>
+                        탭 바 메뉴 아이템 배열 (최대 5개 권장)
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onItemClick</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          (item: TabBarItem, index: number) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>아이템 클릭 시 호출되는 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;default&apos; | &apos;border&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">&apos;default&apos;</Code>
+                      </TableCell>
+                      <TableCell>
+                        스타일 변형. default: 활성화 시 면 아이콘, border:
+                        활성화 시 선 아이콘 + 상단 보더
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="TabBarItem Type" />
-              <Code variant="block" language="tsx">
-                {`interface TabBarItem {
+              <Subsection level="h3">
+                <Heading level="h3" title="TabBarItem Type" />
+                <Code variant="block" language="tsx">
+                  {`interface TabBarItem {
   label: string;             // 메뉴 라벨 (1-2 단어 권장)
   icon: React.ReactNode;     // 메뉴 아이콘
   activeIcon?: React.ReactNode; // 선택된 상태의 아이콘
@@ -371,33 +373,36 @@ const items: TabBarItem[] = [
   badge?: number;            // Badge 숫자 (선택사항)
   active?: boolean;          // 초기 활성 상태
 }`}
-              </Code>
-            </Subsection>
+                </Code>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="사용 시 주의사항" />
-              <List>
-                <ListItem>
-                  메뉴는 최대 5개까지 권장합니다 (KRDS 가이드라인)
-                </ListItem>
-                <ListItem>
-                  <Code>icon</Code>과 <Code>activeIcon</Code>을 함께 제공하여
-                  선택 상태를 명확히 구분하세요
-                </ListItem>
-                <ListItem>라벨 텍스트는 1-2단어로 간결하게 작성하세요</ListItem>
-                <ListItem>
-                  홈 메뉴는 가장 왼쪽, 전체 메뉴는 가장 오른쪽에 배치하세요
-                </ListItem>
-                <ListItem>
-                  Badge는 99 이상일 경우 &quot;99+&quot;로 표시됩니다
-                </ListItem>
-                <ListItem>
-                  Tab Bars는 화면 하단에 고정되므로, 페이지 하단에 충분한
-                  여백(padding-bottom)을 확보하세요
-                </ListItem>
-              </List>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="사용 시 주의사항" />
+                <List>
+                  <ListItem>
+                    메뉴는 최대 5개까지 권장합니다 (KRDS 가이드라인)
+                  </ListItem>
+                  <ListItem>
+                    <Code>icon</Code>과 <Code>activeIcon</Code>을 함께 제공하여
+                    선택 상태를 명확히 구분하세요
+                  </ListItem>
+                  <ListItem>
+                    라벨 텍스트는 1-2단어로 간결하게 작성하세요
+                  </ListItem>
+                  <ListItem>
+                    홈 메뉴는 가장 왼쪽, 전체 메뉴는 가장 오른쪽에 배치하세요
+                  </ListItem>
+                  <ListItem>
+                    Badge는 99 이상일 경우 &quot;99+&quot;로 표시됩니다
+                  </ListItem>
+                  <ListItem>
+                    Tab Bars는 화면 하단에 고정되므로, 페이지 하단에 충분한
+                    여백(padding-bottom)을 확보하세요
+                  </ListItem>
+                </List>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -435,276 +436,278 @@ const steps = [
         {/* API 탭 */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="StepIndicator Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>steps</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">StepItem[]</Code>
-                    </TableCell>
-                    <TableCell>필수</TableCell>
-                    <TableCell>단계 목록</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>currentStep</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">number</Code>
-                    </TableCell>
-                    <TableCell>필수</TableCell>
-                    <TableCell>현재 단계 인덱스 (0부터 시작)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>orientation</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">
-                        &quot;horizontal&quot; | &quot;vertical&quot;
-                      </Code>
-                    </TableCell>
-                    <TableCell>&quot;horizontal&quot;</TableCell>
-                    <TableCell>레이아웃 방향</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">
-                        &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
-                      </Code>
-                    </TableCell>
-                    <TableCell>&quot;md&quot;</TableCell>
-                    <TableCell>크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>clickable</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>false</TableCell>
-                    <TableCell>완료된 단계 클릭 가능 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>onStepClick</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">
-                        (index: number) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>단계 클릭 핸들러</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>showCheckIcon</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>true</TableCell>
-                    <TableCell>완료 단계 체크 아이콘 표시</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="StepIndicator Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>steps</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">StepItem[]</Code>
+                      </TableCell>
+                      <TableCell>필수</TableCell>
+                      <TableCell>단계 목록</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>currentStep</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">number</Code>
+                      </TableCell>
+                      <TableCell>필수</TableCell>
+                      <TableCell>현재 단계 인덱스 (0부터 시작)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>orientation</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">
+                          &quot;horizontal&quot; | &quot;vertical&quot;
+                        </Code>
+                      </TableCell>
+                      <TableCell>&quot;horizontal&quot;</TableCell>
+                      <TableCell>레이아웃 방향</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">
+                          &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
+                        </Code>
+                      </TableCell>
+                      <TableCell>&quot;md&quot;</TableCell>
+                      <TableCell>크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>clickable</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>false</TableCell>
+                      <TableCell>완료된 단계 클릭 가능 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>onStepClick</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">
+                          (index: number) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>단계 클릭 핸들러</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>showCheckIcon</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>true</TableCell>
+                      <TableCell>완료 단계 체크 아이콘 표시</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="StepItem" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Property</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Required</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>label</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">string</Code>
-                    </TableCell>
-                    <TableCell>필수</TableCell>
-                    <TableCell>단계 레이블</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>description</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>단계 설명</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>optional</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>선택적 단계 여부</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="StepItem" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Property</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Required</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>label</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">string</Code>
+                      </TableCell>
+                      <TableCell>필수</TableCell>
+                      <TableCell>단계 레이블</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>description</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>단계 설명</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>optional</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>선택적 단계 여부</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading
-                level="h3"
-                title="useSteps 훅"
-                description="Step Indicator 상태 관리를 위한 훅"
-              />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Option</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>count</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">number</Code>
-                    </TableCell>
-                    <TableCell>필수</TableCell>
-                    <TableCell>총 단계 수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>initialStep</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">number</Code>
-                    </TableCell>
-                    <TableCell>0</TableCell>
-                    <TableCell>초기 단계 인덱스</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading
+                  level="h3"
+                  title="useSteps 훅"
+                  description="Step Indicator 상태 관리를 위한 훅"
+                />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Option</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>count</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">number</Code>
+                      </TableCell>
+                      <TableCell>필수</TableCell>
+                      <TableCell>총 단계 수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>initialStep</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">number</Code>
+                      </TableCell>
+                      <TableCell>0</TableCell>
+                      <TableCell>초기 단계 인덱스</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="useSteps 반환값" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Property</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>currentStep</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">number</Code>
-                    </TableCell>
-                    <TableCell>현재 단계 인덱스</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>goTo</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">
-                        (step: number) =&gt; void
-                      </Code>
-                    </TableCell>
-                    <TableCell>특정 단계로 이동</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>next</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">() =&gt; void</Code>
-                    </TableCell>
-                    <TableCell>다음 단계로 이동</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>prev</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">() =&gt; void</Code>
-                    </TableCell>
-                    <TableCell>이전 단계로 이동</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>isFirst</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>첫 번째 단계 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>isLast</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>마지막 단계 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>reset</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">() =&gt; void</Code>
-                    </TableCell>
-                    <TableCell>초기 단계로 리셋</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>bind</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-krds-body-xs">object</Code>
-                    </TableCell>
-                    <TableCell>StepIndicator에 전달할 props</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="useSteps 반환값" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Property</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>currentStep</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">number</Code>
+                      </TableCell>
+                      <TableCell>현재 단계 인덱스</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>goTo</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">
+                          (step: number) =&gt; void
+                        </Code>
+                      </TableCell>
+                      <TableCell>특정 단계로 이동</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>next</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">() =&gt; void</Code>
+                      </TableCell>
+                      <TableCell>다음 단계로 이동</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>prev</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">() =&gt; void</Code>
+                      </TableCell>
+                      <TableCell>이전 단계로 이동</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>isFirst</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>첫 번째 단계 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>isLast</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>마지막 단계 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>reset</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">() =&gt; void</Code>
+                      </TableCell>
+                      <TableCell>초기 단계로 리셋</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>bind</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-krds-body-xs">object</Code>
+                      </TableCell>
+                      <TableCell>StepIndicator에 전달할 props</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

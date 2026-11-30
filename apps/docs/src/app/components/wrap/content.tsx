@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -328,150 +329,152 @@ export default function WrapPage() {
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Wrap Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>gap</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'md'</TableCell>
-                    <TableCell>아이템 간 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>align</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'start' | 'center' | 'end' | 'stretch' | 'baseline'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'start'</TableCell>
-                    <TableCell>교차축(cross-axis) 정렬</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>justify</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        'start' | 'center' | 'end' | 'between' | 'around' |
-                        'evenly'
-                      </Code>
-                    </TableCell>
-                    <TableCell>'start'</TableCell>
-                    <TableCell>주축(main-axis) 정렬</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Wrap Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Default</TableHead>
+                      <TableHead>Description</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>gap</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'md'</TableCell>
+                      <TableCell>아이템 간 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>align</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'start' | 'center' | 'end' | 'stretch' | 'baseline'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'start'</TableCell>
+                      <TableCell>교차축(cross-axis) 정렬</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>justify</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          'start' | 'center' | 'end' | 'between' | 'around' |
+                          'evenly'
+                        </Code>
+                      </TableCell>
+                      <TableCell>'start'</TableCell>
+                      <TableCell>주축(main-axis) 정렬</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Gap 옵션" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>값</TableHead>
-                    <TableHead>간격</TableHead>
-                    <TableHead>Tailwind 클래스</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>none</Code>
-                    </TableCell>
-                    <TableCell>0px</TableCell>
-                    <TableCell>
-                      <Code>gap-0</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>xs</Code>
-                    </TableCell>
-                    <TableCell>4px</TableCell>
-                    <TableCell>
-                      <Code>gap-1</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>sm</Code>
-                    </TableCell>
-                    <TableCell>8px</TableCell>
-                    <TableCell>
-                      <Code>gap-2</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>md</Code>
-                    </TableCell>
-                    <TableCell>16px</TableCell>
-                    <TableCell>
-                      <Code>gap-4</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>lg</Code>
-                    </TableCell>
-                    <TableCell>24px</TableCell>
-                    <TableCell>
-                      <Code>gap-6</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>xl</Code>
-                    </TableCell>
-                    <TableCell>32px</TableCell>
-                    <TableCell>
-                      <Code>gap-8</Code>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>2xl</Code>
-                    </TableCell>
-                    <TableCell>48px</TableCell>
-                    <TableCell>
-                      <Code>gap-12</Code>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="Gap 옵션" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>값</TableHead>
+                      <TableHead>간격</TableHead>
+                      <TableHead>Tailwind 클래스</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>none</Code>
+                      </TableCell>
+                      <TableCell>0px</TableCell>
+                      <TableCell>
+                        <Code>gap-0</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>xs</Code>
+                      </TableCell>
+                      <TableCell>4px</TableCell>
+                      <TableCell>
+                        <Code>gap-1</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>sm</Code>
+                      </TableCell>
+                      <TableCell>8px</TableCell>
+                      <TableCell>
+                        <Code>gap-2</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>md</Code>
+                      </TableCell>
+                      <TableCell>16px</TableCell>
+                      <TableCell>
+                        <Code>gap-4</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>lg</Code>
+                      </TableCell>
+                      <TableCell>24px</TableCell>
+                      <TableCell>
+                        <Code>gap-6</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>xl</Code>
+                      </TableCell>
+                      <TableCell>32px</TableCell>
+                      <TableCell>
+                        <Code>gap-8</Code>
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>2xl</Code>
+                      </TableCell>
+                      <TableCell>48px</TableCell>
+                      <TableCell>
+                        <Code>gap-12</Code>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

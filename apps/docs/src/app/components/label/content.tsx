@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -382,121 +383,123 @@ import { Input } from '@/components/hanui/input';
         {/* ========== API 탭 ========== */}
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            <Subsection level="h3">
-              <Heading level="h3" title="Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>속성</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; |
-                        &quot;xs&quot;
-                      </Code>
-                    </TableCell>
-                    <TableCell>&quot;md&quot;</TableCell>
-                    <TableCell>라벨 크기</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>htmlFor</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>연결할 입력 요소의 id</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>className</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>추가 CSS 클래스</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-mono">
-                      <Code>children</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">ReactNode</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>라벨 내용</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              <Subsection level="h3">
+                <Heading level="h3" title="Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>속성</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; |
+                          &quot;xs&quot;
+                        </Code>
+                      </TableCell>
+                      <TableCell>&quot;md&quot;</TableCell>
+                      <TableCell>라벨 크기</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>htmlFor</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>연결할 입력 요소의 id</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>className</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>추가 CSS 클래스</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell className="font-mono">
+                        <Code>children</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">ReactNode</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>라벨 내용</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            <Subsection level="h3">
-              <Heading level="h3" title="크기 변형" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>크기</TableHead>
-                    <TableHead>폰트 크기</TableHead>
-                    <TableHead>폰트 굵기</TableHead>
-                    <TableHead>줄 높이</TableHead>
-                    <TableHead>사용 사례</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>lg</Code>
-                    </TableCell>
-                    <TableCell>19px</TableCell>
-                    <TableCell>400 (Regular)</TableCell>
-                    <TableCell>150%</TableCell>
-                    <TableCell>중요한 폼 필드</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>md</Code>
-                    </TableCell>
-                    <TableCell>17px</TableCell>
-                    <TableCell>400 (Regular)</TableCell>
-                    <TableCell>150%</TableCell>
-                    <TableCell>일반 폼 필드 (기본)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>sm</Code>
-                    </TableCell>
-                    <TableCell>15px</TableCell>
-                    <TableCell>400 (Regular)</TableCell>
-                    <TableCell>150%</TableCell>
-                    <TableCell>보조 필드</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>xs</Code>
-                    </TableCell>
-                    <TableCell>13px</TableCell>
-                    <TableCell>400 (Regular)</TableCell>
-                    <TableCell>150%</TableCell>
-                    <TableCell>인라인 옵션</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              <Subsection level="h3">
+                <Heading level="h3" title="크기 변형" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>크기</TableHead>
+                      <TableHead>폰트 크기</TableHead>
+                      <TableHead>폰트 굵기</TableHead>
+                      <TableHead>줄 높이</TableHead>
+                      <TableHead>사용 사례</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>lg</Code>
+                      </TableCell>
+                      <TableCell>19px</TableCell>
+                      <TableCell>400 (Regular)</TableCell>
+                      <TableCell>150%</TableCell>
+                      <TableCell>중요한 폼 필드</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>md</Code>
+                      </TableCell>
+                      <TableCell>17px</TableCell>
+                      <TableCell>400 (Regular)</TableCell>
+                      <TableCell>150%</TableCell>
+                      <TableCell>일반 폼 필드 (기본)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>sm</Code>
+                      </TableCell>
+                      <TableCell>15px</TableCell>
+                      <TableCell>400 (Regular)</TableCell>
+                      <TableCell>150%</TableCell>
+                      <TableCell>보조 필드</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>xs</Code>
+                      </TableCell>
+                      <TableCell>13px</TableCell>
+                      <TableCell>400 (Regular)</TableCell>
+                      <TableCell>150%</TableCell>
+                      <TableCell>인라인 옵션</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

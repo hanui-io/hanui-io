@@ -1,6 +1,7 @@
 'use client';
 
 // Docs layout components
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -186,127 +187,128 @@ const links = [
 
         <TabsContent value="api">
           <VueApiReference />
-          {/* Props */}
-          <Section level="h2">
-            <Heading level="h2" id="props" title="Props" />
+          <UnlessVueApi>
+            {/* Props */}
+            <Section level="h2">
+              <Heading level="h2" id="props" title="Props" />
 
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Prop</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Default</TableHead>
-                  <TableHead>Description</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                  <TableCell>
-                    <Code>caption</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>Caption text (위 작은 텍스트)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>title</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>Title text (주요 제목)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>links</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>InPageNavLink[]</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>
-                    Navigation links 배열 (필수). 각 링크는 label, href,
-                    active를 포함
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>action</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>
-                      {`{ label: string; onClick: () => void; info?: string }`}
-                    </Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>
-                    Optional action button 설정. label(버튼 텍스트),
-                    onClick(클릭 핸들러), info(설명 텍스트)
-                  </TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>className</Code>
-                  </TableCell>
-                  <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>추가 CSS 클래스</TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </Section>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Prop</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead>Default</TableHead>
+                    <TableHead>Description</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <Code>caption</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>Caption text (위 작은 텍스트)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>title</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>Title text (주요 제목)</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>links</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>InPageNavLink[]</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>
+                      Navigation links 배열 (필수). 각 링크는 label, href,
+                      active를 포함
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>action</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>
+                        {`{ label: string; onClick: () => void; info?: string }`}
+                      </Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>
+                      Optional action button 설정. label(버튼 텍스트),
+                      onClick(클릭 핸들러), info(설명 텍스트)
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <Code>className</Code>
+                    </TableCell>
+                    <TableCell>
+                      <Code>string</Code>
+                    </TableCell>
+                    <TableCell>-</TableCell>
+                    <TableCell>추가 CSS 클래스</TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          {/* InPageNavLink Type */}
-          <Section level="h2">
-            <Heading level="h2" id="link-type" title="InPageNavLink Type" />
+            {/* InPageNavLink Type */}
+            <Section level="h2">
+              <Heading level="h2" id="link-type" title="InPageNavLink Type" />
 
-            <Code variant="block" language="tsx">
-              {`export interface InPageNavLink {
+              <Code variant="block" language="tsx">
+                {`export interface InPageNavLink {
   label: string;     // Link label (표시 텍스트)
   href: string;      // Link URL (앵커, 예: '#section_01')
   active?: boolean;  // 초기 활성 상태 (optional)
 }`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
 
-          {/* CSS Classes */}
-          <Section level="h2">
-            <Heading level="h2" id="css-classes" title="CSS 클래스" />
+            {/* CSS Classes */}
+            <Section level="h2">
+              <Heading level="h2" id="css-classes" title="CSS 클래스" />
 
-            <List variant="unordered">
-              <ListItem>
-                <Code>.krds-in-page-navigation-type</Code> - 메인 컨테이너
-              </ListItem>
-              <ListItem>
-                <Code>.krds-in-page-navigation-area</Code> - 네비게이션 영역
-              </ListItem>
-              <ListItem>
-                <Code>.in-page-navigation-header</Code> - 헤더 영역
-              </ListItem>
-              <ListItem>
-                <Code>.in-page-navigation-list</Code> - 링크 리스트
-              </ListItem>
-              <ListItem>
-                <Code>.in-page-navigation-action</Code> - 액션 버튼 영역
-              </ListItem>
-              <ListItem>
-                <Code>.active</Code> - 활성 링크 클래스
-              </ListItem>
-            </List>
-          </Section>
+              <List variant="unordered">
+                <ListItem>
+                  <Code>.krds-in-page-navigation-type</Code> - 메인 컨테이너
+                </ListItem>
+                <ListItem>
+                  <Code>.krds-in-page-navigation-area</Code> - 네비게이션 영역
+                </ListItem>
+                <ListItem>
+                  <Code>.in-page-navigation-header</Code> - 헤더 영역
+                </ListItem>
+                <ListItem>
+                  <Code>.in-page-navigation-list</Code> - 링크 리스트
+                </ListItem>
+                <ListItem>
+                  <Code>.in-page-navigation-action</Code> - 액션 버튼 영역
+                </ListItem>
+                <ListItem>
+                  <Code>.active</Code> - 활성 링크 클래스
+                </ListItem>
+              </List>
+            </Section>
 
-          {/* CSS Variables */}
-          <Section level="h2">
-            <Heading level="h2" id="css-variables" title="CSS 변수" />
+            {/* CSS Variables */}
+            <Section level="h2">
+              <Heading level="h2" id="css-variables" title="CSS 변수" />
 
-            <Code variant="block" language="css">
-              {`/* 색상 */
+              <Code variant="block" language="css">
+                {`/* 색상 */
 --krds-color-light-gray-0      /* 배경 (흰색) */
 --krds-color-light-gray-10     /* 보조 배경, 스크롤바 */
 --krds-color-light-gray-20     /* 구분선 */
@@ -318,8 +320,9 @@ const links = [
 --krds-color-light-primary-60  /* Primary 색상 */
 --krds-color-light-primary-70  /* Primary hover */
 --krds-color-light-primary-80  /* Primary active */`}
-            </Code>
-          </Section>
+              </Code>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 

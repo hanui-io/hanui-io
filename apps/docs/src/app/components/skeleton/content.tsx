@@ -1,5 +1,6 @@
 'use client';
 
+import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
   PageSection as Section,
@@ -298,278 +299,280 @@ export default function SkeletonPage() {
 
         <TabsContent value="api">
           <VueApiReference />
-          <Section level="h2">
-            <Heading level="h2" id="api" title="API 레퍼런스" />
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="api" title="API 레퍼런스" />
 
-            {/* Skeleton Props */}
-            <Subsection level="h3">
-              <Heading level="h3" title="Skeleton Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>variant</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;rectangular&apos; | &apos;rounded&apos; |
-                        &apos;circular&apos; | &apos;text&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">&apos;rectangular&apos;</Code>
-                    </TableCell>
-                    <TableCell>변형 스타일</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>width</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string | number</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>너비 (px 또는 CSS 단위)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>height</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">string | number</Code>
-                    </TableCell>
-                    <TableCell>-</TableCell>
-                    <TableCell>높이 (px 또는 CSS 단위)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>disableAnimation</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">false</Code>
-                    </TableCell>
-                    <TableCell>애니메이션 비활성화</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              {/* Skeleton Props */}
+              <Subsection level="h3">
+                <Heading level="h3" title="Skeleton Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>variant</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;rectangular&apos; | &apos;rounded&apos; |
+                          &apos;circular&apos; | &apos;text&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">&apos;rectangular&apos;</Code>
+                      </TableCell>
+                      <TableCell>변형 스타일</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>width</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string | number</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>너비 (px 또는 CSS 단위)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>height</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">string | number</Code>
+                      </TableCell>
+                      <TableCell>-</TableCell>
+                      <TableCell>높이 (px 또는 CSS 단위)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>disableAnimation</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">false</Code>
+                      </TableCell>
+                      <TableCell>애니메이션 비활성화</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            {/* SkeletonText Props */}
-            <Subsection level="h3">
-              <Heading level="h3" title="SkeletonText Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>lines</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">3</Code>
-                    </TableCell>
-                    <TableCell>라인 수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>gap</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">&apos;md&apos;</Code>
-                    </TableCell>
-                    <TableCell>라인 간격</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>lastLineWidth</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">70</Code>
-                    </TableCell>
-                    <TableCell>마지막 라인 너비 비율 (0-100%)</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              {/* SkeletonText Props */}
+              <Subsection level="h3">
+                <Heading level="h3" title="SkeletonText Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>lines</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">3</Code>
+                      </TableCell>
+                      <TableCell>라인 수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>gap</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">&apos;md&apos;</Code>
+                      </TableCell>
+                      <TableCell>라인 간격</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>lastLineWidth</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">70</Code>
+                      </TableCell>
+                      <TableCell>마지막 라인 너비 비율 (0-100%)</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            {/* SkeletonAvatar Props */}
-            <Subsection level="h3">
-              <Heading level="h3" title="SkeletonAvatar Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>size</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">
-                        &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos; |
-                        &apos;xl&apos;
-                      </Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">&apos;md&apos;</Code>
-                    </TableCell>
-                    <TableCell>크기 (32px, 40px, 48px, 64px)</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              {/* SkeletonAvatar Props */}
+              <Subsection level="h3">
+                <Heading level="h3" title="SkeletonAvatar Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>size</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">
+                          &apos;sm&apos; | &apos;md&apos; | &apos;lg&apos; |
+                          &apos;xl&apos;
+                        </Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">&apos;md&apos;</Code>
+                      </TableCell>
+                      <TableCell>크기 (32px, 40px, 48px, 64px)</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            {/* SkeletonCard Props */}
-            <Subsection level="h3">
-              <Heading level="h3" title="SkeletonCard Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>hasImage</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">true</Code>
-                    </TableCell>
-                    <TableCell>이미지 영역 포함 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>imageHeight</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">200</Code>
-                    </TableCell>
-                    <TableCell>이미지 영역 높이 (px)</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>hasAvatar</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">false</Code>
-                    </TableCell>
-                    <TableCell>아바타 포함 여부</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>lines</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">3</Code>
-                    </TableCell>
-                    <TableCell>텍스트 라인 수</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
+              {/* SkeletonCard Props */}
+              <Subsection level="h3">
+                <Heading level="h3" title="SkeletonCard Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>hasImage</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">true</Code>
+                      </TableCell>
+                      <TableCell>이미지 영역 포함 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>imageHeight</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">200</Code>
+                      </TableCell>
+                      <TableCell>이미지 영역 높이 (px)</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>hasAvatar</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">false</Code>
+                      </TableCell>
+                      <TableCell>아바타 포함 여부</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>lines</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">3</Code>
+                      </TableCell>
+                      <TableCell>텍스트 라인 수</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
 
-            {/* SkeletonTable Props */}
-            <Subsection level="h3">
-              <Heading level="h3" title="SkeletonTable Props" />
-              <Table small>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Prop</TableHead>
-                    <TableHead>타입</TableHead>
-                    <TableHead>기본값</TableHead>
-                    <TableHead>설명</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Code>rows</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">5</Code>
-                    </TableCell>
-                    <TableCell>행 수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>columns</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">number</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">4</Code>
-                    </TableCell>
-                    <TableCell>열 수</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Code>hasHeader</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">boolean</Code>
-                    </TableCell>
-                    <TableCell>
-                      <Code className="text-xs">true</Code>
-                    </TableCell>
-                    <TableCell>헤더 행 포함 여부</TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </Subsection>
-          </Section>
+              {/* SkeletonTable Props */}
+              <Subsection level="h3">
+                <Heading level="h3" title="SkeletonTable Props" />
+                <Table small>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Prop</TableHead>
+                      <TableHead>타입</TableHead>
+                      <TableHead>기본값</TableHead>
+                      <TableHead>설명</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>
+                        <Code>rows</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">5</Code>
+                      </TableCell>
+                      <TableCell>행 수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>columns</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">number</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">4</Code>
+                      </TableCell>
+                      <TableCell>열 수</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>
+                        <Code>hasHeader</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">boolean</Code>
+                      </TableCell>
+                      <TableCell>
+                        <Code className="text-xs">true</Code>
+                      </TableCell>
+                      <TableCell>헤더 행 포함 여부</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </Subsection>
+            </Section>
+          </UnlessVueApi>
         </TabsContent>
       </Tabs>
 
