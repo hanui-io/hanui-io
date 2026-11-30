@@ -4,7 +4,7 @@ import QuickStartPage from './content';
 export const metadata: Metadata = {
   title: '빠른 시작',
   description:
-    'HANUI 컴포넌트 라이브러리 빠른 시작 가이드. 5분 안에 첫 컴포넌트를 사용해보세요.',
+    '@hanui/vue 빠른 시작. 패키지 하나 설치하고 스타일시트 한 줄 불러오면 끝입니다.',
   alternates: {
     canonical: '/docs/quick-start',
   },

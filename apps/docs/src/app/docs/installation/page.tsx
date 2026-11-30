@@ -4,7 +4,7 @@ import InstallationPage from './content';
 export const metadata: Metadata = {
   title: '설치 가이드',
   description:
-    'HANUI 컴포넌트 라이브러리 설치 방법. CLI 설치, 수동 설치, Next.js/Vite 프로젝트 설정 가이드.',
+    '@hanui/vue 설치 방법. 패키지 설치와 스타일시트 연결, Vite·Nuxt 설정, 소스 복사 설치.',
   alternates: {
     canonical: '/docs/installation',
   },

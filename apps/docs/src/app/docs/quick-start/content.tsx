@@ -1,16 +1,19 @@
 'use client';
 
+// Vue 기준으로만 썼다. 프레임워크 분기를 없앴다 —
+// 한 페이지에 두 프레임워크를 섞지 않는다(2026-11-30 결정).
+//
+// 아래 명령과 결과는 2026-11-30에 빈 Vite + vue-ts 프로젝트에서 실제로 돌려
+// 확인했다. @hanui/vue 0.5.0, @hanui/cli 0.4.0 (둘 다 npm 게시본).
+
 import { useState } from 'react';
 import { Check, Sparkles, Zap } from 'lucide-react';
 
-// Docs layout components
 import {
   PageSection as Section,
   Heading,
   PageNavigation,
 } from '@/components/content';
-
-// UI components - from @hanui/react
 import {
   List,
   ListItem,
@@ -29,45 +32,34 @@ import {
   Button,
 } from '@hanui/react';
 
-import { useFramework } from '@/components/FrameworkTabs';
-
-const AI_PROMPT_REACT = `HANUI 라이브러리를 설치하고 모든 컴포넌트를 추가해줘.
-
-1. CLI 설치: npm install -D @hanui/cli
-2. 초기화: npx hanui init -y
-3. 모든 컴포넌트 설치: npx hanui add all -y
-
-설치 후 사용법:
-import { Button } from '@/components/hanui/button';
-import { Card } from '@/components/hanui/card';
-
-공식 문서: https://react.hanui.io/docs/quick-start`;
-
-const AI_PROMPT_VUE = `HANUI Vue 컴포넌트를 설치해줘.
+const AI_PROMPT = `HANUI Vue 컴포넌트를 설치해줘.
 
 1. 패키지 설치: npm install @hanui/vue
-2. 스타일 연결: 앱 진입점(main.ts)에서 import '@hanui/vue/styles.css';
+2. 스타일 연결: 앱 진입점(main.ts)에서 맨 먼저
+   import '@hanui/vue/styles.css';
+   (Nuxt는 nuxt.config.ts의 css 배열에 추가)
 
-설치 후 사용법:
+주의:
+- Tailwind는 쓰지 않는다. 설치하거나 설정하지 마라.
+- 스타일시트 import를 빠뜨리면 아무 스타일도 적용되지 않는다.
+
+사용법 (named export):
 <script setup lang="ts">
 import { Button, Input } from '@hanui/vue';
 </script>
 
 <template>
-  <Button variant="primary">시작하기</Button>
   <Input label="이름" />
+  <Button variant="primary">시작하기</Button>
 </template>
 
 공식 문서: https://vue.hanui.io/docs/quick-start`;
 
 export default function QuickStartPage() {
   const [aiCopied, setAiCopied] = useState(false);
-  const { framework } = useFramework();
-
-  const currentPrompt = framework === 'vue' ? AI_PROMPT_VUE : AI_PROMPT_REACT;
 
   const handleAiCopy = async () => {
-    await navigator.clipboard.writeText(currentPrompt);
+    await navigator.clipboard.writeText(AI_PROMPT);
     setAiCopied(true);
     setTimeout(() => setAiCopied(false), 2000);
   };
@@ -77,10 +69,9 @@ export default function QuickStartPage() {
       <Heading
         level="h1"
         title="Quick Start"
-        description="HANUI를 가장 빠르게 시작하는 방법. 1분이면 충분합니다!"
+        description="패키지 하나 설치하고 스타일시트 한 줄 불러오면 끝입니다."
       />
 
-      {/* AI로 설치하기 - 맨 위 */}
       <Section>
         <Card>
           <CardHeader>
@@ -89,7 +80,7 @@ export default function QuickStartPage() {
               AI로 설치하기
             </CardTitle>
             <CardDescription>
-              Cursor, Claude, ChatGPT 등 AI에게 아래 프롬프트를 붙여넣으세요.
+              Cursor, Claude, ChatGPT 등에 아래 프롬프트를 붙여넣으세요.
             </CardDescription>
             <Button
               onClick={handleAiCopy}
@@ -108,293 +99,179 @@ export default function QuickStartPage() {
           </CardHeader>
           <CardBody>
             <Code variant="block" language="text" className="text-sm">
-              {currentPrompt}
+              {AI_PROMPT}
             </Code>
           </CardBody>
         </Card>
       </Section>
 
-      {/* 사전 요구사항 */}
       <Section>
-        <Heading level="h2" id="prerequisites" title="사전 요구사항" />
-
-        {framework === 'react' ? (
-          <>
-            <Body className="mb-4 text-krds-gray-70">
-              React 버전은 Tailwind CSS 기반입니다.
-            </Body>
-
-            <Alert variant="success" title="Tailwind CSS 자동 설치">
-              <Code variant="inline">hanui init</Code> 실행 시 Tailwind CSS가
-              없으면 <strong>자동으로 설치</strong>됩니다. 별도 설치 불필요!
-            </Alert>
-          </>
-        ) : (
-          <>
-            <Body className="mb-4 text-krds-gray-70">
-              Vue 3.5 이상이면 됩니다. 추가 설정은 없습니다.
-            </Body>
-
-            <Alert
-              variant="info"
-              title="Vue 버전은 Tailwind CSS를 쓰지 않습니다"
-            >
-              <Body className="text-sm">
-                Vue 컴포넌트는 KRDS 원본 클래스(
-                <Code variant="inline">.krds-btn</Code> 등)를 조립하는 래퍼이고,
-                스타일은 KRDS가 배포하는 CSS를 그대로 사용합니다. Tailwind를
-                설치하거나 설정할 필요가 없습니다. 대신{' '}
-                <Code variant="inline">@hanui/vue/styles.css</Code>를 반드시 한
-                번 import해야 합니다 — 빠뜨리면 스타일이 전혀 적용되지 않습니다.
-              </Body>
-            </Alert>
-          </>
-        )}
+        <Heading level="h2" id="prerequisites" title="요구사항" />
+        <Body className="mb-4 text-krds-gray-70">
+          Vue 3.5 이상이면 됩니다. 그게 전부입니다 — <Code>@hanui/vue</Code>의
+          peer dependency는 <Code>vue</Code> 하나입니다.
+        </Body>
+        <Alert variant="info" title="Tailwind CSS는 쓰지 않습니다">
+          <Body className="text-sm">
+            컴포넌트는 KRDS 원본 클래스(<Code variant="inline">.krds-btn</Code>{' '}
+            등)를 조립하고, 스타일은 KRDS가 배포하는 CSS를 그대로 씁니다.
+            Tailwind를 설치하거나 설정할 필요가 없습니다. 대신{' '}
+            <Code variant="inline">@hanui/vue/styles.css</Code>를 반드시 한 번
+            import해야 합니다 —{' '}
+            <strong>빠뜨리면 스타일이 전혀 적용되지 않습니다.</strong>
+          </Body>
+        </Alert>
       </Section>
 
-      {/* 한번에 설치 */}
       <Section>
-        <Heading level="h2" id="one-liner" title="한번에 설치" />
+        <Heading level="h2" id="install" title="설치" />
+        <Body className="mb-4 text-krds-gray-70">
+          패키지 하나입니다. 컴포넌트와 KRDS 스타일시트가 함께 들어 있습니다.
+        </Body>
 
-        {framework === 'react' ? (
-          <>
-            <Body className="mb-4 text-krds-gray-70">
-              CLI 설치, 초기화, 기본 컴포넌트 추가를 한 줄로 실행합니다:
-            </Body>
+        <Tabs defaultValue="npm" className="mt-4">
+          <TabsList>
+            <TabsTrigger value="npm">npm</TabsTrigger>
+            <TabsTrigger value="pnpm">pnpm</TabsTrigger>
+            <TabsTrigger value="yarn">yarn</TabsTrigger>
+          </TabsList>
+          <TabsContent value="npm">
+            <Code variant="block" language="bash" showLineNumbers={false}>
+              npm install @hanui/vue
+            </Code>
+          </TabsContent>
+          <TabsContent value="pnpm">
+            <Code variant="block" language="bash" showLineNumbers={false}>
+              pnpm add @hanui/vue
+            </Code>
+          </TabsContent>
+          <TabsContent value="yarn">
+            <Code variant="block" language="bash" showLineNumbers={false}>
+              yarn add @hanui/vue
+            </Code>
+          </TabsContent>
+        </Tabs>
+      </Section>
 
-            <Tabs defaultValue="npm" className="mt-4">
-              <TabsList>
-                <TabsTrigger value="npm">npm</TabsTrigger>
-                <TabsTrigger value="pnpm">pnpm</TabsTrigger>
-                <TabsTrigger value="yarn">yarn</TabsTrigger>
-              </TabsList>
-              <TabsContent value="npm">
-                <Code variant="block" language="bash" showLineNumbers={false}>
-                  npm install -D @hanui/cli && npx hanui init -y && npx hanui
-                  add button card input -y
-                </Code>
-              </TabsContent>
-              <TabsContent value="pnpm">
-                <Code variant="block" language="bash" showLineNumbers={false}>
-                  pnpm add -D @hanui/cli && pnpm hanui init -y && pnpm hanui add
-                  button card input -y
-                </Code>
-              </TabsContent>
-              <TabsContent value="yarn">
-                <Code variant="block" language="bash" showLineNumbers={false}>
-                  yarn add -D @hanui/cli && yarn hanui init -y && yarn hanui add
-                  button card input -y
-                </Code>
-              </TabsContent>
-            </Tabs>
-          </>
-        ) : (
-          <>
-            <Body className="mb-4 text-krds-gray-70">
-              패키지 하나만 설치하면 됩니다:
-            </Body>
+      <Section>
+        <Heading level="h2" id="styles" title="스타일 연결" />
+        <Body className="mb-4 text-krds-gray-70">
+          앱 진입점에서 한 번 불러옵니다. <strong>내 CSS보다 먼저</strong>
+          와야 브랜드 색상 재정의가 KRDS 기본값을 덮어씁니다.
+        </Body>
 
-            <Tabs defaultValue="npm" className="mt-4">
-              <TabsList>
-                <TabsTrigger value="npm">npm</TabsTrigger>
-                <TabsTrigger value="pnpm">pnpm</TabsTrigger>
-                <TabsTrigger value="yarn">yarn</TabsTrigger>
-              </TabsList>
-              <TabsContent value="npm">
-                <Code variant="block" language="bash" showLineNumbers={false}>
-                  npm install @hanui/vue
-                </Code>
-              </TabsContent>
-              <TabsContent value="pnpm">
-                <Code variant="block" language="bash" showLineNumbers={false}>
-                  pnpm add @hanui/vue
-                </Code>
-              </TabsContent>
-              <TabsContent value="yarn">
-                <Code variant="block" language="bash" showLineNumbers={false}>
-                  yarn add @hanui/vue
-                </Code>
-              </TabsContent>
-            </Tabs>
-
-            <Body className="mb-2 mt-6 text-krds-gray-70">
-              그다음 앱 진입점에서 스타일을 한 번 import합니다:
-            </Body>
-
+        <Tabs defaultValue="vite" className="mt-4">
+          <TabsList>
+            <TabsTrigger value="vite">Vite + Vue</TabsTrigger>
+            <TabsTrigger value="nuxt">Nuxt 3</TabsTrigger>
+          </TabsList>
+          <TabsContent value="vite">
             <Code variant="block" language="ts" showLineNumbers={false}>
               {`// src/main.ts
 import { createApp } from 'vue';
 import '@hanui/vue/styles.css';
+import './style.css'; // 내 CSS는 뒤에
 import App from './App.vue';
 
 createApp(App).mount('#app');`}
             </Code>
-          </>
-        )}
-      </Section>
-
-      {/* 모든 컴포넌트 설치 */}
-      <Section>
-        <Heading level="h2" id="install-all" title="모든 컴포넌트 설치" />
-
-        {framework === 'react' ? (
-          <>
-            <Body className="mb-4 text-krds-gray-70">
-              93개 컴포넌트·블록을 한번에 설치합니다. 의존성도 자동으로
-              처리됩니다:
-            </Body>
-
-            <Tabs defaultValue="npm" className="mt-4">
-              <TabsList>
-                <TabsTrigger value="npm">npm</TabsTrigger>
-                <TabsTrigger value="pnpm">pnpm</TabsTrigger>
-                <TabsTrigger value="yarn">yarn</TabsTrigger>
-              </TabsList>
-              <TabsContent value="npm">
-                <Code variant="block" language="bash" showLineNumbers={false}>
-                  npx hanui add all -y
-                </Code>
-              </TabsContent>
-              <TabsContent value="pnpm">
-                <Code variant="block" language="bash" showLineNumbers={false}>
-                  pnpm hanui add all -y
-                </Code>
-              </TabsContent>
-              <TabsContent value="yarn">
-                <Code variant="block" language="bash" showLineNumbers={false}>
-                  yarn hanui add all -y
-                </Code>
-              </TabsContent>
-            </Tabs>
-
-            <Alert variant="success" className="mt-4" title="추천">
-              처음 시작하신다면 <Code>hanui add all</Code>로 모든 컴포넌트를
-              설치하세요. 필요 없는 컴포넌트는 나중에 삭제하면 됩니다.
-            </Alert>
-          </>
-        ) : (
-          <>
-            <Body className="mb-4 text-krds-gray-70">
-              별도 설치 과정이 없습니다.{' '}
-              <Code variant="inline">@hanui/vue</Code> 패키지에 현재 27개
-              컴포넌트가 모두 들어 있고, named export로 바로 꺼내 쓰면 됩니다:
-            </Body>
-
+          </TabsContent>
+          <TabsContent value="nuxt">
             <Code variant="block" language="ts" showLineNumbers={false}>
-              {`import { Button, Input, Table, Modal, Pagination } from '@hanui/vue';`}
+              {`// nuxt.config.ts
+export default defineNuxtConfig({
+  css: ['@hanui/vue/styles.css'],
+});`}
             </Code>
-
-            <Alert
-              variant="info"
-              className="mt-4"
-              title="React와 범위가 다릅니다"
-            >
-              <Body className="text-sm">
-                Vue는 현재 KRDS 핵심 27개 컴포넌트를 제공합니다. React
-                버전(93개)에 있는 블록과 킷은 아직 Vue로 옮기지 않았습니다. 제공
-                목록은 왼쪽 메뉴에서 확인하세요.
-              </Body>
-            </Alert>
-          </>
-        )}
+          </TabsContent>
+        </Tabs>
       </Section>
 
-      {/* 바로 사용하기 */}
       <Section>
-        <Heading level="h2" id="usage" title="바로 사용하기" />
+        <Heading level="h2" id="usage" title="바로 쓰기" />
         <Body className="mb-4 text-krds-gray-70">
-          설치가 완료되면 바로 컴포넌트를 import하여 사용할 수 있습니다:
+          추가 설치 명령은 없습니다. 27개 컴포넌트가 패키지에 모두 들어 있고,
+          named export로 꺼내 씁니다.
         </Body>
 
-        {framework === 'react' ? (
-          <Code variant="block" language="tsx" showLineNumbers={false}>
-            {`import { Button } from '@/components/hanui/button';
-import { Card } from '@/components/hanui/card';
-
-export default function Page() {
-  return (
-    <Card>
-      <h2>환영합니다!</h2>
-      <Button variant="primary">시작하기</Button>
-    </Card>
-  )
-}`}
-          </Code>
-        ) : (
-          <Code variant="block" language="vue" showLineNumbers={false}>
-            {`<script setup lang="ts">
+        <Code variant="block" language="vue" showLineNumbers={false}>
+          {`<script setup lang="ts">
+import { ref } from 'vue';
 import { Button, Input } from '@hanui/vue';
+
+const name = ref('');
 </script>
 
 <template>
-  <h2>환영합니다!</h2>
-  <Input label="이름" />
+  <h2>환영합니다</h2>
+  <Input v-model="name" label="이름" />
   <Button variant="primary">시작하기</Button>
 </template>`}
-          </Code>
-        )}
+        </Code>
+
+        <Body className="mt-6 text-krds-gray-70">
+          쓸 수 있는 컴포넌트는 왼쪽 메뉴에 있습니다. 메뉴에 보이는 것이 곧
+          만들어진 것입니다 — 아직 없는 컴포넌트는 메뉴에서 빠져 있습니다.
+        </Body>
       </Section>
 
-      {/* 왜 이 방식인가요? */}
       <Section>
-        <Heading
-          level="h2"
-          id="why-copy"
-          title={
-            framework === 'react'
-              ? '왜 소스 코드 복사 방식인가요?'
-              : '왜 패키지 방식인가요?'
-          }
-        />
-        {framework === 'vue' ? (
-          <Card variant="filled">
-            <List variant="check" className="text-krds-gray-90">
-              <ListItem>
-                <strong>KRDS 원본 CSS 사용:</strong> 스타일을 다시 구현하지 않고
-                KRDS가 배포하는 CSS를 그대로 쓰므로, 검수 시 KRDS 준수를
-                클래스명으로 바로 확인할 수 있습니다
-              </ListItem>
-              <ListItem>
-                <strong>설정 없음:</strong> Tailwind 설치·프리셋·토큰 설정이
-                필요 없고, 패키지 설치와 스타일 import 두 줄로 끝납니다
-              </ListItem>
-              <ListItem>
-                <strong>업데이트 간단:</strong> KRDS 원본이 갱신되면 패키지
-                버전만 올리면 됩니다
-              </ListItem>
-              <ListItem>
-                <strong>커스터마이즈:</strong> KRDS 클래스를 쓰므로 프로젝트
-                CSS에서 선택자로 덮어쓸 수 있습니다
-              </ListItem>
-            </List>
-          </Card>
-        ) : (
-          <Card variant="filled">
-            <List variant="check" className="text-krds-gray-90">
-              <ListItem>
-                <strong>완전한 소유권:</strong> 컴포넌트 코드가 프로젝트 안에
-                있어 자유롭게 수정 가능
-              </ListItem>
-              <ListItem>
-                <strong>버전 의존성 없음:</strong> 패키지 업데이트로 인한
-                Breaking Change 걱정 불필요
-              </ListItem>
-              <ListItem>
-                <strong>번들 최적화:</strong> 사용하는 컴포넌트만 포함되어 번들
-                크기 최소화
-              </ListItem>
-              <ListItem>
-                <strong>프로젝트 맞춤:</strong> 디자인 시스템에 맞게 자유롭게
-                변경
-              </ListItem>
-            </List>
-          </Card>
-        )}
+        <Heading level="h2" id="verify" title="제대로 됐는지 확인" />
+        <Card variant="filled">
+          <List variant="check" className="text-krds-gray-90">
+            <ListItem>
+              버튼이 <strong>파란 배경의 버튼</strong>으로 보입니다. 밑줄 친
+              링크처럼 보이면 스타일시트를 안 불러온 것입니다.
+            </ListItem>
+            <ListItem>
+              개발자 도구에서 버튼에 <Code>class=&quot;krds-btn&quot;</Code>이
+              붙어 있습니다. 클래스는 있는데 모양이 없으면 CSS 미연결이
+              확실합니다.
+            </ListItem>
+            <ListItem>
+              Tab 키로 입력창 → 버튼 순서로 초점이 이동하고, 초점 테두리가
+              보입니다.
+            </ListItem>
+          </List>
+        </Card>
       </Section>
 
-      {/* Page Navigation */}
+      <Section>
+        <Heading level="h2" id="why-package" title="왜 패키지 방식인가" />
+        <Card variant="filled">
+          <List variant="check" className="text-krds-gray-90">
+            <ListItem>
+              <strong>KRDS 원본 CSS를 그대로 씁니다.</strong> 스타일을 다시
+              구현하지 않으니, 검수에서 KRDS 준수를 클래스 이름으로 바로 확인할
+              수 있습니다.
+            </ListItem>
+            <ListItem>
+              <strong>설정이 없습니다.</strong> 설치와 import 두 줄로 끝납니다.
+            </ListItem>
+            <ListItem>
+              <strong>갱신이 버전 하나입니다.</strong> KRDS 원본이 바뀌면 패키지
+              버전만 올립니다.
+            </ListItem>
+            <ListItem>
+              <strong>스타일은 CSS 변수로 바꿉니다.</strong> KRDS 클래스를
+              쓰므로 내 CSS에서 선택자로 덮거나 <Code>--krds-*</Code> 변수를
+              재정의하면 됩니다.
+            </ListItem>
+          </List>
+        </Card>
+        <Body className="leading-relaxed mt-4">
+          컴포넌트 코드를 직접 고쳐야 한다면 소스를 복사하는 길도 있습니다 —{' '}
+          <a href="/docs/installation" className="underline">
+            Installation
+          </a>
+          에 있습니다. 다만 스타일시트는 복사되지 않아서 그때도{' '}
+          <Code>@hanui/vue</Code>가 필요합니다.
+        </Body>
+      </Section>
+
       <PageNavigation
         prev={{ title: 'Installation', href: '/docs/installation' }}
+        next={{ title: 'Colors', href: '/docs/colors' }}
       />
     </>
   );
