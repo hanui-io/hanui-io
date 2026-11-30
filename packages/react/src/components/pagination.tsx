@@ -175,7 +175,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>( // KRD
     const handlePageChange = (page: number) => {
       if (page >= 1 && page <= totalPages && page !== currentPage) {
         onPageChange(page);
-        setAnnounceMessage(`${page} ${page}로 이동했습니다`); // 스크린 리더 알림
+        setAnnounceMessage(`${page}페이지로 이동했습니다`); // 스크린 리더 알림
       }
     };
 
