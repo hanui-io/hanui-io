@@ -8,6 +8,7 @@ export * from './components/Select';
 export * from './components/Checkbox';
 export * from './components/Radio';
 export * from './components/CheckArea';
+export * from './components/Tab';
 export * from './components/Table';
 export * from './components/CardList';
 export * from './components/Pagination';

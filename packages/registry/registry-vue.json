@@ -311,6 +311,17 @@
       }
     ]
   },
+  "tab": {
+    "name": "tab",
+    "type": "ui",
+    "description": "Tab — KRDS `.krds-tab-area` 래퍼",
+    "files": [
+      {
+        "path": "components/Tab/Tab.vue",
+        "type": "component"
+      }
+    ]
+  },
   "table": {
     "name": "table",
     "type": "ui",

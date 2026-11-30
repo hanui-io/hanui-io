@@ -128,6 +128,11 @@ const navigationLinkComponents = [
 
 // 3. 레이아웃 및 표현 (Layout & Presentation)
 const presentationComponents = [
+  {
+    name: 'Tab',
+    description: '탭 (React 미구현)',
+    href: '/components/tab',
+  },
   // Layout 컴포넌트들
   {
     name: 'AspectRatio',

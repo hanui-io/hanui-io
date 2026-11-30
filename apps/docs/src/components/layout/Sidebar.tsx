@@ -116,6 +116,7 @@ const componentsNavigation = [
       },
       { title: 'Switch', href: '/components/switch' },
       { title: 'Tab Bars', href: '/components/tabbars' },
+      { title: 'Tab', href: '/components/tab' },
       { title: 'Table', href: '/components/table' },
       { title: 'Tabs', href: '/components/tabs' },
       { title: 'Tag', href: '/components/tag' },

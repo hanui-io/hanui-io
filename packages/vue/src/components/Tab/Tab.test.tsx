@@ -1,0 +1,228 @@
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { mount } from '@vue/test-utils';
+import { axe } from '../../test/setup';
+import Tab from './Tab.vue';
+
+const items = [
+  { label: '타이틀 1', value: 'a' },
+  { label: '타이틀 2', value: 'b' },
+  { label: '타이틀 3', value: 'c' },
+];
+
+const make = (props = {}, opts = {}) =>
+  mount(Tab, {
+    props: { items, modelValue: 'a', label: '편집 방식', ...props },
+    ...opts,
+  });
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe('Tab 구조 (KRDS tab.html 기준)', () => {
+  it('.krds-tab-area > .tab.line > ul[role=tablist] + .tab-conts-wrap', () => {
+    const w = make();
+    expect(w.classes()).toContain('krds-tab-area');
+    expect(w.get('.tab').classes()).toContain('line');
+    expect(w.get('ul').attributes('role')).toBe('tablist');
+    expect(w.find('.tab-conts-wrap').exists()).toBe(true);
+  });
+
+  it('패널은 section.tab-conts이고 선택된 것만 .active', () => {
+    const w = make();
+    const panels = w.findAll('.tab-conts');
+    expect(panels).toHaveLength(3);
+    expect(panels[0].classes()).toContain('active');
+    expect(panels[1].classes()).not.toContain('active');
+  });
+
+  it('li에도 .active가 붙는다 — KRDS CSS가 이걸로 그린다', () => {
+    const w = make();
+    expect(w.findAll('li')[0].classes()).toContain('active');
+  });
+
+  it('full·layer 클래스가 KRDS 이름과 같다', () => {
+    const w = make({ full: true, layer: true });
+    expect(w.classes()).toContain('layer');
+    expect(w.get('.tab').classes()).toContain('full');
+  });
+});
+
+describe('Tab — 원본 결함 ①②: role=tab을 초점 받는 요소로', () => {
+  it('role=tab이 button에 있다 (원본은 li에 뒀다)', () => {
+    const w = make();
+    const btn = w.get('button.btn-tab');
+    expect(btn.attributes('role')).toBe('tab');
+    expect(w.findAll('li')[0].attributes('role')).toBe('presentation');
+  });
+
+  it('aria-selected·aria-controls도 button에 있다', () => {
+    const w = make();
+    const btns = w.findAll('button.btn-tab');
+    expect(btns[0].attributes('aria-selected')).toBe('true');
+    expect(btns[1].attributes('aria-selected')).toBe('false');
+    expect(btns[0].attributes('aria-controls')).toBe(
+      w.findAll('.tab-conts')[0].attributes('id')
+    );
+  });
+
+  it('숨긴 "선택됨" 글자를 끼워 넣지 않는다 — aria-selected가 그대로 읽힌다', () => {
+    // 원본은 초점이 button이라 aria-selected가 안 읽혀 i.sr-only "선택됨"을 넣는다.
+    // 역할을 바로잡았으므로 그 우회가 필요 없다.
+    const w = make();
+    expect(w.get('button.btn-tab').text()).toBe('타이틀 1');
+    expect(w.find('.btn-tab .sr-only').exists()).toBe(false);
+  });
+
+  it('패널이 aria-labelledby로 탭과 이어진다', () => {
+    const w = make();
+    const tabId = w.findAll('button.btn-tab')[1].attributes('id');
+    expect(w.findAll('.tab-conts')[1].attributes('aria-labelledby')).toBe(
+      tabId
+    );
+  });
+});
+
+describe('Tab — 원본 결함 ③: 방향키·Home·End·순환', () => {
+  it('ArrowRight로 다음 탭', async () => {
+    const w = make();
+    await w
+      .findAll('button.btn-tab')[0]
+      .trigger('keydown', { key: 'ArrowRight' });
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['b']);
+  });
+
+  it('ArrowLeft로 이전 탭 — 원본은 preventDefault가 빠져 있었다', async () => {
+    const w = make({ modelValue: 'b' });
+    await w
+      .findAll('button.btn-tab')[1]
+      .trigger('keydown', { key: 'ArrowLeft' });
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['a']);
+  });
+
+  it('끝에서 ArrowRight면 처음으로 돈다 — 원본엔 순환이 없다', async () => {
+    const w = make({ modelValue: 'c' });
+    await w
+      .findAll('button.btn-tab')[2]
+      .trigger('keydown', { key: 'ArrowRight' });
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['a']);
+  });
+
+  it('처음에서 ArrowLeft면 끝으로 돈다', async () => {
+    const w = make();
+    await w
+      .findAll('button.btn-tab')[0]
+      .trigger('keydown', { key: 'ArrowLeft' });
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['c']);
+  });
+
+  it('Home·End가 동작한다 — 원본엔 없다', async () => {
+    const w = make({ modelValue: 'b' });
+    await w.findAll('button.btn-tab')[1].trigger('keydown', { key: 'Home' });
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['a']);
+
+    const w2 = make({ modelValue: 'b' });
+    await w2.findAll('button.btn-tab')[1].trigger('keydown', { key: 'End' });
+    expect(w2.emitted('update:modelValue')?.[0]).toEqual(['c']);
+  });
+
+  it('비활성 탭은 건너뛴다', async () => {
+    const w = mount(Tab, {
+      props: {
+        label: 'L',
+        modelValue: 'a',
+        items: [
+          { label: '1', value: 'a' },
+          { label: '2', value: 'b', disabled: true },
+          { label: '3', value: 'c' },
+        ],
+      },
+    });
+    await w
+      .findAll('button.btn-tab')[0]
+      .trigger('keydown', { key: 'ArrowRight' });
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['c']);
+  });
+
+  it('다른 키는 가로채지 않는다', async () => {
+    const w = make();
+    await w.findAll('button.btn-tab')[0].trigger('keydown', { key: 'a' });
+    expect(w.emitted('update:modelValue')).toBeUndefined();
+  });
+});
+
+describe('Tab — 원본 결함 ④: roving tabindex', () => {
+  it('선택된 탭만 tabindex=0, 나머지는 -1', () => {
+    const w = make({ modelValue: 'b' });
+    const tabindexes = w
+      .findAll('button.btn-tab')
+      .map((b) => b.attributes('tabindex'));
+    expect(tabindexes).toEqual(['-1', '0', '-1']);
+  });
+});
+
+describe('Tab 선택', () => {
+  it('클릭하면 값을 올린다', async () => {
+    const w = make();
+    await w.findAll('button.btn-tab')[2].trigger('click');
+    expect(w.emitted('update:modelValue')?.[0]).toEqual(['c']);
+  });
+
+  it('비활성 탭은 클릭해도 올리지 않는다', async () => {
+    const w = mount(Tab, {
+      props: {
+        label: 'L',
+        modelValue: 'a',
+        items: [
+          { label: '1', value: 'a' },
+          { label: '2', value: 'b', disabled: true },
+        ],
+      },
+    });
+    await w.findAll('button.btn-tab')[1].trigger('click');
+    expect(w.emitted('update:modelValue')).toBeUndefined();
+  });
+
+  it('value가 없으면 순번을 값으로 쓴다', async () => {
+    const w = mount(Tab, {
+      props: {
+        label: 'L',
+        items: [{ label: '1' }, { label: '2' }],
+        modelValue: 0,
+      },
+    });
+    await w.findAll('button.btn-tab')[1].trigger('click');
+    expect(w.emitted('update:modelValue')?.[0]).toEqual([1]);
+  });
+
+  it('modelValue가 목록에 없으면 비활성 아닌 첫 탭을 고른다', () => {
+    const w = make({ modelValue: '없는값' });
+    expect(w.findAll('button.btn-tab')[0].attributes('aria-selected')).toBe(
+      'true'
+    );
+  });
+});
+
+describe('Tab 접근성', () => {
+  it('선택되지 않은 패널은 hidden이다', () => {
+    const w = make();
+    const panels = w.findAll('.tab-conts');
+    expect(panels[0].attributes('hidden')).toBeUndefined();
+    expect(panels[1].attributes('hidden')).toBeDefined();
+  });
+
+  it('items가 비면 개발 중 경고한다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    mount(Tab, { props: { items: [], label: 'L' } });
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it('axe 위반이 없다', async () => {
+    const w = make(
+      {},
+      { attachTo: document.body, slots: { panel: '<p>내용</p>' } }
+    );
+    expect(await axe(w.element)).toHaveNoViolations();
+    w.unmount();
+  });
+});

@@ -1351,6 +1351,63 @@
     "emits": [],
     "slots": ["default"]
   },
+  "tab": {
+    "component": "Tab",
+    "install": "tab",
+    "description": "Tab — KRDS `.krds-tab-area` 래퍼",
+    "props": [
+      {
+        "name": "items",
+        "type": "TabItem[]",
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      {
+        "name": "modelValue",
+        "type": "string | number",
+        "required": false,
+        "description": "고른 탭의 value",
+        "default": null
+      },
+      {
+        "name": "line",
+        "type": "boolean",
+        "required": false,
+        "description": "KRDS 모양. line은 밑줄형, full은 너비 균등",
+        "default": "true"
+      },
+      {
+        "name": "full",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "layer",
+        "type": "boolean",
+        "required": false,
+        "description": "KRDS `.layer` — 레이어 안에 놓인 탭의 여백",
+        "default": "false"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "tablist의 접근 이름. 한 화면에 탭이 둘 이상이면 꼭 준다",
+        "default": null
+      }
+    ],
+    "emits": [
+      {
+        "name": "update:modelValue",
+        "payload": "value: string | number",
+        "description": ""
+      }
+    ],
+    "slots": ["panel"]
+  },
   "table": {
     "component": "Table",
     "install": "table",

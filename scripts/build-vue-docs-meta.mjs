@@ -43,7 +43,7 @@ const BLOCKS_OUT = 'apps/docs/src/lib/vue-blocks.json';
  * 늘어나면 그때 생성으로 바꾼다. 지금은 테스트가 이 목록을 지킨다
  * (`component-links.test.mjs`: Vue에 실재하고 문서 페이지가 있어야 한다).
  */
-const VUE_ONLY = ['drop-menu', 'mobile-menu', 'check-area'];
+const VUE_ONLY = ['drop-menu', 'mobile-menu', 'check-area', 'tab'];
 const VUE_ONLY_OUT = 'apps/docs/src/lib/vue-only.json';
 
 /** 문서 슬러그가 Vue 이름과 다른 경우 (build-registry-vue.mjs와 같은 규칙) */
