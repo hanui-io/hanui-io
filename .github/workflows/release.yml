@@ -38,7 +38,7 @@ jobs:
 
       # React 패키지는 전면 개편 전까지 게시하지 않으므로(private) 게시 대상만 빌드한다.
       - name: Build packages
-        run: pnpm --filter @hanui/vue build
+        run: pnpm --filter @hanui/vue --filter @hanui/cli build
 
       # npm에 없는 버전일 때만 게시한다. Trusted Publishing은 npm CLI만 지원하므로 npm publish를 쓴다.
       - name: Publish @hanui/vue
@@ -56,8 +56,31 @@ jobs:
             echo "tag=${name}@${version}" >> "$GITHUB_OUTPUT"
           fi
 
+      # CLI도 같은 방식으로 게시한다. npm 쪽에 @hanui/cli의 Trusted Publishing
+      # (이 저장소 + 이 워크플로)이 등록되어 있어야 통과한다.
+      - name: Publish @hanui/cli
+        id: publish_cli
+        working-directory: packages/cli
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "${name}@${version}" version >/dev/null 2>&1; then
+            echo "${name}@${version} 은 이미 게시됨. 건너뜀."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          else
+            npm publish
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "tag=${name}@${version}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create GitHub Release
         if: steps.publish.outputs.published == 'true'
         run: gh release create "${{ steps.publish.outputs.tag }}" --generate-notes || echo "Release already exists or failed"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create GitHub Release (CLI)
+        if: steps.publish_cli.outputs.published == 'true'
+        run: gh release create "${{ steps.publish_cli.outputs.tag }}" --generate-notes || echo "Release already exists or failed"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
