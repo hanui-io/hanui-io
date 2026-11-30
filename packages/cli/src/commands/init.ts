@@ -742,11 +742,17 @@ export const init = new Command()
       const framework: Framework =
         (options.framework as Framework) || projectInfo.framework;
 
+      // Vue 컴포넌트는 Tailwind를 쓰지 않는다. KRDS 원본 클래스(.krds-btn 등)
+      // 래퍼이고 스타일은 @hanui/vue/styles.css(= vendor/krds-uiux SCSS 빌드)를
+      // 그대로 쓴다. 따라서 Tailwind 설치·프리셋·@theme·variables.css·cn() 유틸은
+      // 전부 React 전용 경로다.
+      const isVue = framework === 'vue';
+
       logger.info(
         `Detected: ${chalk.cyan(projectInfo.type)} ${projectInfo.srcDir ? chalk.dim('(with src/)') : ''} ${chalk.dim(`[${framework}]`)}`
       );
 
-      if (tailwindVersion) {
+      if (!isVue && tailwindVersion) {
         logger.info(`Tailwind CSS: ${chalk.cyan(`v${tailwindVersion}`)}\n`);
       }
 
@@ -754,7 +760,7 @@ export const init = new Command()
       let detectedTailwindVersion = tailwindVersion;
       const packageManager = detectPackageManager(cwd);
 
-      if (!tailwindVersion) {
+      if (!isVue && !tailwindVersion) {
         // v4 확인: globals.css에서 @import "tailwindcss" 체크
         const globalsCssPath = path.join(cwd, cssPath);
         let hasV4InCss = false;
@@ -909,15 +915,22 @@ export default {
       const stylesDir = path.join(cwd, baseDir, 'styles');
 
       await fs.ensureDir(componentsDir);
-      await fs.ensureDir(libDir);
-      await fs.ensureDir(stylesDir);
+      // lib/ · styles/ 는 cn() 유틸과 variables.css 자리라 React에만 쓴다.
+      // Vue에서 만들면 빈 폴더만 남는다.
+      if (!isVue) {
+        await fs.ensureDir(libDir);
+        await fs.ensureDir(stylesDir);
+      }
       spinner.text = 'Created directories';
 
       // Update config.componentsPath to reflect actual path
       config.componentsPath = path.join(baseDir, 'components/hanui');
 
-      // 2. Create utils.ts
-      const utilsContent = `import { type ClassValue, clsx } from 'clsx';
+      // 2. Create utils.ts + variables.css (React 전용)
+      // Vue 컴포넌트는 cn()을 쓰지 않고(clsx/tailwind-merge 불필요),
+      // KRDS 토큰도 @hanui/vue/styles.css 안에 이미 들어 있다.
+      if (!isVue) {
+        const utilsContent = `import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
 export function cn(...inputs: ClassValue[]) {
@@ -925,16 +938,21 @@ export function cn(...inputs: ClassValue[]) {
 }
 `;
 
-      const utilsFilePath = path.join(libDir, 'utils.ts');
-      await fs.writeFile(utilsFilePath, utilsContent);
-      spinner.text = 'Created utility functions';
+        const utilsFilePath = path.join(libDir, 'utils.ts');
+        await fs.writeFile(utilsFilePath, utilsContent);
+        spinner.text = 'Created utility functions';
 
-      const variablesCssPath = path.join(stylesDir, 'variables.css');
-      await fs.writeFile(variablesCssPath, VARIABLES_CSS);
-      spinner.text = 'Created KRDS design tokens (variables.css)';
+        const variablesCssPath = path.join(stylesDir, 'variables.css');
+        await fs.writeFile(variablesCssPath, VARIABLES_CSS);
+        spinner.text = 'Created KRDS design tokens (variables.css)';
+      }
 
-      // v3/v4 분기 처리
-      if (isV4) {
+      // v3/v4 분기 처리 (React 전용 — Vue는 Tailwind를 쓰지 않는다)
+      if (isVue) {
+        // Vue는 Tailwind 설정을 만들지 않는다. 스타일은 사용자가 진입점에서
+        // @hanui/vue/styles.css 를 한 번 import하면 된다.
+        spinner.text = 'Skipped Tailwind setup (not used by Vue components)';
+      } else if (isV4) {
         // ===== Tailwind v4 설정 =====
         spinner.text = 'Configuring for Tailwind v4...';
 
@@ -1251,13 +1269,18 @@ ${TAILWIND_V4_THEME}`;
         $schema: 'https://hanui.io/schema.json',
         style: 'default',
         framework,
-        tailwind: {
-          config: isV4 ? '' : config.tailwindConfig,
-          css: cssPath,
-          baseColor: 'slate',
-          cssVariables: true,
-          version: isV4 ? 4 : 3,
-        },
+        // Vue는 Tailwind를 쓰지 않으므로 tailwind 블록을 아예 넣지 않는다.
+        ...(isVue
+          ? {}
+          : {
+              tailwind: {
+                config: isV4 ? '' : config.tailwindConfig,
+                css: cssPath,
+                baseColor: 'slate',
+                cssVariables: true,
+                version: (isV4 ? 4 : 3) as 3 | 4,
+              },
+            }),
         aliases: {
           components: `@/components/hanui`,
           utils: '@/lib/utils',
@@ -1273,55 +1296,86 @@ ${TAILWIND_V4_THEME}`;
       spinner.succeed('Project initialized!');
 
       // 의존성 자동 설치 (packageManager는 위에서 이미 감지됨)
-      const depsToInstall = ['clsx', 'tailwind-merge'];
+      // clsx·tailwind-merge는 cn() 전용이라 React에만 필요하다.
+      if (!isVue) {
+        const depsToInstall = ['clsx', 'tailwind-merge'];
 
-      spinner.start(`Installing dependencies with ${packageManager}...`);
-      try {
-        await installDependencies(cwd, depsToInstall, packageManager);
-        spinner.succeed(`Dependencies installed (${depsToInstall.join(', ')})`);
-      } catch {
-        spinner.warn(
-          `Could not auto-install dependencies. Please run manually:\n  ${packageManager} ${packageManager === 'yarn' ? 'add' : 'install'} ${depsToInstall.join(' ')}`
-        );
+        spinner.start(`Installing dependencies with ${packageManager}...`);
+        try {
+          await installDependencies(cwd, depsToInstall, packageManager);
+          spinner.succeed(
+            `Dependencies installed (${depsToInstall.join(', ')})`
+          );
+        } catch {
+          spinner.warn(
+            `Could not auto-install dependencies. Please run manually:\n  ${packageManager} ${packageManager === 'yarn' ? 'add' : 'install'} ${depsToInstall.join(' ')}`
+          );
+        }
       }
 
       // Success message
-      const frameworkLabel = framework === 'vue' ? 'Vue' : 'React';
-      logger.success(
-        `\n✓ HANUI initialized successfully! (${frameworkLabel} + Tailwind ${isV4 ? 'v4' : 'v3'})\n`
-      );
+      if (isVue) {
+        logger.success('\n✓ HANUI initialized successfully! (Vue)\n');
 
-      console.log(chalk.dim('  Created files:'));
-      console.log(
-        chalk.dim(
-          `    - ${projectInfo.srcDir ? 'src/' : ''}styles/variables.css`
-        )
-      );
-      if (!isV4) {
-        console.log(chalk.dim('    - hanui.preset.js'));
+        console.log(chalk.dim('  Created files:'));
+        console.log(chalk.dim('    - hanui.json\n'));
+
+        logger.info('Next steps:\n');
+        console.log(
+          `  ${chalk.cyan('1.')} Install the package: ${chalk.bold(`${packageManager} ${packageManager === 'yarn' ? 'add' : 'install'} @hanui/vue`)}`
+        );
+        console.log(
+          `  ${chalk.cyan('2.')} Import the stylesheet once in your entry file: ${chalk.bold("import '@hanui/vue/styles.css'")}`
+        );
+        console.log(
+          chalk.dim('     (Nuxt: add it to the css array in nuxt.config.ts)')
+        );
+        console.log(
+          `  ${chalk.cyan('3.')} Start building: ${chalk.bold(`${packageManager} run dev`)}\n`
+        );
+        console.log(
+          chalk.dim(
+            '  Vue components use KRDS classes, so no Tailwind setup is needed.\n'
+          )
+        );
+        console.log(
+          chalk.dim(
+            `  To copy sources instead of importing the package: ${chalk.bold('npx hanui add button -f vue')}\n`
+          )
+        );
+      } else {
+        logger.success(
+          `\n✓ HANUI initialized successfully! (React + Tailwind ${isV4 ? 'v4' : 'v3'})\n`
+        );
+
+        console.log(chalk.dim('  Created files:'));
+        console.log(
+          chalk.dim(
+            `    - ${projectInfo.srcDir ? 'src/' : ''}styles/variables.css`
+          )
+        );
+        if (!isV4) {
+          console.log(chalk.dim('    - hanui.preset.js'));
+        }
+        console.log(
+          chalk.dim(`    - ${projectInfo.srcDir ? 'src/' : ''}lib/utils.ts`)
+        );
+        console.log(chalk.dim('    - hanui.json\n'));
+
+        console.log(chalk.dim('  Updated files:'));
+        if (!isV4) {
+          console.log(chalk.dim(`    - ${tailwindConfigPath}`));
+        }
+        console.log(chalk.dim(`    - ${cssPath}\n`));
+
+        logger.info('Next steps:\n');
+        console.log(
+          `  ${chalk.cyan('1.')} Add components: ${chalk.bold('npx hanui add button')}`
+        );
+        console.log(
+          `  ${chalk.cyan('2.')} Start building: ${chalk.bold(`${packageManager} run dev`)}\n`
+        );
       }
-      console.log(
-        chalk.dim(`    - ${projectInfo.srcDir ? 'src/' : ''}lib/utils.ts`)
-      );
-      console.log(chalk.dim('    - hanui.json\n'));
-
-      console.log(chalk.dim('  Updated files:'));
-      if (!isV4) {
-        console.log(chalk.dim(`    - ${tailwindConfigPath}`));
-      }
-      console.log(chalk.dim(`    - ${cssPath}\n`));
-
-      logger.info('Next steps:\n');
-      const addCommand =
-        framework === 'vue'
-          ? 'npx hanui add button -f vue'
-          : 'npx hanui add button';
-      console.log(
-        `  ${chalk.cyan('1.')} Add components: ${chalk.bold(addCommand)}`
-      );
-      console.log(
-        `  ${chalk.cyan('2.')} Start building: ${chalk.bold(`${packageManager} run dev`)}\n`
-      );
     } catch (error) {
       logger.error('Failed to initialize project');
       if (error instanceof Error) {

@@ -180,6 +180,14 @@ export const add = new Command()
 
       selectedComponents.forEach((name) => resolveRegistryDeps(name));
 
+      // 복사한 Vue 컴포넌트는 KRDS 원본 클래스(.krds-btn 등)에만 의존하고
+      // 스타일을 들고 오지 않는다. Vue 레지스트리에는 CSS 항목이 없으므로
+      // 스타일시트는 @hanui/vue가 배포하는 것을 쓴다 — 복사 설치도 이 패키지를
+      // 반드시 깔아야 화면이 제대로 보인다.
+      if (framework === 'vue') {
+        allDependencies.add('@hanui/vue');
+      }
+
       // Show confirmation
       if (!options.yes) {
         logger.info(
@@ -298,26 +306,41 @@ export const add = new Command()
             }
           }
 
-          // Transform imports to use alias paths
-          // Handle both ../lib/utils and ../../lib/utils patterns
-          content = content.replace(
-            /from ['"](\.\.\/)+lib\/utils['"]/g,
-            "from '@/lib/utils'"
-          );
+          // Transform imports to match the installed layout.
+          //
+          // 설치 경로는 registry 파일 경로에서 `components/` 접두사만 떼기
+          // 때문에, 원본 저장소와 설치 결과의 상대 깊이가 프레임워크마다 다르다.
+          if (framework === 'vue') {
+            // Vue는 `components/<Dir>/<File>.vue` 구조를 그대로 옮기므로
+            // (`src/components/Input/Input.vue` → `<base>/Input/Input.vue`)
+            // 같은 `components/` 안을 가리키는 './x'와 '../Dir/x'는 그대로 맞다.
+            // 반면 `components/` 밖으로 나가는 '../../composables/x'는
+            // 접두사가 떨어진 만큼 한 단계 얕아져 '../composables/x'가 된다.
+            // 이 치환이 없으면 Input·Checkbox·Radio·Select·Textarea·FormField·
+            // MobileMenu·SideNavigation 8개가 빌드 시 모듈을 찾지 못한다.
+            content = content.replace(/from (['"])\.\.\/\.\.\//g, 'from $1../');
+          } else {
+            // React는 컴포넌트가 한 폴더에 평평하게 깔리므로 별칭으로 바꾼다.
+            // Handle both ../lib/utils and ../../lib/utils patterns
+            content = content.replace(
+              /from ['"](\.\.\/)+lib\/utils['"]/g,
+              "from '@/lib/utils'"
+            );
 
-          // Transform relative component imports (./component-name) to alias paths
-          // e.g., from './button' -> from '@/components/hanui/button'
-          content = content.replace(
-            /from ['"]\.\/([a-z][a-z0-9-]*)['"]/g,
-            `from '${componentsAlias}/$1'`
-          );
+            // Transform relative component imports (./component-name) to alias paths
+            // e.g., from './button' -> from '@/components/hanui/button'
+            content = content.replace(
+              /from ['"]\.\/([a-z][a-z0-9-]*)['"]/g,
+              `from '${componentsAlias}/$1'`
+            );
 
-          // Transform parent-directory component imports (for blocks in subdirectories)
-          // e.g., from '../button' -> from '@/components/hanui/button'
-          content = content.replace(
-            /from ['"]\.\.\/([a-z][a-z0-9-]*)['"]/g,
-            `from '${componentsAlias}/$1'`
-          );
+            // Transform parent-directory component imports (for blocks in subdirectories)
+            // e.g., from '../button' -> from '@/components/hanui/button'
+            content = content.replace(
+              /from ['"]\.\.\/([a-z][a-z0-9-]*)['"]/g,
+              `from '${componentsAlias}/$1'`
+            );
+          }
 
           // Write file
           await fs.writeFile(targetPath, content, 'utf-8');
@@ -344,6 +367,20 @@ export const add = new Command()
       logger.info(
         `\nComponents installed to: ${chalk.cyan(path.join(cwd, componentsPath))}`
       );
+
+      if (framework === 'vue') {
+        logger.info(
+          `\nImport the stylesheet once in your entry file: ${chalk.bold("import '@hanui/vue/styles.css'")}`
+        );
+        console.log(
+          chalk.dim('  (Nuxt: add it to the css array in nuxt.config.ts)')
+        );
+        console.log(
+          chalk.dim(
+            '  복사한 컴포넌트는 KRDS 클래스만 쓰므로 이 CSS 없이는 스타일이 적용되지 않습니다.\n'
+          )
+        );
+      }
     } catch (error) {
       logger.error('Failed to add components');
       if (error instanceof Error) {

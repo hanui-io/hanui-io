@@ -16,7 +16,8 @@ export interface HanuiConfig {
   $schema?: string;
   style?: string;
   framework?: Framework;
-  tailwind: {
+  /** Vue는 Tailwind를 쓰지 않으므로 이 블록이 없다 */
+  tailwind?: {
     config: string;
     css?: string;
     baseColor?: string;
