@@ -5,7 +5,7 @@ import { Body, Card, CardBody } from '@hanui/react';
 import { useFramework } from '../FrameworkTabs';
 
 /**
- * Vue에만 있는 컴포넌트 문서 맨 위에 붙는 안내.
+ * React 대응이 아직 없는 컴포넌트 문서 맨 위에 붙는 안내.
  *
  * React 주소에서 이 문서에 닿았을 때 "예제가 왜 전부 Vue냐"를 설명한다.
  * 목록·사이드바에서는 걸러지지만 직접 주소나 검색으로는 닿는다.
@@ -21,10 +21,14 @@ export function VueOnlyNotice({ name }: { name: string }) {
     <Card variant="filled" className="mb-8">
       <CardBody>
         {/* 조사(은/는)는 이름에 따라 달라지는데 컴포넌트 이름이 영문이라
-            규칙으로 고를 수 없다. 대시로 끊어 조사를 쓰지 않는다. */}
+            규칙으로 고를 수 없다. 대시로 끊어 조사를 쓰지 않는다.
+
+            "Vue 전용"이라고 쓰지 않는다. 이 목록이 뜻하는 건 "React에 **아직** 없다"지
+            "React엔 앞으로도 없다"가 아니다. React를 KRDS 기준으로 다시 만들 때
+            필요해지는 것도 섞여 있다(CheckArea가 그렇다). 약속이 아니라 상태를 적는다. */}
         <Body>
-          <strong>{name} — Vue 전용 컴포넌트입니다.</strong> React 버전이 없어
-          아래 예제는 모두 Vue 코드입니다.
+          <strong>{name} — React 버전이 아직 없습니다.</strong> 아래 예제는 모두
+          Vue 코드입니다.
         </Body>
         <Body className="mt-3">
           React에서 쓸 수 있는 컴포넌트는{' '}

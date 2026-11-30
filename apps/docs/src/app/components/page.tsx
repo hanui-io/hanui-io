@@ -70,12 +70,12 @@ const navigationMainComponents = [
   },
   {
     name: 'Mobile Menu',
-    description: '모바일 전체메뉴 (Vue 전용)',
+    description: '모바일 전체메뉴 (React 미구현)',
     href: '/components/mobile-menu',
   },
   {
     name: 'Drop Menu',
-    description: '헤더 유틸 드롭다운 (Vue 전용)',
+    description: '헤더 유틸 드롭다운 (React 미구현)',
     href: '/components/drop-menu',
   },
   {
@@ -251,7 +251,7 @@ const actionComponents = [
 const selectionComponents = [
   {
     name: 'CheckArea',
-    description: '체크박스·라디오 묶음 (Vue 전용)',
+    description: '체크박스·라디오 묶음 (React 미구현)',
     href: '/components/check-area',
   },
   {
@@ -424,7 +424,7 @@ function ComponentSection({
 }) {
   // Vue 주소에서는 Vue에 있는 것만 남긴다. 다 비면 그 묶음은 통째로 사라진다.
   const { framework } = useFramework();
-  // Vue에서는 Vue에 있는 것만, React에서는 Vue 전용을 뺀다.
+  // Vue에서는 Vue에 있는 것만, React에서는 React에 아직 없는 것을 뺀다.
   const visible = hideVueOnly(
     filterByFramework(components, framework, vueApi),
     framework,

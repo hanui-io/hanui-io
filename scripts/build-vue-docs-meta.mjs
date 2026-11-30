@@ -30,7 +30,11 @@ const BLOCKS_SRC = 'packages/vue/src/components/blocks';
 const BLOCKS_OUT = 'apps/docs/src/lib/vue-blocks.json';
 
 /**
- * React 대응이 없는 컴포넌트. 목록·사이드바에서 **React 쪽에 숨긴다.**
+ * React 대응이 **아직** 없는 컴포넌트. 목록·사이드바에서 React 쪽에 숨긴다.
+ *
+ * "Vue 전용"이 아니다. 여기 있는 것 중에는 React를 KRDS 기준으로 다시 만들 때
+ * 똑같이 필요해지는 것도 있다 — `check-area`의 fieldset/legend 보완은 프레임워크와
+ * 무관한 접근성 문제다. React에 생기면 이 목록에서 빼면 된다.
  *
  * 왜 손으로 적나 — React는 레지스트리 이름과 문서 슬러그가 많이 어긋나 있어
  * (레지스트리에만 있고 문서가 없는 항목이 15개) 이름 매칭으로 "React에 있나"를
@@ -214,7 +218,9 @@ async function format(value) {
 // 목록에 적은 슬러그가 실제로 Vue에 있는지 여기서 먼저 막는다.
 for (const slug of VUE_ONLY) {
   if (!api[slug]) {
-    console.error(`❌ VUE_ONLY에 적힌 '${slug}'가 Vue 컴포넌트에 없습니다.`);
+    console.error(
+      `❌ VUE_ONLY(React 미구현 목록)에 적힌 '${slug}'가 Vue 컴포넌트에 없습니다.`
+    );
     process.exit(1);
   }
 }
@@ -238,7 +244,7 @@ if (process.argv.includes('--check')) {
   });
   if (stale.length === 0) {
     console.log(
-      `✅ 소스와 일치합니다 — 컴포넌트 ${comps.length}개, 블록 ${Object.keys(blocks).length}개, Vue 전용 ${VUE_ONLY.length}개`
+      `✅ 소스와 일치합니다 — 컴포넌트 ${comps.length}개, 블록 ${Object.keys(blocks).length}개, React 미구현 ${VUE_ONLY.length}개`
     );
     process.exit(0);
   }
