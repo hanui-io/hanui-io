@@ -1,5 +1,25 @@
 # @hanui/vue
 
+## 0.6.1
+
+### Patch Changes
+
+**컴포넌트별 CSS 매핑에서 빠진 partial 둘을 채웠습니다.** 0.6.0에서
+`@hanui/vue/styles/<컴포넌트>.css`를 골라 쓰면 아래가 깨졌습니다.
+전체 묶음(`styles.css`)만 쓰는 경우에는 영향이 없습니다.
+
+- **chip 변형** — `Checkbox`·`Radio`의 `chip`, `CheckArea`의 `chip-wrap`이
+  밋밋하게 나왔습니다. 모양을 갖고 있는 `_form_chip.scss`가 빠져 있었습니다.
+  `_form_check.scss`가 `.krds-form-chip`을 **참조**만 하고 정의는 다른 파일이
+  하고 있어서, "언급"을 "정의"로 세던 검사가 놓쳤습니다.
+- **Footer·Input·Modal 안의 버튼** — 세 컴포넌트 모두 안에 `krds-btn`을
+  그리는데 `_button.scss`를 선언하지 않았습니다. 같은 이유입니다.
+
+검사도 함께 고쳤습니다 — 이제 "들여쓰기 0에서 선택자가 그 클래스로 시작하는"
+partial만 소유자로 봅니다. 두 결함 모두 새 `apps/vue-sandbox`가 같은 화면을
+두 방식으로 띄워 계산된 스타일을 대조하다 찾았습니다(147개 요소 중 9개 불일치
+→ 수정 후 0개).
+
 ## 0.6.0
 
 ### Minor Changes

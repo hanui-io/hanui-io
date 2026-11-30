@@ -82,19 +82,26 @@ describe('매핑이 가리키는 partial이 실제로 있다', () => {
 });
 
 describe('컴포넌트가 쓰는 KRDS 클래스가 매핑으로 덮인다', () => {
-  // 각 partial이 **정의하는** krds- 루트 클래스를 모은다.
+  // 각 partial이 **소유하는** krds- 루트 클래스를 모은다.
   // `small`·`medium` 같은 수정자는 여러 partial 안에 중첩돼 있어 쓰지 않는다 —
   // krds- 접두사 클래스만 컴포넌트 루트를 가린다.
+  //
+  // "언급"이 아니라 "소유"를 봐야 한다 — `_form_check.scss`는 `.chip-wrap` 안에서
+  // `.krds-form-chip`을 **참조**하지만 그 모양을 정의하는 것은 `_form_chip.scss`다.
+  // 언급으로 세면 Checkbox가 form_check만 선언해도 통과하고, chip 변형을 쓰는
+  // 화면에서 모양이 깨진다 — 실제로 그렇게 놓쳤고 샌드박스가 잡았다(2026-12-01).
   const defines = new Map();
   for (const dir of ['common', 'component']) {
     for (const f of readdirSync(join(SCSS, dir))) {
       if (!f.startsWith('_')) continue;
       const key = `${dir}/${f.replace(/^_|\.scss$/g, '')}`;
-      const src = readFileSync(join(SCSS, dir, f), 'utf8');
-      defines.set(
-        key,
-        new Set([...src.matchAll(/\.(krds-[\w-]+)/g)].map((m) => m[1]))
-      );
+      // 소유 = 들여쓰기 0에서 선택자가 그 클래스로 시작한다.
+      const owned = new Set();
+      for (const line of readFileSync(join(SCSS, dir, f), 'utf8').split('\n')) {
+        const m = line.match(/^\.(krds-[\w-]+)/);
+        if (m) owned.add(m[1]);
+      }
+      defines.set(key, owned);
     }
   }
 

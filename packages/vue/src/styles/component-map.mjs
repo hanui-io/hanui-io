@@ -57,8 +57,16 @@ export const componentStyles = {
     slug: 'structured-list',
     partials: ['component/structured_list'],
   },
-  CheckArea: { slug: 'check-area', partials: ['component/form_check'] },
-  Checkbox: { slug: 'checkbox', partials: ['component/form_check'] },
+  // chip 배치(chip-wrap)와 chip 모양은 _form_chip.scss가 갖고 있다.
+  CheckArea: {
+    slug: 'check-area',
+    partials: ['component/form_check', 'component/form_chip'],
+  },
+  // chip 변형을 쓰면 _form_chip.scss가 필요하다.
+  Checkbox: {
+    slug: 'checkbox',
+    partials: ['component/form_check', 'component/form_chip'],
+  },
   // 드롭다운 자체는 기반에 있다. 안에 krds-btn을 그려서 button이 필요하다.
   DropMenu: { slug: 'drop-menu', partials: ['component/button'] },
   // 업로드 버튼(krds-btn)과 진행 표시(krds-spinner)를 안에 그린다.
@@ -70,10 +78,10 @@ export const componentStyles = {
       'component/spinner',
     ],
   },
-  // 푸터 아래 기관 정보(krds-identifier)를 안에 그린다.
+  // 푸터 아래 기관 정보(krds-identifier)와 버튼(krds-btn)을 안에 그린다.
   Footer: {
     slug: 'footer',
-    partials: ['component/footer', 'component/identifier'],
+    partials: ['component/footer', 'component/identifier', 'component/button'],
   },
   FormField: { slug: 'form-field', partials: ['component/form_layout'] },
   Header: { slug: 'header', partials: ['component/header'] },
@@ -82,7 +90,11 @@ export const componentStyles = {
     slug: 'in-page-navigation',
     partials: ['component/in_page_navigation'],
   },
-  Input: { slug: 'input', partials: ['component/input'] },
+  // 지우기 버튼 등 krds-btn을 안에 그린다.
+  Input: {
+    slug: 'input',
+    partials: ['component/input', 'component/button'],
+  },
   // 메뉴 안에 krds-btn을 그린다.
   MainMenu: {
     slug: 'main-menu',
@@ -94,9 +106,17 @@ export const componentStyles = {
     slug: 'mobile-menu',
     partials: ['component/main_menu', 'component/button'],
   },
-  Modal: { slug: 'modal', partials: ['component/modal'] },
+  // 닫기·확인 버튼을 안에 그린다.
+  Modal: {
+    slug: 'modal',
+    partials: ['component/modal', 'component/button'],
+  },
   Pagination: { slug: 'pagination', partials: ['component/pagination'] },
-  Radio: { slug: 'radio', partials: ['component/form_check'] },
+  // chip 변형을 쓰면 _form_chip.scss가 필요하다.
+  Radio: {
+    slug: 'radio',
+    partials: ['component/form_check', 'component/form_chip'],
+  },
   Select: { slug: 'select', partials: ['component/select'] },
   SideNavigation: {
     slug: 'side-navigation',
