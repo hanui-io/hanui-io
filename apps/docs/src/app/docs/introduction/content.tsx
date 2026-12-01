@@ -160,9 +160,9 @@ export default function IntroductionPage() {
           <CardBody>
             <Body>
               <strong>전체를 한 번에 받지 않습니다.</strong> 기반 CSS 하나와
-              컴포넌트별 CSS를 따로 내놓습니다. 11개 컴포넌트를 쓰는 페이지로
-              재보니 전체 묶음 <strong>gzip 99.5 kB</strong> → 쪼갠 쪽{' '}
-              <strong>gzip 54.7 kB</strong>였습니다. 쓰는 컴포넌트가 적으면 더
+              컴포넌트별 CSS를 따로 내놓습니다. 컴포넌트 17개를 쓰는 화면으로
+              재보니 전체 묶음 <strong>gzip 97.1 kB</strong> → 쪼갠 쪽{' '}
+              <strong>gzip 62.0 kB</strong>였습니다. 쓰는 컴포넌트가 적으면 더
               줄어듭니다.
             </Body>
             <Body className="mt-3">
