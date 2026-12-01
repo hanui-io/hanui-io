@@ -12,6 +12,12 @@ pnpm --filter vue-sandbox dev     # 4100번. 두 주소를 번갈아 본다
 pnpm --filter vue-sandbox sizes   # 빌드하고 두 방식의 CSS 크기를 찍는다
 ```
 
+> **규칙의 출처를 보려면 `dev`로 띄운다.** 개발자 도구에서 `_button.scss:55`처럼
+> KRDS 원본 위치가 뜬다(`css.devSourcemap`). `preview`는 빌드 산출물을 주는데
+> **Vite가 번들한 CSS의 소스맵을 내보내지 않아** 전부 `full-<해시>.css:1`로만
+> 보인다. `build.sourcemap`을 켜도, `--minify false`로 해도 안 된다(실측).
+> `preview`·`sizes`는 크기를 재는 용도다.
+
 ## 이 앱이 하는 일
 
 **두 쪽이 달라 보이면 매핑이 빠진 것이다.** 컴포넌트별 CSS는
