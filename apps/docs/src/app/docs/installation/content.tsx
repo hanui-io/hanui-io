@@ -294,6 +294,30 @@ createApp(App).mount('#app');`}
           </Body>
         </Subsection>
 
+        <Subsection level="h3">
+          <Heading level="h3" title="어느 KRDS 파일의 규칙인지 보기" />
+          <Body className="mb-4 text-krds-gray-70">
+            CSS와 함께 소스맵을 싣습니다. Vite 설정에 한 줄을 켜면 개발자 도구가{' '}
+            <Code>_button.scss:55</Code>처럼 <strong>KRDS 원본 위치</strong>를
+            가리킵니다. 기본값이 꺼짐이라 그냥 두면 소스맵이 떨어져 나가고 번들
+            파일 한 줄(<Code>index-abc123.css:1</Code>)만 보입니다.
+          </Body>
+
+          <Code variant="block" language="ts" showLineNumbers={false}>
+            {`// vite.config.ts
+export default defineConfig({
+  css: { devSourcemap: true },
+});`}
+          </Code>
+
+          <Body className="mt-4 text-krds-gray-70">
+            <strong>개발 서버에서만 됩니다.</strong> 프로덕션 빌드는 Vite가
+            번들한 CSS의 소스맵을 내보내지 않아 <Code>build.sourcemap</Code>을
+            켜도 소용없습니다. CSS를 <Code>&lt;link&gt;</Code>로 직접 부르는
+            경우에도 동작합니다.
+          </Body>
+        </Subsection>
+
         <Alert variant="info" className="mt-4" title="패키지에 들어 있는 것">
           <List variant="check" className="mt-2 text-sm">
             <ListItem>

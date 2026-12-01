@@ -39,9 +39,22 @@ gzip 54.7 kB. 두 방식의 화면이 같은지는 계산된 스타일 17개 속
 
 **CSS 소스맵을 함께 싣습니다.** 전에는 `vue.css` 하나뿐이고 압축된 한 줄이라
 개발자 도구에서 어느 KRDS 파일의 규칙인지 알 수 없었습니다. 이제 `.css.map`이
-`_button.scss`의 줄을 가리킵니다(원본 내용 포함). 단, **번들러를 거치면 쓰이지
-않습니다** — Vite는 CSS 소스맵을 내놓지 않습니다(6.4 기준 확인). CSS를
-`<link>`로 직접 불러오는 경우에 쓰입니다.
+`_button.scss`의 줄을 가리킵니다(원본 내용 포함).
+
+Vite로 개발할 때 쓰려면 **한 줄을 켜야 합니다.** 기본값이 꺼짐이라
+그대로 두면 소스맵이 떨어져 나갑니다.
+
+```ts
+// vite.config.ts
+export default defineConfig({
+  css: { devSourcemap: true },
+});
+```
+
+프로덕션 빌드(`vite build`)는 해당되지 않습니다 — Vite가 번들한 CSS의 소스맵을
+내보내지 않아 규칙이 전부 `index-<해시>.css:1`로 보입니다(`build.sourcemap`을
+켜도 같습니다. 6.4 기준 확인). 개발 서버와, CSS를 `<link>`로 직접 부르는
+경우에 쓰입니다.
 
 ### Patch Changes
 
