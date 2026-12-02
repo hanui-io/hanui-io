@@ -34,6 +34,7 @@ const categoryConfig = {
   },
   components: { label: 'Components', icon: FileText, color: 'text-green-600' },
   community: { label: 'Community', icon: Users, color: 'text-pink-600' },
+  showcase: { label: 'Showcase', icon: Sparkles, color: 'text-yellow-600' },
 };
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {

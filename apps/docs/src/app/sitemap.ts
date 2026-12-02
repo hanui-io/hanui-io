@@ -126,6 +126,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.3,
     },
+    // 실제 제품 화면을 찍은 갤러리. 2026-12-03에 되살렸다.
+    {
+      url: `${baseUrl}/showcase`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
     {
       url: `${baseUrl}/kits`,
       lastModified: new Date(),

@@ -2,7 +2,12 @@ export interface SearchItem {
   title: string;
   description?: string;
   href: string;
-  category: 'get-started' | 'design-system' | 'components' | 'community';
+  category:
+    | 'get-started'
+    | 'design-system'
+    | 'components'
+    | 'community'
+    | 'showcase';
   keywords?: string[];
 }
 
@@ -340,6 +345,23 @@ export const searchData: SearchItem[] = [
     href: '/components/section-heading-system',
     category: 'components',
     keywords: ['섹션 제목', 'section heading', 'heading system', '제목 시스템'],
+  },
+
+  // Showcase
+  {
+    title: '쇼케이스',
+    description: 'HANUI CMS로 만든 공공기관 공개 사이트의 실제 화면입니다.',
+    href: '/showcase',
+    category: 'showcase',
+    keywords: [
+      '쇼케이스',
+      'showcase',
+      '화면',
+      '예시',
+      'CMS',
+      '공공기관',
+      '사례',
+    ],
   },
 
   // Community

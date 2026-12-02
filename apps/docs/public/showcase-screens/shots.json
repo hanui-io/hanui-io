@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "home",
+    "title": "기관 홈",
+    "path": "/",
+    "width": 1280,
+    "height": 1062
+  },
+  {
+    "slug": "board-list",
+    "title": "공지사항 목록",
+    "path": "/board/notices",
+    "width": 1280,
+    "height": 1578
+  },
+  {
+    "slug": "board-post",
+    "title": "공지사항 상세",
+    "path": "/board/notices/1",
+    "width": 1280,
+    "height": 1177
+  },
+  {
+    "slug": "board-gallery",
+    "title": "갤러리형 게시판",
+    "path": "/board/photos",
+    "width": 1280,
+    "height": 1934
+  },
+  {
+    "slug": "page",
+    "title": "기관 소개 (CMS 페이지)",
+    "path": "/about/overview",
+    "width": 1280,
+    "height": 1087
+  },
+  {
+    "slug": "sitemap",
+    "title": "사이트맵",
+    "path": "/sitemap",
+    "width": 1280,
+    "height": 900
+  }
+]
