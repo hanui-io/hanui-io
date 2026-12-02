@@ -351,3 +351,13 @@ export default function ExamplePage() {
   내용의 대부분이 CMS 얘기라 2026-12-02에 그쪽으로 보냈다.
 - `reference/krds-uiux/` — KRDS 원본(서브모듈, v1.1.0). 소스 주석이 `html/code/*.html`을 기준으로 인용한다.
   처음 받을 때는 `git submodule update --init`.
+
+## 띄우는 방법
+
+이 저장소만 쓸 때는 `pnpm dev:docs`(문서 사이트 4000), `pnpm dev:vue`(Vue 샌드박스 4100).
+
+**세 레포를 한 폴더에 두고 오갈 때의 명령과 포트는 hanui-cms에 있다** —
+<https://github.com/hanui-io/hanui-cms/blob/main/docs/running.md>.
+CMS·KRDS Checker까지 포함한 포트 9개를 한 표로 정리했고, 폴더를 옮기지 않고
+`pnpm -C hanui …` 꼴로 돌리는 방법을 적어 뒀다. 내용이 세 레포에 걸쳐 있어
+한쪽에 둘 수밖에 없었고, 분량상 CMS 쪽이 많아 그리로 갔다.
