@@ -20,7 +20,7 @@
 3. **정보 추출:**
    - 변경된 컴포넌트/파일 식별
    - 변경 유형 판단 (Core/Bugfix/New component/Enhancement/Documentation/Test)
-   - 브랜치명이나 커밋에서 Jira 이슈 키 추출 (예: CPD-6583)
+   - 브랜치명이나 커밋에서 Jira 이슈 키 추출 (예: `PROJ-1234` 꼴)
 
 4. **PR 설명 생성 및 표시:**
 
