@@ -43,10 +43,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # 아래 "컴포넌트 CSS 빌드"가 pnpm과 sass-embedded를 쓴다. 2026-12-01 그 단계를
+      # 넣을 때 이 둘을 빠뜨려 `pnpm: command not found`로 이 잡 전체가 깨져 있었다.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: registry-vue.json이 소스와 일치하는지
         run: node scripts/build-registry-vue.mjs --check
@@ -97,8 +106,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # 2026-12-02까지 `pnpm typecheck || echo ...`였다. 루트에 typecheck 스크립트가 없어
+      # 매번 "not found"로 실패했고, || echo가 그걸 성공으로 바꿔 1년 넘게 아무것도 안 봤다.
+      # 지금은 typecheck 스크립트가 있는 packages/vue만 돈다. docs(108건)·react(58건)는
+      # 타입 오류가 남아 있어 아직 못 넣었다 — https://github.com/hanui-io/hanui-io/issues/113
       - name: Run type check
-        run: pnpm typecheck || echo "Type check completed"
+        run: pnpm typecheck
 
   build:
     name: Build
@@ -152,8 +165,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # 2026-12-02까지 `pnpm test || echo ...`였다. 루트에 test 스크립트가 없어 vitest가
+      # 한 번도 안 돌았다(Vue 428개·React 271개). 이제 test가 있는 패키지를 전부 돈다.
       - name: Run tests
-        run: pnpm test || echo "Tests completed (no tests configured yet)"
+        run: pnpm test
 
       # 예약 발행과 부재 감시가 쓰는 날짜 경계. 한 칸 틀리면 지연을 부재로 잘못 알리거나
       # (매일 거짓 알람) 밀린 발행을 못 잡는다. 위 단계와 달리 **실패를 삼키지 않는다.**

@@ -17,6 +17,8 @@
     "build": "turbo run build",
     "build:cli": "pnpm --filter @hanui/cli build",
     "lint": "turbo run lint",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
     "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
     "clean": "turbo run clean && rm -rf node_modules",
     "prepare": "husky",

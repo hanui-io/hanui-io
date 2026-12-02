@@ -3,8 +3,8 @@
 import {
   createContext,
   useContext,
-  useEffect,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react';
 
@@ -54,6 +54,10 @@ function getFrameworkFromHostname(): Framework {
  */
 const DEFAULT_FRAMEWORK: Framework = 'vue';
 
+/** 주소는 페이지 안에서 바뀌지 않는다(바꿀 땐 페이지를 새로 연다). 구독할 것이 없다 */
+const subscribeNothing = () => () => {};
+const getServerFramework = () => DEFAULT_FRAMEWORK;
+
 interface FrameworkProviderProps {
   children: ReactNode;
   defaultFramework?: Framework;
@@ -65,16 +69,21 @@ export function FrameworkProvider({
 }: FrameworkProviderProps) {
   // 첫 렌더는 서버와 같은 값으로 두고(하이드레이션 어긋남 방지),
   // 붙은 뒤에 실제 주소를 보고 맞춘다. useState 초기값으로 주소를 읽으면
-  // 서버는 react로 그리고 브라우저는 vue로 계산해, vue.hanui.io인데
+  // 서버는 기본값으로 그리고 브라우저는 주소로 계산해, vue.hanui.io인데
   // React 탭이 켜져 보이는 상태가 된다.
-  const [framework, setFramework] = useState<Framework>(
-    defaultFramework ?? DEFAULT_FRAMEWORK
+  //
+  // useSyncExternalStore가 그 순서를 그대로 해 준다 — 하이드레이션 중에는
+  // getServerFramework, 붙은 뒤에는 getFrameworkFromHostname 값으로 다시 그린다.
+  // 2026-12-02까지는 useEffect 안에서 setState로 맞췄는데, react-hooks의
+  // set-state-in-effect 오류로 docs lint가 2주간 CI를 깨고 있었다.
+  const hostFramework = useSyncExternalStore(
+    subscribeNothing,
+    getFrameworkFromHostname,
+    getServerFramework
   );
-
-  useEffect(() => {
-    if (defaultFramework) return;
-    setFramework(getFrameworkFromHostname());
-  }, [defaultFramework]);
+  // 로컬(localhost)에서 탭을 눌러 고른 값. 배포 주소에서는 서브도메인으로 이동한다
+  const [picked, setPicked] = useState<Framework | null>(null);
+  const framework = picked ?? defaultFramework ?? hostFramework;
 
   const isVueSubdomain = framework === 'vue';
 
@@ -88,7 +97,7 @@ export function FrameworkProvider({
 
     // 로컬 개발 환경에서는 리다이렉트 없이 상태만 변경
     if (hostname === 'localhost' || hostname === '127.0.0.1') {
-      setFramework(newFramework);
+      setPicked(newFramework);
       return;
     }
 
@@ -100,7 +109,7 @@ export function FrameworkProvider({
     const target = `${newFramework}.${base}`;
 
     if (target === hostname) {
-      setFramework(newFramework);
+      setPicked(newFramework);
       return;
     }
     window.location.href = `${protocol}//${target}${pathname}`;
