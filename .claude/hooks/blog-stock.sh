@@ -34,5 +34,5 @@ if [ "$remaining" -eq 0 ]; then
 else
   echo "  곧 바닥난다. 사용자에게 알리고 다음 묶음을 쓸지 묻는다."
 fi
-echo "  글감: repos/hanui/docs/blog/plan-2026-11.md, <회사 백로그> (회사 건은 반출 절차 필수)"
+echo "  글감: docs/blog/plan-2026-11.md. 회사 소재는 로컬 백로그에서 꺼내고 반출 절차를 거친다(경로는 저장소에 적지 않는다)."
 exit 0

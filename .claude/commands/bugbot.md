@@ -11,7 +11,7 @@ PR에 달린 Cursor Bugbot 리뷰 댓글을 확인하고 코드를 수정한다.
 1. **PR 확인:**
    - 인자가 있으면 해당 PR 번호 사용
    - 없으면 `gh pr view --json number` 으로 현재 브랜치의 PR 탐색
-   - PR이 hc-frontend-mono에 있는지 확인 (`gh -R` 또는 디렉터리 이동)
+   - PR이 회사 프런트 모노레포에 있는지 확인 (`gh -R` 또는 디렉터리 이동)
 
 2. **Bugbot 댓글 수집:**
    - `gh api repos/{owner}/{repo}/pulls/{pr_number}/reviews` 로 리뷰 확인
@@ -40,4 +40,4 @@ PR에 달린 Cursor Bugbot 리뷰 댓글을 확인하고 코드를 수정한다.
 
 - Bugbot 댓글 중 false positive(오탐)가 있을 수 있으므로 반드시 사용자 확인 후 수정
 - 수정 불필요한 댓글은 이유를 설명하고 스킵
-- hc-frontend-mono 레포 기준으로 동작
+- 회사 프런트 모노레포 레포 기준으로 동작

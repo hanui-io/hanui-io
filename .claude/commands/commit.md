@@ -6,8 +6,8 @@
 
 1. **대상 레포 판단:**
    - 사용자가 현재 IDE에서 열고 있는 파일의 경로를 확인하여 어떤 레포인지 판단
-   - `hv-ui-components` 쪽 파일이 열려있으면 → hv-ui-components만 커밋
-   - `hc-frontend-mono` 쪽 파일이 열려있으면 → hc-frontend-mono만 커밋
+   - `회사 컴포넌트 저장소` 쪽 파일이 열려있으면 → 회사 컴포넌트 저장소만 커밋
+   - `회사 프런트 모노레포` 쪽 파일이 열려있으면 → 회사 프런트 모노레포만 커밋
    - 판단이 어려우면 두 레포 모두 `git status --short` 확인 후 변경이 있는 레포만 커밋
    - 두 레포 모두 변경이 있고 판단이 어려우면 사용자에게 확인
 
@@ -35,8 +35,8 @@ EOF
 )"` 실행
 
 6. **커밋 금지 파일 확인:**
-   - hv-ui-components: `.yalc/`, `yalc.lock` 절대 커밋하지 않음
-   - hc-frontend-mono: `.yalc/`, `yalc.lock`, `translations.xlsx`, `DynamicEnv.ts` 절대 커밋하지 않음
+   - 회사 컴포넌트 저장소: `.yalc/`, `yalc.lock` 절대 커밋하지 않음
+   - 회사 프런트 모노레포: `.yalc/`, `yalc.lock`, `translations.xlsx`, `DynamicEnv.ts` 절대 커밋하지 않음
 
 7. pre-commit hook 실패 시 문제를 수정하고 재시도
 

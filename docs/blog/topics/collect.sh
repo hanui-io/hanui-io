@@ -18,10 +18,19 @@ set -uo pipefail
 # ─────────────────────────────────────────────────────────────
 # 설정
 # ─────────────────────────────────────────────────────────────
-REPOS=(
-  "<회사 저장소 A>|업무A"
-  "<회사 저장소 B>|업무B"
-)
+# 훑을 저장소는 **이 파일에 적지 않는다.** 회사 저장소 경로가 공개 저장소에 들어간다.
+# `BLOG_TOPICS_REPOS`에 `경로|딱지` 를 줄바꿈으로 넘기거나,
+# 추적하지 않는 `~/.config/hanui/blog-topics-repos` 에 같은 형식으로 적는다.
+#   예: /path/to/repo|업무A
+CONFIG="${BLOG_TOPICS_CONFIG:-$HOME/.config/hanui/blog-topics-repos}"
+if [ -n "${BLOG_TOPICS_REPOS:-}" ]; then
+  IFS=$'\n' read -r -d '' -a REPOS < <(printf '%s\0' "$BLOG_TOPICS_REPOS")
+elif [ -f "$CONFIG" ]; then
+  IFS=$'\n' read -r -d '' -a REPOS < <(grep -v '^[[:space:]]*#' "$CONFIG" | grep -v '^[[:space:]]*$' && printf '\0')
+else
+  echo "훑을 저장소가 없다. BLOG_TOPICS_REPOS 또는 $CONFIG 를 설정한다." >&2
+  exit 1
+fi
 
 AUTHOR="${BLOG_TOPICS_AUTHOR:-}"   # BLOG_TOPICS_AUTHOR="odada" ./collect.sh
 

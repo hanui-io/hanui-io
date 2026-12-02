@@ -22,7 +22,7 @@ gh auth login
 
 ```bash
 # 1. 저장소 루트로 이동
-cd /Users/odada/jeongmiae/-github/hanui
+cd <이 저장소를 clone한 경로>
 
 # 2. 스크립트 실행
 ./scripts/create-issues.sh

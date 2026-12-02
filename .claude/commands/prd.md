@@ -6,8 +6,8 @@
 
 1. **대상 레포 판단:**
    - 사용자가 현재 IDE에서 열고 있는 파일의 경로를 확인하여 어떤 레포인지 판단
-   - `hv-ui-components` 쪽 파일이 열려있으면 → hv-ui-components만 대상
-   - `hc-frontend-mono` 쪽 파일이 열려있으면 → hc-frontend-mono만 대상
+   - `회사 컴포넌트 저장소` 쪽 파일이 열려있으면 → 회사 컴포넌트 저장소만 대상
+   - `회사 프런트 모노레포` 쪽 파일이 열려있으면 → 회사 프런트 모노레포만 대상
    - 판단이 어려우면 두 레포의 브랜치를 확인하여 main이 아닌 브랜치가 있는 레포를 대상으로 선택
    - 두 레포 모두 작업 브랜치이고 판단이 어려우면 사용자에게 확인
 
@@ -51,6 +51,6 @@
 
 ## Notes
 
-- hc-frontend-mono의 경우 `docs/pr-desc/[branch-name].md`에 저장
-- hv-ui-components의 경우 `docs/pr-desc/[branch-name].md`에 저장
+- 회사 프런트 모노레포의 경우 `docs/pr-desc/[branch-name].md`에 저장
+- 회사 컴포넌트 저장소의 경우 `docs/pr-desc/[branch-name].md`에 저장
 - Jira 이슈 키는 브랜치명에서 자동 추출 (KEY-NUMBER 형식)
