@@ -7,7 +7,10 @@ import Link from 'next/link';
 /**
  * Kit 안내 페이지 (묘비).
  *
- * Kit 문서는 2026-11-23에 내렸다. 이 페이지만 남긴 이유는 발행된 블로그 글
+ * Kit 문서는 2026-11-23에 내렸다. 2026-12-02에 Block까지 내리면서 "대신 쓸 것"을
+ * Component로 고쳤다 — 전에는 Block을 가리켰다.
+ *
+ * 이 페이지만 남긴 이유는 발행된 블로그 글
  * (`hanui-kits.mdx`)이 `/kits`와 `/kits/board`로 링크하고 있어서다. 통째로 지우면
  * 그 링크들이 404가 된다. `/kits/*`는 next.config에서 이 페이지로 보낸다.
  */
@@ -37,8 +40,8 @@ export default function KitsPage() {
             없었습니다.
           </ListItem>
           <ListItem>
-            <strong>쓰는 곳이 없었습니다.</strong> 저희 CMS도, 이 사이트의
-            쇼케이스도 Kit이 아니라 Component와 Block으로 만들어져 있습니다.
+            <strong>쓰는 곳이 없었습니다.</strong> 저희 CMS도, 당시 이 사이트의
+            쇼케이스도 Kit이 아니라 Component와 Block으로 만들어져 있었습니다.
           </ListItem>
         </List>
       </Section>
@@ -48,21 +51,21 @@ export default function KitsPage() {
         <Card variant="filled">
           <CardBody>
             <Body>
-              화면 단위가 필요하면{' '}
-              <Link href="/blocks" className="underline">
-                Block
-              </Link>
-              을 보세요. 로그인 폼, 검색창, 빈 상태 화면처럼 완성된 UI 패턴이
-              있습니다. Block은 Component를 조합한 단일 파일이라 상태 관리나
-              통신 방식을 강요하지 않습니다 — 데이터는 props로 넣고 제출은
-              콜백으로 받습니다.
-            </Body>
-            <Body className="mt-3">
-              더 작은 단위는{' '}
               <Link href="/components" className="underline">
                 Component
               </Link>
-              입니다.
+              를 보세요. KRDS 컴포넌트 27종이 Vue로 있습니다.
+            </Body>
+            <Body className="mt-3">
+              전에 이 자리에서 권했던{' '}
+              <strong>Block은 2026년 12월에 내렸습니다.</strong> React를 전제한
+              문서였고 <code>@hanui/react</code>를 더 이상 게시하지 않기
+              때문입니다 — 경위는{' '}
+              <Link href="/blocks" className="underline">
+                React 문서 정리 안내
+              </Link>
+              에 적어뒀습니다. 화면 단위 묶음은 아직 Vue로 다시 만들지
+              않았습니다.
             </Body>
           </CardBody>
         </Card>

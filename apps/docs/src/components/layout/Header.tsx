@@ -98,11 +98,6 @@ export function Header() {
         pathname?.startsWith('/layout'),
     },
     {
-      label: 'Blocks',
-      href: '/blocks',
-      isActive: pathname?.startsWith('/blocks'),
-    },
-    {
       label: 'Blog',
       href: '/blog',
       isActive: pathname?.startsWith('/blog'),

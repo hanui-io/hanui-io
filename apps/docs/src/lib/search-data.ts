@@ -2,13 +2,7 @@ export interface SearchItem {
   title: string;
   description?: string;
   href: string;
-  category:
-    | 'get-started'
-    | 'design-system'
-    | 'components'
-    | 'templates'
-    | 'community'
-    | 'showcase';
+  category: 'get-started' | 'design-system' | 'components' | 'community';
   keywords?: string[];
 }
 
@@ -16,18 +10,10 @@ export const searchData: SearchItem[] = [
   // Get Started
   {
     title: 'Introduction',
-    description:
-      'HANUI는 Radix UI Primitives 기반의 KRDS 컴포넌트 라이브러리입니다.',
+    description: 'HANUI는 KRDS를 그대로 따르는 Vue 컴포넌트 라이브러리입니다.',
     href: '/docs/introduction',
     category: 'get-started',
-    keywords: [
-      '시작하기',
-      '소개',
-      'KRDS',
-      'Radix UI',
-      '접근성',
-      'introduction',
-    ],
+    keywords: ['시작하기', '소개', 'KRDS', 'Vue', '접근성', 'introduction'],
   },
   {
     title: 'Installation',
@@ -356,22 +342,6 @@ export const searchData: SearchItem[] = [
     keywords: ['섹션 제목', 'section heading', 'heading system', '제목 시스템'],
   },
 
-  // Templates
-  {
-    title: 'Templates',
-    description: '템플릿 페이지입니다.',
-    href: '/templates',
-    category: 'templates',
-    keywords: ['템플릿', 'templates', 'examples', '예제'],
-  },
-  {
-    title: 'Basic Layout',
-    description: '기본 레이아웃 템플릿입니다.',
-    href: '/templates/basic-layout',
-    category: 'templates',
-    keywords: ['기본 레이아웃', 'basic layout', 'template', '템플릿'],
-  },
-
   // Community
   {
     title: 'Community',
@@ -379,15 +349,6 @@ export const searchData: SearchItem[] = [
     href: '/community',
     category: 'community',
     keywords: ['커뮤니티', 'community', 'discord', 'github', 'support'],
-  },
-
-  // Showcase
-  {
-    title: 'Showcase',
-    description: 'HANUI를 사용한 프로젝트 쇼케이스입니다.',
-    href: '/showcase',
-    category: 'showcase',
-    keywords: ['쇼케이스', 'showcase', 'examples', '예제', 'projects'],
   },
 ];
 

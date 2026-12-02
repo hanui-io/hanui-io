@@ -17,8 +17,7 @@ const nextConfig: NextConfig = {
       // /api/search는 헤더 검색창이 POST로 부르고(교차 출처가 되면 CORS로 막힌다),
       // /api/cron/blog-watch는 Vercel cron이 hanui.io로 때린다(리다이렉트되면 발행이 멈춘다).
       {
-        source:
-          '/:path(components|blocks|kits|templates|a11y|docs|playground|showcase|typography)/:rest*',
+        source: '/:path(components|blocks|kits|a11y|docs|typography)/:rest*',
         has: [{ type: 'host', value: 'hanui.io' }],
         destination: 'https://vue.hanui.io/:path/:rest*',
         permanent: false,
@@ -29,6 +28,21 @@ const nextConfig: NextConfig = {
       {
         source: '/kits/:rest+',
         destination: '/kits',
+        permanent: false,
+      },
+
+      // React를 전제한 네 구획은 2026-12-02에 내렸다 — `/blocks`(29) · `/showcase`(13) ·
+      // `/templates`(4) · `/playground`(2). `/blocks`만 안내 페이지로 남기고 나머지와
+      // 모든 하위 경로를 그쪽으로 보낸다. 통째로 404로 두면 `/kits` 안내 페이지와
+      // 밖에서 들어오던 주소가 끊긴다. permanent: false(307) — 되돌릴 여지를 남긴다.
+      {
+        source: '/blocks/:rest+',
+        destination: '/blocks',
+        permanent: false,
+      },
+      {
+        source: '/:path(showcase|templates|playground)/:rest*',
+        destination: '/blocks',
         permanent: false,
       },
 

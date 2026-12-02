@@ -96,51 +96,59 @@ describe('컴포넌트 링크', () => {
 });
 
 /**
- * 블록도 같은 병을 앓고 있었다 — 라우트 28개 중 **9개가 overview 목록에만 없었다**
- * (차트 4종과 CMS 관리 5종). 사이드바엔 있어서 눈으로는 안 보였다.
+ * React를 전제한 네 구획은 2026-12-02에 내렸다 — `/blocks`(29) · `/showcase`(13) ·
+ * `/templates`(4) · `/playground`(2). `/blocks`만 안내 페이지(묘비)로 남겼다.
+ *
+ * 전에 있던 "블록 링크" 묶음은 지웠다. 목록과 라우트를 대조하던 검사인데, 양쪽이
+ * 다 비면 **빈 집합끼리 비교해 조용히 통과한다.** 통과하는 빈 검사는 통과하는
+ * 척하는 검사다.
+ *
+ * 대신 묘비가 묘비로 남아 있는지 본다. 하위 경로를 되살리거나 리다이렉트를
+ * 지우면 들어오던 링크가 404로 떨어지는데, 빌드는 통과한다.
  */
-describe('블록 링크', () => {
-  const blockRoutes = routesOf('blocks');
+describe('내린 React 구획', () => {
+  const NEXT_CONFIG = fs.readFileSync(
+    path.join(ROOT, 'next.config.ts'),
+    'utf-8'
+  );
 
-  it('overview의 모든 링크가 실제 라우트를 가리킨다', () => {
-    const dead = hrefsIn('src/app/blocks/page.tsx', 'blocks').filter(
-      (h) => !blockRoutes.has(h)
-    );
-    assert.deepEqual(dead, [], `죽은 링크: ${dead.join(', ')}`);
-  });
-
-  it('사이드바의 모든 링크가 실제 라우트를 가리킨다', () => {
-    const dead = hrefsIn('src/lib/docs-navigation.mjs', 'blocks').filter(
-      (h) => !blockRoutes.has(h)
-    );
-    assert.deepEqual(dead, [], `죽은 링크: ${dead.join(', ')}`);
-  });
-
-  it('모든 라우트가 overview에 올라 있다', () => {
-    const listed = new Set(hrefsIn('src/app/blocks/page.tsx', 'blocks'));
-    const orphans = [...blockRoutes].filter((r) => !listed.has(r));
-    assert.deepEqual(orphans, [], `목록에 없는 라우트: ${orphans.join(', ')}`);
-  });
-
-  it('모든 라우트가 사이드바에도 올라 있다', () => {
-    const listed = new Set(hrefsIn('src/lib/docs-navigation.mjs', 'blocks'));
-    const orphans = [...blockRoutes].filter((r) => !listed.has(r));
-    assert.deepEqual(
-      orphans,
-      [],
-      `사이드바에 없는 라우트: ${orphans.join(', ')}`
+  it('/blocks 안내 페이지 한 장만 남아 있다', () => {
+    // `routesOf`는 하위 **디렉터리 이름**을 준다. 묘비는 page.tsx 한 장이므로 비어야 한다.
+    const sub = [...routesOf('blocks')];
+    assert.deepEqual(sub, [], `되살아난 하위 경로: ${sub.join(', ')}`);
+    assert.ok(
+      fs.existsSync(path.join(ROOT, 'src/app/blocks/page.tsx')),
+      '안내 페이지가 없다 — 들어오던 링크가 404가 된다'
     );
   });
 
-  it('Vue 블록 슬러그가 전부 실제 라우트다 (오늘은 0개)', () => {
-    const vb = JSON.parse(
-      fs.readFileSync(path.join(ROOT, 'src/lib/vue-blocks.json'), 'utf-8')
+  it('지운 세 구획은 폴더 자체가 없다', () => {
+    for (const s of ['showcase', 'templates', 'playground']) {
+      assert.ok(
+        !fs.existsSync(path.join(ROOT, 'src/app', s)),
+        `/${s}가 되살아났다`
+      );
+    }
+  });
+
+  it('네 구획의 하위 경로가 안내 페이지로 간다', () => {
+    // 이 둘이 없으면 밖에서 들어오던 주소가 설명도 없이 404가 된다.
+    assert.match(NEXT_CONFIG, /source: '\/blocks\/:rest\+'/);
+    assert.match(
+      NEXT_CONFIG,
+      /source: '\/:path\(showcase\|templates\|playground\)\/:rest\*'/
     );
-    const unknown = Object.keys(vb).filter((s) => !blockRoutes.has(s));
-    assert.deepEqual(
-      unknown,
-      [],
-      `라우트 없는 Vue 블록: ${unknown.join(', ')}`
-    );
+  });
+
+  it('사이드바·검색에 지운 경로가 남아 있지 않다', () => {
+    for (const f of ['src/lib/docs-navigation.mjs', 'src/lib/search-data.ts']) {
+      const src = fs.readFileSync(path.join(ROOT, f), 'utf-8');
+      const dead = [
+        ...src.matchAll(
+          /'(\/(?:blocks|showcase|templates|playground)\/[^']*)'/g
+        ),
+      ].map((m) => m[1]);
+      assert.deepEqual(dead, [], `${f}에 남은 링크: ${dead.join(', ')}`);
+    }
   });
 });

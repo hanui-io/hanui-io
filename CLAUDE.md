@@ -62,7 +62,11 @@ velog 이전 공지 파일을 빠뜨리면 안 된다.
 
 ### 기술 스택
 
-- 디자인 시스템: KRDS(정부 표준) 기반 + hanui(React 컴포넌트)
+> 이 "프로젝트 컨텍스트" 절은 hanui CMS 얘기이고, CMS는 2026-12-02에 별 저장소로
+> 떨어졌다. **지금 맞는 내용은 <https://github.com/hanui-io/hanui-cms/blob/main/CLAUDE.md>에 있다**
+> (퍼블릭 Nuxt + 관리자 Vite SPA, `@hanui/vue`). 아래는 Next.js 시절 기록이다.
+
+- 디자인 시스템: KRDS(정부 표준) 기반 + hanui
 - 프론트엔드: Next.js x 2 (퍼블릭 + 어드민) 모노레포
 - 백엔드: 전자정부프레임워크 v5 (Spring Boot)
 - DB: PostgreSQL + MyBatis
@@ -93,6 +97,15 @@ velog 이전 공지 파일을 빠뜨리면 안 된다.
 AI 글쓰기 도우미, 긴급공지 모드, 게시글 템플릿, 승인 워크플로우(옵션)
 
 ## hanui 컴포넌트 구분 체계
+
+> **Component만 살아 있다.** Kit은 2026-11-23, Block·Showcase·Template·Playground는
+> 2026-12-02에 문서에서 내렸다(`apps/docs/src/app/blocks/page.tsx`가 그 안내 페이지다).
+> `@hanui/react`는 npm에 올리지 않고, 새 기능도 넣지 않는다 — 이 문서 사이트 자체가
+> 그 코드로 만들어져 있어 소스만 남겨둔 것이다.
+>
+> **지금 만드는 것은 `@hanui/vue`의 Component뿐이다.** 아래 Block·Kit 설명과 React
+> 코드 패턴은 `packages/react`의 구조를 적어둔 기록이고, 새로 만들 때의 본보기가
+> 아니다. Vue 컴포넌트는 `packages/vue/src/components/`를 보고 쓴다.
 
 ### Component (기본 컴포넌트)
 

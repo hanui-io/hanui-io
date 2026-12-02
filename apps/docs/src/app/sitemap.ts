@@ -84,38 +84,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'wrap',
   ];
 
-  // All blocks
-  const blocks = [
-    'account-recovery',
-    'application-form',
-    'area-chart',
-    'bar-chart',
-    'billing-address',
-    'board-management',
-    'contact-form',
-    'empty-state',
-    'error-page',
-    'gov-login',
-    'line-chart',
-    'login-form',
-    'media-gallery',
-    'notification-settings',
-    'otp-verify',
-    'payment-card',
-    'pie-chart',
-    'pricing-table',
-    'profile-card',
-    'search-bar',
-    'service-card-grid',
-    'settings-section',
-    'signup-form',
-    'site-settings',
-    'stats-card',
-    'team-members',
-    'trash-list',
-    'user-management',
-  ];
-
   const docsRoutes = docs.map((doc) => ({
     url: `${baseUrl}/docs/${doc}`,
     lastModified: new Date(),
@@ -128,13 +96,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.7,
-  }));
-
-  const blockRoutes = blocks.map((block) => ({
-    url: `${baseUrl}/blocks/${block}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.6,
   }));
 
   return [
@@ -156,11 +117,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    // `/blocks`는 2026-12-02에 내린 React 문서의 안내 페이지(묘비)다. 하위 29개
+    // 경로는 여기로 리다이렉트되므로 사이트맵에서 뺐다. 이 한 장은 들어오던
+    // 링크가 설명을 만나도록 남긴다 — 우선순위는 낮춘다.
     {
       url: `${baseUrl}/blocks`,
       lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
+      changeFrequency: 'yearly',
+      priority: 0.3,
     },
     {
       url: `${baseUrl}/kits`,
@@ -170,7 +134,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...docsRoutes,
     ...componentRoutes,
-    ...blockRoutes,
     {
       url: `${baseUrl}/blog`,
       lastModified: new Date(),

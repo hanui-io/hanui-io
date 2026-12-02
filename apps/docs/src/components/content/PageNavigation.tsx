@@ -6,12 +6,8 @@ import { cn } from '@hanui/react';
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react';
 import { useFramework } from '@/components/FrameworkTabs';
 import { filterByFramework, hideVueOnly } from '@/lib/vue-availability.mjs';
-import {
-  componentsNavigation,
-  blocksNavigation,
-} from '@/lib/docs-navigation.mjs';
+import { componentsNavigation } from '@/lib/docs-navigation.mjs';
 import vueApi from '@/lib/vue-api.json';
-import vueBlocks from '@/lib/vue-blocks.json';
 import vueOnly from '@/lib/vue-only.json';
 
 interface PageLink {
@@ -29,7 +25,7 @@ interface PageNavigationProps {
 /**
  * 페이지 아래 이전/다음 이동.
  *
- * `/components`·`/blocks`에서는 **사이드바와 같은 목록에서 계산**한다. 문서마다
+ * `/components`에서는 **사이드바와 같은 목록에서 계산**한다. 문서마다
  * 손으로 적어두면 Vue 주소에서 Vue에 없는 컴포넌트로 가는 화살표가 남는다 —
  * 사이드바에선 이미 감춘 항목인데 화살표로는 갈 수 있었다. 거른 뒤의 이웃을
  * 찾으므로 Vue·React 어느 주소에서도 목록에 보이는 곳으로만 간다.
@@ -92,12 +88,11 @@ function neighbors(
   if (segments.length < 2) return null;
 
   const section = segments[0];
+  // `/blocks`는 2026-12-02에 안내 페이지 한 장만 남았다 — 앞뒤로 이동할 목록이 없다.
   const config =
     section === 'components'
       ? { nav: componentsNavigation, available: vueApi }
-      : section === 'blocks'
-        ? { nav: blocksNavigation, available: vueBlocks }
-        : null;
+      : null;
   if (!config) return null;
 
   const flat = (config.nav as { items: PageLink[] }[])

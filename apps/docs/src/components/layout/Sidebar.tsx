@@ -3,7 +3,6 @@
 import { useFramework } from '@/components/FrameworkTabs';
 import { filterByFramework, hideVueOnly } from '@/lib/vue-availability.mjs';
 import vueApi from '@/lib/vue-api.json';
-import vueBlocks from '@/lib/vue-blocks.json';
 import vueOnly from '@/lib/vue-only.json';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -12,8 +11,6 @@ import {
   getStartedNavigation,
   designSystemNavigation,
   componentsNavigation,
-  blocksNavigation,
-  templatesNavigation,
 } from '@/lib/docs-navigation.mjs';
 
 // Navigation by section
@@ -127,9 +124,6 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
 
     if (pathname?.startsWith('/components'))
       return narrow(componentsNavigation, vueApi, 'components');
-    if (pathname?.startsWith('/blocks'))
-      return narrow(blocksNavigation, vueBlocks, 'blocks');
-    if (pathname?.startsWith('/templates')) return templatesNavigation;
     return componentsNavigation;
   };
 
