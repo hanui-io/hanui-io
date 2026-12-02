@@ -60,9 +60,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+  // `typescript.ignoreBuildErrors`를 두지 않는다. 2026-12-02에 걷었다 —
+  // 그때까지 타입 오류 108건이 이 설정 뒤에 가려져 빌드가 통과했다(이슈 #113).
+  // CI의 Type Check(`pnpm typecheck`)와 여기 두 곳에서 모두 걸리게 둔다.
   eslint: {
     ignoreDuringBuilds: true,
   },

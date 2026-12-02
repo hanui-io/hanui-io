@@ -108,8 +108,12 @@ jobs:
 
       # 2026-12-02까지 `pnpm typecheck || echo ...`였다. 루트에 typecheck 스크립트가 없어
       # 매번 "not found"로 실패했고, || echo가 그걸 성공으로 바꿔 1년 넘게 아무것도 안 봤다.
-      # 지금은 typecheck 스크립트가 있는 packages/vue만 돈다. docs(108건)·react(58건)는
-      # 타입 오류가 남아 있어 아직 못 넣었다 — https://github.com/hanui-io/hanui-io/issues/113
+      #
+      # `pnpm -r --if-present typecheck`라서, 패키지에 typecheck 스크립트를 넣는 것이
+      # 곧 CI에 넣는 것이다. 지금 도는 것: packages/vue, apps/docs, packages/cli.
+      #
+      # **packages/react는 아직 44건이 남아 못 넣었다** — 스크립트를 넣는 날 CI가 깨진다.
+      # docs(108건)·cli(2건)는 2026-12-02에 0으로 내렸다 — 자세한 내용은 이슈 #113.
       - name: Run type check
         run: pnpm typecheck
 

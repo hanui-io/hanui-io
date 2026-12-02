@@ -4,6 +4,7 @@
   "private": true,
   "description": "Documentation site for HANUI",
   "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "dev": "next dev -p ${PORT:-4000}",
     "dev:clean": "rm -rf .next && next dev -p ${PORT:-4000}",
     "build": "next build",
