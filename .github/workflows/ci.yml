@@ -114,6 +114,13 @@ jobs:
       #
       # **packages/react는 아직 44건이 남아 못 넣었다** — 스크립트를 넣는 날 CI가 깨진다.
       # docs(108건)·cli(2건)는 2026-12-02에 0으로 내렸다 — 자세한 내용은 이슈 #113.
+      # docs가 `@hanui/react/charts`를 쓰는데 그 subpath export의 타입은
+      # `dist/charts.d.ts`를 가리킨다. 빌드 없이 타입 검사를 돌리면 5개 파일에서
+      # TS2307(모듈을 찾을 수 없음)이 난다 — 2026-12-02에 이걸로 CI가 깨졌다.
+      # 로컬에서는 dist가 남아 있어 통과하므로 여기서만 드러난다.
+      - name: Build @hanui/react (타입 선언이 필요하다)
+        run: pnpm --filter @hanui/react build
+
       - name: Run type check
         run: pnpm typecheck
 

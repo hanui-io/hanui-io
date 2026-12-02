@@ -267,7 +267,7 @@
         "name": "column",
         "type": "boolean",
         "required": false,
-        "description": "세로로 쌓기 (`.chk-column`)",
+        "description": "세로로 쌓기(`.chk-column`). 기본은 가로이므로 바꿀 때만 넘긴다",
         "default": "false"
       },
       {
