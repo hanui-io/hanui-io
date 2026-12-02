@@ -232,7 +232,7 @@ export default function UsersPage() {
 
           <Section level="h2">
             <Heading level="h2" id="types" title="타입" />
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="admin-user-data" title="AdminUserData" />
               <Code variant="block" language="tsx">{`interface AdminUserData {
   id: number;
@@ -243,7 +243,7 @@ export default function UsersPage() {
   isActive: boolean;
 }`}</Code>
             </Subsection>
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="user-form-data" title="UserFormData" />
               <Code variant="block" language="tsx">{`interface UserFormData {
   name: string;

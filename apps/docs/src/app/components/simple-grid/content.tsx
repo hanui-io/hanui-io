@@ -265,7 +265,7 @@ export default function SimpleGridPage() {
                       { name: '제품 C', price: '49,000원' },
                       { name: '제품 D', price: '59,000원' },
                     ].map((product) => (
-                      <Card key={product.name} padding="lg" gap="sm">
+                      <Card key={product.name} padding="lg">
                         <div className="w-full h-32 bg-krds-gray-10 rounded mb-4" />
                         <Body className="font-semibold">{product.name}</Body>
                         <Body className="text-krds-primary-base">
@@ -300,7 +300,7 @@ export default function SimpleGridPage() {
                 />
                 <ComponentPreview>
                   <SimpleGrid columns={3} gap="md">
-                    <Card variant="shadow" padding="lg" gap="sm">
+                    <Card variant="shadow" padding="lg">
                       <Body className="text-sm text-krds-gray-60">
                         총 방문자
                       </Body>
@@ -309,14 +309,14 @@ export default function SimpleGridPage() {
                         +12.5%
                       </Body>
                     </Card>
-                    <Card variant="shadow" padding="lg" gap="sm">
+                    <Card variant="shadow" padding="lg">
                       <Body className="text-sm text-krds-gray-60">
                         신규 가입
                       </Body>
                       <Body className="text-3xl font-bold">89</Body>
                       <Body className="text-sm text-krds-info-60">+8.3%</Body>
                     </Card>
-                    <Card variant="shadow" padding="lg" gap="sm">
+                    <Card variant="shadow" padding="lg">
                       <Body className="text-sm text-krds-gray-60">매출</Body>
                       <Body className="text-3xl font-bold">456만원</Body>
                       <Body className="text-sm text-krds-danger-60">-3.2%</Body>

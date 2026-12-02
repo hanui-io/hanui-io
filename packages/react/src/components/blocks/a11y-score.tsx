@@ -184,7 +184,7 @@ export function A11yScore({
                 <Body size="sm" className="text-krds-gray-70">
                   {cat.name}
                 </Body>
-                <Body size="sm" weight="medium">
+                <Body size="sm" weight="bold">
                   {cat.passed}/{cat.total}
                   <span className="text-krds-gray-50 ml-1">
                     ({cat.score}점)

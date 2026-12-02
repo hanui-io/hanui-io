@@ -52,7 +52,7 @@ export async function promptForConfig(
 
   // 템플릿 선택 (프레임워크에 따라 동적으로 변경)
   questions.push({
-    type: (prev, values) => {
+    type: (_prev, values) => {
       // Next.js는 템플릿 선택 없이 기본 템플릿만 제공
       if (values.framework === 'nextjs') {
         return null; // 이 질문을 건너뜀

@@ -168,7 +168,7 @@ function MenuItemRow({
         ) : (
           <>
             <div className="flex-1 min-w-0">
-              <Body size="sm" weight="medium" className="truncate">
+              <Body size="sm" weight="bold" className="truncate">
                 {item.name}
               </Body>
             </div>

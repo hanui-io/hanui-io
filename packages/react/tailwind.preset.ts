@@ -15,7 +15,11 @@
  * };
  * ```
  */
-const hanUIPreset = {
+import type { Config } from 'tailwindcss';
+
+// `Partial<Config>`를 붙인다. 없으면 fontSize의 `['크기', {…}]`가 튜플이 아니라
+// `(string | {...})[]`로 추론되고, 이 프리셋을 쓰는 tailwind.config.ts에서 타입이 깨진다.
+const hanUIPreset: Partial<Config> = {
   theme: {
     extend: {
       colors: {

@@ -101,7 +101,7 @@ export default function Error() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="error-500" title="500 에러" />
               <ComponentPreview>
                 <ErrorPage code="500" />
@@ -109,7 +109,7 @@ export default function Error() {
               <FrameworkCodeBlock reactCode={`<ErrorPage code="500" />`} />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-content" title="제목/설명 변경" />
               <ComponentPreview>
                 <ErrorPage

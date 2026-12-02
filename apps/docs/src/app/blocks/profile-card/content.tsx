@@ -102,7 +102,7 @@ export default function ProfilePage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="with-avatar" title="아바타 이미지" />
               <ComponentPreview>
                 <ProfileCard
@@ -120,7 +120,7 @@ export default function ProfilePage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="with-initials" title="이니셜 아바타" />
               <ComponentPreview>
                 <ProfileCard

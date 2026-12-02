@@ -202,7 +202,7 @@ export function BannerManager({
 
                   {/* 정보 */}
                   <div className="flex-1 min-w-0">
-                    <Body size="sm" weight="medium" className="truncate">
+                    <Body size="sm" weight="bold" className="truncate">
                       {item.title}
                     </Body>
                     <div className="flex items-center gap-2 mt-0.5">

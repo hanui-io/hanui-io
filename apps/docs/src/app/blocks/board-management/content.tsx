@@ -278,7 +278,7 @@ export default function PostsPage() {
 
           <Section level="h2">
             <Heading level="h2" id="types" title="타입" />
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="board-data" title="BoardData" />
               <Code variant="block" language="tsx">{`interface BoardData {
   id: number;
@@ -287,7 +287,7 @@ export default function PostsPage() {
   postCount: number;
 }`}</Code>
             </Subsection>
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="post-data" title="PostData" />
               <Code variant="block" language="tsx">{`interface PostData {
   id: number;

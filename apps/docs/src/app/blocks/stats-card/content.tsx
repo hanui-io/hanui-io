@@ -68,10 +68,10 @@ export default function StatsCardPage() {
 
 export default function DashboardPage() {
   const stats = [
-    { label: '총 매출', value: '₩12,450,000', change: '+12.5%', trend: 'up' as const },
-    { label: '신규 사용자', value: '1,234', change: '+8.2%', trend: 'up' as const },
-    { label: '이탈률', value: '2.4%', change: '-0.5%', trend: 'down' as const },
-    { label: '전환율', value: '3.6%', change: '+1.2%', trend: 'up' as const },
+    { label: '총 매출', value: '₩12,450,000', change: 12.5 },
+    { label: '신규 사용자', value: '1,234', change: 8.2 },
+    { label: '이탈률', value: '2.4%', change: -0.5 },
+    { label: '전환율', value: '3.6%', change: 1.2 },
   ];
 
   return <StatsCard items={stats} columns={4} />;
@@ -82,7 +82,7 @@ export default function DashboardPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="columns" title="컬럼 수 변경" />
               <ComponentPreview>
                 <StatsCard columns={2} />
@@ -90,7 +90,7 @@ export default function DashboardPage() {
               <FrameworkCodeBlock reactCode={`<StatsCard columns={2} />`} />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-items" title="커스텀 항목" />
               <ComponentPreview>
                 <StatsCard
@@ -98,20 +98,17 @@ export default function DashboardPage() {
                     {
                       label: '방문자 수',
                       value: '45,231',
-                      change: '+20.1%',
-                      trend: 'up' as const,
+                      change: 20.1,
                     },
                     {
                       label: '페이지뷰',
                       value: '128,430',
-                      change: '+15.3%',
-                      trend: 'up' as const,
+                      change: 15.3,
                     },
                     {
                       label: '평균 체류시간',
                       value: '3분 42초',
-                      change: '-2.1%',
-                      trend: 'down' as const,
+                      change: -2.1,
                     },
                   ]}
                   columns={3}
@@ -120,9 +117,9 @@ export default function DashboardPage() {
               <FrameworkCodeBlock
                 reactCode={`<StatsCard
   items={[
-    { label: '방문자 수', value: '45,231', change: '+20.1%', trend: 'up' },
-    { label: '페이지뷰', value: '128,430', change: '+15.3%', trend: 'up' },
-    { label: '평균 체류시간', value: '3분 42초', change: '-2.1%', trend: 'down' },
+    { label: '방문자 수', value: '45,231', change: 20.1 },
+    { label: '페이지뷰', value: '128,430', change: 15.3 },
+    { label: '평균 체류시간', value: '3분 42초', change: -2.1 },
   ]}
   columns={3}
 />`}
@@ -154,7 +151,7 @@ export default function DashboardPage() {
                   </TableCell>
                   <TableCell>기본 예시 데이터</TableCell>
                   <TableCell>
-                    통계 항목 배열. 각 항목은 label, value, change, trend 포함
+                    통계 항목 배열. 각 항목은 label, value, change, icon 포함
                   </TableCell>
                 </TableRow>
                 <TableRow>
@@ -217,18 +214,14 @@ export default function DashboardPage() {
                     <Code>change</Code>
                   </TableCell>
                   <TableCell>
-                    <Code>string</Code>
-                  </TableCell>
-                  <TableCell>변화율 텍스트 (예: &quot;+12.5%&quot;)</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell>
-                    <Code>trend</Code>
+                    <Code>number</Code>
                   </TableCell>
                   <TableCell>
-                    <Code>&quot;up&quot; | &quot;down&quot;</Code>
+                    변화율(%). 숫자로 줍니다 — 화살표와 부호, 소수점 한 자리
+                    표기는 컴포넌트가 붙입니다(예: <Code>20.1</Code> →{' '}
+                    <Code>↑ 20.1%</Code>, <Code>-2.1</Code> →{' '}
+                    <Code>↓ 2.1%</Code>). 방향을 따로 주는 prop은 없습니다.
                   </TableCell>
-                  <TableCell>변화 방향 (상승/하락)</TableCell>
                 </TableRow>
               </TableBody>
             </Table>

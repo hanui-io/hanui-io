@@ -96,7 +96,7 @@ export default function SearchPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading
                 level="h3"
                 id="custom-categories"
@@ -104,19 +104,31 @@ export default function SearchPage() {
               />
               <ComponentPreview>
                 <SearchBar
-                  categories={['전체', '민원', '복지', '교육', '세금']}
+                  categories={[
+                    { label: '전체', value: 'all' },
+                    { label: '민원', value: 'civil' },
+                    { label: '복지', value: 'welfare' },
+                    { label: '교육', value: 'education' },
+                    { label: '세금', value: 'tax' },
+                  ]}
                   placeholder="검색어를 입력하세요"
                 />
               </ComponentPreview>
               <FrameworkCodeBlock
                 reactCode={`<SearchBar
-  categories={['전체', '민원', '복지', '교육', '세금']}
+  categories={[
+    { label: '전체', value: 'all' },
+    { label: '민원', value: 'civil' },
+    { label: '복지', value: 'welfare' },
+    { label: '교육', value: 'education' },
+    { label: '세금', value: 'tax' },
+  ]}
   placeholder="검색어를 입력하세요"
 />`}
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="hide-category" title="카테고리 숨기기" />
               <ComponentPreview>
                 <SearchBar showCategory={false} />

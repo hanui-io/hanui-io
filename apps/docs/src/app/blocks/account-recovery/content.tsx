@@ -113,7 +113,7 @@ export default function AccountRecoveryPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="default-tab" title="기본 탭 변경" />
               <ComponentPreview>
                 <AccountRecovery
@@ -129,7 +129,7 @@ export default function AccountRecoveryPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="hide-links" title="링크 숨기기" />
               <ComponentPreview>
                 <AccountRecovery

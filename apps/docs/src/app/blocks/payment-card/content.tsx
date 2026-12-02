@@ -98,7 +98,7 @@ export default function CheckoutPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="with-amount" title="결제 금액 표시" />
               <ComponentPreview>
                 <PaymentCard amount="₩29,000" />
@@ -108,7 +108,7 @@ export default function CheckoutPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-title" title="제목/설명 변경" />
               <ComponentPreview>
                 <PaymentCard

@@ -26,7 +26,7 @@ export interface SettingItem {
 
 export interface SettingsSectionProps {
   /** 설정 항목 목록 */
-  items: SettingItem[];
+  items?: SettingItem[];
   /** 설정 변경 핸들러 */
   onChange?: (id: string, enabled: boolean) => void;
   /** 추가 className */

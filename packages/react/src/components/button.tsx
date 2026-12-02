@@ -135,7 +135,9 @@ export const Button = React.forwardRef<
       }
     }, [href, asChild]);
 
-    const Comp = asChild ? Slot.Root : href ? 'a' : 'button'; // 렌더링할 컴포넌트 결정
+    // href는 아래 `if (href && !asChild)` 가지가 <a>로 처리한다. 여기서 'a'를 또 고르면
+    // 도달하지 않는 분기인데 타입만 button과 anchor가 섞여, props 전달이 타입 오류가 된다.
+    const Comp = asChild ? Slot.Root : 'button'; // 렌더링할 컴포넌트 결정
 
     const content = // 공통 콘텐츠 (로딩 스피너, 아이콘, children)
       (

@@ -1,10 +1,11 @@
 'use client';
 
 // Docs layout
-import { PageSection as Section, Heading } from '@/components/content';
-
-// Docs helper
-import { PreviewBox } from '@/components/helpers';
+import {
+  PageSection as Section,
+  Heading,
+  ComponentPreview,
+} from '@/components/content';
 
 // UI Components
 import {
@@ -139,13 +140,17 @@ export default function VisuallyHiddenPage() {
         level="h1"
         title="Visually Hidden"
         description="화면에는 보이지 않지만 스크린리더가 읽을 수 있는 접근성 유틸리티 컴포넌트입니다."
-        links={[
-          {
-            label: 'KRDS 숨긴 콘텐츠',
-            href: 'https://www.krds.go.kr/html/site/component/component_11_02.html',
-          },
-        ]}
       />
+      <Body className="mb-4">
+        KRDS 기준:{' '}
+        <Link
+          href="https://www.krds.go.kr/html/site/component/component_11_02.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          숨긴 콘텐츠
+        </Link>
+      </Body>
 
       {/* 개요 */}
       <Section>
@@ -156,7 +161,7 @@ export default function VisuallyHiddenPage() {
           깔끔하게 유지하면서도 보조 기술 사용자에게 필요한 정보를 전달할 수
           있습니다.
         </Body>
-        <PreviewBox>
+        <ComponentPreview>
           <Stack direction="row" gap="md" align="center">
             <Button variant="outline" size="sm">
               <MenuIcon />
@@ -174,7 +179,7 @@ export default function VisuallyHiddenPage() {
               ← 각 버튼에 스크린리더용 레이블이 숨겨져 있습니다
             </Body>
           </Stack>
-        </PreviewBox>
+        </ComponentPreview>
       </Section>
 
       {/* 설치 */}
@@ -200,7 +205,7 @@ export default function VisuallyHiddenPage() {
           스크린리더에만 전달해야 하는 추가 설명이나 맥락 정보를 제공할 때
           사용합니다.
         </Body>
-        <PreviewBox>
+        <ComponentPreview>
           <div className="flex items-center gap-2">
             <span className="text-2xl" role="img" aria-hidden="true">
               ⚠️
@@ -208,7 +213,7 @@ export default function VisuallyHiddenPage() {
             <span>경고</span>
             <VisuallyHidden>주의: 이 작업은 되돌릴 수 없습니다.</VisuallyHidden>
           </div>
-        </PreviewBox>
+        </ComponentPreview>
         <Code variant="block" language="tsx" showLineNumbers={false}>
           {basicUsageCode}
         </Code>
@@ -221,7 +226,7 @@ export default function VisuallyHiddenPage() {
           아이콘만 있는 버튼에 접근성 레이블을 제공합니다. aria-label을 사용하는
           것도 좋은 대안입니다.
         </Body>
-        <PreviewBox>
+        <ComponentPreview>
           <Stack direction="row" gap="md">
             <Button variant="outline" size="icon">
               <MenuIcon />
@@ -234,7 +239,7 @@ export default function VisuallyHiddenPage() {
               <CloseIcon />
             </Button>
           </Stack>
-        </PreviewBox>
+        </ComponentPreview>
         <Code variant="block" language="tsx" showLineNumbers={false}>
           {iconButtonCode}
         </Code>
@@ -247,14 +252,14 @@ export default function VisuallyHiddenPage() {
           Tailwind CSS의 <code>sr-only</code> 클래스를 사용할 수도 있습니다.
           VisuallyHidden 컴포넌트와 동일한 효과를 냅니다.
         </Body>
-        <PreviewBox>
+        <ComponentPreview>
           <div className="flex flex-col gap-4">
             <div>
               <span className="sr-only">이 텍스트는 스크린리더만 읽습니다</span>
               <span>시각적으로 표시되는 텍스트</span>
             </div>
           </div>
-        </PreviewBox>
+        </ComponentPreview>
         <Code variant="block" language="tsx" showLineNumbers={false}>
           {srOnlyCode}
         </Code>

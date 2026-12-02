@@ -209,7 +209,7 @@ export default function TrashPage() {
 
           <Section level="h2">
             <Heading level="h2" id="types" title="타입" />
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="trash-item-data" title="TrashItemData" />
               <Code variant="block" language="tsx">{`interface TrashItemData {
   id: number;

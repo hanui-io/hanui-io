@@ -164,7 +164,7 @@ export function SurveyForm({
         <CardBody className="space-y-8">
           {questions.map((q, index) => (
             <div key={q.id} className="space-y-3">
-              <Body size="sm" weight="medium">
+              <Body size="sm" weight="bold">
                 {index + 1}. {q.question}
                 {q.required && (
                   <span className="text-red-500 ml-1" aria-label="필수">

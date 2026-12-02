@@ -165,7 +165,7 @@ export default function MediaPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading
                 level="h3"
                 id="selector-mode"
@@ -256,7 +256,7 @@ export default function MediaPage() {
 
           <Section level="h2">
             <Heading level="h2" id="types" title="타입" />
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="media-file-data" title="MediaFileData" />
               <Code variant="block" language="tsx">{`interface MediaFileData {
   id: number;

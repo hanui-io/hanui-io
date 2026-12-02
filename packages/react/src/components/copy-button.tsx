@@ -6,7 +6,9 @@ import { Button, type ButtonProps } from './button';
 import { cn } from '@/lib/utils';
 
 export interface CopyButtonProps
-  extends Omit<ButtonProps, 'onClick' | 'children'> {
+  // `onCopy`·`onError`는 React의 기본 핸들러(ClipboardEvent·SyntheticEvent)와 이름이 겹친다.
+  // 빼지 않으면 아래의 `(value: string) => void`·`(error: Error) => void` 선언과 충돌한다.
+  extends Omit<ButtonProps, 'onClick' | 'children' | 'onCopy' | 'onError'> {
   /**
    * 클립보드에 복사할 문자열.
    *

@@ -98,7 +98,7 @@ export default function ContactPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-title" title="제목/설명 변경" />
               <ComponentPreview>
                 <ContactForm

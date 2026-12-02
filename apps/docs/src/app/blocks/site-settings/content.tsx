@@ -112,7 +112,7 @@ export default function SettingsPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="empty-form" title="빈 폼" />
               <ComponentPreview>
                 <SiteSettings
@@ -200,7 +200,7 @@ export default function SettingsPage() {
 
           <Section level="h2">
             <Heading level="h2" id="types" title="타입" />
-            <Subsection>
+            <Subsection level="h3">
               <Heading
                 level="h3"
                 id="site-settings-data"

@@ -18,8 +18,8 @@ export interface StatItem {
 }
 
 export interface StatsCardProps {
-  /** 통계 항목 목록 */
-  items: StatItem[];
+  /** 통계 항목 목록 (기본: 예시 데이터) */
+  items?: StatItem[];
   /** 칼럼 수 (기본: 자동) */
   columns?: 1 | 2 | 3 | 4;
   /** 추가 className */

@@ -103,7 +103,7 @@ export default function OtpVerifyPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-title" title="제목/설명 변경" />
               <ComponentPreview>
                 <OtpVerify
@@ -119,7 +119,7 @@ export default function OtpVerifyPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading
                 level="h3"
                 id="custom-code-length"
@@ -135,7 +135,7 @@ export default function OtpVerifyPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="hide-resend" title="재발송 버튼 숨기기" />
               <ComponentPreview>
                 <OtpVerify showResend={false} />

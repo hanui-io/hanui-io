@@ -93,7 +93,7 @@ export default function SignupPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="sns-login" title="SNS 로그인" />
               <ComponentPreview>
                 <SignupForm
@@ -113,7 +113,7 @@ export default function SignupPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading
                 level="h3"
                 id="sns-with-apple"
@@ -135,7 +135,7 @@ export default function SignupPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="stepped" title="스텝 방식 회원가입" />
               <ComponentPreview>
                 <SignupForm
@@ -151,7 +151,7 @@ export default function SignupPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading
                 level="h3"
                 id="stepped-sns"
@@ -177,7 +177,7 @@ export default function SignupPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading
                 level="h3"
                 id="hide-login-link"

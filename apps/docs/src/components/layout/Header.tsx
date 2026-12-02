@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Logo } from './Logo';
 import { Container } from '@hanui/react';
 import {
@@ -69,8 +69,21 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Navigation menu items
-  const navItems = [
+  /**
+   * 위쪽 메뉴 항목.
+   *
+   * `target`·`rel`·`icon`은 지금 쓰는 항목에는 없지만 **아래 렌더링 코드가 읽는다.**
+   * 타입을 적지 않으면 추론된 모양에 그 칸이 없어 타입 오류가 나고, 외부 링크를
+   * 넣는 날 `rel="noopener"`가 조용히 빠진다. 그래서 선택 칸으로 적어 둔다.
+   */
+  const navItems: Array<{
+    label: string;
+    href: string;
+    isActive?: boolean;
+    target?: string;
+    rel?: string;
+    icon?: ReactNode;
+  }> = [
     {
       label: 'Docs',
       href: '/docs/introduction',

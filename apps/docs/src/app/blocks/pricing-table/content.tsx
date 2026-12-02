@@ -81,7 +81,7 @@ export default function PricingPage() {
       period: '월',
       description: '성장하는 팀을 위한 플랜',
       features: ['프로젝트 무제한', '고급 분석', '우선 지원', '커스텀 도메인'],
-      popular: true,
+      recommended: true,
     },
     {
       name: 'Enterprise',
@@ -105,7 +105,7 @@ export default function PricingPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-plans" title="커스텀 플랜" />
               <ComponentPreview>
                 <PricingTable
@@ -128,7 +128,7 @@ export default function PricingPage() {
                         '전화 지원',
                         'API 접근',
                       ],
-                      popular: true,
+                      recommended: true,
                     },
                   ]}
                   onSelect={(plan) => alert('선택: ' + plan)}
@@ -150,7 +150,7 @@ export default function PricingPage() {
       period: '월',
       description: '중소기업용',
       features: ['사용자 50명', '저장공간 100GB', '전화 지원', 'API 접근'],
-      popular: true,
+      recommended: true,
     },
   ]}
   onSelect={(plan) => console.log('선택:', plan)}
@@ -270,12 +270,12 @@ export default function PricingPage() {
                 </TableRow>
                 <TableRow>
                   <TableCell>
-                    <Code>popular</Code>
+                    <Code>recommended</Code>
                   </TableCell>
                   <TableCell>
                     <Code>boolean</Code>
                   </TableCell>
-                  <TableCell>인기 플랜 뱃지 표시 여부 (선택)</TableCell>
+                  <TableCell>추천 플랜 강조 여부 (선택)</TableCell>
                 </TableRow>
               </TableBody>
             </Table>

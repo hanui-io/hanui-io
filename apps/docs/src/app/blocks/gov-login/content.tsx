@@ -122,7 +122,7 @@ export default function LoginPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-title" title="제목/설명 변경" />
               <ComponentPreview>
                 <GovLogin
@@ -138,18 +138,28 @@ export default function LoginPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading
                 level="h3"
                 id="custom-auth-methods"
                 title="간편인증 방법 변경"
               />
               <ComponentPreview>
-                <GovLogin simpleAuthMethods={['카카오', '네이버', 'PASS']} />
+                <GovLogin
+                  simpleAuthMethods={[
+                    { id: 'kakao', label: '카카오톡' },
+                    { id: 'naver', label: '네이버' },
+                    { id: 'pass', label: 'PASS' },
+                  ]}
+                />
               </ComponentPreview>
               <FrameworkCodeBlock
                 reactCode={`<GovLogin
-  simpleAuthMethods={['카카오', '네이버', 'PASS']}
+  simpleAuthMethods={[
+    { id: 'kakao', label: '카카오톡' },
+    { id: 'naver', label: '네이버' },
+    { id: 'pass', label: 'PASS' },
+  ]}
 />`}
               />
             </Subsection>

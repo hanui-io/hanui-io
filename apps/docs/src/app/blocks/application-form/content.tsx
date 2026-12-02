@@ -100,7 +100,7 @@ export default function ApplicationPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-title" title="제목/설명 변경" />
               <ComponentPreview>
                 <ApplicationForm
@@ -116,21 +116,26 @@ export default function ApplicationPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-types" title="신청 유형 변경" />
               <ComponentPreview>
                 <ApplicationForm
                   applicationTypes={[
-                    '주민등록',
-                    '인감증명',
-                    '가족관계',
-                    '기타',
+                    { label: '주민등록', value: 'resident' },
+                    { label: '인감증명', value: 'seal' },
+                    { label: '가족관계', value: 'family' },
+                    { label: '기타', value: 'other' },
                   ]}
                 />
               </ComponentPreview>
               <FrameworkCodeBlock
                 reactCode={`<ApplicationForm
-  applicationTypes={['주민등록', '인감증명', '가족관계', '기타']}
+  applicationTypes={[
+    { label: '주민등록', value: 'resident' },
+    { label: '인감증명', value: 'seal' },
+    { label: '가족관계', value: 'family' },
+    { label: '기타', value: 'other' },
+  ]}
 />`}
               />
             </Subsection>

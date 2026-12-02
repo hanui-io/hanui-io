@@ -67,8 +67,12 @@ export default function NotificationSettingsPage() {
               reactCode={`import { NotificationSettings } from '@/components/hanui/blocks/notification-settings'
 
 export default function NotificationsPage() {
-  const handleChange = (channelId: string, enabled: boolean) => {
-    console.log(\`Channel \${channelId}: \${enabled}\`);
+  const handleChange = (
+    channelId: string,
+    type: 'email' | 'sms' | 'push',
+    enabled: boolean
+  ) => {
+    console.log(\`\${channelId}의 \${type}: \${enabled}\`);
   };
 
   return <NotificationSettings onChange={handleChange} />;
@@ -79,7 +83,7 @@ export default function NotificationsPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-title" title="제목/설명 변경" />
               <ComponentPreview>
                 <NotificationSettings
@@ -95,29 +99,27 @@ export default function NotificationsPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-channels" title="커스텀 채널" />
               <ComponentPreview>
                 <NotificationSettings
                   title="시스템 알림"
                   channels={[
                     {
-                      id: 'slack',
-                      label: 'Slack',
-                      description: 'Slack 채널로 알림을 받습니다.',
-                      enabled: true,
+                      id: 'outage',
+                      label: '서비스 점검',
+                      description: '점검 예정과 장애 복구 안내',
+                      email: true,
+                      sms: true,
+                      push: false,
                     },
                     {
-                      id: 'discord',
-                      label: 'Discord',
-                      description: 'Discord 채널로 알림을 받습니다.',
-                      enabled: false,
-                    },
-                    {
-                      id: 'webhook',
-                      label: 'Webhook',
-                      description: '지정한 URL로 알림을 전송합니다.',
-                      enabled: false,
+                      id: 'quota',
+                      label: '사용량 경고',
+                      description: '한도에 가까워질 때 알립니다',
+                      email: true,
+                      sms: false,
+                      push: true,
                     },
                   ]}
                 />
@@ -127,22 +129,20 @@ export default function NotificationsPage() {
   title="시스템 알림"
   channels={[
     {
-      id: 'slack',
-      label: 'Slack',
-      description: 'Slack 채널로 알림을 받습니다.',
-      enabled: true,
+      id: 'outage',
+      label: '서비스 점검',
+      description: '점검 예정과 장애 복구 안내',
+      email: true,
+      sms: true,
+      push: false,
     },
     {
-      id: 'discord',
-      label: 'Discord',
-      description: 'Discord 채널로 알림을 받습니다.',
-      enabled: false,
-    },
-    {
-      id: 'webhook',
-      label: 'Webhook',
-      description: '지정한 URL로 알림을 전송합니다.',
-      enabled: false,
+      id: 'quota',
+      label: '사용량 경고',
+      description: '한도에 가까워질 때 알립니다',
+      email: true,
+      sms: false,
+      push: true,
     },
   ]}
 />`}
@@ -174,8 +174,8 @@ export default function NotificationsPage() {
                   </TableCell>
                   <TableCell>기본 알림 채널</TableCell>
                   <TableCell>
-                    알림 채널 배열. 각 채널은 id, label, description, enabled를
-                    포함
+                    알림 주제 배열. 각 주제는 id, label, description과 수신
+                    수단별 켜짐 상태(email, sms, push)를 포함합니다
                   </TableCell>
                 </TableRow>
                 <TableRow>
@@ -184,7 +184,9 @@ export default function NotificationsPage() {
                   </TableCell>
                   <TableCell>
                     <Code>
-                      (channelId: string, enabled: boolean) =&gt; void
+                      (channelId: string, type: &quot;email&quot; |{' '}
+                      &quot;sms&quot; | &quot;push&quot;, enabled: boolean)
+                      =&gt; void
                     </Code>
                   </TableCell>
                   <TableCell>-</TableCell>
@@ -274,12 +276,15 @@ export default function NotificationsPage() {
                 </TableRow>
                 <TableRow>
                   <TableCell>
-                    <Code>enabled</Code>
+                    <Code>email</Code> / <Code>sms</Code> / <Code>push</Code>
                   </TableCell>
                   <TableCell>
                     <Code>boolean</Code>
                   </TableCell>
-                  <TableCell>알림 채널 활성화 여부</TableCell>
+                  <TableCell>
+                    수신 수단별 켜짐 상태. 셋 다 필수입니다 — 이 묶음이 한
+                    주제의 수신 방법을 이룹니다
+                  </TableCell>
                 </TableRow>
               </TableBody>
             </Table>

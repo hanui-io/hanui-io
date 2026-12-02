@@ -89,7 +89,7 @@ function IssueRow({ issue }: { issue: A11yIssue }) {
             <Badge variant={config.variant} size="md">
               {config.label}
             </Badge>
-            <Body size="sm" weight="medium" className="truncate">
+            <Body size="sm" weight="bold" className="truncate">
               {issue.description}
             </Body>
           </div>
@@ -104,7 +104,7 @@ function IssueRow({ issue }: { issue: A11yIssue }) {
         <div className="px-4 pb-3 ml-7 space-y-2">
           {issue.selector && (
             <div>
-              <Body size="xs" weight="medium" className="text-krds-gray-60">
+              <Body size="xs" weight="bold" className="text-krds-gray-60">
                 영향 요소
               </Body>
               <code className="block mt-0.5 text-xs bg-krds-gray-5 px-2 py-1 rounded font-mono text-krds-gray-80">
@@ -114,7 +114,7 @@ function IssueRow({ issue }: { issue: A11yIssue }) {
           )}
           {issue.solution && (
             <div>
-              <Body size="xs" weight="medium" className="text-krds-gray-60">
+              <Body size="xs" weight="bold" className="text-krds-gray-60">
                 해결 방법
               </Body>
               <Body size="xs" className="text-krds-gray-70 mt-0.5">
@@ -153,7 +153,7 @@ function PageGroup({ page }: { page: A11yPageGroup }) {
         )}
 
         <div className="flex-1 min-w-0 text-left">
-          <Body size="sm" weight="medium" className="truncate">
+          <Body size="sm" weight="bold" className="truncate">
             {page.title}
           </Body>
           <Body size="xs" className="text-krds-gray-50 truncate">

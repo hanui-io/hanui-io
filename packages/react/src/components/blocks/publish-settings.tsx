@@ -176,7 +176,7 @@ export function PublishSettings({
           </label>
           <Switch
             checked={settings.pinned}
-            onChange={(checked) => update('pinned', checked)}
+            onCheckedChange={(checked) => update('pinned', checked)}
           />
         </div>
 

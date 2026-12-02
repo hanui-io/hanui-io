@@ -98,7 +98,7 @@ export default function LoginPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-title" title="제목/설명 변경" />
               <ComponentPreview>
                 <LoginForm
@@ -114,7 +114,7 @@ export default function LoginPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="hide-links" title="링크 숨기기" />
               <ComponentPreview>
                 <LoginForm showForgotPassword={false} showSignupLink={false} />

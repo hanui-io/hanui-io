@@ -103,7 +103,7 @@ export default function ServicePage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="columns" title="컬럼 수 변경" />
               <ComponentPreview>
                 <ServiceCardGrid columns={2} />
@@ -113,7 +113,7 @@ export default function ServicePage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="four-columns" title="4컬럼 그리드" />
               <ComponentPreview>
                 <ServiceCardGrid columns={4} />

@@ -5,6 +5,9 @@
     "paths": {
       "@/*": ["./src/*"]
     },
+    // 베이스는 ES2020이라 `String.prototype.replaceAll`(ES2021)이 없다.
+    // CLI는 Node 20+에서만 도는 도구이므로(루트 engines) 이 패키지만 올린다.
+    "lib": ["ES2021"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "types": ["node"]

@@ -59,8 +59,8 @@ export interface UtilityLink {
 export interface ActionButton {
   /** 버튼 라벨 */
   label: string;
-  /** 버튼 아이콘 */
-  icon: React.ReactNode;
+  /** 버튼 아이콘 (선택 — 로그인 같은 글자 버튼에는 없어도 된다) */
+  icon?: React.ReactNode;
   /** 링크 URL (href가 있으면 링크, 없으면 onClick 사용) */
   href?: string;
   /** 클릭 핸들러 */
@@ -330,7 +330,7 @@ export function HeaderWithPanelMenuTailwind({
                     : button.onClick
                 }
               >
-                <span aria-hidden="true">{button.icon}</span>
+                {button.icon && <span aria-hidden="true">{button.icon}</span>}
                 {button.label}
               </Button>
             ))}

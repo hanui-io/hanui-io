@@ -71,7 +71,7 @@ export function Timeline({ items, layout = 'left', className }: TimelineProps) {
 
                   {/* 내용 */}
                   <div className="flex-1 pb-2">
-                    <Body size="md" weight="medium">
+                    <Body size="md" weight="bold">
                       {item.title}
                     </Body>
                     {item.description && (
@@ -99,7 +99,7 @@ export function Timeline({ items, layout = 'left', className }: TimelineProps) {
                         >
                           {item.date}
                         </Body>
-                        <Body size="md" weight="medium" className="mt-1">
+                        <Body size="md" weight="bold" className="mt-1">
                           {item.title}
                         </Body>
                         {item.description && (
@@ -127,7 +127,7 @@ export function Timeline({ items, layout = 'left', className }: TimelineProps) {
                   <div className="w-[calc(50%-24px)]">
                     {isRight && (
                       <div>
-                        <Body size="md" weight="medium">
+                        <Body size="md" weight="bold">
                           {item.title}
                         </Body>
                         {item.description && (

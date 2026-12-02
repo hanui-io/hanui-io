@@ -98,7 +98,7 @@ export default function DataListPage() {
           <Section level="h2">
             <Heading level="h2" id="customization" title="커스터마이징" />
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="custom-content" title="제목/설명 변경" />
               <ComponentPreview>
                 <EmptyState
@@ -118,7 +118,7 @@ export default function DataListPage() {
               />
             </Subsection>
 
-            <Subsection>
+            <Subsection level="h3">
               <Heading level="h3" id="no-actions" title="액션 없이 사용" />
               <ComponentPreview>
                 <EmptyState

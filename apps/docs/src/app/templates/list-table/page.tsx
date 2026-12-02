@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import {
   Container,
   Heading,
@@ -17,6 +18,9 @@ import {
 } from '@hanui/react';
 
 export default function ListTableTemplate() {
+  // Pagination은 onPageChange가 있어야 동작한다. 없이 두면 눌러도 아무 일이 없다.
+  const [page, setPage] = useState(1);
+
   return (
     <div className="min-h-screen">
       {/* List + Table Example */}
@@ -94,7 +98,12 @@ export default function ListTableTemplate() {
         </Table>
 
         {/* Pagination */}
-        <Pagination currentPage={1} totalPages={10} className="mt-6" />
+        <Pagination
+          currentPage={page}
+          totalPages={10}
+          onPageChange={setPage}
+          className="mt-6"
+        />
       </Container>
 
       {/* Documentation Section */}
@@ -194,7 +203,12 @@ export function ListTableExample() {
       </Table>
 
       {/* Pagination */}
-      <Pagination currentPage={1} totalPages={10} className="mt-6" />
+      <Pagination
+        currentPage={page}
+        totalPages={10}
+        onPageChange={setPage}
+        className="mt-6"
+      />
     </Container>
   );
 }`}</code>
