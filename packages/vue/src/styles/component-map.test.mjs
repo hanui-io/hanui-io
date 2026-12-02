@@ -109,6 +109,100 @@ describe('컴포넌트가 쓰는 KRDS 클래스가 매핑으로 덮인다', () =
     assert.ok(defines.size >= 30, `partial을 ${defines.size}개만 읽었다`);
   });
 
+  /**
+   * `krds-` 접두사가 **없는** 클래스도 본다.
+   *
+   * 왜 따로 있나 — 위 검사는 `krds-` 접두사만 센다. KRDS에는 접두사 없는
+   * 클래스도 있고(`.fieldset`, `.sch-input`, `.chip-wrap`), 그것들이 빠지면
+   * 똑같이 **빌드는 통과하고 모양만 조용히 깨진다.** 실제로 둘을 놓치고 있었다
+   * — CheckArea의 `.fieldset`(legend를 줄 때 세로 배치와 간격)과 MobileMenu의
+   * `.sch-input`(검색 슬롯 감싸개). 2026-12-01에 미리보기를 붙이다 찾았다.
+   *
+   * 접두사가 없으니 이름이 흔하다. 컴포넌트 소스의 따옴표 문자열을 훑으므로
+   * 클래스가 아닌 것도 걸린다 — 걸리는 것이 적어서(실측 5건) 목록으로 적어 둔다.
+   * 목록에 넣을 때는 **왜 아닌지**를 함께 적는다. 비면 안 되는 목록이 아니라,
+   * 늘어나면 검사를 좁혀야 한다는 신호다.
+   */
+  const NOT_A_CLASS = new Map([
+    // Table은 `row`를 변수·prop 이름으로 쓴다(`rows`, `rowKey`, `:scope="row"`).
+    // `.row`(form_layout)와는 무관하다.
+    ['Table:row', '변수·prop 이름이지 클래스가 아니다'],
+    // Header는 스크롤에 따라 **페이지 전역** `#wrap`에 클래스를 붙인다.
+    // 그 모양은 Header가 아니라 페이지가 책임진다.
+    ['Header:scroll-down', '페이지 전역 요소(#wrap)에 붙이는 클래스다'],
+    // `.is-error`는 감싸개 클래스이고, 규칙은 안에 들어가는 것을 겨눈다
+    // (`.is-error .krds-input`). FormField 안에 넣는 Input·Select가 자기 CSS로
+    // 들고 온다. FileUpload는 자기 partial 안에 중첩된 규칙을 쓴다.
+    ['FormField:is-error', '안에 넣는 컴포넌트의 CSS가 가져온다'],
+    ['FileUpload:is-error', '규칙이 _file_upload.scss 안에 중첩돼 있다'],
+    // CheckArea는 KRDS의 div용 레이아웃 클래스 `.fieldset`을 진짜 `<fieldset>`
+    // 요소에 붙이고 있다. 그 규칙(flex-column + gap)은 이 자리에서 화면을 바꾸지
+    // 않는다 — 흐름에 남는 자식이 하나뿐이다(실측: flex 48px / block 48px).
+    // 매핑에 넣으면 check-area.css가 65.6 → 97.1 kB가 되고 얻는 것이 없다.
+    // 클래스를 떼는 것이 맞지만 마크업 변경이라 배포 묶음에서 함께 판단한다.
+    ['CheckArea:fieldset', '규칙이 이 자리에서 화면을 바꾸지 않는다 (실측)'],
+  ]);
+
+  test('접두사 없는 KRDS 클래스도 매핑에 있다', () => {
+    // 소유 판정은 위와 같다 — 들여쓰기 0에서 선택자가 그 클래스로 시작한다.
+    const ownsPlain = new Map();
+    for (const dir of ['common', 'component']) {
+      for (const f of readdirSync(join(SCSS, dir))) {
+        if (!f.startsWith('_')) continue;
+        const key = `${dir}/${f.replace(/^_|\.scss$/g, '')}`;
+        const owned = new Set();
+        for (const line of readFileSync(join(SCSS, dir, f), 'utf8').split(
+          '\n'
+        )) {
+          const m = line.match(/^\.([a-z][\w-]*)/);
+          if (m && !m[1].startsWith('krds-')) owned.add(m[1]);
+        }
+        ownsPlain.set(key, owned);
+      }
+    }
+
+    const problems = [];
+    for (const name of componentDirs) {
+      const entry = componentStyles[name];
+      if (!entry) continue;
+
+      const covered = new Set();
+      for (const p of [...baseStyles, ...entry.partials])
+        for (const c of ownsPlain.get(p) ?? []) covered.add(c);
+
+      const used = new Set();
+      for (const f of readdirSync(join(COMPONENTS, name))) {
+        if (!f.endsWith('.vue')) continue;
+        const code = readFileSync(join(COMPONENTS, name, f), 'utf8')
+          .split('\n')
+          .filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l))
+          .join('\n');
+        for (const m of code.matchAll(/\bclass="([^"]+)"/g))
+          for (const t of m[1].split(/\s+/)) used.add(t);
+        for (const m of code.matchAll(/'([a-z][a-z0-9-]*)'/g)) used.add(m[1]);
+      }
+
+      for (const cls of used) {
+        if (cls.startsWith('krds-')) continue;
+        if (covered.has(cls)) continue;
+        if (NOT_A_CLASS.has(`${name}:${cls}`)) continue;
+        const owners = [...ownsPlain.entries()]
+          .filter(([, set]) => set.has(cls))
+          .map(([k]) => k);
+        if (owners.length === 0) continue;
+        problems.push(
+          `${name}이 .${cls}를 쓰는데 매핑에 없다 (정의: ${owners.join(', ')})`
+        );
+      }
+    }
+
+    assert.deepEqual(
+      problems,
+      [],
+      `접두사 없는 KRDS 클래스가 매핑에서 빠졌다:\n  ${problems.join('\n  ')}`
+    );
+  });
+
   test('선언하지 않은 partial의 클래스를 쓰는 컴포넌트가 없다', () => {
     const problems = [];
 

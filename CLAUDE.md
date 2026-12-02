@@ -307,3 +307,47 @@ export default function ExamplePage() {
 - 접근성: aria 속성, 키보드 네비게이션, 개발 환경 경고
 - 컴포넌트 상대경로 import (`../card`), 유틸은 절대경로 (`@/lib/utils`)
 - **hanui 사이트(docs 등) 작업 시 기존 hanui 컴포넌트/블록을 우선 사용** — 직접 HTML/Tailwind로 만들지 말고 `@hanui/react`에서 import
+
+---
+
+## 어디까지 알아서 하나
+
+2026-12-02에 워크스페이스 저장소를 해체하면서 그쪽 `CLAUDE.md`에 있던 규칙을 이 저장소로 옮겼다.
+
+### 묻지 않는 것
+
+- 커밋, 푸시, 브랜치 만들기, PR 올리기, 이슈 만들기
+- 작업 기록(`docs/worklog/`)과 문서 갱신 — 결함을 고치면 **커밋 전에** 남긴다
+- 테스트·검사 추가, 린트·타입 오류 수정
+- 찾은 결함을 그 자리에서 고치기
+
+### 반드시 확인받는 것
+
+- **배포.** `npm publish`, `gh release create`, 릴리스 워크플로 수동 실행.
+- **배포가 되는 푸시.** 이 저장소는 **main에 푸시하면 release 워크플로가 npm에 게시한다.**
+  그래서 `packages/*/package.json`의 버전을 올린 커밋을 main에 푸시하는 것은 **배포다.**
+  푸시 전에 확인한다 — `git diff origin/main -- 'packages/*/package.json' | grep version`으로 본다.
+- **제품 동작 변경**과 **새 의존성 추가.** 고쳐야 할 이유를 먼저 말하고 승인받는다.
+- **자격 증명·보안 설정.** `gh auth`, 저장소 보안 기능, `minimumReleaseAge` 예외,
+  그리고 **내 권한 설정(`.claude/settings*.json`) 자체.** 내가 내 권한을 넓히지 않는다.
+- **되돌리기 어려운 것.** force push, 이력 재작성, 저장소 삭제.
+
+### 일하는 방식
+
+- **가림막보다 제대로 된 수정을 고른다.** 불가피하게 가릴 때는 ① 코드 주석에 가림막임을 적고
+  ② 작업 기록에 남기고 ③ **이슈를 만든다.** 조용히 덮지 않는다.
+- **남은 일은 이슈로 만든다.** 작업 기록에만 적으면 잊힌다.
+- **틀렸으면 먼저 말한다.** 앞서 한 말이 틀린 것을 알게 되면 그 자리에서 정정하고,
+  그 말이 들어간 문서도 같이 고친다.
+- **수치는 실제로 돌린 것만 적는다.** 안 돌렸으면 "미측정".
+- 막히면 할 수 있는 데까지 하고, 무엇이 왜 막혔는지 말한 뒤 판단을 넘긴다.
+
+## 기록은 어디에 있나
+
+- `docs/worklog/` — 증상·버린 길·수치. 블로그 글감의 1차 원천이다. 결함을 고치면 커밋 전에 남긴다.
+- `docs/project-notes/` — KRDS·Vue 계열 기록(`krds-source-audit.md`, `krds-button-baseline.md`,
+  `vue-audit.md`, `vue-inventory.md`, `component-checklist.md`).
+- **확정된 결정과 할 일은 hanui-cms에 있다** — `decisions.md`·`tasks.md`·`v1-roadmap.md`·`vision.md`.
+  내용의 대부분이 CMS 얘기라 2026-12-02에 그쪽으로 보냈다.
+- `reference/krds-uiux/` — KRDS 원본(서브모듈, v1.1.0). 소스 주석이 `html/code/*.html`을 기준으로 인용한다.
+  처음 받을 때는 `git submodule update --init`.

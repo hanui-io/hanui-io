@@ -11,6 +11,7 @@ import {
   PageNavigation,
   Installation,
   VueApiReference,
+  VuePreview,
 } from '@/components/content';
 import { CodeBlock } from '@/components/content/CodeBlock';
 import {
@@ -57,13 +58,16 @@ export default function CheckAreaPage() {
               체크박스나 라디오 여러 개를 감싸 가로·세로 배치를 정하고, 라디오
               그룹의 <Code>name</Code>을 한 번에 내려줍니다.
             </Body>
-            <CodeBlock
-              language="vue"
-              code={`<CheckArea legend="받을 알림" column>
+            <VuePreview slug="check-area" title="CheckArea 컴포넌트 미리보기" />
+            <div className="mt-4">
+              <CodeBlock
+                language="vue"
+                code={`<CheckArea legend="받을 알림" column>
   <Checkbox v-model="picked" value="notice" label="공지사항" />
   <Checkbox v-model="picked" value="comment" label="댓글 알림" />
 </CheckArea>`}
-            />
+              />
+            </div>
           </Section>
 
           {/* 2. 설치 */}
@@ -107,13 +111,39 @@ const method = ref('parcel');
                 표 안이나 이미 제목이 있는 자리처럼 화면에 또 쓰면 군더더기일 때
                 씁니다. 이름 자체를 빼는 것과는 다릅니다.
               </Body>
-              <CodeBlock
-                language="vue"
-                code={`<CheckArea name="sort" legend="정렬 기준" legend-hidden>
+              <Body className="leading-relaxed mb-3">
+                <strong>
+                  다만 지금은 <Code>legend-hidden</Code>을 주지 않아도 화면에
+                  보이지 않습니다.
+                </strong>{' '}
+                KRDS reset이 <Code>legend</Code>를 요소 단위로{' '}
+                <Code>!important</Code>와 함께 숨기기 때문입니다 (
+                <Code>.sr-only, legend, caption</Code>). KRDS 원본에는{' '}
+                <Code>&lt;fieldset&gt;</Code>·<Code>&lt;legend&gt;</Code>가 한
+                곳도 없어 생긴 일입니다 — 그룹 이름은 hanui가 접근성을 위해 더한
+                것입니다. 그래서 이름은{' '}
+                <strong>어느 쪽이든 화면낭독기에만 읽힙니다.</strong> 보이게
+                하는 것은 KRDS 리셋을 거스르는 일이라 따로 판단합니다.
+              </Body>
+              <VuePreview
+                slug="check-area-legend-hidden"
+                title="legend를 화면에서 숨긴 CheckArea"
+              />
+              <div className="mt-4">
+                <CodeBlock
+                  language="vue"
+                  code={`<CheckArea name="sort" legend="정렬 기준" legend-hidden>
   <Radio v-model="sort" value="new" label="최신순" chip />
   <Radio v-model="sort" value="view" label="조회순" chip />
 </CheckArea>`}
-              />
+                />
+              </div>
+              <Body className="leading-relaxed mt-3 text-sm text-krds-gray-60">
+                미리보기에 &lsquo;정렬 기준&rsquo;이 보이지 않는 것이
+                정상입니다. <Code>legend</Code>는 지워진 게 아니라
+                화면낭독기에만 읽힙니다. 위 미리보기(<Code>legend-hidden</Code>{' '}
+                없음)도 마찬가지로 보이지 않습니다.
+              </Body>
             </Subsection>
 
             <Subsection level="h3">
@@ -122,13 +152,19 @@ const method = ref('parcel');
                 <Code>chip-wrap</Code>은 KRDS <Code>.chip-wrap</Code>으로 chip을
                 가로로 균등하게 늘어놓습니다.
               </Body>
-              <CodeBlock
-                language="vue"
-                code={`<CheckArea legend="관심 분야" chip-wrap>
+              <VuePreview
+                slug="check-area-chip-wrap"
+                title="chip을 가로로 배치한 CheckArea"
+              />
+              <div className="mt-4">
+                <CodeBlock
+                  language="vue"
+                  code={`<CheckArea legend="관심 분야" chip-wrap>
   <Checkbox v-model="tags" value="public" label="공공" chip />
   <Checkbox v-model="tags" value="edu" label="교육" chip />
 </CheckArea>`}
-              />
+                />
+              </div>
             </Subsection>
           </Section>
 

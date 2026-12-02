@@ -101,6 +101,19 @@ export default function TabPage() {
 
 1번 제목이 `sr-only`인 이유 — 화면에는 미리보기가 바로 나오는 게 자연스럽지만, 목차와 스크린리더에는 절 이름이 있어야 한다.
 
+### 미리보기는 그 문서의 프레임워크 것을 쓴다
+
+| 문서  | 쓰는 것                               | 그리는 것                      |
+| ----- | ------------------------------------- | ------------------------------ |
+| React | `<ComponentPreview>`                  | `@hanui/react` 컴포넌트        |
+| Vue   | `<VuePreview slug="tab" title="…" />` | `@hanui/vue` 컴포넌트 (iframe) |
+
+**Vue 문서에 `ComponentPreview`를 쓰지 않는다.** 그건 React 컴포넌트를 그려서, 화면과 아래 코드가 서로 다른 것을 가리킨다. 예를 들어 React Button에는 `ghost`·`outline`이 있고 Vue Button에는 없다 — `text`·`link`다.
+
+`VuePreview`는 `apps/vue-preview/src/examples/<슬러그>.vue`를 iframe으로 싣는다. 예제 파일이 없으면 미리보기 자리에 그 사실이 적힌다. **작업 순서와 컴포넌트마다 볼 점검표는 [vue-preview-guide.md](vue-preview-guide.md)에 있다** — 미리보기를 붙이는 일은 겸사겸사가 아니라 KRDS 대조 점검 그 자체다. iframe인 이유와 앱 구조는 [apps/vue-preview/README.md](../apps/vue-preview/README.md).
+
+**다크 모드는 문서 테마 토글을 따르지 않는다.** KRDS는 `prefers-color-scheme`으로 그리므로 미리보기는 운영체제 설정을 따른다.
+
 각 절은 `<Section level="h2">`로 감싼다. 절 간격(40px/80px)이 여기서 나온다.
 
 ```tsx
@@ -136,7 +149,7 @@ KRDS 원본의 결함을 보완한 컴포넌트는 **접근성 절 안에** `Sub
 </Section>
 ```
 
-결함 자체는 [`docs/project-notes/krds-source-audit.md`](../../../docs/project-notes/krds-source-audit.md)(워크스페이스)에 쌓고, 페이지에는 쓰는 사람이 알아야 할 만큼만 적는다.
+결함 자체는 [`docs/project-notes/krds-source-audit.md`](project-notes/krds-source-audit.md)에 쌓고, 페이지에는 쓰는 사람이 알아야 할 만큼만 적는다.
 
 ---
 

@@ -11,6 +11,7 @@ import {
   PageNavigation,
   Installation,
   VueApiReference,
+  VuePreview,
 } from '@/components/content';
 import { CodeBlock } from '@/components/content/CodeBlock';
 import {
@@ -64,6 +65,23 @@ export default function MobileMenuPage() {
               <Code>ui-script.js</Code>의 <Code>krds_mainMenuMobile</Code>을
               따릅니다. PC 폭(1024px 이상)이 되면 스스로 닫힙니다.
             </Body>
+            <Body className="leading-relaxed mt-3 mb-4">
+              아래 미리보기는 <strong>360px 틀</strong>입니다. iframe이라 그
+              안의 <Code>innerWidth</Code>가 실제로 360이라, 넓은 화면에서 보고
+              있어도 모바일과 같은 조건입니다 — 버튼을 눌러 열어 보세요.
+            </Body>
+            <VuePreview
+              slug="mobile-menu"
+              title="MobileMenu 컴포넌트 미리보기"
+              width={360}
+              minHeight={560}
+            />
+            <div className="mt-4">
+              <CodeBlock
+                language="vue"
+                code={`<MobileMenu id="mobile-nav" v-model:open="open" :items="items" />`}
+              />
+            </div>
           </Section>
 
           <Section level="h2">
@@ -160,9 +178,21 @@ const items = [
   </template>
 </MobileMenu>`}
               />
-              <Body className="mt-4 text-krds-gray-70">
+              <Body className="mt-4 mb-4 text-krds-gray-70">
                 쓸 수 있는 슬롯: <Code>utils</Code>, <Code>login</Code>,{' '}
                 <Code>service</Code>, <Code>search</Code>, <Code>bottom</Code>
+              </Body>
+              <VuePreview
+                slug="mobile-menu-slots"
+                title="슬롯을 채운 MobileMenu"
+                width={360}
+                minHeight={560}
+              />
+              <Body className="leading-relaxed mt-3 text-sm text-krds-gray-60">
+                <Code>search</Code> 슬롯은 <Code>.sch-input</Code>으로 감쌉니다.{' '}
+                <strong>안에 넣을 입력은 직접 고릅니다</strong> — 위 미리보기는{' '}
+                <Code>@hanui/vue/styles/input.css</Code>를 함께 싣고{' '}
+                <Code>krds-input</Code>을 넣었습니다.
               </Body>
             </Subsection>
           </Section>

@@ -38,8 +38,19 @@ export interface TabProps {
   items: TabItem[];
   /** 고른 탭의 value */
   modelValue?: string | number;
-  /** KRDS 모양. line은 밑줄형, full은 너비 균등 */
+  /** KRDS 모양. line은 밑줄형 */
   line?: boolean;
+  /**
+   * 탭 너비를 균등하게 하고 탭 전체를 가로지르는 **회색 기준선**을 만든다.
+   *
+   * 기본값이 `true`인 이유 — KRDS 원본 HTML은 `tab line full` 한 조합만 쓴다.
+   * 기준선은 `.tab.line.full .btn-tab`의 `border-bottom`에서만 나오므로,
+   * `full`을 빼면 원본에 없는 모양이 된다.
+   *
+   * 탭이 많고 화면이 좁다면 끈다 — `.tab.full > ul`은 `gap: 0`에
+   * `flex-wrap: wrap`이라 글자가 붙거나 줄바꿈된다. 끄면 탭이 제 너비를 지키고
+   * 가로로 스크롤된다(대신 기준선이 없다).
+   */
   full?: boolean;
   /** KRDS `.layer` — 레이어 안에 놓인 탭의 여백 */
   layer?: boolean;
@@ -50,7 +61,7 @@ export interface TabProps {
 const props = withDefaults(defineProps<TabProps>(), {
   modelValue: undefined,
   line: true,
-  full: false,
+  full: true,
   layer: false,
   label: undefined,
 });

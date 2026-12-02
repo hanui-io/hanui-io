@@ -46,6 +46,23 @@ describe('Tab 구조 (KRDS tab.html 기준)', () => {
     expect(w.classes()).toContain('layer');
     expect(w.get('.tab').classes()).toContain('full');
   });
+
+  // KRDS 원본 HTML은 `tab line full` 한 조합만 쓴다. 탭 전체를 가로지르는
+  // 회색 기준선이 `.tab.line.full .btn-tab`의 border-bottom에서만 나오므로,
+  // 기본값이 full이 아니면 원본에 없는 모양이 기본이 된다.
+  // 기본값은 눈에 안 보이는 약속이라 검사로 묶어 둔다.
+  it('아무 것도 안 주면 KRDS 기준 조합(tab line full)이다', () => {
+    const w = make();
+    const classes = w.get('.tab').classes();
+    expect(classes).toContain('line');
+    expect(classes).toContain('full');
+  });
+
+  it('full을 끌 수 있다 — 탭이 많고 화면이 좁을 때 쓴다', () => {
+    const w = make({ full: false });
+    expect(w.get('.tab').classes()).not.toContain('full');
+    expect(w.get('.tab').classes()).toContain('line');
+  });
 });
 
 describe('Tab — 원본 결함 ①②: role=tab을 초점 받는 요소로', () => {

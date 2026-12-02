@@ -1,0 +1,13 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      // 캐시를 끄는 이유 — 결과물이 이 패키지 바깥(apps/docs/public/vue-preview)으로
+      // 나간다. turbo는 패키지 밖 outputs를 복원하지 못하므로, 캐시가 맞았다고
+      // 빌드를 건너뛰면 docs에 미리보기가 없는 채로 배포된다.
+      "cache": false
+    }
+  }
+}

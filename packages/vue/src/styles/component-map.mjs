@@ -58,6 +58,13 @@ export const componentStyles = {
     partials: ['component/structured_list'],
   },
   // chip 배치(chip-wrap)와 chip 모양은 _form_chip.scss가 갖고 있다.
+  //
+  // `_form_layout.scss`는 **일부러 넣지 않는다.** legend를 주면
+  // `<fieldset class="fieldset">`로 그리는데, 그 클래스의 규칙
+  // (`display:flex; flex-direction:column; gap`)이 이 자리에서는 화면을 바꾸지
+  // 않는다 — 흐름에 남는 자식이 `.krds-check-area` 하나뿐이라 flex든 block이든
+  // 같다(실측: 양쪽 48px). 넣으면 check-area.css가 65.6 kB → 97.1 kB가 되고
+  // 얻는 것이 없다. 2026-12-01에 넣었다가 재어 보고 되돌렸다.
   CheckArea: {
     slug: 'check-area',
     partials: ['component/form_check', 'component/form_chip'],
@@ -102,9 +109,16 @@ export const componentStyles = {
   },
   Masthead: { slug: 'masthead', partials: ['component/masthead'] },
   // PC 전체메뉴와 같은 partial을 쓴다. 안에 krds-btn을 그린다.
+  // 검색 슬롯을 쓰면 `<div class="sch-input">`로 감싸는데, `.sch-input`은
+  // _form_layout.scss가 갖고 있다. `krds-` 접두사가 없어 오래 안 보였다
+  // — 2026-12-01에 검사를 넓히면서 찾았다.
   MobileMenu: {
     slug: 'mobile-menu',
-    partials: ['component/main_menu', 'component/button'],
+    partials: [
+      'component/main_menu',
+      'component/button',
+      'component/form_layout',
+    ],
   },
   // 닫기·확인 버튼을 안에 그린다.
   Modal: {

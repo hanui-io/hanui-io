@@ -75,8 +75,8 @@ export default function ButtonPage() {
                 reactCode={`import { Button } from '@/components/hanui/button'
 
 <Button variant="primary">Click me</Button>`}
-                vueCode={`<script setup>
-import { Button } from '@/components/hanui/Button.vue'
+                vueCode={`<script setup lang="ts">
+import { Button } from '@hanui/vue';
 </script>
 
 <template>
@@ -111,9 +111,8 @@ import { Button } from '@/components/hanui/Button.vue'
                   vueCode={`<Button variant="primary">Primary</Button>
 <Button variant="secondary">Secondary</Button>
 <Button variant="tertiary">Tertiary</Button>
-<Button variant="outline">Outline</Button>
-<Button variant="ghost">Ghost</Button>
-<Button variant="ghost-primary">Ghost Primary</Button>`}
+<Button variant="text">Text</Button>
+<Button variant="link">Link</Button>`}
                 />
               </Subsection>
 
@@ -134,11 +133,12 @@ import { Button } from '@/components/hanui/Button.vue'
 <Button size="md">Medium</Button>
 <Button size="lg">Large</Button>
 <Button size="xl">x-Large</Button>`}
-                  vueCode={`<Button size="xs">x-Small</Button>
-<Button size="sm">Small</Button>
-<Button size="md">Medium</Button>
-<Button size="lg">Large</Button>
-<Button size="xl">x-Large</Button>`}
+                  vueCode={`<!-- 기본값은 large다 (KRDS 기본값) -->
+<Button size="xsmall">x-Small</Button>
+<Button size="small">Small</Button>
+<Button size="medium">Medium</Button>
+<Button size="large">Large</Button>
+<Button size="xlarge">x-Large</Button>`}
                 />
               </Subsection>
 
@@ -159,16 +159,14 @@ import { Button } from '@/components/hanui/Button.vue'
                   reactCode={`<Button iconLeft={<ChevronLeftIcon />}>이전</Button>
 <Button iconRight={<ChevronRightIcon />}>다음</Button>
 <Button size="icon" iconLeft={<CheckIcon />} aria-label="확인" />`}
-                  vueCode={`<Button aria-label="확인">
-  <template #iconLeft><ChevronLeft /></template>
-  이전
+                  vueCode={`<!-- 아이콘 전용 버튼: icon + label. label은 sr-only로 렌더된다 -->
+<Button icon label="검색">
+  <i class="svg-icon ico-sch" />
 </Button>
-<Button>
-  다음
-  <template #iconRight><ChevronRight /></template>
-</Button>
-<Button size="icon" aria-label="확인">
-  <template #iconLeft><Check /></template>
+
+<!-- 테두리형 -->
+<Button icon border label="설정">
+  <i class="svg-icon ico-set" />
 </Button>`}
                 />
               </Subsection>
@@ -212,8 +210,6 @@ import { Button } from '@/components/hanui/Button.vue'
                 <FrameworkCodeBlock
                   reactCode={`<Button loading>처리 중...</Button>
 <Button loading disabled>제출 중...</Button>`}
-                  vueCode={`<Button loading>처리 중...</Button>
-<Button loading disabled>제출 중...</Button>`}
                 />
               </Subsection>
 
@@ -231,7 +227,7 @@ import { Button } from '@/components/hanui/Button.vue'
                   reactCode={`<Button disabled>비활성화</Button>
 <Button variant="outline" disabled>비활성화</Button>`}
                   vueCode={`<Button disabled>비활성화</Button>
-<Button variant="outline" disabled>비활성화</Button>`}
+<Button variant="secondary" disabled>비활성화</Button>`}
                 />
               </Subsection>
             </Section>

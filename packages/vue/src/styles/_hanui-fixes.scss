@@ -4,7 +4,7 @@
 // - vendor(KRDS 원본)는 수정하지 않고, 이 파일을 KRDS 다음에 불러와 덮어쓴다.
 // - 규칙마다 KRDS 버전과 근거를 적는다. KRDS 업데이트로 원본이 고쳐지면 해당 규칙을 지운다.
 // - 새 디자인을 추가하지 않는다. 값은 KRDS 토큰만 쓴다.
-// 결정 기록: project-notes/decisions.md, 결함 목록: project-notes/krds-source-audit.md
+// 결정 기록: hanui-cms의 docs/project-notes/decisions.md, 결함 목록: docs/project-notes/krds-source-audit.md
 
 // ---------------------------------------------------------------------------
 // 1. Footer 개인정보처리방침 강조 (KRDS v1.1.0)
@@ -95,4 +95,20 @@
 // 이미 순서와 무관하다.
 .krds-form-select.krds-form-select {
   --krds-form-select--color-text: var(--krds-light-color-text-disabled-on);
+}
+
+// ---------------------------------------------------------------------------
+// 7. Tab 가로 넘침 (KRDS v1.1.0)
+// `.krds-tab-area`가 `align-items: flex-start`라 `full` 없는 `.tab`에 폭 제약이 없다.
+// 탭이 많으면 `.tab`이 내용 너비로 커져 컨테이너를 넘치고, `> ul`의 `overflow-x: auto`가
+// 걸리지 않아 **페이지 전체가 가로로 밀린다**(WCAG 1.4.10 Reflow — 320px 폭에서 가로
+// 스크롤을 요구하면 안 된다). 실측: 358px 틀 안에서 `.tab` 525px, `body.scrollWidth` 549.
+// `max-width`만 묶으면 `> ul`의 `overflow-x: auto`가 살아 탭 띠 안에서 스크롤된다
+// (실측: `.tab` 525→310, ul이 310 안에서 525를 스크롤, 페이지 넘침 해소).
+//
+// `width`가 아니라 `max-width`인 이유 — `.tab.full`은 이미 `width: 100%`다.
+// `width`로 적으면 같은 속성을 두고 순서 다툼이 생긴다. `max-width`는 겹치지 않는다.
+// ---------------------------------------------------------------------------
+.krds-tab-area .tab {
+  max-width: 100%;
 }

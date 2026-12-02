@@ -11,6 +11,7 @@ import {
   PageNavigation,
   Installation,
   VueApiReference,
+  VuePreview,
 } from '@/components/content';
 import { CodeBlock } from '@/components/content/CodeBlock';
 import {
@@ -65,6 +66,19 @@ export default function DropMenuPage() {
               메뉴에 씁니다. 복잡한 2depth 구조에는 <Code>MainMenu</Code>를,
               모바일 전체 메뉴에는 <Code>MobileMenu</Code>를 쓰세요.
             </Body>
+            <div className="mt-4">
+              <VuePreview
+                slug="drop-menu"
+                title="DropMenu 컴포넌트 미리보기"
+                minHeight={320}
+              />
+            </div>
+            <div className="mt-4">
+              <CodeBlock
+                language="vue"
+                code={`<DropMenu label="전체 서비스" :items="items" />`}
+              />
+            </div>
           </Section>
 
           <Section level="h2">
@@ -107,10 +121,17 @@ const onSelect = (item, index) => {
                 <Code>wrapClass</Code>에 KRDS 래퍼 클래스를 넘겨 모양을
                 바꿉니다.
               </Body>
-              <CodeBlock
-                language="vue"
-                code={`<DropMenu label="나의 GOV" :items="items" wrap-class="my-drop" />`}
+              <VuePreview
+                slug="drop-menu-my-gov"
+                title="나의 GOV 드롭다운"
+                minHeight={320}
               />
+              <div className="mt-4">
+                <CodeBlock
+                  language="vue"
+                  code={`<DropMenu label="나의 GOV" :items="items" wrap-class="my-drop" />`}
+                />
+              </div>
             </Subsection>
 
             <Subsection level="h3">
@@ -122,15 +143,22 @@ const onSelect = (item, index) => {
                 토글 아이콘이 필요 없으면{' '}
                 <Code>:toggle-icon=&quot;false&quot;</Code>를 줍니다.
               </Body>
-              <CodeBlock
-                language="vue"
-                code={`<DropMenu
+              <VuePreview
+                slug="drop-menu-button"
+                title="버튼 모양을 바꾼 드롭다운"
+                minHeight={380}
+              />
+              <div className="mt-4">
+                <CodeBlock
+                  language="vue"
+                  code={`<DropMenu
   label="정렬"
   :items="items"
   button-class="krds-btn medium secondary"
   :toggle-icon="false"
 />`}
-              />
+                />
+              </div>
             </Subsection>
 
             <Subsection level="h3">
@@ -140,9 +168,15 @@ const onSelect = (item, index) => {
                 붙입니다. 버튼 자체를 바꾸려면 <Code>button</Code> 슬롯을
                 씁니다.
               </Body>
-              <CodeBlock
-                language="vue"
-                code={`<DropMenu label="나의 GOV" :items="items">
+              <VuePreview
+                slug="drop-menu-slots"
+                title="top·bottom 슬롯을 쓴 드롭다운"
+                minHeight={340}
+              />
+              <div className="mt-4">
+                <CodeBlock
+                  language="vue"
+                  code={`<DropMenu label="나의 GOV" :items="items">
   <template #top>
     <p class="drop-title">홍길동님</p>
   </template>
@@ -150,7 +184,13 @@ const onSelect = (item, index) => {
     <button type="button" class="krds-btn small text">로그아웃</button>
   </template>
 </DropMenu>`}
-              />
+                />
+              </div>
+              <Body className="leading-relaxed mt-3 text-sm text-krds-gray-60">
+                미리보기에서 버튼을 눌러 펼쳐 보세요. 펼쳐지는 목록은{' '}
+                <Code>position: absolute</Code>라 자리를 차지하지 않습니다 —
+                아래에 다른 내용이 있으면 그 위에 덮입니다.
+              </Body>
             </Subsection>
           </Section>
 

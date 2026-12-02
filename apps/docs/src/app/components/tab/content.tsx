@@ -11,6 +11,7 @@ import {
   PageNavigation,
   Installation,
   VueApiReference,
+  VuePreview,
 } from '@/components/content';
 import { CodeBlock } from '@/components/content/CodeBlock';
 import {
@@ -63,13 +64,24 @@ export default function TabPage() {
               React 쪽 <Code>Tabs</Code>는 KRDS 마크업이 아닌 별도 구현이라 다른
               문서로 둡니다.
             </Body>
-            <CodeBlock
-              language="vue"
-              code={`<Tab v-model="mode" :items="items" label="편집 방식">
+            {/* 실제 @hanui/vue 컴포넌트다. React 미리보기를 쓰면 화면과 코드가
+                서로 다른 것을 가리킨다 — 예제는 apps/vue-preview/src/examples/tab.vue */}
+            <VuePreview slug="tab" title="Tab 컴포넌트 미리보기" />
+            <div className="mt-4">
+              <CodeBlock
+                language="vue"
+                code={`<Tab v-model="mode" :items="items" label="편집 방식" full>
   <template #panel-0>에디터가 들어갑니다.</template>
   <template #panel-1>결과 화면이 들어갑니다.</template>
+  <template #panel-2>검토 화면이 들어갑니다.</template>
 </Tab>`}
-            />
+              />
+            </div>
+            <p className="mt-3 text-sm text-krds-gray-60">
+              미리보기는 실제 <code>@hanui/vue</code> 컴포넌트입니다.
+              방향키·Home·End로 옮겨보세요 — 비활성 탭(검토)은 건너뜁니다.
+              밝기는 문서 테마 토글이 아니라 운영체제 설정을 따릅니다.
+            </p>
           </Section>
 
           {/* 2. 설치 */}
@@ -98,7 +110,7 @@ const items = [
 </script>
 
 <template>
-  <Tab v-model="mode" :items="items" label="편집 방식">
+  <Tab v-model="mode" :items="items" label="편집 방식" full>
     <template #panel-0>에디터가 들어갑니다.</template>
     <template #panel-1>결과 화면이 들어갑니다.</template>
   </Tab>
@@ -113,28 +125,141 @@ const items = [
             <Subsection level="h3">
               <Heading level="h3" title="모양 바꾸기" />
               <Body className="leading-relaxed mb-3">
-                <Code>full</Code>은 탭 너비를 균등하게, <Code>layer</Code>는
-                레이어 안쪽 여백을 줍니다. 둘 다 KRDS 클래스 이름 그대로입니다.
+                <Code>full</Code>은 탭 너비를 균등하게 하고{' '}
+                <strong>탭 전체를 가로지르는 회색 기준선</strong>을 만듭니다. 그
+                선은 <Code>.tab.line.full .btn-tab</Code>의{' '}
+                <Code>border-bottom</Code>에서만 나옵니다 — 아래 두 모양을
+                비교해 보세요.
               </Body>
-              <CodeBlock
-                language="vue"
-                code={`<Tab v-model="tab" :items="items" label="구분" full layer />`}
+              <Body className="leading-relaxed mb-3">
+                <strong>
+                  <Code>full</Code>은 기본값입니다.
+                </strong>{' '}
+                KRDS 원본 HTML이 <Code>tab line full</Code> 한 조합만 쓰기
+                때문입니다 — 끄려면 <Code>:full=&quot;false&quot;</Code>를
+                넘기세요.
+              </Body>
+              <VuePreview
+                slug="tab-shape"
+                title="full 적용 여부 비교"
+                minHeight={320}
               />
+              <div className="mt-4">
+                <CodeBlock
+                  language="vue"
+                  code={`<!-- full은 기본값이라 적지 않아도 된다 -->
+<Tab v-model="tab" :items="items" label="구분" />
+
+<!-- 끌 때 -->
+<Tab v-model="tab" :items="items" label="구분" :full="false" />`}
+                />
+              </div>
+              <Body className="leading-relaxed mt-4">
+                <Code>layer</Code>는 <Code>.krds-tab-area.layer</Code> 클래스를
+                붙입니다. <strong>지금은 화면이 달라지지 않습니다</strong> —
+                KRDS 원본 스타일시트에 이 클래스 규칙이 없습니다. 원래 KRDS
+                자바스크립트가 탭을 찾는 선택자였는데, 이 컴포넌트는 그 의존을
+                없앴습니다. 레이어 안에서 직접 여백을 주고 싶을 때 걸이로
+                쓰세요.
+              </Body>
             </Subsection>
 
             <Subsection level="h3">
               <Heading level="h3" title="비활성 탭" />
               <Body className="leading-relaxed mb-3">
-                방향키로 이동할 때 비활성 탭은 건너뜁니다.
+                방향키로 이동할 때 비활성 탭은 건너뜁니다. 아래에서
+                &lsquo;작성&rsquo;에 초점을 두고 → 를 눌러 보세요 —
+                &lsquo;검토&rsquo;를 지나 &lsquo;발행&rsquo;으로 갑니다.
               </Body>
-              <CodeBlock
-                language="ts"
-                code={`const items = [
+              <VuePreview slug="tab-disabled" title="비활성 탭이 있는 Tab" />
+              <div className="mt-4">
+                <CodeBlock
+                  language="ts"
+                  code={`const items = [
   { label: '작성', value: 'write' },
   { label: '검토', value: 'review', disabled: true },
   { label: '발행', value: 'publish' },
 ];`}
+                />
+              </div>
+            </Subsection>
+
+            <Subsection level="h3">
+              <Heading level="h3" title="좁은 화면 — full을 뺄 때" />
+              <Body className="leading-relaxed mb-3">
+                <Code>full</Code>은 탭이 적을 때(두세 개에서 대여섯 개) 쓰는
+                모양입니다. <Code>.tab.full &gt; ul</Code>은 <Code>gap: 0</Code>
+                에 <Code>flex-wrap: wrap</Code>이라, 탭이 많고 화면이 좁으면{' '}
+                <strong>글자가 서로 붙거나 줄바꿈</strong>
+                됩니다.
+              </Body>
+              <Body className="leading-relaxed mb-3">
+                <Code>:full=&quot;false&quot;</Code>로 끄면 탭이 제 너비를
+                지키고 <strong>가로로 스크롤</strong>됩니다. KRDS 원본만으로는
+                이게 안 됩니다 — <Code>.krds-tab-area</Code>가{' '}
+                <Code>align-items: flex-start</Code>라 <Code>full</Code> 없는{' '}
+                <Code>.tab</Code>에 폭 제약이 없고, 탭 띠가 내용 너비로 커져
+                바깥을 넘칩니다. 그러면 스크롤되는 건 탭이 아니라 페이지입니다(
+                <strong>WCAG 1.4.10 Reflow 위반</strong>).{' '}
+                <Code>@hanui/vue</Code>는 <Code>.krds-tab-area .tab</Code>에{' '}
+                <Code>max-width: 100%</Code>를 더해 이것을 막습니다 — 쓰는
+                쪽에서 따로 넣을 것은 없습니다.
+              </Body>
+              <Body className="leading-relaxed mb-3">
+                그리고 <strong>회색 기준선이 사라집니다</strong> — 그 선은{' '}
+                <Code>.tab.line.full</Code>에만 있습니다. KRDS 원본
+                스타일시트로는 &lsquo;스크롤되면서 기준선도 있는&rsquo; 탭을
+                만들 수 없습니다.
+              </Body>
+              <Body className="leading-relaxed mb-4">
+                아래 세 틀은 모두 <strong>같은 7개 탭</strong>입니다. 폭과{' '}
+                <Code>full</Code> 여부만 다릅니다 — 미리보기가 iframe이라 그
+                안에서 레이아웃이 실제로 다시 계산됩니다.
+              </Body>
+
+              <Body className="text-sm text-krds-gray-60 mb-2">
+                넓은 화면 + <Code>full</Code> — 문제없습니다
+              </Body>
+              <VuePreview slug="tab-many" title="탭 7개, 넓은 화면, full" />
+
+              <Body className="text-sm text-krds-gray-60 mt-6 mb-2">
+                360px + <Code>full</Code> — 글자가 붙습니다
+              </Body>
+              <VuePreview
+                slug="tab-many"
+                title="탭 7개, 좁은 화면, full"
+                width={360}
               />
+
+              <Body className="text-sm text-krds-gray-60 mt-6 mb-2">
+                360px, <Code>full</Code> 끔 — 탭 띠 안에서 가로 스크롤. 기준선은
+                없습니다
+              </Body>
+              <VuePreview
+                slug="tab-scroll"
+                title="탭 7개, 좁은 화면, full 없음"
+                width={360}
+              />
+
+              <div className="mt-4">
+                <CodeBlock
+                  language="vue"
+                  code={`<!-- 기본값. KRDS 기준 조합(tab line full)이다 -->
+<Tab v-model="tab" :items="items" label="구분" />
+
+<!-- 탭이 많고 좁은 화면을 함께 볼 때 -->
+<Tab v-model="tab" :items="items" label="구분" :full="false" />`}
+                />
+              </div>
+
+              <Body className="leading-relaxed mt-4">
+                KRDS에 모바일 분기(<Code>max-width: 767px</Code>)가 있지만{' '}
+                <strong>탭에서는 화면이 달라지지 않습니다.</strong> 글자 크기를
+                PC용에서 모바일용 토큰으로 바꾸는데 두 값이 같습니다 —{' '}
+                <Code>heading-small</Code> 1.9rem, <Code>heading-xsmall</Code>{' '}
+                1.7rem으로 PC·모바일이 동일합니다. 좁은 화면에서 달라지는 것은
+                위 레이아웃뿐입니다.
+              </Body>
             </Subsection>
           </Section>
 

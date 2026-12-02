@@ -1,0 +1,4 @@
+[submodule "reference/krds-uiux"]
+	path = reference/krds-uiux
+	url = https://github.com/KRDS-uiux/krds-uiux.git
+	branch = main
