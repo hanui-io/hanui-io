@@ -29,7 +29,11 @@ export interface CheckAreaProps {
   legendHidden?: boolean;
   /** 안쪽 Radio가 공유할 name */
   name?: string;
-  /** 세로로 쌓기 (`.chk-column`) */
+  /**
+   * 세로로 쌓기 (`.chk-column`). **기본은 가로다** — KRDS `.krds-check-area`가
+   * `display: flex`이고 `.chk-column`이 세로를 덧붙이는 수정자다. 그래서 이
+   * 옵션은 바꿀 때만 넘긴다. 선택지 글이 길거나 많아 한 줄에 들어가지 않을 때 쓴다.
+   */
   column?: boolean;
   /** chip을 가로로 균등 배치 (`.chip-wrap`) */
   chipWrap?: boolean;

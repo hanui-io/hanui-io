@@ -62,7 +62,8 @@ export default function CheckAreaPage() {
             <div className="mt-4">
               <CodeBlock
                 language="vue"
-                code={`<CheckArea legend="받을 알림" column>
+                code={`<!-- 기본은 가로다 (KRDS .krds-check-area 기본값) -->
+<CheckArea legend="받을 알림">
   <Checkbox v-model="picked" value="notice" label="공지사항" />
   <Checkbox v-model="picked" value="comment" label="댓글 알림" />
 </CheckArea>`}
@@ -79,8 +80,12 @@ export default function CheckAreaPage() {
           <Section level="h2">
             <Heading level="h2" id="usage" title="사용법" />
             <Body className="leading-relaxed mb-3">
-              <Code>column</Code>은 세로로 쌓고, <Code>name</Code>을 주면 안쪽
-              Radio가 물려받습니다.
+              배치는 <strong>가로가 기본</strong>입니다 — KRDS{' '}
+              <Code>.krds-check-area</Code>가 <Code>display: flex</Code>이고,{' '}
+              <Code>.chk-column</Code>이 세로를 덧붙이는 수정자입니다. 그래서{' '}
+              <Code>column</Code>은 <strong>바꿀 때만 넘깁니다</strong>.
+              선택지가 길거나 많아 한 줄에 들어가지 않으면 세로로 쌓습니다.{' '}
+              <Code>name</Code>을 주면 안쪽 Radio가 물려받습니다.
             </Body>
             <CodeBlock
               language="vue"
@@ -93,7 +98,7 @@ const method = ref('parcel');
 </script>
 
 <template>
-  <CheckArea name="delivery" legend="배송 방법" column>
+  <CheckArea name="delivery" legend="배송 방법">
     <Radio v-model="method" value="parcel" label="택배" />
     <Radio v-model="method" value="visit" label="방문 수령" />
   </CheckArea>
@@ -144,6 +149,35 @@ const method = ref('parcel');
                 화면낭독기에만 읽힙니다. 위 미리보기(<Code>legend-hidden</Code>{' '}
                 없음)도 마찬가지로 보이지 않습니다.
               </Body>
+            </Subsection>
+
+            <Subsection level="h3">
+              <Heading level="h3" title="세로로 쌓기" />
+              <Body className="leading-relaxed mb-3">
+                <Code>column</Code>은 KRDS <Code>.chk-column</Code>으로 세로로
+                쌓습니다. <strong>바꿀 때만 넘기는 옵션입니다</strong> — 기본은
+                가로입니다.
+              </Body>
+              <Body className="leading-relaxed mb-3">
+                선택지 글이 길거나 많아 한 줄에 들어가지 않을 때 씁니다. 가로
+                배치로 두면 줄바꿈되면서 어느 설명이 어느 선택지에 붙는지
+                흐려집니다. 짧은 선택지 두세 개는 기본(가로)이 KRDS 예제의
+                모양입니다.
+              </Body>
+              <VuePreview
+                slug="check-area-column"
+                title="세로로 쌓은 CheckArea"
+              />
+              <div className="mt-4">
+                <CodeBlock
+                  language="vue"
+                  code={`<CheckArea name="delivery" legend="수령 방법" column>
+  <Radio v-model="method" value="parcel" label="택배로 받기 (3일 이내, 무료)" />
+  <Radio v-model="method" value="visit" label="방문 수령 (평일 09:00~18:00)" />
+  <Radio v-model="method" value="quick" label="퀵서비스 (당일, 요금 별도 부과)" />
+</CheckArea>`}
+                />
+              </div>
             </Subsection>
 
             <Subsection level="h3">
