@@ -35,9 +35,15 @@ export default function BlocksPage() {
         </Body>
         <List className="mt-4">
           <ListItem>
-            <strong>받아 쓸 수 없는 것을 가리키고 있었습니다.</strong>{' '}
-            <code>@hanui/react</code>는 더 이상 npm에 올리지 않습니다. 문서를
-            따라가도 설치가 되지 않는 상태였습니다.
+            <strong>npm 패키지가 문서보다 한참 뒤에 멈춰 있었습니다.</strong>{' '}
+            <code>@hanui/react</code>는 2026년 3월 <code>0.3.1</code>이
+            마지막이고 더 올리지 않습니다. <code>import</code>해서 쓰는 분에게는
+            이 구획들이 자기 버전에 없는 것을 가리키고 있었습니다.{' '}
+            <strong>
+              다만 <code>npx hanui add</code>는 지금도 됩니다
+            </strong>{' '}
+            — CLI는 npm이 아니라 저장소의 <code>packages/react/src</code>에서
+            소스를 복사하고, 그 소스는 남겨뒀습니다.
           </ListItem>
           <ListItem>
             <strong>주소 하나가 두 가지를 말했습니다.</strong> 같은 사이트에서

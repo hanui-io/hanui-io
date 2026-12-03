@@ -13,4 +13,5 @@ export { Installation } from './Installation';
 export { PageHeader } from './PageHeader';
 export { VueApiReference } from './VueApiReference';
 export { UnlessVueApi } from './UnlessVueApi';
+export { WhenVueApi } from './WhenVueApi';
 export { VueOverviewPending } from './VueOverviewPending';

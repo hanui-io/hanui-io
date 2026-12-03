@@ -32,11 +32,28 @@ export function VuePreview({
    * 같은 페이지에 React로 끼워 넣었다면 바깥 뷰포트에 묶여 못 한다.
    */
   width,
+  /**
+   * 틀을 **이 폭으로 넓히고 가로 스크롤**을 붙인다(px). `width`가 틀을 좁히는
+   * 쪽이라면 이쪽은 넓히는 쪽이다.
+   *
+   * 왜 필요한가 — KRDS는 PC 주메뉴를 `@media (max-width: 1023px)`에서
+   * `display: none`으로 감춘다(모바일에서는 MobileMenu가 대신한다).
+   * 그런데 **문서 본문 칸은 1512px 화면에서 896px**이다(2026-12-03 실측).
+   * 그냥 싣으면 미리보기가 빈 칸으로 나온다 — 실제로 그렇게 만들어 봤다.
+   *
+   * 왜 `transform: scale`로 줄이지 않는가 — 줄이면 글자 크기와 터치 영역이
+   * 실제와 달라져, 그 둘을 보려고 싣는 미리보기가 거짓이 된다.
+   *
+   * 가로로 스크롤되는 영역은 **키보드로도 스크롤할 수 있어야 한다**
+   * (WCAG 2.1.1). 그래서 `tabindex=0`과 이름을 붙인다.
+   */
+  scroll,
 }: {
   slug: string;
   title: string;
   minHeight?: number;
   width?: number;
+  scroll?: number;
 }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(minHeight);
@@ -79,10 +96,18 @@ export function VuePreview({
 
   return (
     <div
-      className="relative overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800"
+      className={
+        'relative rounded-lg border border-gray-200 dark:border-gray-800 ' +
+        (scroll ? 'overflow-x-auto' : 'overflow-hidden')
+      }
       // 폭을 지정해도 왼쪽에 붙인다. 가운데로 모으면 위아래 틀과 왼쪽 끝이
       // 어긋나, 같은 컴포넌트를 폭만 바꿔 비교하는 것이 눈에 안 들어온다.
       style={width ? { width } : undefined}
+      // 가로 스크롤 영역만 초점을 받는다. 스크롤할 것이 없는데 tabindex를
+      // 붙이면 Tab을 한 번 더 눌러야 지나갈 수 있는 빈 정거장이 된다.
+      tabIndex={scroll ? 0 : undefined}
+      role={scroll ? 'region' : undefined}
+      aria-label={scroll ? `${title} (가로로 스크롤됩니다)` : undefined}
     >
       <iframe
         ref={ref}
@@ -91,8 +116,10 @@ export function VuePreview({
         // 슬러그는 쿼리로 넘긴다 — 경로로 하면 Next가 자기 라우트로 본다.
         src={`/vue-preview/index.html?c=${encodeURIComponent(slug)}`}
         title={title}
-        style={{ height }}
-        className="block w-full border-0"
+        style={
+          scroll ? { height, width: scroll, maxWidth: 'none' } : { height }
+        }
+        className={'block border-0 ' + (scroll ? '' : 'w-full')}
         onLoad={ask}
       />
     </div>

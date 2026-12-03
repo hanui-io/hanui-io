@@ -28,7 +28,6 @@ type VueEmit = { name: string; payload: string; description: string };
 type VueComponentApi = {
   component: string;
   install: string;
-  description: string;
   props: VueProp[];
   emits: VueEmit[];
   slots: string[];
@@ -143,11 +142,13 @@ export function VueApiReference({
 
   return (
     <div className="mt-8">
-      <Heading level="h2" id="vue-api" title={title} />
-      {api.description && (
-        <Body className="mt-2 text-krds-gray-70">{api.description}</Body>
-      )}
-
+      {/*
+        화면에서는 감춘다 — 바로 위 탭 이름이 이미 "API 레퍼런스"라 같은 글자가
+        두 번 나온다. 지우지는 않는다: 탭 이름은 `tab` 역할이지 제목이 아니라서,
+        없애면 이 탭의 표들이 **제목 없는 영역**에 떠 있게 되고 화면낭독기의
+        제목 목록에서 사라진다. 개요 탭의 `id="overview"`와 같은 처리다.
+      */}
+      <Heading level="h2" id="vue-api" title={title} className="sr-only" />
       {api.props.length > 0 && (
         <>
           <Heading level="h3" id="vue-api-props" title="Props" />
