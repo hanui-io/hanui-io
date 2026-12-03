@@ -359,3 +359,43 @@ describe('API 레퍼런스 탭', () => {
     );
   });
 });
+
+/**
+ * 탭 이름과 같은 제목은 **화면에서 감춘다.**
+ *
+ * 왜 지우지 않는가 — 탭 이름은 `tab` 역할이지 제목이 아니다. h2를 없애면 그
+ * 탭의 표들이 제목 없는 영역에 떠 있게 되고, 화면낭독기의 제목 목록에서
+ * 사라진다. 그래서 `sr-only`로 둔다. 개요 탭의 `id="overview"`가 이미 그렇게
+ * 되어 있었는데 API 탭만 빠져 있었다(2026-12-03, 48개 문서).
+ *
+ * 탭이 없는 문서는 그 h2가 유일한 제목이라 보이는 것이 맞다 — 그래서 탭이
+ * 있는 문서만 본다.
+ */
+describe('탭 이름과 겹치는 제목', () => {
+  const tabbed = pages.filter((p) =>
+    p.src.includes('<TabsTrigger value="api">')
+  );
+
+  test('대상 문서를 읽었다 — 경로가 바뀌면 이 검사가 조용히 비어버린다', () => {
+    assert.ok(tabbed.length > 50, `탭이 있는 문서가 ${tabbed.length}개뿐이다.`);
+  });
+
+  // **글자가 같은 것만** 본다. `header`·`main-menu`처럼 개요 자리에
+  // "컴포넌트 목록" 같은 다른 제목을 쓴 문서는 겹치지 않으므로 보여야 한다.
+  for (const 이름 of ['개요', 'API 레퍼런스']) {
+    test(`탭 이름과 같은 "${이름}" 제목은 sr-only다`, () => {
+      const 보이는것 = tabbed
+        .filter((p) =>
+          [...p.src.matchAll(/<Heading[^>]*?\/>/gs)].some(
+            (m) => m[0].includes(`title="${이름}"`) && !m[0].includes('sr-only')
+          )
+        )
+        .map((p) => p.slug);
+      assert.deepEqual(
+        보이는것,
+        [],
+        `탭 이름과 같은 글자가 화면에 두 번 나온다: ${보이는것.join(', ')}`
+      );
+    });
+  }
+});
