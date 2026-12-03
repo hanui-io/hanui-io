@@ -161,11 +161,6 @@ function readTypeAliases(text) {
   return out;
 }
 
-function describe(text) {
-  const m = text.match(/\/\*\*\s*\n\s*\*\s*(.+)/);
-  return m ? m[1].trim() : '';
-}
-
 /** `<dir>/<Name>/<Name>.vue` 묶음을 읽어 슬러그→API 맵으로 */
 function collect(dir) {
   if (!fs.existsSync(dir)) return {}; // 폴더가 없으면 빈 목록 (Vue 블록이 오늘 그렇다)
@@ -185,7 +180,6 @@ function collect(dir) {
     out[slug] = {
       component: comp,
       install: kebab(comp),
-      description: describe(text),
       props: readProps(text, comp).map((p) => ({
         ...p,
         type: aliases[p.type] ?? p.type,
