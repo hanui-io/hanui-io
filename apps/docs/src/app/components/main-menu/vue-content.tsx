@@ -230,15 +230,19 @@ export function MainMenuVueContent() {
             <Code>aria-haspopup</Code>이 붙습니다.
           </ListItem>
           <ListItem>
-            방향키로 같은 단계의 형제 메뉴를 오갑니다. <Code>Home</Code>·
-            <Code>End</Code>는 그 단계의 처음·끝으로 갑니다.{' '}
-            <strong>
-              네 방향키가 모두 &ldquo;같은 단계의 이전·다음&rdquo;입니다
-            </strong>{' '}
-            — 1depth에서 <Code>↓</Code>를 눌러도 하위 메뉴가 열리지 않고 옆
-            메뉴로 갑니다. KRDS 원본(<Code>krds_mainMenuPC</Code>)이 그렇게 되어
-            있어 그대로 두었습니다. 축을 가르는 APG menubar 권고와는 다르며,
-            고칠지는 아직 정하지 않았습니다.
+            <strong>방향키가 축을 가릅니다.</strong> 1depth는 가로로 놓여 있으니{' '}
+            <Code>←</Code> <Code>→</Code>가 형제 이동이고, <Code>↓</Code>는{' '}
+            <strong>하위 메뉴를 열면서 그 안으로 들어갑니다</strong> (
+            <Code>↑</Code>는 열고 마지막 항목으로). 패널 안은 세로로 놓여 있으니{' '}
+            <Code>↑</Code> <Code>↓</Code>가 형제 이동, <Code>→</Code>가 3depth
+            진입, <Code>←</Code>가 한 단계 위입니다. <Code>Home</Code>·
+            <Code>End</Code>는 그 단계의 처음·끝, 끝에서 더 가면 처음으로
+            돌아옵니다.
+          </ListItem>
+          <ListItem>
+            <Code>←</Code>는 <strong>닫지 않고 초점만 위로 올립니다.</strong>{' '}
+            닫는 것은 <Code>Esc</Code>가 맡습니다 — 둘을 겹치면 한 단계 뒤로
+            가려다 메뉴 전체가 사라집니다.
           </ListItem>
           <ListItem>
             <Code>Esc</Code>로 닫으면 <strong>눌렀던 1depth 버튼으로</strong>{' '}
@@ -263,6 +267,16 @@ export function MainMenuVueContent() {
             넣었고, 그 밖에 셋을 더 바꿨습니다.
           </Body>
           <List>
+            <ListItem>
+              원본은{' '}
+              <strong>
+                네 방향키를 모두 &ldquo;같은 단계의 이전·다음&rdquo;으로
+              </strong>{' '}
+              다룹니다. 가로로 놓인 1depth에서 <Code>↓</Code>를 눌러도 하위가
+              열리지 않고 옆 메뉴로 가, 키보드로는 메가메뉴 안을 방향키로 훑을
+              수 없었습니다. APG menubar 권고대로{' '}
+              <strong>축을 가르도록 고쳤습니다.</strong>
+            </ListItem>
             <ListItem>
               원본은 <Code>Home</Code>·<Code>End</Code>가 2depth에서도 1depth의
               처음·끝으로 튑니다. <strong>같은 단계 안에서</strong> 움직이도록
