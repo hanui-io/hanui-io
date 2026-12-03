@@ -316,3 +316,46 @@ describe('Vue 미리보기 예제', () => {
     assert.deepEqual(unnamed, [], `title 없는 미리보기: ${unnamed.join(', ')}`);
   });
 });
+
+/**
+ * API 레퍼런스는 **탭 안에** 들어가야 한다.
+ *
+ * 왜 — `VueApiReference`를 탭 밖에 두면 개요를 끝까지 스크롤한 자리에 표가
+ * 그냥 이어 붙는다. 화면은 멀쩡해 보이지만 "API 레퍼런스" 탭이 아예 없어서,
+ * 찾아 들어갈 길이 사라진다. 2026-12-03에 `main-menu`·`header` 두 곳이
+ * 실제로 그 상태였고 빌드·타입·린트가 모두 통과하고 있었다.
+ *
+ * 규격은 docs/component-doc-page.md.
+ */
+describe('API 레퍼런스 탭', () => {
+  const withApi = pages.filter((p) => p.src.includes('<VueApiReference />'));
+
+  test('대상 문서를 읽었다 — 경로가 바뀌면 이 검사가 조용히 비어버린다', () => {
+    assert.ok(
+      withApi.length > 50,
+      `VueApiReference를 쓰는 문서가 ${withApi.length}개뿐이다. 경로를 확인하라.`
+    );
+  });
+
+  test('VueApiReference를 쓰면 탭도 있다', () => {
+    const 탭없음 = withApi
+      .filter((p) => !p.src.includes('<TabsTrigger value="api">'))
+      .map((p) => p.slug);
+    assert.deepEqual(
+      탭없음,
+      [],
+      `API 레퍼런스가 탭 밖에 있다 — 들어갈 길이 없다: ${탭없음.join(', ')}`
+    );
+  });
+
+  test('API 탭 이름이 같다 — 문서마다 다르면 찾지 못한다', () => {
+    const 다른이름 = withApi
+      .filter((p) => !p.src.includes('<TabsTrigger value="api">API 레퍼런스'))
+      .map((p) => p.slug);
+    assert.deepEqual(
+      다른이름,
+      [],
+      `API 탭 이름이 다르다: ${다른이름.join(', ')}`
+    );
+  });
+});
