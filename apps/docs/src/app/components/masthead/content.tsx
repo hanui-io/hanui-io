@@ -1,6 +1,7 @@
 'use client';
 
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { MastheadVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { Masthead as MastheadComponent } from '@hanui/react';
@@ -52,7 +53,9 @@ export default function MastheadPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <MastheadVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* Overview */}
             <Section level="h2">

@@ -199,6 +199,44 @@ Vue props 표는 **쓰지 않는다.** `VueApiReference`가 `packages/vue`의 `.
 
 ---
 
+## React 문서에 Vue 예제를 더할 때
+
+React 기준으로 쓰인 문서에 Vue 예제를 쓰는 경우다. React 내용은 `react.hanui.io`가
+그대로 쓰므로 **지우지 않는다.** 주소마다 다른 개요를 보여준다.
+
+```
+components/<슬러그>/
+├── page.tsx         서버 컴포넌트. metadata만.
+├── content.tsx      'use client'. React 개요 + 두 갈래 배선.
+└── vue-content.tsx  'use client'. Vue 개요. `WhenVueApi` 안에서만 그려진다.
+```
+
+`content.tsx`의 개요 탭은 이렇게 갈린다.
+
+```tsx
+<TabsContent value="overview">
+  <WhenVueApi>
+    <SkipLinkVueContent />
+  </WhenVueApi>
+  <UnlessVueApi>{/* React 개요 */}</UnlessVueApi>
+</TabsContent>
+```
+
+`WhenVueApi`는 `UnlessVueApi`의 반대쪽이고 **판단 기준이 같다**("이 문서에 Vue API가
+있는가"). 기준이 다르면 Vue 버전이 없는 컴포넌트에서 둘 다 켜져 개요가 두 벌 쌓인다.
+
+**왜 파일을 나누나** — 한 파일에 두면 `id="overview"`·`id="usage"`가 두 벌 생긴다.
+화면에는 한쪽만 그려지니 DOM은 멀쩡하지만, 읽는 사람도 검사도 어느 쪽 절인지
+구분할 수 없다.
+
+`vue-content.tsx`의 절 순서와 내용은 위 「개요 탭」과 같다. 설치도 직접 넣는다 —
+`VueOverviewPending`이 하던 일을 이 파일이 가져온 것이다.
+
+**아직 Vue 예제를 안 쓴 문서**는 그대로 `<VueOverviewPending />`을 둔다. 한 페이지에
+그것과 `WhenVueApi`가 같이 있으면 안 된다(안내와 본문이 겹친다). 검사가 잡는다.
+
+---
+
 ## 한 페이지에 두 프레임워크를 섞지 않는다
 
 주소가 프레임워크를 고른다(`vue.hanui.io` / `react.hanui.io`). 한 화면에 Vue와 React가 같이 있으면 어느 쪽을 쓰는지 헷갈린다.
