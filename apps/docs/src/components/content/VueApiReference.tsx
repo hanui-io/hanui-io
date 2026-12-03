@@ -28,7 +28,6 @@ type VueEmit = { name: string; payload: string; description: string };
 type VueComponentApi = {
   component: string;
   install: string;
-  description: string;
   props: VueProp[];
   emits: VueEmit[];
   slots: string[];
@@ -144,10 +143,6 @@ export function VueApiReference({
   return (
     <div className="mt-8">
       <Heading level="h2" id="vue-api" title={title} />
-      {api.description && (
-        <Body className="mt-2 text-krds-gray-70">{api.description}</Body>
-      )}
-
       {api.props.length > 0 && (
         <>
           <Heading level="h3" id="vue-api-props" title="Props" />
