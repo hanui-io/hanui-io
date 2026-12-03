@@ -271,7 +271,11 @@ describe('MainMenu 키보드 이동', () => {
       new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
     );
 
-  it('1depth에서 방향키로 이전·다음, Home·End로 처음·끝', () => {
+  // 축을 가른다 — 1depth는 가로(←→), 패널 안은 세로(↑↓).
+  // KRDS 원본은 네 방향키가 모두 "같은 단계의 이전·다음"이라 가로 메뉴에서
+  // ↓를 눌러도 하위가 열리지 않았다. APG menubar 권고대로 바꿨다.
+
+  it('1depth는 ←→로 오가고 끝에서 처음으로 돌아온다 (Home·End 포함)', () => {
     const wrapper = mountMenu();
     const [about, news, civil] = mainTriggers(wrapper).map(
       (t) => t.element as HTMLElement
@@ -279,14 +283,57 @@ describe('MainMenu 키보드 이동', () => {
     about.focus();
     press(about, 'ArrowRight');
     expect(document.activeElement).toBe(news);
-    press(news, 'ArrowDown');
+    press(news, 'ArrowRight');
     expect(document.activeElement).toBe(civil);
-    press(civil, 'ArrowLeft');
-    expect(document.activeElement).toBe(news);
-    press(news, 'End');
-    expect(document.activeElement).toBe(civil);
+    press(civil, 'ArrowRight');
+    expect(document.activeElement).toBe(about); // 끝에서 처음으로
+    press(about, 'ArrowLeft');
+    expect(document.activeElement).toBe(civil); // 처음에서 끝으로
     press(civil, 'Home');
     expect(document.activeElement).toBe(about);
+    press(about, 'End');
+    expect(document.activeElement).toBe(civil);
+  });
+
+  it('1depth에서 ↓는 하위 메뉴를 열고 첫 항목으로 들어간다', async () => {
+    const wrapper = mountMenu();
+    const about = mainTriggers(wrapper)[0].element as HTMLElement;
+    about.focus();
+    press(about, 'ArrowDown');
+    await flushPromises();
+    expect(about.getAttribute('aria-expanded')).toBe('true');
+    const subs = wrapper.findAll('.gnb-main-list > ul > li > .gnb-sub-trigger');
+    expect(document.activeElement).toBe(subs[0].element);
+  });
+
+  it('1depth에서 ↑는 열고 마지막 항목으로 간다', async () => {
+    const wrapper = mountMenu();
+    const about = mainTriggers(wrapper)[0].element as HTMLElement;
+    about.focus();
+    press(about, 'ArrowUp');
+    await flushPromises();
+    const subs = wrapper.findAll('.gnb-main-list > ul > li > .gnb-sub-trigger');
+    expect(document.activeElement).toBe(subs[subs.length - 1].element);
+  });
+
+  it('바로 이동 링크(.is-link)에서는 ↓가 아무것도 열지 않는다', async () => {
+    const wrapper = mountMenu();
+    const civil = mainTriggers(wrapper)[2].element as HTMLElement;
+    civil.focus();
+    press(civil, 'ArrowDown');
+    await flushPromises();
+    expect(document.activeElement).toBe(civil);
+    expect(wrapper.findAll('.gnb-toggle-wrap.is-open')).toHaveLength(0);
+  });
+
+  it('단일 목록(.single-list)은 ↓로 링크에 바로 들어간다', async () => {
+    const wrapper = mountMenu();
+    const news = mainTriggers(wrapper)[1].element as HTMLElement;
+    news.focus();
+    press(news, 'ArrowDown');
+    await flushPromises();
+    const links = wrapper.findAll('.single-list a[href]');
+    expect(document.activeElement).toBe(links[0].element);
   });
 
   it('2depth에서는 같은 단계 안에서만 이동한다 (Home/End 포함)', async () => {
@@ -302,14 +349,55 @@ describe('MainMenu 키보드 이동', () => {
     expect(document.activeElement).toBe(subs[3]);
     press(subs[3], 'Home');
     expect(document.activeElement).toBe(subs[0]);
+    press(subs[0], 'ArrowUp');
+    expect(document.activeElement).toBe(subs[3]); // 끝에서 돌아온다
   });
 
-  it('처음·끝에서 더 가면 그대로 둔다', () => {
+  it('2depth에서 ←는 1depth로 올라가되 닫지는 않는다 — 닫는 것은 Esc다', async () => {
     const wrapper = mountMenu();
     const about = mainTriggers(wrapper)[0].element as HTMLElement;
-    about.focus();
-    press(about, 'ArrowLeft');
+    await mainTriggers(wrapper)[0].trigger('click');
+    const sub = wrapper.find('.gnb-main-list > ul > li > .gnb-sub-trigger')
+      .element as HTMLElement;
+    sub.focus();
+    press(sub, 'ArrowLeft');
     expect(document.activeElement).toBe(about);
+    // 닫혔다면 여기서 드러난다 — 속성은 다음 렌더에 바뀌므로 기다려야 한다
+    await flushPromises();
+    expect(about.getAttribute('aria-expanded')).toBe('true');
+    expect(wrapper.findAll('.gnb-toggle-wrap.is-open')).toHaveLength(1);
+  });
+
+  it('2depth에서 →는 3depth로 들어가고, 3depth에서 ←로 돌아온다', async () => {
+    const wrapper = mountMenu();
+    await mainTriggers(wrapper)[0].trigger('click');
+    const sub = wrapper.find('.gnb-main-list > ul > li > .gnb-sub-trigger')
+      .element as HTMLElement;
+    sub.focus();
+    press(sub, 'ArrowRight');
+    await flushPromises();
+    const leaves = wrapper
+      .findAll('.gnb-sub-list.active a[href]')
+      .map((l) => l.element as HTMLElement);
+    expect(document.activeElement).toBe(leaves[0]);
+    press(leaves[0], 'ArrowDown');
+    expect(document.activeElement).toBe(leaves[1]);
+    press(leaves[1], 'End');
+    expect(document.activeElement).toBe(leaves[leaves.length - 1]);
+    press(document.activeElement!, 'ArrowLeft');
+    expect(document.activeElement).toBe(sub);
+  });
+
+  it('3depth가 없는 2depth(.is-link)에서는 →가 아무 일도 하지 않는다', async () => {
+    const wrapper = mountMenu();
+    await mainTriggers(wrapper)[0].trigger('click');
+    const subs = wrapper
+      .findAll('.gnb-main-list > ul > li > .gnb-sub-trigger')
+      .map((s) => s.element as HTMLElement);
+    subs[2].focus(); // 찾아오시는 길 — 바로 이동 링크
+    press(subs[2], 'ArrowRight');
+    await flushPromises();
+    expect(document.activeElement).toBe(subs[2]);
   });
 });
 
