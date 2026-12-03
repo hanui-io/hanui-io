@@ -1,7 +1,8 @@
 'use client';
 
 // Docs layout components
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { MainMenuVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -183,7 +184,9 @@ export default function MainMenuPage() {
       </Alert>
 
       {/* 컴포넌트 목록 */}
-      <VueOverviewPending />
+      <WhenVueApi>
+        <MainMenuVueContent />
+      </WhenVueApi>
       <UnlessVueApi>
         <Section level="h2">
           <Heading level="h2" id="overview" title="컴포넌트 목록" />
