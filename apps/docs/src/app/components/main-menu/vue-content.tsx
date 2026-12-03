@@ -48,6 +48,12 @@ export function MainMenuVueContent() {
           이 메뉴를 1024px 미만에서 <Code>display: none</Code>으로 감추기
           때문입니다 — 문서 본문 칸(896px)에 그대로 실으면 빈 칸이 됩니다.
         </Body>
+        <Body className="leading-relaxed mt-2 text-sm text-krds-gray-60">
+          이 예제는 <Code>기관 소개</Code>에 <Code>selected</Code>를 주었습니다.
+          그래서 <strong>메뉴를 닫아도 밑줄이 남습니다</strong> — 고장이 아니라
+          &ldquo;지금 이 대분류 안에 있다&rdquo;는 표시입니다. 펼쳐진 상태를
+          함께 보여주려고 뜨자마자 첫 메뉴를 열어 둡니다.
+        </Body>
       </Section>
 
       {/* 2. 설치 */}
@@ -225,7 +231,14 @@ export function MainMenuVueContent() {
           </ListItem>
           <ListItem>
             방향키로 같은 단계의 형제 메뉴를 오갑니다. <Code>Home</Code>·
-            <Code>End</Code>는 그 단계의 처음·끝으로 갑니다.
+            <Code>End</Code>는 그 단계의 처음·끝으로 갑니다.{' '}
+            <strong>
+              네 방향키가 모두 &ldquo;같은 단계의 이전·다음&rdquo;입니다
+            </strong>{' '}
+            — 1depth에서 <Code>↓</Code>를 눌러도 하위 메뉴가 열리지 않고 옆
+            메뉴로 갑니다. KRDS 원본(<Code>krds_mainMenuPC</Code>)이 그렇게 되어
+            있어 그대로 두었습니다. 축을 가르는 APG menubar 권고와는 다르며,
+            고칠지는 아직 정하지 않았습니다.
           </ListItem>
           <ListItem>
             <Code>Esc</Code>로 닫으면 <strong>눌렀던 1depth 버튼으로</strong>{' '}
