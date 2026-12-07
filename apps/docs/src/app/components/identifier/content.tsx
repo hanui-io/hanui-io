@@ -1,7 +1,8 @@
 'use client';
 
 // Docs layout components
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { IdentifierVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -49,7 +50,9 @@ export default function IdentifierPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <IdentifierVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* Overview */}
             <Section level="h2">

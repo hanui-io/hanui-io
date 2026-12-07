@@ -53,9 +53,15 @@ export const componentStyles = {
   Breadcrumb: { slug: 'breadcrumb', partials: ['component/breadcrumb'] },
   Button: { slug: 'button', partials: ['component/button'] },
   // KRDS 이름은 structured_list다. 슬러그도 그쪽을 따른다(디렉터리만 CardList).
+  //
+  // `component/badge`가 필요한 이유 — 카드 머리에 분류 뭇지를 그린다
+  // (`CardList.vue`가 `<Badge>`를 import한다. KRDS 원본도 `structured_list.html:6`에서
+  // `.krds-badge bg-light-primary`를 쓴다). 빼면 뭇지가 맨 글자로 나온다 —
+  // 2026-12-07에 미리보기를 띄우고나서 찾았다. 색이 빠졌을 뿐 빌드도
+  // 타입도 검사도 전부 초록이었다.
   CardList: {
     slug: 'structured-list',
-    partials: ['component/structured_list'],
+    partials: ['component/structured_list', 'component/badge'],
   },
   // chip 배치(chip-wrap)와 chip 모양은 _form_chip.scss가 갖고 있다.
   //

@@ -464,3 +464,57 @@ describe('기반과 조각이 서로 겹치지 않는다', () => {
         assert.ok(all.has(p), `allPartials에 ${p}가 없다`);
   });
 });
+
+describe('다른 컴포넌트를 안에 그리면 그쪽 partial도 선언한다', () => {
+  /**
+   * 왜 이 검사가 따로 필요한가 —
+   *
+   * 위의 「컴포넌트가 쓰는 KRDS 클래스」 검사는 `.vue` 안에 **글자로 적힌**
+   * `krds-` 클래스를 본다. 그런데 `CardList`는 뱃지를 `<Badge>` 컴포넌트로
+   * 그린다. `.krds-badge`라는 글자가 `CardList.vue` 어디에도 없으니 그 검사가
+   * 지나갔고, `structured-list.css`에 뱃지 모양이 빠진 채로 배포됐다.
+   * 빌드도 타입도 린트도 전부 초록이었고, 미리보기를 띄우고서야 뱃지가
+   * 맨 글자로 나오는 것이 보였다(2026-12-07).
+   *
+   * 그래서 **import를 따라간다** — 형제 컴포넌트를 import하면 그 컴포넌트의
+   * partial을 모두 자기 목록에 담고 있어야 한다.
+   */
+  const importsOf = (dir) => {
+    const found = new Set();
+    for (const f of readdirSync(join(COMPONENTS, dir))) {
+      if (!f.endsWith('.vue')) continue;
+      const src = readFileSync(join(COMPONENTS, dir, f), 'utf8');
+      for (const m of src.matchAll(
+        /from\s+'\.\.\/([A-Za-z]+)\/[A-Za-z]+\.vue'/g
+      )) {
+        if (m[1] !== dir) found.add(m[1]);
+      }
+    }
+    return [...found];
+  };
+
+  const pairs = componentDirs.flatMap((dir) =>
+    importsOf(dir).map((used) => [dir, used])
+  );
+
+  test('형제 import를 하나라도 찾았다 — 정규식이 낡으면 이 검사가 조용히 비어버린다', () => {
+    assert.ok(
+      pairs.length >= 1,
+      '형제 컴포넌트를 import하는 컴포넌트를 하나도 못 찾았다. import 꼴이 바뀌었나?'
+    );
+  });
+
+  for (const [dir, used] of pairs) {
+    test(`${dir}는 ${used}의 partial을 함께 선언한다`, () => {
+      const mine = new Set(componentStyles[dir]?.partials ?? []);
+      const theirs = componentStyles[used]?.partials ?? [];
+      const missing = theirs.filter((p) => !mine.has(p));
+      assert.deepEqual(
+        missing,
+        [],
+        `${dir}가 ${used}를 안에 그리는데 ${missing.join(', ')}를 선언하지 않았다. ` +
+          `그 모양이 ${componentStyles[dir]?.slug}.css에서 빠진다.`
+      );
+    });
+  }
+});
