@@ -241,15 +241,8 @@
         "name": "legend",
         "type": "string",
         "required": false,
-        "description": "그룹 이름. 주면 진짜 `<fieldset><legend>`로 렌더해 그룹에 이름이 생긴다",
+        "description": "그룹 이름. 진짜 `<fieldset><legend>`로 렌더된다. 화면낭독기 전용이다",
         "default": null
-      },
-      {
-        "name": "legendHidden",
-        "type": "boolean",
-        "required": false,
-        "description": "legend를 화면에서 숨기고 스크린리더에만 남긴다 (`.sr-only`)",
-        "default": "false"
       },
       {
         "name": "name",
@@ -269,7 +262,7 @@
         "name": "chipWrap",
         "type": "boolean",
         "required": false,
-        "description": "chip을 가로로 균등 배치 (`.chip-wrap`)",
+        "description": "chip을 한 줄에 **균등하게** 나눠 배치 (`.chip-wrap`). KRDS에서 이 틀의 자식 규칙은 전부 `.radio`를 가리킨다 (_form_check.scss:22-34: `width: 100%`, `padding: 0`, 안 고른 항목의 체크 표시 감추기). 즉 **라디오 칩 전용**이다 — 기간·등급처럼 선택지가 대등해 칸을 똑같이 나눠야 할 때 쓴다. 체크박스 칩에는 쓰지 않는다. `justify-content: space-between`만 걸려 칩이 제 너비 그대로 흩어진다. 그때는 기본 틀(`.krds-check-area`)이 맞다.",
         "default": "false"
       }
     ],
