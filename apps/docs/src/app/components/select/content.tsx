@@ -1,7 +1,8 @@
 'use client';
 
 // Docs layout components
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { SelectVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -65,7 +66,9 @@ export default function SelectPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <SelectVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* 1. 개요 */}
             <Section level="h2">

@@ -1,7 +1,8 @@
 'use client';
 
 // Docs layout components
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { TextareaVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -54,7 +55,9 @@ export default function TextareaPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <TextareaVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* 1. 개요 */}
             <Section level="h2">
