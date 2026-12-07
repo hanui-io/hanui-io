@@ -40,10 +40,20 @@ description: '검색·미리보기용 1~2문장 요약. 글의 결론이나 후�
 date: 'YYYY-MM-DD' # 오늘 날짜
 tags: ['태그1', '태그2', '태그3'] # 한국어/영어 혼용 OK, 3~5개
 author: 'odada'
+series: '시리즈 이름' # 시리즈에 속할 때. 아래 둘 중 하나는 반드시 적는다
+seriesOrder: 3 # series를 적었으면 함께 적는다
+standalone: true # 혼자 가는 글일 때. series와 같이 적지 않는다
 ---
 ```
 
-- 선택 필드: `series`, `seriesOrder` (시리즈 글일 때), `image`, `canonicalUrl`. blog.ts가 읽는 필드만 사용.
+- **시리즈는 선택이 아니다 — 둘 중 하나를 반드시 적는다.**
+  - 시리즈에 속하면 `series`와 `seriesOrder`를 **둘 다** 넣는다. 번호는 그 시리즈 안에서
+    **발행일 순으로 1부터 빈칸 없이** 이어진다. 중간에 끼워 넣으면 **뒤 글들의 번호도 밀어야 한다.**
+  - 혼자 가는 글이면 `standalone: true`를 적는다. 빠뜨린 것과 구분하려는 것이니 **생략하지 않는다.**
+  - 기존 시리즈 이름은 `apps/docs/src/content/blog/*.mdx`의 `series:`에서 확인하고 **그대로 쓴다.**
+    새 이름을 지으면 한 편짜리 시리즈가 생긴다 — 독자에게 「1편뿐인 목차」가 보인다.
+  - `pnpm test:blog-series`가 위 넷을 전부 본다. **커밋 전에 돌린다.** CI에서도 돈다.
+- 그 밖의 선택 필드: `image`, `canonicalUrl`. blog.ts가 읽는 필드만 사용.
 - **`tags`는 [docs/blog/tag-guide.md](../../docs/blog/tag-guide.md)의 고정 어휘에서만 고른다.** 글당 3~5개, 독자 축(`개발자`|`사무직`) 1개 필수. 어휘 밖 태그를 쓰고 싶으면 먼저 그 문서에 추가하고, 추가 기준은 "앞으로 3편 이상에 붙을까"다.
 - `date`는 오늘 날짜를 실제로 확인해서 넣는다.
 
