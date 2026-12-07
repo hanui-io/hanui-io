@@ -96,6 +96,74 @@ function splitUnion(type: string): string[] {
  * 칸이 400px를 요구해 설명 칸을 밀어낸다. 그래서 **공백이 있는 멤버만** 보통
  * 줄바꿈을 허용한다 — 끊기더라도 글자 사이가 아니라 띄어쓰기에서 끊긴다.
  */
+/**
+ * 이름 한 칸 — prop·이벤트의 **식별자**.
+ *
+ * 칩을 쓰지 않는다. 전에는 이름·타입·기본값이 모두 같은 `<Code>` 칩이라
+ * **세 칸이 구별되지 않았다**(2026-12-07 지적). 셋은 성격이 다르다 —
+ * 이름은 내가 타이핑할 식별자(행의 열쇠), 타입은 허용되는 값의 목록,
+ * 기본값은 그중 실제로 적용되는 값 하나다.
+ *
+ * 그래서 **칩은 값에만** 쓴다. 이름은 굵기와 진한 색으로 세운다 — 세로로
+ * 훑을 때 이름 칸만 또렷하게 떠오른다.
+ */
+function NameCell({ name, required }: { name: string; required?: boolean }) {
+  return (
+    <>
+      <code className="font-mono text-krds-body-sm font-bold text-krds-gray-90">
+        {name}
+      </code>
+      {required && (
+        <>
+          {/*
+            별표는 **색과 글리프뿐**이라 그것만으로는 뜻이 전해지지 않는다
+            (WCAG 1.4.1). 화면낭독기에는 "별표"가 아니라 "필수"로 읽히게
+            별표를 가리고 글자를 따로 둔다.
+          */}
+          <span aria-hidden="true" className="ml-0.5 text-krds-danger-base">
+            *
+          </span>
+          <span className="sr-only">필수</span>
+        </>
+      )}
+    </>
+  );
+}
+
+/**
+ * 값 하나를 담는 **회색** 칩 — 타입 멤버에 쓴다.
+ *
+ * `<Code>`(파란 칩)를 쓰지 않는 이유는 두 가지다. ① 타입 칸은 멤버가 여럿이라
+ * 잉크가 제일 많은데, 파랗게 두면 표에서 제일 먼저 눈에 들어온다 — 정작 급한
+ * 정보가 아니다. ② 기본값만 파란 칩으로 남겨야 **"안 넘기면 뭐가 되나"**가
+ * 한 행에서 유일한 색으로 떠오른다.
+ *
+ * `<Code>`에 className으로 색을 덮지 않는다 — 이 저장소의 `cn`은
+ * tailwind-merge가 아니라 clsx라(`packages/react/src/lib/utils.ts`),
+ * `bg-krds-primary-5`가 지워지지 않고 **두 배경 클래스가 같이 남는다.**
+ * 어느 쪽이 이기는지는 CSS 순서가 정하므로 기댈 수 없다.
+ */
+function ValueChip({
+  children,
+  wrap,
+}: {
+  children: string;
+  /** 공백이 있는 긴 멤버만 보통 줄바꿈을 허용한다 */
+  wrap?: boolean;
+}) {
+  return (
+    <code
+      className={
+        'font-mono text-krds-body-sm px-1.5 py-0.5 rounded border ' +
+        'bg-krds-gray-5 text-krds-gray-80 border-krds-gray-30 ' +
+        (wrap ? 'break-words' : 'whitespace-nowrap')
+      }
+    >
+      {children}
+    </code>
+  );
+}
+
 function TypeCell({ type }: { type: string }) {
   const parts = splitUnion(type);
 
@@ -104,11 +172,7 @@ function TypeCell({ type }: { type: string }) {
       {parts.map((part, i) => (
         <span key={`${part}-${i}`} className="inline-flex items-center gap-1">
           {i > 0 && <span className="text-krds-gray-50">|</span>}
-          <Code
-            className={part.includes(' ') ? 'break-words' : 'whitespace-nowrap'}
-          >
-            {part}
-          </Code>
+          <ValueChip wrap={part.includes(' ')}>{part}</ValueChip>
         </span>
       ))}
     </span>
@@ -152,6 +216,20 @@ export function VueApiReference({
       {api.props.length > 0 && (
         <>
           <Heading level="h3" id="vue-api-props" title="Props" />
+          {/*
+            별표의 뜻을 글로 적는다. 화면낭독기는 NameCell의 sr-only "필수"로
+            듣지만, **보는 사람에게는 `title*`이 무슨 뜻인지 알려줄 것이 없다.**
+            필수인 prop이 하나도 없으면 안 그린다 — 없는 표시를 설명하는 줄이
+            남으면 그것대로 군더더기다.
+          */}
+          {api.props.some((p) => p.required) && (
+            <Body className="text-krds-body-sm text-krds-gray-70 mb-2">
+              <span aria-hidden="true" className="text-krds-danger-base">
+                *
+              </span>
+              <span className="ml-1">표시는 반드시 넘겨야 하는 값입니다.</span>
+            </Body>
+          )}
           <Table>
             {/* TableHeader가 <thead>, TableHead가 <th>다. 뒤집어 쓰면
                 머리글이 한 줄이 아니라 세로로 쌓인다. */}
@@ -169,10 +247,7 @@ export function VueApiReference({
                   {/* 이름·기본값은 길어야 스무 글자다. 줄바꿈을 막아야
                       `legendHidden`이 `legendHidde`/`n`으로 갈라지지 않는다. */}
                   <TableCell className="whitespace-nowrap">
-                    <Code>{p.name}</Code>
-                    {p.required && (
-                      <span className="ml-1 text-krds-danger-base">*</span>
-                    )}
+                    <NameCell name={p.name} required={p.required} />
                   </TableCell>
                   <TableCell>
                     <TypeCell type={p.type} />
@@ -203,7 +278,7 @@ export function VueApiReference({
               {api.emits.map((e) => (
                 <TableRow key={e.name}>
                   <TableCell className="whitespace-nowrap">
-                    <Code>{e.name}</Code>
+                    <NameCell name={e.name} />
                   </TableCell>
                   <TableCell>
                     {e.payload ? <TypeCell type={e.payload} /> : '—'}
@@ -220,10 +295,11 @@ export function VueApiReference({
         <>
           <Heading level="h3" id="vue-api-slots" title="슬롯" />
           <Body>
+            {/* 슬롯 이름도 **식별자**다. 칩은 값에만 쓴다 — NameCell 주석 참고 */}
             {api.slots.map((s, i) => (
               <span key={s}>
                 {i > 0 && ', '}
-                <Code>{s}</Code>
+                <NameCell name={s} />
               </span>
             ))}
           </Body>
