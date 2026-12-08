@@ -34,6 +34,8 @@ import {
   TableCell,
   List,
   ListItem,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 
@@ -234,31 +236,36 @@ export default function SpinnerPage() {
                 title="접근성"
                 description="Spinner는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>role=&quot;status&quot;:</strong> 로딩 상태임을
-                  스크린리더에 알립니다.
-                </ListItem>
-                <ListItem>
-                  <strong>aria-live=&quot;polite&quot;:</strong> 현재 작업을
-                  방해하지 않고 로딩 상태를 알립니다.
-                </ListItem>
-                <ListItem>
-                  <strong>aria-busy=&quot;true&quot;:</strong>{' '}
-                  SpinnerOverlay에서 로딩 중임을 명시합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>sr-only 텍스트:</strong> 시각 장애인을 위한 대체
-                  텍스트를 제공합니다.
-                </ListItem>
-                <ListItem>
-                  label prop으로 상황에 맞는 명확한 로딩 메시지를 제공하세요.
-                </ListItem>
-                <ListItem>
-                  긴 로딩 시에는 Progress 컴포넌트로 진행률을 표시하는 것을
-                  권장합니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>role=&quot;status&quot;:</strong> 로딩 상태임을
+                      스크린리더에 알립니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>aria-live=&quot;polite&quot;:</strong> 현재 작업을
+                      방해하지 않고 로딩 상태를 알립니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>aria-busy=&quot;true&quot;:</strong>{' '}
+                      SpinnerOverlay에서 로딩 중임을 명시합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>sr-only 텍스트:</strong> 시각 장애인을 위한 대체
+                      텍스트를 제공합니다.
+                    </ListItem>
+                    <ListItem>
+                      label prop으로 상황에 맞는 명확한 로딩 메시지를
+                      제공하세요.
+                    </ListItem>
+                    <ListItem>
+                      긴 로딩 시에는 Progress 컴포넌트로 진행률을 표시하는 것을
+                      권장합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

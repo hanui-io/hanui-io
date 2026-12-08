@@ -33,6 +33,8 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 export default function WrapPage() {
@@ -308,25 +310,28 @@ export default function WrapPage() {
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-
-              <List>
-                <ListItem>
-                  <strong>시맨틱 마크업:</strong> 의미론적으로 중립적인{' '}
-                  <Code>&lt;div&gt;</Code> 요소 사용
-                </ListItem>
-                <ListItem>
-                  <strong>반응형 레이아웃:</strong> 화면 크기에 관계없이 모든
-                  아이템이 접근 가능
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> 내부 요소들의 Tab 순서가
-                  자연스럽게 유지
-                </ListItem>
-                <ListItem>
-                  <strong>내부 요소 접근성:</strong> Wrap 자체는 레이아웃만
-                  담당, 내부 요소의 접근성은 개별적으로 처리
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List>
+                    <ListItem>
+                      <strong>시맨틱 마크업:</strong> 의미론적으로 중립적인{' '}
+                      <Code>&lt;div&gt;</Code> 요소 사용
+                    </ListItem>
+                    <ListItem>
+                      <strong>반응형 레이아웃:</strong> 화면 크기에 관계없이
+                      모든 아이템이 접근 가능
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> 내부 요소들의 Tab
+                      순서가 자연스럽게 유지
+                    </ListItem>
+                    <ListItem>
+                      <strong>내부 요소 접근성:</strong> Wrap 자체는 레이아웃만
+                      담당, 내부 요소의 접근성은 개별적으로 처리
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

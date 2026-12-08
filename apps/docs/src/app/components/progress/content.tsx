@@ -20,6 +20,8 @@ import {
   CircularProgress,
   Button,
   Code,
+  Card,
+  CardBody,
   List,
   ListItem,
   Tabs,
@@ -489,27 +491,32 @@ export default function ProgressPage() {
                   title="접근성"
                   description="Progress 컴포넌트는 Radix UI Progress primitive를 기반으로 ARIA 속성이 자동 적용됩니다."
                 />
-                <List>
-                  <ListItem>
-                    <Code>role=&quot;progressbar&quot;</Code>: 진행률 표시기임을
-                    명시
-                  </ListItem>
-                  <ListItem>
-                    <Code>aria-valuenow</Code>: 현재 값
-                  </ListItem>
-                  <ListItem>
-                    <Code>aria-valuemin</Code>: 최소값 (0)
-                  </ListItem>
-                  <ListItem>
-                    <Code>aria-valuemax</Code>: 최대값 (기본 100)
-                  </ListItem>
-                  <ListItem>
-                    <Code>aria-busy=&quot;true&quot;</Code>: 불확정 상태일 때
-                  </ListItem>
-                  <ListItem>
-                    <Code>aria-label</Code>: 스크린리더용 레이블
-                  </ListItem>
-                </List>
+                <Card variant="filled">
+                  <CardBody>
+                    <List>
+                      <ListItem>
+                        <Code>role=&quot;progressbar&quot;</Code>: 진행률
+                        표시기임을 명시
+                      </ListItem>
+                      <ListItem>
+                        <Code>aria-valuenow</Code>: 현재 값
+                      </ListItem>
+                      <ListItem>
+                        <Code>aria-valuemin</Code>: 최소값 (0)
+                      </ListItem>
+                      <ListItem>
+                        <Code>aria-valuemax</Code>: 최대값 (기본 100)
+                      </ListItem>
+                      <ListItem>
+                        <Code>aria-busy=&quot;true&quot;</Code>: 불확정 상태일
+                        때
+                      </ListItem>
+                      <ListItem>
+                        <Code>aria-label</Code>: 스크린리더용 레이블
+                      </ListItem>
+                    </List>
+                  </CardBody>
+                </Card>
               </Subsection>
             </Section>
           </UnlessVueApi>

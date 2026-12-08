@@ -32,6 +32,8 @@ import {
   TableCell,
   List,
   ListItem,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 import { Bell, Check, Star, Mail, User } from 'lucide-react';
@@ -398,23 +400,28 @@ export default function BadgePage() {
                 title="접근성"
                 description="Badge는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>장식적 아이콘:</strong> Badge 내 아이콘은
-                  aria-hidden=&quot;true&quot;로 스크린리더가 무시합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>NumberBadge:</strong> aria-label로 숫자 정보를
-                  제공합니다 (예: &quot;5개&quot;).
-                </ListItem>
-                <ListItem>
-                  <strong>DotBadge:</strong> 순수하게 장식적이므로
-                  aria-hidden=&quot;true&quot;가 적용됩니다.
-                </ListItem>
-                <ListItem>
-                  명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>장식적 아이콘:</strong> Badge 내 아이콘은
+                      aria-hidden=&quot;true&quot;로 스크린리더가 무시합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>NumberBadge:</strong> aria-label로 숫자 정보를
+                      제공합니다 (예: &quot;5개&quot;).
+                    </ListItem>
+                    <ListItem>
+                      <strong>DotBadge:</strong> 순수하게 장식적이므로
+                      aria-hidden=&quot;true&quot;가 적용됩니다.
+                    </ListItem>
+                    <ListItem>
+                      명도 대비 4.5:1 이상을 준수하여 시각적 접근성을
+                      보장합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

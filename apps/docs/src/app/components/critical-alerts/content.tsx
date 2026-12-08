@@ -33,6 +33,8 @@ import {
   TabsList,
   TabsTrigger,
   TabsContent,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 export default function CriticalAlertsPage() {
@@ -250,20 +252,24 @@ export default function CriticalAlertsPage() {
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List>
-                <ListItem>
-                  <Code>role=&quot;list&quot;</Code>, <Code>aria-label</Code>로
-                  목록 역할 명시
-                </ListItem>
-                <ListItem>
-                  배너 스타일은 <Code>role=&quot;alert&quot;</Code>,{' '}
-                  <Code>aria-live=&quot;polite&quot;</Code> 적용
-                </ListItem>
-                <ListItem>
-                  아이콘은 장식용으로 스크린리더에서 숨김 처리
-                </ListItem>
-                <ListItem>링크/버튼에 키보드 포커스 스타일 제공</ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List>
+                    <ListItem>
+                      <Code>role=&quot;list&quot;</Code>,{' '}
+                      <Code>aria-label</Code>로 목록 역할 명시
+                    </ListItem>
+                    <ListItem>
+                      배너 스타일은 <Code>role=&quot;alert&quot;</Code>,{' '}
+                      <Code>aria-live=&quot;polite&quot;</Code> 적용
+                    </ListItem>
+                    <ListItem>
+                      아이콘은 장식용으로 스크린리더에서 숨김 처리
+                    </ListItem>
+                    <ListItem>링크/버튼에 키보드 포커스 스타일 제공</ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

@@ -30,6 +30,8 @@ import {
   Square,
   List,
   ListItem,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 
@@ -211,26 +213,31 @@ export default function FlexPage() {
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
               />
-              <List variant="check" className="text-krds-gray-90">
-                <ListItem>
-                  <strong>시맨틱 마크업:</strong> Flex는 의미론적으로 중립적인{' '}
-                  <Code>&lt;div&gt;</Code> 요소를 사용합니다. 필요시 적절한
-                  시맨틱 태그나 ARIA 역할을 추가하세요.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 탐색:</strong> Flex 내부 요소들의 Tab 순서가
-                  시각적 배치와 일치하도록 주의하세요. <Code>row-reverse</Code>
-                  나 <Code>column-reverse</Code> 사용 시 Tab 순서 고려 필요
-                </ListItem>
-                <ListItem>
-                  <strong>반응형 레이아웃:</strong> 다양한 화면 크기에서
-                  콘텐츠가 적절히 배치되어 모든 사용자가 접근 가능
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 관리:</strong> 인터랙티브 요소들이 논리적인
-                  순서로 포커스를 받을 수 있도록 구성
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check" className="text-krds-gray-90">
+                    <ListItem>
+                      <strong>시맨틱 마크업:</strong> Flex는 의미론적으로
+                      중립적인 <Code>&lt;div&gt;</Code> 요소를 사용합니다.
+                      필요시 적절한 시맨틱 태그나 ARIA 역할을 추가하세요.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 탐색:</strong> Flex 내부 요소들의 Tab
+                      순서가 시각적 배치와 일치하도록 주의하세요.{' '}
+                      <Code>row-reverse</Code>나 <Code>column-reverse</Code>{' '}
+                      사용 시 Tab 순서 고려 필요
+                    </ListItem>
+                    <ListItem>
+                      <strong>반응형 레이아웃:</strong> 다양한 화면 크기에서
+                      콘텐츠가 적절히 배치되어 모든 사용자가 접근 가능
+                    </ListItem>
+                    <ListItem>
+                      <strong>포커스 관리:</strong> 인터랙티브 요소들이 논리적인
+                      순서로 포커스를 받을 수 있도록 구성
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

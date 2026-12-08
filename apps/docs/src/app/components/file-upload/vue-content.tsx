@@ -134,41 +134,49 @@ async function onAdd(items: FileUploadItem[]) {
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            추가·삭제·오류를 <strong>화면낭독기에 알립니다.</strong> 파일이
-            목록에 붙는 것은 화면에서만 보이는 변화라, 알리지 않으면 아무 일도
-            일어나지 않은 것처럼 들립니다.
-          </ListItem>
-          <ListItem>
-            삭제하면 <strong>다음 항목으로 초점을 옮깁니다.</strong> 마지막
-            항목이었으면 파일 선택 버튼으로 갑니다 — 사라진 버튼에 초점이 남지
-            않게 합니다.
-          </ListItem>
-          <ListItem>
-            오류는 색만이 아니라 <strong>글로도 말합니다</strong>(WCAG 1.4.1).
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                추가·삭제·오류를 <strong>화면낭독기에 알립니다.</strong> 파일이
+                목록에 붙는 것은 화면에서만 보이는 변화라, 알리지 않으면 아무
+                일도 일어나지 않은 것처럼 들립니다.
+              </ListItem>
+              <ListItem>
+                삭제하면 <strong>다음 항목으로 초점을 옮깁니다.</strong> 마지막
+                항목이었으면 파일 선택 버튼으로 갑니다 — 사라진 버튼에 초점이
+                남지 않게 합니다.
+              </ListItem>
+              <ListItem>
+                오류는 색만이 아니라 <strong>글로도 말합니다</strong>(WCAG
+                1.4.1).
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed mb-3">
-            <strong>끌어다 놓기가 동작하지 않았습니다.</strong> KRDS{' '}
-            <Code>ui-script.js</Code>의 <Code>krds_fileUpload</Code>는 드롭
-            영역에 &lsquo;drag 임시&rsquo; 표시만 하고,{' '}
-            <strong>떨어뜨린 파일로는 아무 일도 하지 않습니다.</strong> 동작을
-            채웠습니다.
-          </Body>
-          <Body className="leading-relaxed">
-            <strong>
-              <Code>&lt;label for&gt;</Code> 안의 <Code>&lt;button&gt;</Code>{' '}
-              중첩을 쓰지 않습니다.
-            </strong>{' '}
-            KRDS 원본 마크업은 레이블 안에 다른 컨트롤을 넣는데{' '}
-            <strong>HTML 규칙 위반</strong>이고, 레이블을 누를 때 어느 쪽이
-            반응할지 브라우저마다 다릅니다. 원본 JS가 하는 것처럼 버튼 클릭으로{' '}
-            <Code>input</Code>을 엽니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed mb-3">
+                <strong>끌어다 놓기가 동작하지 않았습니다.</strong> KRDS{' '}
+                <Code>ui-script.js</Code>의 <Code>krds_fileUpload</Code>는 드롭
+                영역에 &lsquo;drag 임시&rsquo; 표시만 하고,{' '}
+                <strong>떨어뜨린 파일로는 아무 일도 하지 않습니다.</strong>{' '}
+                동작을 채웠습니다.
+              </Body>
+              <Body className="leading-relaxed">
+                <strong>
+                  <Code>&lt;label for&gt;</Code> 안의{' '}
+                  <Code>&lt;button&gt;</Code> 중첩을 쓰지 않습니다.
+                </strong>{' '}
+                KRDS 원본 마크업은 레이블 안에 다른 컨트롤을 넣는데{' '}
+                <strong>HTML 규칙 위반</strong>이고, 레이블을 누를 때 어느 쪽이
+                반응할지 브라우저마다 다릅니다. 원본 JS가 하는 것처럼 버튼
+                클릭으로 <Code>input</Code>을 엽니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

@@ -33,6 +33,8 @@ import {
   TableHead,
   TableCell,
   Badge,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import type { ColumnDef } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
@@ -553,32 +555,36 @@ const columns: ColumnDef<User>[] = [
                 title="접근성"
                 description="DataTable은 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>시맨틱 HTML:</strong> 내부적으로 HANUI Table
-                  컴포넌트를 사용하여 올바른 테이블 구조를 유지합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>Caption:</strong> caption prop으로 테이블의 목적을
-                  설명합니다. 스크린리더에서 sr-only로 숨겨져 있습니다.
-                </ListItem>
-                <ListItem>
-                  <strong>체크박스 레이블:</strong> 행 선택 체크박스에 적절한
-                  aria-label이 제공됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>정렬 상태 표시:</strong> 정렬 가능한 헤더는 시각적
-                  아이콘과 함께 정렬 상태를 전달합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>페이지네이션 레이블:</strong> 페이지 이동 버튼에
-                  적절한 aria-label이 제공됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 탐색:</strong> Tab 키로 상호작용 요소에
-                  접근하고, Enter/Space 키로 동작을 실행할 수 있습니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>시맨틱 HTML:</strong> 내부적으로 HANUI Table
+                      컴포넌트를 사용하여 올바른 테이블 구조를 유지합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>Caption:</strong> caption prop으로 테이블의 목적을
+                      설명합니다. 스크린리더에서 sr-only로 숨겨져 있습니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>체크박스 레이블:</strong> 행 선택 체크박스에
+                      적절한 aria-label이 제공됩니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>정렬 상태 표시:</strong> 정렬 가능한 헤더는 시각적
+                      아이콘과 함께 정렬 상태를 전달합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>페이지네이션 레이블:</strong> 페이지 이동 버튼에
+                      적절한 aria-label이 제공됩니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 탐색:</strong> Tab 키로 상호작용 요소에
+                      접근하고, Enter/Space 키로 동작을 실행할 수 있습니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

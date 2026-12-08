@@ -147,33 +147,41 @@ import '@hanui/vue/styles/input.css'; // .form-spinner가 여기 있다
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <Code>role=&quot;status&quot;</Code>는{' '}
-            <Code>aria-live=&quot;polite&quot;</Code>와 같습니다. 읽고 있던
-            문장을 끊지 않고, 끝난 뒤에 알립니다. 급한 오류라면 Spinner가 아니라
-            경고를 쓰세요.
-          </ListItem>
-          <ListItem>
-            기다림이 끝나면 <strong>결과도 같은 자리에 나와야 합니다.</strong>{' '}
-            Spinner만 사라지면 화면낭독기 사용자는 끝났는지 알 수 없습니다.
-          </ListItem>
-          <ListItem>
-            회전 애니메이션에 <Code>prefers-reduced-motion</Code> 대응이
-            없습니다. KRDS 원본 그대로이고, 해당 기준(WCAG 2.3.3)은 AAA라 필수는
-            아니지만 알고 쓰시라고 적습니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <Code>role=&quot;status&quot;</Code>는{' '}
+                <Code>aria-live=&quot;polite&quot;</Code>와 같습니다. 읽고 있던
+                문장을 끊지 않고, 끝난 뒤에 알립니다. 급한 오류라면 Spinner가
+                아니라 경고를 쓰세요.
+              </ListItem>
+              <ListItem>
+                기다림이 끝나면{' '}
+                <strong>결과도 같은 자리에 나와야 합니다.</strong> Spinner만
+                사라지면 화면낭독기 사용자는 끝났는지 알 수 없습니다.
+              </ListItem>
+              <ListItem>
+                회전 애니메이션에 <Code>prefers-reduced-motion</Code> 대응이
+                없습니다. KRDS 원본 그대로이고, 해당 기준(WCAG 2.3.3)은 AAA라
+                필수는 아니지만 알고 쓰시라고 적습니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            원본은 sr-only &ldquo;로딩 중&rdquo;과 화면 글자 &ldquo;Loading
-            data..&rdquo;를 <strong>둘 다 넣습니다</strong>(
-            <Code>spinner.html</Code>). 그러면 화면낭독기가 &ldquo;로딩 중
-            Loading data..&rdquo;로 두 번 읽습니다. Vue Spinner는 화면 글자(기본
-            슬롯)가 있으면 sr-only를 생략합니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                원본은 sr-only &ldquo;로딩 중&rdquo;과 화면 글자 &ldquo;Loading
+                data..&rdquo;를 <strong>둘 다 넣습니다</strong>(
+                <Code>spinner.html</Code>). 그러면 화면낭독기가 &ldquo;로딩 중
+                Loading data..&rdquo;로 두 번 읽습니다. Vue Spinner는 화면
+                글자(기본 슬롯)가 있으면 sr-only를 생략합니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

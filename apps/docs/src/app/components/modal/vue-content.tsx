@@ -135,60 +135,72 @@ const open = ref(false);
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <Code>role=&quot;dialog&quot;</Code>·<Code>aria-modal</Code>이 붙고,{' '}
-            <Code>aria-labelledby</Code>가 제목을 가리킵니다.
-          </ListItem>
-          <ListItem>
-            열리면 안쪽 첫 요소로 초점이 가고,{' '}
-            <strong>Tab이 모달 안에서만 돕니다.</strong> 바깥은{' '}
-            <Code>inert</Code>로 막습니다.
-          </ListItem>
-          <ListItem>
-            배경 스크롤을 잠급니다. 닫으면{' '}
-            <strong>원래 상태로 되돌립니다</strong> — 원래부터{' '}
-            <Code>inert</Code>였던 요소는 그대로 둡니다.
-          </ListItem>
-          <ListItem>
-            닫기 버튼의 이름은 <Code>.sr-only</Code> 글자입니다. ✕ 아이콘에는{' '}
-            <Code>aria-hidden</Code>이 붙습니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <Code>role=&quot;dialog&quot;</Code>·<Code>aria-modal</Code>이
+                붙고, <Code>aria-labelledby</Code>가 제목을 가리킵니다.
+              </ListItem>
+              <ListItem>
+                열리면 안쪽 첫 요소로 초점이 가고,{' '}
+                <strong>Tab이 모달 안에서만 돕니다.</strong> 바깥은{' '}
+                <Code>inert</Code>로 막습니다.
+              </ListItem>
+              <ListItem>
+                배경 스크롤을 잠급니다. 닫으면{' '}
+                <strong>원래 상태로 되돌립니다</strong> — 원래부터{' '}
+                <Code>inert</Code>였던 요소는 그대로 둡니다.
+              </ListItem>
+              <ListItem>
+                닫기 버튼의 이름은 <Code>.sr-only</Code> 글자입니다. ✕
+                아이콘에는 <Code>aria-hidden</Code>이 붙습니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed mb-3">
-            KRDS <Code>ui-script.js</Code>의 <Code>krds_modal</Code>에서 넷을
-            고쳤습니다.
-          </Body>
-          <List>
-            <ListItem>
-              <strong>Esc가 한 번만 듣던 것.</strong> 리스너가{' '}
-              <Code>{'{ once: true }'}</Code>라{' '}
-              <strong>다른 키를 먼저 누르면 Esc로 닫히지 않았습니다.</strong>{' '}
-              이제 늘 듣습니다.
-            </ListItem>
-            <ListItem>
-              <strong>초점 가두기가 굳어 있던 것.</strong> 대상 목록을 열 때 한
-              번만 계산해, 모달 안에서 버튼이 생기거나 사라지면{' '}
-              <strong>초점이 바깥으로 샜습니다.</strong> Tab마다 다시 셉니다.
-            </ListItem>
-            <ListItem>
-              <strong>
-                <Code>#wrap</Code>과 <Code>body.scroll-no</Code>에 기대던 것.
-              </strong>{' '}
-              그 id가 없는 레이아웃에서는 바깥이 안 막혔고,{' '}
-              <Code>.scroll-no</Code>는 <strong>CSS가 아예 없었습니다.</strong>{' '}
-              바깥 전체를 <Code>inert</Code>로 막고 스크롤을 직접 잠급니다.
-            </ListItem>
-            <ListItem>
-              <strong>
-                <Code>aria-modal</Code>이 없던 것.
-              </strong>{' '}
-              더했습니다.
-            </ListItem>
-          </List>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed mb-3">
+                KRDS <Code>ui-script.js</Code>의 <Code>krds_modal</Code>에서
+                넷을 고쳤습니다.
+              </Body>
+              <List>
+                <ListItem>
+                  <strong>Esc가 한 번만 듣던 것.</strong> 리스너가{' '}
+                  <Code>{'{ once: true }'}</Code>라{' '}
+                  <strong>
+                    다른 키를 먼저 누르면 Esc로 닫히지 않았습니다.
+                  </strong>{' '}
+                  이제 늘 듣습니다.
+                </ListItem>
+                <ListItem>
+                  <strong>초점 가두기가 굳어 있던 것.</strong> 대상 목록을 열 때
+                  한 번만 계산해, 모달 안에서 버튼이 생기거나 사라지면{' '}
+                  <strong>초점이 바깥으로 샜습니다.</strong> Tab마다 다시
+                  셉니다.
+                </ListItem>
+                <ListItem>
+                  <strong>
+                    <Code>#wrap</Code>과 <Code>body.scroll-no</Code>에 기대던
+                    것.
+                  </strong>{' '}
+                  그 id가 없는 레이아웃에서는 바깥이 안 막혔고,{' '}
+                  <Code>.scroll-no</Code>는{' '}
+                  <strong>CSS가 아예 없었습니다.</strong> 바깥 전체를{' '}
+                  <Code>inert</Code>로 막고 스크롤을 직접 잠급니다.
+                </ListItem>
+                <ListItem>
+                  <strong>
+                    <Code>aria-modal</Code>이 없던 것.
+                  </strong>{' '}
+                  더했습니다.
+                </ListItem>
+              </List>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

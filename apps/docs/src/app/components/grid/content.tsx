@@ -29,6 +29,8 @@ import {
   TableCell,
   List,
   ListItem,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 
@@ -204,25 +206,30 @@ export default function GridPage() {
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
               />
-              <List variant="check" className="text-krds-gray-90">
-                <ListItem>
-                  <strong>시맨틱 마크업:</strong> Grid는 의미론적으로 중립적인{' '}
-                  <Code>&lt;div&gt;</Code> 요소를 사용합니다. 필요시 적절한
-                  시맨틱 태그나 ARIA 역할을 추가하세요
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> Grid 내부 요소들의 Tab
-                  순서가 시각적 배치와 일치하도록 구성
-                </ListItem>
-                <ListItem>
-                  <strong>반응형 레이아웃:</strong> 다양한 화면 크기에서
-                  그리드가 적절히 재배치되어 모든 사용자가 콘텐츠에 접근 가능
-                </ListItem>
-                <ListItem>
-                  <strong>복잡한 레이아웃:</strong> 복잡한 그리드 구조의 경우
-                  논리적인 읽기 순서를 유지하도록 주의
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check" className="text-krds-gray-90">
+                    <ListItem>
+                      <strong>시맨틱 마크업:</strong> Grid는 의미론적으로
+                      중립적인 <Code>&lt;div&gt;</Code> 요소를 사용합니다.
+                      필요시 적절한 시맨틱 태그나 ARIA 역할을 추가하세요
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> Grid 내부 요소들의 Tab
+                      순서가 시각적 배치와 일치하도록 구성
+                    </ListItem>
+                    <ListItem>
+                      <strong>반응형 레이아웃:</strong> 다양한 화면 크기에서
+                      그리드가 적절히 재배치되어 모든 사용자가 콘텐츠에 접근
+                      가능
+                    </ListItem>
+                    <ListItem>
+                      <strong>복잡한 레이아웃:</strong> 복잡한 그리드 구조의
+                      경우 논리적인 읽기 순서를 유지하도록 주의
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

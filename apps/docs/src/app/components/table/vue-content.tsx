@@ -131,36 +131,44 @@ const rows = [
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <Code>caption</Code>이 표의 이름입니다. 화면에서는 감춰지지만
-            화면낭독기가 읽습니다.
-          </ListItem>
-          <ListItem>
-            열 제목은 <Code>&lt;th scope=&quot;col&quot;&gt;</Code>, 행 제목은{' '}
-            <Code>&lt;th scope=&quot;row&quot;&gt;</Code>로 나갑니다. 셀을 읽을
-            때 어느 행·열인지 함께 읽힙니다.
-          </ListItem>
-          <ListItem>
-            스크롤 영역은 <Code>role=&quot;region&quot;</Code>이고 이름은{' '}
-            <Code>caption</Code>에서 가져옵니다.
-          </ListItem>
-          <ListItem>
-            행이 없으면 <Code>emptyText</Code>를 보여줍니다. 빈 표를 그대로 두면{' '}
-            <strong>읽히지 않은 것인지 없는 것인지</strong> 알 수 없습니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <Code>caption</Code>이 표의 이름입니다. 화면에서는 감춰지지만
+                화면낭독기가 읽습니다.
+              </ListItem>
+              <ListItem>
+                열 제목은 <Code>&lt;th scope=&quot;col&quot;&gt;</Code>, 행
+                제목은 <Code>&lt;th scope=&quot;row&quot;&gt;</Code>로 나갑니다.
+                셀을 읽을 때 어느 행·열인지 함께 읽힙니다.
+              </ListItem>
+              <ListItem>
+                스크롤 영역은 <Code>role=&quot;region&quot;</Code>이고 이름은{' '}
+                <Code>caption</Code>에서 가져옵니다.
+              </ListItem>
+              <ListItem>
+                행이 없으면 <Code>emptyText</Code>를 보여줍니다. 빈 표를 그대로
+                두면 <strong>읽히지 않은 것인지 없는 것인지</strong> 알 수
+                없습니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>가로 스크롤을 키보드로 밀 수 있게 했습니다.</strong> KRDS{' '}
-            <Code>table.html</Code>의 스크롤 틀은 단순한{' '}
-            <Code>&lt;div&gt;</Code>라, 초점이 들어가지 않아{' '}
-            <strong>키보드만으로는 가려진 열에 닿을 수 없었습니다</strong>
-            (WCAG 2.1.1). <Code>role=&quot;region&quot;</Code>과{' '}
-            <Code>tabindex=&quot;0&quot;</Code>을 더했습니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>가로 스크롤을 키보드로 밀 수 있게 했습니다.</strong>{' '}
+                KRDS <Code>table.html</Code>의 스크롤 틀은 단순한{' '}
+                <Code>&lt;div&gt;</Code>라, 초점이 들어가지 않아{' '}
+                <strong>키보드만으로는 가려진 열에 닿을 수 없었습니다</strong>
+                (WCAG 2.1.1). <Code>role=&quot;region&quot;</Code>과{' '}
+                <Code>tabindex=&quot;0&quot;</Code>을 더했습니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

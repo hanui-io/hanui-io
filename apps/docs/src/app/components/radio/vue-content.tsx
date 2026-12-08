@@ -138,35 +138,42 @@ const method = ref('online');
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            같은 <Code>name</Code>으로 묶인 그룹 안에서만 방향키가 돕니다.
-            그룹이 쪼개지면 <strong>키보드 이동이 어긋납니다.</strong>
-          </ListItem>
-          <ListItem>
-            <Code>label</Code>이나 기본 슬롯이 없으면 이름을 읽을 수 없습니다.
-            개발 모드에서 경고합니다.
-          </ListItem>
-          <ListItem>
-            묶음에 <Code>legend</Code>를 주면 화면낭독기가 &ldquo;신청 방법,
-            온라인 신청&rdquo;처럼 <strong>무엇을 고르는 중인지</strong> 함께
-            읽습니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                같은 <Code>name</Code>으로 묶인 그룹 안에서만 방향키가 돕니다.
+                그룹이 쪼개지면 <strong>키보드 이동이 어긋납니다.</strong>
+              </ListItem>
+              <ListItem>
+                <Code>label</Code>이나 기본 슬롯이 없으면 이름을 읽을 수
+                없습니다. 개발 모드에서 경고합니다.
+              </ListItem>
+              <ListItem>
+                묶음에 <Code>legend</Code>를 주면 화면낭독기가 &ldquo;신청 방법,
+                온라인 신청&rdquo;처럼 <strong>무엇을 고르는 중인지</strong>{' '}
+                함께 읽습니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>그룹 이름을 더했습니다.</strong> KRDS v1.1.0의{' '}
-            <Code>radio_button.html</Code>에는{' '}
-            <strong>
-              진짜 <Code>&lt;fieldset&gt;</Code>도 <Code>&lt;legend&gt;</Code>도
-              없습니다.
-            </strong>{' '}
-            라디오 그룹에 접근 가능한 이름이 없으면, 화면낭독기는 무엇을 고르는
-            중인지 읽어주지 못한 채 선택지만 읽습니다. CheckArea가 이 자리를
-            맡습니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>그룹 이름을 더했습니다.</strong> KRDS v1.1.0의{' '}
+                <Code>radio_button.html</Code>에는{' '}
+                <strong>
+                  진짜 <Code>&lt;fieldset&gt;</Code>도{' '}
+                  <Code>&lt;legend&gt;</Code>도 없습니다.
+                </strong>{' '}
+                라디오 그룹에 접근 가능한 이름이 없으면, 화면낭독기는 무엇을
+                고르는 중인지 읽어주지 못한 채 선택지만 읽습니다. CheckArea가 이
+                자리를 맡습니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

@@ -135,36 +135,43 @@ const tel = ref('');
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            두 버튼의 이름은 <Code>.sr-only</Code> 글자로 들어갑니다 —
-            아이콘만으로는 뜻이 전해지지 않습니다.
-          </ListItem>
-          <ListItem>
-            비밀번호 버튼은 <Code>aria-pressed</Code>로{' '}
-            <strong>지금 보이는 상태인지</strong> 함께 알립니다.
-          </ListItem>
-          <ListItem>
-            FormField 안에서는 도움말·오류 메시지가{' '}
-            <Code>aria-describedby</Code>로, 오류 상태가{' '}
-            <Code>aria-invalid</Code>로 이어집니다.
-          </ListItem>
-          <ListItem>
-            <Code>focus()</Code>와 실제 <Code>input</Code> 요소를{' '}
-            <Code>defineExpose</Code>로 내놓습니다. 제출 실패 시 첫 오류 칸으로
-            초점을 옮길 때 씁니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                두 버튼의 이름은 <Code>.sr-only</Code> 글자로 들어갑니다 —
+                아이콘만으로는 뜻이 전해지지 않습니다.
+              </ListItem>
+              <ListItem>
+                비밀번호 버튼은 <Code>aria-pressed</Code>로{' '}
+                <strong>지금 보이는 상태인지</strong> 함께 알립니다.
+              </ListItem>
+              <ListItem>
+                FormField 안에서는 도움말·오류 메시지가{' '}
+                <Code>aria-describedby</Code>로, 오류 상태가{' '}
+                <Code>aria-invalid</Code>로 이어집니다.
+              </ListItem>
+              <ListItem>
+                <Code>focus()</Code>와 실제 <Code>input</Code> 요소를{' '}
+                <Code>defineExpose</Code>로 내놓습니다. 제출 실패 시 첫 오류
+                칸으로 초점을 옮길 때 씁니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>삭제 뒤 초점을 되돌립니다.</strong> KRDS{' '}
-            <Code>text_input</Code> 예제는 삭제 버튼의 초점 처리를 적어 두지
-            않았습니다. 값이 비면 버튼도 사라지므로,{' '}
-            <strong>초점이 사라진 요소에 남아</strong> 다음 탭이 어디로 갈지 알
-            수 없게 됩니다. 입력칸으로 되돌려 그 자리를 잇습니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>삭제 뒤 초점을 되돌립니다.</strong> KRDS{' '}
+                <Code>text_input</Code> 예제는 삭제 버튼의 초점 처리를 적어 두지
+                않았습니다. 값이 비면 버튼도 사라지므로,{' '}
+                <strong>초점이 사라진 요소에 남아</strong> 다음 탭이 어디로 갈지
+                알 수 없게 됩니다. 입력칸으로 되돌려 그 자리를 잇습니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

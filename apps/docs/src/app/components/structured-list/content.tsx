@@ -31,6 +31,7 @@ import {
   TabsList,
   TabsTrigger,
   TabsContent,
+  CardBody,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 
@@ -247,30 +248,35 @@ const items = [
                 title="접근성"
                 description="StructuredList는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>Semantic HTML:</strong> &lt;ul&gt;, &lt;li&gt; 요소를
-                  사용한 시맨틱 마크업
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 접근성:</strong> 모든 링크와 버튼에 Tab으로
-                  접근 가능
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 표시:</strong> 키보드 포커스 시 명확한 아웃라인
-                  표시
-                </ListItem>
-                <ListItem>
-                  <strong>명도 대비:</strong> WCAG AA 기준 색상 대비 준수
-                </ListItem>
-                <ListItem>
-                  <strong>반응형:</strong> 모바일 환경에서 터치 친화적인
-                  레이아웃
-                </ListItem>
-                <ListItem>
-                  버튼에 title 속성으로 스크린리더 사용자를 위한 컨텍스트 제공
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>Semantic HTML:</strong> &lt;ul&gt;, &lt;li&gt;
+                      요소를 사용한 시맨틱 마크업
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 접근성:</strong> 모든 링크와 버튼에 Tab으로
+                      접근 가능
+                    </ListItem>
+                    <ListItem>
+                      <strong>포커스 표시:</strong> 키보드 포커스 시 명확한
+                      아웃라인 표시
+                    </ListItem>
+                    <ListItem>
+                      <strong>명도 대비:</strong> WCAG AA 기준 색상 대비 준수
+                    </ListItem>
+                    <ListItem>
+                      <strong>반응형:</strong> 모바일 환경에서 터치 친화적인
+                      레이아웃
+                    </ListItem>
+                    <ListItem>
+                      버튼에 title 속성으로 스크린리더 사용자를 위한 컨텍스트
+                      제공
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

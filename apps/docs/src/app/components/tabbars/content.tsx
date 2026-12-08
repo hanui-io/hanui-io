@@ -31,6 +31,8 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 export default function TabBarsPage() {
@@ -267,29 +269,33 @@ const items: TabBarItem[] = [
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 AA 레벨을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>Semantic HTML:</strong> <Code>&lt;nav&gt;</Code>{' '}
-                  요소를 사용하여 네비게이션 영역을 명확히 표시합니다
-                </ListItem>
-                <ListItem>
-                  <strong>ARIA Current:</strong>{' '}
-                  <Code>aria-current=&quot;page&quot;</Code>로 현재 선택된
-                  메뉴를 표시합니다
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> Tab 키로 모든 메뉴에 접근
-                  가능하며, Enter 키로 활성화합니다
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 표시:</strong> 키보드 포커스 시 명확한
-                  아웃라인을 표시합니다
-                </ListItem>
-                <ListItem>
-                  <strong>Badge 접근성:</strong> 배지 숫자는{' '}
-                  <Code>aria-label</Code>로 스크린 리더에 전달됩니다
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>Semantic HTML:</strong> <Code>&lt;nav&gt;</Code>{' '}
+                      요소를 사용하여 네비게이션 영역을 명확히 표시합니다
+                    </ListItem>
+                    <ListItem>
+                      <strong>ARIA Current:</strong>{' '}
+                      <Code>aria-current=&quot;page&quot;</Code>로 현재 선택된
+                      메뉴를 표시합니다
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> Tab 키로 모든 메뉴에
+                      접근 가능하며, Enter 키로 활성화합니다
+                    </ListItem>
+                    <ListItem>
+                      <strong>포커스 표시:</strong> 키보드 포커스 시 명확한
+                      아웃라인을 표시합니다
+                    </ListItem>
+                    <ListItem>
+                      <strong>Badge 접근성:</strong> 배지 숫자는{' '}
+                      <Code>aria-label</Code>로 스크린 리더에 전달됩니다
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

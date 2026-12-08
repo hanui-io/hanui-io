@@ -174,36 +174,44 @@ import '@hanui/vue/styles/button.css';
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <Code>icon</Code>에 <Code>label</Code>을 빠뜨리면{' '}
-            <strong>개발 모드에서 경고가 뜹니다.</strong> 화면낭독기에
-            &ldquo;버튼&rdquo;이라고만 읽히는 것을 막기 위해서입니다(WCAG
-            4.1.2).
-          </ListItem>
-          <ListItem>
-            <Code>disabled</Code>는 <Code>&lt;button&gt;</Code>이면 네이티브
-            속성, <Code>&lt;a&gt;</Code>면 <Code>href</Code>를 떼고{' '}
-            <Code>aria-disabled</Code>를 붙입니다. 링크에는 네이티브 disabled가
-            없기 때문입니다.
-          </ListItem>
-          <ListItem>
-            아이콘은 <Code>aria-hidden</Code>으로 가립니다 — 이름은{' '}
-            <Code>label</Code>이 맡으므로, 가리지 않으면 같은 것이 두 번
-            읽힙니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <Code>icon</Code>에 <Code>label</Code>을 빠뜨리면{' '}
+                <strong>개발 모드에서 경고가 뜹니다.</strong> 화면낭독기에
+                &ldquo;버튼&rdquo;이라고만 읽히는 것을 막기 위해서입니다(WCAG
+                4.1.2).
+              </ListItem>
+              <ListItem>
+                <Code>disabled</Code>는 <Code>&lt;button&gt;</Code>이면 네이티브
+                속성, <Code>&lt;a&gt;</Code>면 <Code>href</Code>를 떼고{' '}
+                <Code>aria-disabled</Code>를 붙입니다. 링크에는 네이티브
+                disabled가 없기 때문입니다.
+              </ListItem>
+              <ListItem>
+                아이콘은 <Code>aria-hidden</Code>으로 가립니다 — 이름은{' '}
+                <Code>label</Code>이 맡으므로, 가리지 않으면 같은 것이 두 번
+                읽힙니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>스타일은 원본 그대로입니다</strong> —{' '}
-            <Code>_button.scss</Code>를 손대지 않았습니다. 이 컴포넌트가 더한
-            것은 <Code>type</Code> 기본값을 <Code>button</Code>으로 바꾼 것,
-            링크일 때의 <Code>disabled</Code> 처리, 아이콘 전용 버튼의 이름 검사
-            셋입니다. 대조 기록은{' '}
-            <Code>docs/project-notes/krds-button-baseline.md</Code>에 있습니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>스타일은 원본 그대로입니다</strong> —{' '}
+                <Code>_button.scss</Code>를 손대지 않았습니다. 이 컴포넌트가
+                더한 것은 <Code>type</Code> 기본값을 <Code>button</Code>으로
+                바꾼 것, 링크일 때의 <Code>disabled</Code> 처리, 아이콘 전용
+                버튼의 이름 검사 셋입니다. 대조 기록은{' '}
+                <Code>docs/project-notes/krds-button-baseline.md</Code>에
+                있습니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

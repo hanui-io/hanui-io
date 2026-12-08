@@ -143,42 +143,50 @@ const items: CardListItem[] = [
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <strong>카드 하나에 링크 하나입니다.</strong> 제목·설명·부가정보·
-            썸네일이 모두 한 <Code>&lt;a&gt;</Code> 안에 들어가고 그 링크의
-            이름은 제목입니다. 카드 안에 또 다른 링크나 버튼을 두지 않습니다 —
-            링크 안의 링크는 만들 수 없고, 옆에 두면 목록을 훑을 때 초점이 두
-            배로 늘어납니다.
-          </ListItem>
-          <ListItem>
-            썸네일은 <Code>alt=&quot;&quot;</Code>로 둡니다. 링크 이름을 제목이
-            맡으므로, 설명을 넣으면 같은 내용이 두 번 읽힙니다.
-          </ListItem>
-          <ListItem>
-            <Code>external</Code>을 주면 <Code>target=&quot;_blank&quot;</Code>
-            과 함께 <Code>title=&quot;새 창 열기&quot;</Code>·<Code>rel</Code>이
-            붙습니다. 새 창이 열린다는 것을 미리 알립니다.
-          </ListItem>
-          <ListItem>
-            한 화면에 목록이 둘 이상이면 <Code>label</Code>로 이름을 줍니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <strong>카드 하나에 링크 하나입니다.</strong>{' '}
+                제목·설명·부가정보· 썸네일이 모두 한 <Code>&lt;a&gt;</Code> 안에
+                들어가고 그 링크의 이름은 제목입니다. 카드 안에 또 다른 링크나
+                버튼을 두지 않습니다 — 링크 안의 링크는 만들 수 없고, 옆에 두면
+                목록을 훑을 때 초점이 두 배로 늘어납니다.
+              </ListItem>
+              <ListItem>
+                썸네일은 <Code>alt=&quot;&quot;</Code>로 둡니다. 링크 이름을
+                제목이 맡으므로, 설명을 넣으면 같은 내용이 두 번 읽힙니다.
+              </ListItem>
+              <ListItem>
+                <Code>external</Code>을 주면{' '}
+                <Code>target=&quot;_blank&quot;</Code>과 함께{' '}
+                <Code>title=&quot;새 창 열기&quot;</Code>·<Code>rel</Code>이
+                붙습니다. 새 창이 열린다는 것을 미리 알립니다.
+              </ListItem>
+              <ListItem>
+                한 화면에 목록이 둘 이상이면 <Code>label</Code>로 이름을 줍니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed mb-3">
-            <strong>썸네일 영역을 더했습니다.</strong> KRDS 원본 구조화 목록에는
-            사진 자리가 없습니다. <Code>hanui-card-thumb</Code>으로 보태고
-            비율을 <Code>thumbRatio</Code>로 조절하게 했습니다(
-            <Code>_hanui-additions.scss</Code>).
-          </Body>
-          <Body className="leading-relaxed">
-            스타일 꾸러미에 <Code>badge</Code>가 함께 들어갑니다 — 카드 머리에
-            분류 뱃지를 그리기 때문입니다. 2026-12-07까지는 빠져 있어{' '}
-            <strong>뱃지가 맨 글자로 나왔습니다.</strong> 빌드도 타입도 검사도
-            전부 통과했고, 미리보기를 띄우고서야 드러났습니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed mb-3">
+                <strong>썸네일 영역을 더했습니다.</strong> KRDS 원본 구조화
+                목록에는 사진 자리가 없습니다. <Code>hanui-card-thumb</Code>으로
+                보태고 비율을 <Code>thumbRatio</Code>로 조절하게 했습니다(
+                <Code>_hanui-additions.scss</Code>).
+              </Body>
+              <Body className="leading-relaxed">
+                스타일 꾸러미에 <Code>badge</Code>가 함께 들어갑니다 — 카드
+                머리에 분류 뱃지를 그리기 때문입니다. 2026-12-07까지는 빠져 있어{' '}
+                <strong>뱃지가 맨 글자로 나왔습니다.</strong> 빌드도 타입도
+                검사도 전부 통과했고, 미리보기를 띄우고서야 드러났습니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

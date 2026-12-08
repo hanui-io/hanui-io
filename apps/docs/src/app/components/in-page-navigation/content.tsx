@@ -32,6 +32,7 @@ import {
   TableHead,
   TableCell,
   InPageNavigation,
+  CardBody,
 } from '@hanui/react';
 
 export default function InPageNavigationPage() {
@@ -170,24 +171,27 @@ const links = [
             {/* Accessibility */}
             <Section level="h2">
               <Heading level="h2" id="accessibility" title="접근성" />
-
-              <List variant="unordered">
-                <ListItem>
-                  <strong>시맨틱 HTML:</strong> nav 요소로 네비게이션 영역을
-                  명확히 표시
-                </ListItem>
-                <ListItem>
-                  <strong>ARIA 레이블:</strong> aria-label과 aria-current로
-                  네비게이션 목적 명시
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> Tab 키로 모든 링크 접근,
-                  Enter 키로 활성화
-                </ListItem>
-                <ListItem>
-                  <strong>고대비 모드:</strong> Windows 고대비 모드 지원
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="unordered">
+                    <ListItem>
+                      <strong>시맨틱 HTML:</strong> nav 요소로 네비게이션 영역을
+                      명확히 표시
+                    </ListItem>
+                    <ListItem>
+                      <strong>ARIA 레이블:</strong> aria-label과 aria-current로
+                      네비게이션 목적 명시
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> Tab 키로 모든 링크
+                      접근, Enter 키로 활성화
+                    </ListItem>
+                    <ListItem>
+                      <strong>고대비 모드:</strong> Windows 고대비 모드 지원
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

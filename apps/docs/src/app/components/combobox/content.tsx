@@ -31,6 +31,8 @@ import {
   List,
   ListItem,
   type ComboboxOption,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 import {
@@ -374,28 +376,33 @@ const options = [
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
               />
-              <List variant="check" className="text-krds-gray-90">
-                <ListItem>
-                  <strong>ARIA 속성:</strong> <Code>role="combobox"</Code>,{' '}
-                  <Code>aria-expanded</Code>, <Code>aria-haspopup</Code> 적용
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 탐색:</strong> 화살표 키로 옵션 탐색, Enter로
-                  선택, Escape로 닫기
-                </ListItem>
-                <ListItem>
-                  <strong>검색 기능:</strong> 많은 옵션에서 빠르게 필터링하여
-                  선택 가능
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 관리:</strong> 팝오버 열림/닫힘 시 적절한
-                  포커스 이동
-                </ListItem>
-                <ListItem>
-                  <strong>레이블 연결:</strong> <Code>aria-label</Code> 또는{' '}
-                  <Code>aria-labelledby</Code>로 레이블 연결 지원
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check" className="text-krds-gray-90">
+                    <ListItem>
+                      <strong>ARIA 속성:</strong> <Code>role="combobox"</Code>,{' '}
+                      <Code>aria-expanded</Code>, <Code>aria-haspopup</Code>{' '}
+                      적용
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 탐색:</strong> 화살표 키로 옵션 탐색,
+                      Enter로 선택, Escape로 닫기
+                    </ListItem>
+                    <ListItem>
+                      <strong>검색 기능:</strong> 많은 옵션에서 빠르게
+                      필터링하여 선택 가능
+                    </ListItem>
+                    <ListItem>
+                      <strong>포커스 관리:</strong> 팝오버 열림/닫힘 시 적절한
+                      포커스 이동
+                    </ListItem>
+                    <ListItem>
+                      <strong>레이블 연결:</strong> <Code>aria-label</Code> 또는{' '}
+                      <Code>aria-labelledby</Code>로 레이블 연결 지원
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

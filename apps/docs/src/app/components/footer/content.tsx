@@ -26,6 +26,7 @@ import {
   TabsTrigger,
   TabsContent,
   Footer,
+  CardBody,
 } from '@hanui/react';
 
 export default function FooterPage() {
@@ -288,57 +289,61 @@ export function Footer({ className }: FooterProps) {
 
             <Section level="h2">
               <Heading level="h2" id="accessibility" title="접근성" />
-
-              <List variant="check">
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    시맨틱 HTML
-                  </Body>
-                  <Body size="sm" as="span">
-                    : footer 요소를 사용하여 페이지 구조를 명확히 합니다
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    필수 ID
-                  </Body>
-                  <Body size="sm" as="span">
-                    : #krds-footer ID로 직접 접근 가능합니다
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    ARIA 속성
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 관련 사이트 버튼에 aria-expanded를 자동 관리합니다
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    키보드 네비게이션
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 모든 링크와 버튼에 키보드로 접근할 수 있습니다
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    명도 대비
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 모든 텍스트가 WCAG AA 기준 4.5:1 이상을 충족합니다
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    외부 링크 보안
-                  </Body>
-                  <Body size="sm" as="span">
-                    : rel="noopener noreferrer" 자동 설정으로 보안을 강화합니다
-                  </Body>
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        시맨틱 HTML
+                      </Body>
+                      <Body size="sm" as="span">
+                        : footer 요소를 사용하여 페이지 구조를 명확히 합니다
+                      </Body>
+                    </ListItem>
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        필수 ID
+                      </Body>
+                      <Body size="sm" as="span">
+                        : #krds-footer ID로 직접 접근 가능합니다
+                      </Body>
+                    </ListItem>
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        ARIA 속성
+                      </Body>
+                      <Body size="sm" as="span">
+                        : 관련 사이트 버튼에 aria-expanded를 자동 관리합니다
+                      </Body>
+                    </ListItem>
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        키보드 네비게이션
+                      </Body>
+                      <Body size="sm" as="span">
+                        : 모든 링크와 버튼에 키보드로 접근할 수 있습니다
+                      </Body>
+                    </ListItem>
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        명도 대비
+                      </Body>
+                      <Body size="sm" as="span">
+                        : 모든 텍스트가 WCAG AA 기준 4.5:1 이상을 충족합니다
+                      </Body>
+                    </ListItem>
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        외부 링크 보안
+                      </Body>
+                      <Body size="sm" as="span">
+                        : rel="noopener noreferrer" 자동 설정으로 보안을
+                        강화합니다
+                      </Body>
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

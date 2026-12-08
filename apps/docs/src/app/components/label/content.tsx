@@ -30,6 +30,8 @@ import {
   TableCell,
   ListItem,
   List,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 export default function LabelPage() {
@@ -362,28 +364,32 @@ import { Input } from '@/components/hanui/input';
                 title="접근성"
                 description="Label은 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>label 태그 사용:</strong> 스크린 리더가 폼 요소를
-                  정확히 식별합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>htmlFor 연결:</strong> 입력 요소와 명시적으로
-                  연결됩니다.
-                </ListItem>
-                <ListItem>
-                  에러 메시지는 <Code>aria-describedby</Code>를 사용하여 입력
-                  필드와 연결하세요
-                </ListItem>
-                <ListItem>
-                  <strong>클릭 영역:</strong> 라벨 클릭 시 연결된 입력 요소에
-                  포커스가 이동합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>필수 필드 표시:</strong> 시각적/의미적으로 명확히
-                  표시됩니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>label 태그 사용:</strong> 스크린 리더가 폼 요소를
+                      정확히 식별합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>htmlFor 연결:</strong> 입력 요소와 명시적으로
+                      연결됩니다.
+                    </ListItem>
+                    <ListItem>
+                      에러 메시지는 <Code>aria-describedby</Code>를 사용하여
+                      입력 필드와 연결하세요
+                    </ListItem>
+                    <ListItem>
+                      <strong>클릭 영역:</strong> 라벨 클릭 시 연결된 입력
+                      요소에 포커스가 이동합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>필수 필드 표시:</strong> 시각적/의미적으로 명확히
+                      표시됩니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

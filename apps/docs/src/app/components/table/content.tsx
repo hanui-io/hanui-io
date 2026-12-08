@@ -33,6 +33,8 @@ import {
   TabsTrigger,
   TabsContent,
   Table,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 
@@ -476,32 +478,36 @@ const handleSort = (column: string) => {
                 title="접근성"
                 description="Table은 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>시맨틱 HTML:</strong> table, thead, tbody, tfoot, tr,
-                  th, td 태그를 적절히 사용합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>Caption:</strong> TableCaption으로 테이블의 목적을
-                  설명합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>Scope 속성:</strong> TableHead는 scope 속성으로 헤더의
-                  범위를 명시합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>정렬 상태:</strong> 정렬 가능한 헤더는 시각적 표시와
-                  함께 정렬 상태를 전달합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 탐색:</strong> Tab 키로 상호작용 요소 접근,
-                  Enter/Space 키로 정렬 실행이 가능합니다.
-                </ListItem>
-                <ListItem>
-                  레이아웃 목적으로 Table을 사용하지 마세요. Container, Stack
-                  등의 레이아웃 컴포넌트를 사용하세요.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>시맨틱 HTML:</strong> table, thead, tbody, tfoot,
+                      tr, th, td 태그를 적절히 사용합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>Caption:</strong> TableCaption으로 테이블의 목적을
+                      설명합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>Scope 속성:</strong> TableHead는 scope 속성으로
+                      헤더의 범위를 명시합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>정렬 상태:</strong> 정렬 가능한 헤더는 시각적
+                      표시와 함께 정렬 상태를 전달합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 탐색:</strong> Tab 키로 상호작용 요소 접근,
+                      Enter/Space 키로 정렬 실행이 가능합니다.
+                    </ListItem>
+                    <ListItem>
+                      레이아웃 목적으로 Table을 사용하지 마세요. Container,
+                      Stack 등의 레이아웃 컴포넌트를 사용하세요.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

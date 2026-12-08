@@ -32,6 +32,7 @@ import {
   TableHead,
   TableCell,
   Identifier,
+  CardBody,
 } from '@hanui/react';
 
 export default function IdentifierPage() {
@@ -120,23 +121,27 @@ export default function IdentifierPage() {
             {/* Accessibility */}
             <Section level="h2">
               <Heading level="h2" id="accessibility" title="접근성" />
-
-              <List variant="unordered">
-                <ListItem>
-                  <strong>대체 텍스트:</strong> 로고 이미지 alt 텍스트 필수
-                  (logoAlt prop)
-                </ListItem>
-                <ListItem>
-                  <strong>시맨틱 HTML:</strong> 명확한 구조로 스크린 리더 지원
-                </ListItem>
-                <ListItem>
-                  <strong>성능 최적화:</strong> 로고 이미지 lazy loading 자동
-                  적용
-                </ListItem>
-                <ListItem>
-                  <strong>WCAG 2.1 준수:</strong> Level A 기준 완전 준수
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="unordered">
+                    <ListItem>
+                      <strong>대체 텍스트:</strong> 로고 이미지 alt 텍스트 필수
+                      (logoAlt prop)
+                    </ListItem>
+                    <ListItem>
+                      <strong>시맨틱 HTML:</strong> 명확한 구조로 스크린 리더
+                      지원
+                    </ListItem>
+                    <ListItem>
+                      <strong>성능 최적화:</strong> 로고 이미지 lazy loading
+                      자동 적용
+                    </ListItem>
+                    <ListItem>
+                      <strong>WCAG 2.1 준수:</strong> Level A 기준 완전 준수
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

@@ -21,6 +21,8 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 // ============================================================================
@@ -320,13 +322,19 @@ export default function VisuallyHiddenPage() {
       {/* 접근성 */}
       <Section>
         <Heading level="h2" title="접근성" id="accessibility" />
-        <Body>KRDS 접근성 가이드라인:</Body>
-        <ul className="list-disc pl-6 space-y-2 text-krds-gray-80">
-          <li>시맨틱 HTML을 우선 사용하고, 숨긴 텍스트는 보조 수단으로 활용</li>
-          <li>다양한 스크린리더(센스리더, VoiceOver, TalkBack)로 테스트</li>
-          <li>다국어 서비스의 경우 숨긴 텍스트도 번역 제공</li>
-          <li>CMS에서 숨긴 텍스트 작성 기능 지원 권장</li>
-        </ul>
+        <Card variant="filled">
+          <CardBody>
+            <Body>KRDS 접근성 가이드라인:</Body>
+            <ul className="list-disc pl-6 space-y-2 text-krds-gray-80">
+              <li>
+                시맨틱 HTML을 우선 사용하고, 숨긴 텍스트는 보조 수단으로 활용
+              </li>
+              <li>다양한 스크린리더(센스리더, VoiceOver, TalkBack)로 테스트</li>
+              <li>다국어 서비스의 경우 숨긴 텍스트도 번역 제공</li>
+              <li>CMS에서 숨긴 텍스트 작성 기능 지원 권장</li>
+            </ul>
+          </CardBody>
+        </Card>
       </Section>
 
       {/* API Reference */}

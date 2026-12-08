@@ -129,36 +129,43 @@ const name = ref('');
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            레이블과 컨트롤이 <Code>for</Code>/<Code>id</Code>로 이어집니다.
-            레이블을 눌러도 입력칸에 초점이 갑니다.
-          </ListItem>
-          <ListItem>
-            도움말과 상태 메시지가 <Code>aria-describedby</Code>로 붙습니다 —
-            초점이 들어가면 레이블 다음에 함께 읽힙니다.
-          </ListItem>
-          <ListItem>
-            <Code>required</Code>는 <Code>aria-required</Code>로도 전해집니다.
-            듣는 사람과 보는 사람 모두에게 필수임이 알려집니다.
-          </ListItem>
-          <ListItem>
-            <strong>색만으로 오류를 알리지 않습니다(WCAG 1.4.1).</strong> 빨간
-            테두리 옆에 아이콘과 글이 함께 나옵니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                레이블과 컨트롤이 <Code>for</Code>/<Code>id</Code>로 이어집니다.
+                레이블을 눌러도 입력칸에 초점이 갑니다.
+              </ListItem>
+              <ListItem>
+                도움말과 상태 메시지가 <Code>aria-describedby</Code>로 붙습니다
+                — 초점이 들어가면 레이블 다음에 함께 읽힙니다.
+              </ListItem>
+              <ListItem>
+                <Code>required</Code>는 <Code>aria-required</Code>로도
+                전해집니다. 듣는 사람과 보는 사람 모두에게 필수임이 알려집니다.
+              </ListItem>
+              <ListItem>
+                <strong>색만으로 오류를 알리지 않습니다(WCAG 1.4.1).</strong>{' '}
+                빨간 테두리 옆에 아이콘과 글이 함께 나옵니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>필수 표시를 더했습니다.</strong> KRDS v1.1.0의 폼 레이블에는
-            필수 항목 표시가 없어,{' '}
-            <strong>보는 사용자가 제출을 눌러보기 전에는</strong> 무엇이
-            필수인지 알 수 없었습니다(WCAG 3.3.2). <Code>required</Code>일 때
-            레이블 뒤에 <strong>&ldquo;(필수)&rdquo;</strong>를 보이고,
-            화면낭독기에는 <Code>aria-required</Code>로 전합니다.{' '}
-            <Code>_hanui-fixes.scss</Code>에 들어 있습니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>필수 표시를 더했습니다.</strong> KRDS v1.1.0의 폼
+                레이블에는 필수 항목 표시가 없어,{' '}
+                <strong>보는 사용자가 제출을 눌러보기 전에는</strong> 무엇이
+                필수인지 알 수 없었습니다(WCAG 3.3.2). <Code>required</Code>일
+                때 레이블 뒤에 <strong>&ldquo;(필수)&rdquo;</strong>를 보이고,
+                화면낭독기에는 <Code>aria-required</Code>로 전합니다.{' '}
+                <Code>_hanui-fixes.scss</Code>에 들어 있습니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

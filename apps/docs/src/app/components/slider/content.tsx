@@ -29,6 +29,8 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 export default function SliderPage() {
@@ -315,28 +317,33 @@ const [range, setRange] = useState([20, 80]);
                 title="접근성"
                 description="Slider는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>Radix UI 기반:</strong> role=&quot;slider&quot;가 자동
-                  적용되고 aria-valuenow, aria-valuemin, aria-valuemax가
-                  자동으로 설정됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> 좌/우 화살표로 값을
-                  조절하고, Home/End로 최소/최대값으로 이동합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 표시:</strong> focus-visible 시 링 스타일로
-                  명확한 시각적 피드백을 제공합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>레이블 연결:</strong> label prop과 aria-labelledby로
-                  스크린 리더가 목적을 인식할 수 있습니다.
-                </ListItem>
-                <ListItem>
-                  명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>Radix UI 기반:</strong> role=&quot;slider&quot;가
+                      자동 적용되고 aria-valuenow, aria-valuemin,
+                      aria-valuemax가 자동으로 설정됩니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> 좌/우 화살표로 값을
+                      조절하고, Home/End로 최소/최대값으로 이동합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>포커스 표시:</strong> focus-visible 시 링 스타일로
+                      명확한 시각적 피드백을 제공합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>레이블 연결:</strong> label prop과
+                      aria-labelledby로 스크린 리더가 목적을 인식할 수 있습니다.
+                    </ListItem>
+                    <ListItem>
+                      명도 대비 4.5:1 이상을 준수하여 시각적 접근성을
+                      보장합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

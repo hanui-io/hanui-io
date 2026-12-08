@@ -34,6 +34,8 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { useState } from 'react';
 import { X } from 'lucide-react';
@@ -345,38 +347,42 @@ export default function ModalPage() {
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>닫기 버튼:</strong> 모든 모달은 오른쪽 상단에 X 닫기
-                  버튼을 기본으로 포함합니다. 포커스 순서는 제목 → 본문 → footer
-                  버튼들 → 닫기 버튼 순서로 이동합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>Focus Management:</strong> 모달이 열리면 포커스가
-                  자동으로 모달로 이동하고, 닫히면 원래 요소로 복원됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> Tab/Shift+Tab으로 요소
-                  순환, ESC 키로 닫기가 지원됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>ARIA 속성:</strong> <Code>role="dialog"</Code>,{' '}
-                  <Code>aria-modal="true"</Code> 등 필요한 ARIA 속성이 자동으로
-                  적용됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 트랩:</strong> 모달이 열린 동안 포커스가 모달
-                  내부에만 유지되어 배경 콘텐츠로 이동하지 않습니다.
-                </ListItem>
-                <ListItem>
-                  <strong>스크린 리더 지원:</strong> ModalTitle이 자동으로
-                  모달의 레이블로 연결됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>배경 스크롤 방지:</strong> 모달이 열리면 배경 스크롤이
-                  자동으로 비활성화됩니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>닫기 버튼:</strong> 모든 모달은 오른쪽 상단에 X
+                      닫기 버튼을 기본으로 포함합니다. 포커스 순서는 제목 → 본문
+                      → footer 버튼들 → 닫기 버튼 순서로 이동합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>Focus Management:</strong> 모달이 열리면 포커스가
+                      자동으로 모달로 이동하고, 닫히면 원래 요소로 복원됩니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> Tab/Shift+Tab으로 요소
+                      순환, ESC 키로 닫기가 지원됩니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>ARIA 속성:</strong> <Code>role="dialog"</Code>,{' '}
+                      <Code>aria-modal="true"</Code> 등 필요한 ARIA 속성이
+                      자동으로 적용됩니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>포커스 트랩:</strong> 모달이 열린 동안 포커스가
+                      모달 내부에만 유지되어 배경 콘텐츠로 이동하지 않습니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>스크린 리더 지원:</strong> ModalTitle이 자동으로
+                      모달의 레이블로 연결됩니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>배경 스크롤 방지:</strong> 모달이 열리면 배경
+                      스크롤이 자동으로 비활성화됩니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

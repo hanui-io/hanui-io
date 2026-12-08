@@ -36,6 +36,8 @@ import {
   FormLabel,
   FormHelperText,
   FormError,
+  Card,
+  CardBody,
 } from '@hanui/react';
 
 export default function CheckboxPage() {
@@ -368,23 +370,28 @@ export default function CheckboxPage() {
                 title="접근성"
                 description="Checkbox는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>키보드 지원:</strong> Space로 선택/해제, Tab으로
-                  포커스 이동이 가능합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>스크린리더:</strong> 체크박스 상태(선택됨/해제됨)를
-                  정확히 전달합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>FormField 통합:</strong> aria-describedby로 도움말 및
-                  에러 메시지가 자동 연결됩니다.
-                </ListItem>
-                <ListItem>
-                  명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>키보드 지원:</strong> Space로 선택/해제, Tab으로
+                      포커스 이동이 가능합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>스크린리더:</strong> 체크박스
+                      상태(선택됨/해제됨)를 정확히 전달합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>FormField 통합:</strong> aria-describedby로 도움말
+                      및 에러 메시지가 자동 연결됩니다.
+                    </ListItem>
+                    <ListItem>
+                      명도 대비 4.5:1 이상을 준수하여 시각적 접근성을
+                      보장합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </PageSection>
           </UnlessVueApi>
         </TabsContent>

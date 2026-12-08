@@ -4,7 +4,7 @@ import { WhenVueApi } from '@/components/content/WhenVueApi';
 import { PaginationVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
-import { Pagination } from '@hanui/react';
+import { Pagination, Card, CardBody } from '@hanui/react';
 import { useState } from 'react';
 // Docs layout components
 import {
@@ -390,39 +390,44 @@ return (
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>Semantic HTML:</strong> <Code>nav</Code> 요소와 적절한
-                  ARIA 속성 사용
-                </ListItem>
-                <ListItem>
-                  <strong>Screen Reader:</strong> <Code>aria-label</Code>,{' '}
-                  <Code>aria-current</Code>, <Code>aria-live</Code> 속성으로
-                  현재 페이지와 페이지 변경 사항을 스크린 리더에 알림
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 내비게이션:</strong> Tab 키로 포커스 이동,
-                  Enter/Space로 페이지 변경. 직접 이동 variant는 Enter 키로 입력
-                  가능
-                </ListItem>
-                <ListItem>
-                  <strong>입력 검증 (직접 이동):</strong>{' '}
-                  <Code>aria-invalid</Code>, <Code>aria-describedby</Code>{' '}
-                  속성으로 유효하지 않은 입력 시 시각적, 청각적 피드백 제공
-                </ListItem>
-                <ListItem>
-                  <strong>로딩 상태 (목록 확장):</strong> <Code>aria-busy</Code>{' '}
-                  속성으로 콘텐츠 로딩 중 상태를 스크린 리더에 전달
-                </ListItem>
-                <ListItem>
-                  <strong>터치 타겟:</strong> 최소 40px 크기로 모바일 접근성
-                  보장
-                </ListItem>
-                <ListItem>
-                  <strong>시각적 피드백:</strong> 현재 페이지, 호버, 포커스,
-                  에러 상태를 명확히 표시
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>Semantic HTML:</strong> <Code>nav</Code> 요소와
+                      적절한 ARIA 속성 사용
+                    </ListItem>
+                    <ListItem>
+                      <strong>Screen Reader:</strong> <Code>aria-label</Code>,{' '}
+                      <Code>aria-current</Code>, <Code>aria-live</Code> 속성으로
+                      현재 페이지와 페이지 변경 사항을 스크린 리더에 알림
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 내비게이션:</strong> Tab 키로 포커스 이동,
+                      Enter/Space로 페이지 변경. 직접 이동 variant는 Enter 키로
+                      입력 가능
+                    </ListItem>
+                    <ListItem>
+                      <strong>입력 검증 (직접 이동):</strong>{' '}
+                      <Code>aria-invalid</Code>, <Code>aria-describedby</Code>{' '}
+                      속성으로 유효하지 않은 입력 시 시각적, 청각적 피드백 제공
+                    </ListItem>
+                    <ListItem>
+                      <strong>로딩 상태 (목록 확장):</strong>{' '}
+                      <Code>aria-busy</Code> 속성으로 콘텐츠 로딩 중 상태를
+                      스크린 리더에 전달
+                    </ListItem>
+                    <ListItem>
+                      <strong>터치 타겟:</strong> 최소 40px 크기로 모바일 접근성
+                      보장
+                    </ListItem>
+                    <ListItem>
+                      <strong>시각적 피드백:</strong> 현재 페이지, 호버, 포커스,
+                      에러 상태를 명확히 표시
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

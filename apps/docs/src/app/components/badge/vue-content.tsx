@@ -112,39 +112,46 @@ import '@hanui/vue/styles/badge.css';
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <strong>색만으로 뜻을 전하지 않습니다(WCAG 1.4.1).</strong> 빨간
-            배지는 글자가 &ldquo;마감&rdquo;이어야 합니다 — 색이 안 보이는
-            사람에게도 같은 내용이 남아야 합니다.
-          </ListItem>
-          <ListItem>
-            <Code>dot</Code>은 글자가 없으므로 <Code>label</Code>이{' '}
-            <strong>필수</strong>입니다. 없으면 화면낭독기에 아무것도 읽히지
-            않습니다.
-          </ListItem>
-          <ListItem>
-            <Code>count</Code>만 있으면 &ldquo;12&rdquo;라고만 읽힙니다.{' '}
-            <Code>label=&quot;읽지 않은 알림&quot;</Code>처럼 무엇의 숫자인지
-            적습니다.
-          </ListItem>
-          <ListItem>
-            고대비 모드(
-            <Code>data-krds-mode=&quot;high-contrast&quot;</Code>)에서 색이
-            바뀝니다. 글자 대비가 유지되므로 그대로 읽힙니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <strong>색만으로 뜻을 전하지 않습니다(WCAG 1.4.1).</strong> 빨간
+                배지는 글자가 &ldquo;마감&rdquo;이어야 합니다 — 색이 안 보이는
+                사람에게도 같은 내용이 남아야 합니다.
+              </ListItem>
+              <ListItem>
+                <Code>dot</Code>은 글자가 없으므로 <Code>label</Code>이{' '}
+                <strong>필수</strong>입니다. 없으면 화면낭독기에 아무것도 읽히지
+                않습니다.
+              </ListItem>
+              <ListItem>
+                <Code>count</Code>만 있으면 &ldquo;12&rdquo;라고만 읽힙니다.{' '}
+                <Code>label=&quot;읽지 않은 알림&quot;</Code>처럼 무엇의
+                숫자인지 적습니다.
+              </ListItem>
+              <ListItem>
+                고대비 모드(
+                <Code>data-krds-mode=&quot;high-contrast&quot;</Code>)에서 색이
+                바뀝니다. 글자 대비가 유지되므로 그대로 읽힙니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>
-              <Code>label</Code>(sr-only)을 더했습니다.
-            </strong>{' '}
-            KRDS 원본의 숫자형·점형 배지에는 설명이 없어, 화면낭독기로는 숫자만
-            들리거나 아무것도 들리지 않았습니다. 마크업 자체는 원본
-            그대로입니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>
+                  <Code>label</Code>(sr-only)을 더했습니다.
+                </strong>{' '}
+                KRDS 원본의 숫자형·점형 배지에는 설명이 없어, 화면낭독기로는
+                숫자만 들리거나 아무것도 들리지 않았습니다. 마크업 자체는 원본
+                그대로입니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

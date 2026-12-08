@@ -31,6 +31,8 @@ import {
   TableCell,
   List,
   ListItem,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 import { Bell, ShieldCheck, Zap } from 'lucide-react';
@@ -317,28 +319,33 @@ export default function AlertPage() {
                 title="접근성"
                 description="Alert는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>role 속성:</strong> role=&quot;alert&quot;는 긴급
-                  메시지에, role=&quot;status&quot;는 일반 상태 알림에
-                  사용합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>aria-live:</strong> alert는 assertive, status는
-                  polite로 설정되어 스크린리더가 적절히 읽습니다.
-                </ListItem>
-                <ListItem>
-                  <strong>aria-atomic:</strong> true로 설정되어 변경 시 전체
-                  내용을 읽습니다.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 접근성:</strong> 닫기 버튼은 Tab으로 포커스
-                  가능하고 Enter/Space로 활성화됩니다.
-                </ListItem>
-                <ListItem>
-                  명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>role 속성:</strong> role=&quot;alert&quot;는 긴급
+                      메시지에, role=&quot;status&quot;는 일반 상태 알림에
+                      사용합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>aria-live:</strong> alert는 assertive, status는
+                      polite로 설정되어 스크린리더가 적절히 읽습니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>aria-atomic:</strong> true로 설정되어 변경 시 전체
+                      내용을 읽습니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 접근성:</strong> 닫기 버튼은 Tab으로 포커스
+                      가능하고 Enter/Space로 활성화됩니다.
+                    </ListItem>
+                    <ListItem>
+                      명도 대비 4.5:1 이상을 준수하여 시각적 접근성을
+                      보장합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

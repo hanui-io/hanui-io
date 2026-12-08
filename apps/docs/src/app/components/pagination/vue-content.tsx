@@ -113,32 +113,43 @@ const page = ref(1);
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            지금 쪽은 <Code>.sr-only</Code> &ldquo;현재페이지&rdquo; 글자로
-            알립니다(KRDS 원본 방식).{' '}
-            <strong>색과 굵기만으로는 전해지지 않습니다</strong>(WCAG 1.4.1).
-          </ListItem>
-          <ListItem>
-            전체를 <Code>&lt;nav&gt;</Code>로 감싸고 <Code>label</Code>로 이름을
-            줍니다. 한 쪽에 목록이 둘이면 이름을 달리 주세요.
-          </ListItem>
-          <ListItem>
-            첫 쪽·끝 쪽에서 이전·다음은 KRDS 규칙대로 <Code>&lt;span&gt;</Code>
-            이 됩니다 — 누를 수 없는 것에 초점이 가지 않습니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                지금 쪽은 <Code>.sr-only</Code> &ldquo;현재페이지&rdquo; 글자로
+                알립니다(KRDS 원본 방식).{' '}
+                <strong>색과 굵기만으로는 전해지지 않습니다</strong>(WCAG
+                1.4.1).
+              </ListItem>
+              <ListItem>
+                전체를 <Code>&lt;nav&gt;</Code>로 감싸고 <Code>label</Code>로
+                이름을 줍니다. 한 쪽에 목록이 둘이면 이름을 달리 주세요.
+              </ListItem>
+              <ListItem>
+                첫 쪽·끝 쪽에서 이전·다음은 KRDS 규칙대로{' '}
+                <Code>&lt;span&gt;</Code>이 됩니다 — 누를 수 없는 것에 초점이
+                가지 않습니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>사라진 버튼의 초점을 옮깁니다.</strong> 마지막 쪽으로 가면
-            &lsquo;다음&rsquo;이 <Code>&lt;span&gt;</Code>으로 바뀌어
-            사라집니다. KRDS 원본은 여기까지만 정하고 있어,{' '}
-            <strong>방금 그 버튼을 누른 키보드 사용자는 초점을 잃습니다</strong>{' '}
-            — 다음 탭이 문서 맨 위로 튑니다. 남아 있는 가장 가까운 항목으로
-            초점을 옮겨 그 자리를 잇습니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>사라진 버튼의 초점을 옮깁니다.</strong> 마지막 쪽으로
+                가면 &lsquo;다음&rsquo;이 <Code>&lt;span&gt;</Code>으로 바뀌어
+                사라집니다. KRDS 원본은 여기까지만 정하고 있어,{' '}
+                <strong>
+                  방금 그 버튼을 누른 키보드 사용자는 초점을 잃습니다
+                </strong>{' '}
+                — 다음 탭이 문서 맨 위로 튑니다. 남아 있는 가장 가까운 항목으로
+                초점을 옮겨 그 자리를 잇습니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>
