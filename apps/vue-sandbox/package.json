@@ -1,6 +1,6 @@
 {
   "name": "vue-sandbox",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "@hanui/vue를 실제로 써 보는 앱. 전체 묶음 CSS와 컴포넌트별 CSS를 같은 화면으로 비교한다.",
   "type": "module",
