@@ -334,6 +334,37 @@ export default function ExamplePage() {
 - 테스트·검사 추가, 린트·타입 오류 수정
 - 찾은 결함을 그 자리에서 고치기
 
+### 어디서 일하나 — 파일을 고치기 전에 확인한다
+
+**main 체크아웃(`hanui-workspace/hanui`)에서 파일을 고치지 않는다.** 그 디렉터리는
+세션 여럿이 공유하고, git에서 **브랜치·인덱스·미커밋 수정은 디렉터리당 하나**다.
+2026-12-08에 실제로 커밋 단위가 섞였고(`bacce86`), 작업 중에 브랜치가 바뀌었다.
+한쪽이 `git checkout`·`stash`·`reset --hard`를 하면 다른 쪽 미커밋 작업은
+**복구 경로 없이** 사라진다.
+
+그래서 **코드나 문서를 고치기 전에** 지금 위치를 본다:
+
+```
+git rev-parse --show-toplevel   # main 체크아웃이면 .../hanui-workspace/hanui
+```
+
+main 체크아웃이면 워크트리를 만들어 **거기서** 일한다. 묻지 않고 한다:
+
+```
+scripts/new-worktree.sh <작업이름>   # → hanui-worktrees/<작업이름>, 브랜치 wt/<작업이름>
+cd ../hanui-worktrees/<작업이름>
+```
+
+손으로 `git worktree add`를 쓰지 않는다 — 서브모듈·`node_modules`·포트 오프셋·
+빌드 산출물을 빠뜨리고, **넷 다 조용히 깨진다**(자세한 것은 스크립트 머리말).
+
+**조회만 하는 세션은 옮기지 않는다.** "이 파일 뭐야", "어디에 있어" 같은 질문은
+main 체크아웃에서 그대로 답한다. 워크트리를 만드는 값(`pnpm install` + 빌드 +
+디스크)이 얻는 것보다 크다. 옮기는 기준은 **파일을 고치느냐**다.
+
+이미 워크트리 안이면(`hanui-worktrees/*`, `conductor/workspaces/*`) 그대로 일한다.
+Conductor로 띄운 세션은 이미 자기 워크트리를 갖고 있다.
+
 ### 반드시 확인받는 것
 
 - **배포.** `npm publish`, `gh release create`, 릴리스 워크플로 수동 실행.
@@ -367,7 +398,17 @@ export default function ExamplePage() {
 
 ## 띄우는 방법
 
-이 저장소만 쓸 때는 `pnpm dev:docs`(문서 사이트 4000), `pnpm dev:vue`(Vue 샌드박스 4100).
+이 저장소만 쓸 때는 `pnpm dev:docs`(문서 사이트), `pnpm dev:vue`(Vue 샌드박스).
+
+**포트는 워크트리마다 다르다.** 기준 포트(문서 4000, 샌드박스 4100, 스토리북 6006)에
+그 워크트리의 오프셋을 더한다. 오프셋은 저장소 루트의 `.worktree-port`에 있고
+(추적하지 않는다) `scripts/new-worktree.sh`가 겹치지 않게 배정한다. 없으면 0이다.
+계산은 `scripts/port.mjs`가 한다 — 띄울 때 로그에 실제 주소가 찍히니 그것을 본다.
+
+워크트리를 새로 만들 때는 `scripts/new-worktree.sh <이름>`을 쓴다. 손으로
+`git worktree add`를 하면 서브모듈·`node_modules`·포트 오프셋을 빠뜨린다.
+
+한 번만 다른 포트로 띄우려면 `PORT`를 준다 — `PORT=5000 pnpm dev:docs`.
 
 **세 레포를 한 폴더에 두고 오갈 때의 명령과 포트는 hanui-cms에 있다** —
 <https://github.com/hanui-io/hanui-cms/blob/main/docs/running.md>.

@@ -5,10 +5,10 @@
   "description": "Documentation site for HANUI",
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "dev": "next dev -p ${PORT:-4000}",
-    "dev:clean": "rm -rf .next && next dev -p ${PORT:-4000}",
+    "dev": "next dev -p $(node ../../scripts/port.mjs docs)",
+    "dev:clean": "rm -rf .next && next dev -p $(node ../../scripts/port.mjs docs)",
     "build": "next build",
-    "start": "next start -p ${PORT:-4000}",
+    "start": "next start -p $(node ../../scripts/port.mjs docs)",
     "lint": "next lint --max-warnings 100",
     "clean": "rm -rf .next"
   },
