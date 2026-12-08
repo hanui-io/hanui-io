@@ -6,9 +6,10 @@
  * 동작은 KRDS ui-script.js krds_mainMenuPC를 따른다:
  * 1depth 토글(aria-expanded/controls/haspopup, .active, .gnb-toggle-wrap.is-open) · 배경(.gnb-backdrop.active) ·
  * body.is-gnb-web(스크롤 잠금)·hasScrollY(스크롤바 보정) · 2depth 첫 항목 기본 선택 · 활성 목록 높이로 min-height 조정 ·
- * 바깥 클릭 / Esc / 초점이 메뉴 밖으로 나가면 닫기 · 방향키로 형제 메뉴 이동.
+ * 바깥 클릭 / Esc / 초점이 메뉴 밖으로 나가면 닫기.
  * 원본과 다른 점: Home/End는 같은 단계 안에서 이동, Esc로 닫으면 1depth 버튼에 초점을 돌려준다,
- * "메인 메뉴" 이름을 ul이 아닌 nav 랜드마크에 붙인다.
+ * "메인 메뉴" 이름을 ul이 아닌 nav 랜드마크에 붙인다,
+ * 방향키가 축을 가른다(원본은 네 방향키가 모두 같은 단계의 이전·다음이다 — onKeydown 주석 참고).
  * 기준: reference/krds-uiux/html/code/main_menu_pc.html, resources/scss/component/_main_menu.scss
  */
 import {
@@ -156,38 +157,145 @@ const onDocumentKeyup = (event: KeyboardEvent) => {
   }
 };
 
-// 방향키 · Home · End (data-trigger 요소)
+const ARROW_KEYS = [
+  'ArrowLeft',
+  'ArrowRight',
+  'ArrowUp',
+  'ArrowDown',
+  'Home',
+  'End',
+];
+
+const query = (root: ParentNode | null | undefined, selector: string) =>
+  Array.from(root?.querySelectorAll<HTMLElement>(selector) ?? []);
+
+/** 가로로 놓인 1depth 트리거 */
+const mainTriggers = () =>
+  query(navRef.value, '.gnb-menu > li > .gnb-main-trigger');
+/** 패널 왼쪽 세로 목록의 2depth 트리거 */
+const subTriggers = (panel: HTMLElement | null) =>
+  query(panel, '.gnb-main-list > ul > li > .gnb-sub-trigger');
+/** 3depth 목록에서 초점을 받는 것 — 제목 옆 "바로가기"도 포함한다 */
+const leafLinks = (list: HTMLElement | null) => query(list, 'a[href]');
+
+/** 끝에서 다음을 누르면 처음으로 돌아온다 (APG menubar 권고) */
+const step = (row: HTMLElement[], from: HTMLElement, delta: number) => {
+  const i = row.indexOf(from);
+  return i === -1 ? undefined : row[(i + delta + row.length) % row.length];
+};
+
+/**
+ * 방향키 · Home · End.
+ *
+ * **축을 가른다.** 1depth는 가로로 놓여 있으므로 `←→`가 형제 이동이고,
+ * `↓`(`↑`)는 하위 메뉴를 **열면서 그 안으로 들어간다**. 패널 안은 세로로
+ * 놓여 있으므로 `↑↓`가 형제 이동, `→`가 3depth 진입, `←`가 한 단계 위다.
+ *
+ * 왜 바꿨나 — KRDS 원본(`krds_mainMenuPC`)은 **네 방향키를 모두 "같은 단계의
+ * 이전·다음"으로** 다룬다. 그래서 가로 메뉴에서 `↓`를 눌러도 하위가 열리지
+ * 않고 옆으로 가, 키보드로는 메가메뉴 안을 방향키로 훑을 수 없었다
+ * (2026-12-03 실측). APG menubar는 축을 가르도록 권고한다.
+ *
+ * `←`는 **닫지 않고 초점만 위로 올린다.** 닫는 것은 `Esc`가 맡는다 —
+ * 둘을 겹치면 한 단계 뒤로 가려다 메뉴 전체가 사라진다.
+ */
 const onKeydown = (event: KeyboardEvent) => {
+  if (!ARROW_KEYS.includes(event.key)) return;
   const target = event.target as HTMLElement;
-  if (!target.hasAttribute('data-trigger')) return;
-  const li = target.closest('li');
-  const list = li?.parentElement;
-  if (!li || !list) return;
-  const triggers = Array.from(list.children)
-    .map((child) => child.querySelector<HTMLElement>(':scope > [data-trigger]'))
-    .filter((el): el is HTMLElement => !!el);
-  const index = triggers.indexOf(target);
-  let next: HTMLElement | undefined;
-  switch (event.key) {
-    case 'Home':
-      next = triggers[0];
-      break;
-    case 'End':
-      next = triggers[triggers.length - 1];
-      break;
-    case 'ArrowRight':
-    case 'ArrowDown':
-      next = triggers[index + 1];
-      break;
-    case 'ArrowLeft':
-    case 'ArrowUp':
-      next = triggers[index - 1];
-      break;
-    default:
-      return;
+  if (!navRef.value?.contains(target)) return;
+
+  const li1 = target.closest<HTMLElement>('.gnb-menu > li');
+  if (!li1?.parentElement) return;
+  const index = Array.from(li1.parentElement.children).indexOf(li1);
+  const trigger1 = li1.querySelector<HTMLElement>(':scope > .gnb-main-trigger');
+  const panel = li1.querySelector<HTMLElement>(':scope > .gnb-toggle-wrap');
+
+  const go = (el: HTMLElement | null | undefined) => {
+    if (!el) return;
+    event.preventDefault();
+    el.focus();
+  };
+
+  // 1depth — 가로축
+  if (target === trigger1) {
+    const row = mainTriggers();
+    switch (event.key) {
+      case 'ArrowLeft':
+        return go(step(row, target, -1));
+      case 'ArrowRight':
+        return go(step(row, target, 1));
+      case 'Home':
+        return go(row[0]);
+      case 'End':
+        return go(row[row.length - 1]);
+      case 'ArrowUp':
+      case 'ArrowDown': {
+        if (!panel) return; // 바로 이동 링크에는 펼칠 것이 없다
+        event.preventDefault();
+        const last = event.key === 'ArrowUp';
+        openMenu(index);
+        nextTick(() => {
+          const subs = subTriggers(panel);
+          // 왼쪽 목록이 없는 단일 목록(.single-list)이면 링크로 바로 들어간다
+          const row2 = subs.length ? subs : leafLinks(panel);
+          (last ? row2[row2.length - 1] : row2[0])?.focus();
+        });
+        return;
+      }
+    }
+    return;
   }
-  event.preventDefault();
-  next?.focus();
+
+  // 2depth — 세로축
+  if (target.classList.contains('gnb-sub-trigger')) {
+    const row = subTriggers(panel);
+    switch (event.key) {
+      case 'ArrowUp':
+        return go(step(row, target, -1));
+      case 'ArrowDown':
+        return go(step(row, target, 1));
+      case 'Home':
+        return go(row[0]);
+      case 'End':
+        return go(row[row.length - 1]);
+      case 'ArrowLeft':
+        return go(trigger1);
+      case 'ArrowRight': {
+        const j = row.indexOf(target);
+        const list = target
+          .closest('li')
+          ?.querySelector<HTMLElement>(':scope > .gnb-sub-list');
+        if (j === -1 || !list) return; // .is-link 2depth에는 3depth가 없다
+        event.preventDefault();
+        selectSub(index, j);
+        nextTick(() => leafLinks(list)[0]?.focus());
+        return;
+      }
+    }
+    return;
+  }
+
+  // 3depth — 세로축
+  const list = target.closest<HTMLElement>('.gnb-sub-list');
+  if (!list) return;
+  const row = leafLinks(list);
+  switch (event.key) {
+    case 'ArrowUp':
+      return go(step(row, target, -1));
+    case 'ArrowDown':
+      return go(step(row, target, 1));
+    case 'Home':
+      return go(row[0]);
+    case 'End':
+      return go(row[row.length - 1]);
+    case 'ArrowLeft':
+      // single-list에는 2depth 트리거가 없다 — 그때는 1depth로 올라간다
+      return go(
+        list.parentElement?.querySelector<HTMLElement>(
+          ':scope > .gnb-sub-trigger'
+        ) ?? trigger1
+      );
+  }
 };
 
 onMounted(() => {

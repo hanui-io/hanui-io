@@ -1,7 +1,8 @@
 'use client';
 
 // Docs layout components
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { ModalVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -59,7 +60,9 @@ export default function ModalPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <ModalVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* 1. 개요 */}
             <Section level="h2">
@@ -382,7 +385,12 @@ export default function ModalPage() {
           <VueApiReference />
           <UnlessVueApi>
             <Section level="h2">
-              <Heading level="h2" id="api" title="API 레퍼런스" />
+              <Heading
+                level="h2"
+                id="api"
+                title="API 레퍼런스"
+                className="sr-only"
+              />
 
               <Subsection level="h3">
                 <Heading level="h3" title="Props" />

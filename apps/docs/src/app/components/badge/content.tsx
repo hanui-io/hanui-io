@@ -1,7 +1,8 @@
 'use client';
 
 // Docs layout components
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { BadgeVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -52,7 +53,9 @@ export default function BadgePage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <BadgeVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* 1. 개요 */}
             <Section level="h2">
@@ -421,7 +424,12 @@ export default function BadgePage() {
           <VueApiReference />
           <UnlessVueApi>
             <Section level="h2">
-              <Heading level="h2" id="api" title="API 레퍼런스" />
+              <Heading
+                level="h2"
+                id="api"
+                title="API 레퍼런스"
+                className="sr-only"
+              />
 
               <Subsection level="h3">
                 <Heading level="h3" title="Badge Props" />

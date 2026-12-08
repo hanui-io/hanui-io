@@ -2,7 +2,6 @@
   "badge": {
     "component": "Badge",
     "install": "badge",
-    "description": "Badge — KRDS `span.krds-badge` 래퍼",
     "props": [
       {
         "name": "variant",
@@ -60,7 +59,6 @@
   "breadcrumb": {
     "component": "Breadcrumb",
     "install": "breadcrumb",
-    "description": "Breadcrumb — KRDS `nav.krds-breadcrumb-wrap > ol.breadcrumb` 래퍼",
     "props": [
       {
         "name": "items",
@@ -97,7 +95,6 @@
   "button": {
     "component": "Button",
     "install": "button",
-    "description": "Button — KRDS `.krds-btn` 래퍼",
     "props": [
       {
         "name": "variant",
@@ -196,7 +193,6 @@
   "structured-list": {
     "component": "CardList",
     "install": "card-list",
-    "description": "CardList — KRDS `ul.krds-structured-list` (구조화 목록) 래퍼",
     "props": [
       {
         "name": "items",
@@ -240,21 +236,13 @@
   "check-area": {
     "component": "CheckArea",
     "install": "check-area",
-    "description": "CheckArea — KRDS `.krds-check-area` 래퍼. 체크박스·라디오 묶음의 배치와 이름을 맡는다.",
     "props": [
       {
         "name": "legend",
         "type": "string",
         "required": false,
-        "description": "그룹 이름. 주면 진짜 `<fieldset><legend>`로 렌더해 그룹에 이름이 생긴다",
+        "description": "그룹 이름. 진짜 `<fieldset><legend>`로 렌더된다. 화면낭독기 전용이다",
         "default": null
-      },
-      {
-        "name": "legendHidden",
-        "type": "boolean",
-        "required": false,
-        "description": "legend를 화면에서 숨기고 스크린리더에만 남긴다 (`.sr-only`)",
-        "default": "false"
       },
       {
         "name": "name",
@@ -274,7 +262,7 @@
         "name": "chipWrap",
         "type": "boolean",
         "required": false,
-        "description": "chip을 가로로 균등 배치 (`.chip-wrap`)",
+        "description": "chip을 한 줄에 **균등하게** 나눠 배치 (`.chip-wrap`). KRDS에서 이 틀의 자식 규칙은 전부 `.radio`를 가리킨다 (_form_check.scss:22-34: `width: 100%`, `padding: 0`, 안 고른 항목의 체크 표시 감추기). 즉 **라디오 칩 전용**이다 — 기간·등급처럼 선택지가 대등해 칸을 똑같이 나눠야 할 때 쓴다. 체크박스 칩에는 쓰지 않는다. `justify-content: space-between`만 걸려 칩이 제 너비 그대로 흩어진다. 그때는 기본 틀(`.krds-check-area`)이 맞다.",
         "default": "false"
       }
     ],
@@ -284,7 +272,6 @@
   "checkbox": {
     "component": "Checkbox",
     "install": "checkbox",
-    "description": "Checkbox — KRDS `.krds-form-check > input[type=checkbox] + label` 래퍼",
     "props": [
       {
         "name": "modelValue",
@@ -374,7 +361,6 @@
   "drop-menu": {
     "component": "DropMenu",
     "install": "drop-menu",
-    "description": "DropMenu — KRDS `.krds-drop-wrap` 드롭다운 (헤더 유틸 메뉴 · 나의 GOV · 페이지 타이틀 메뉴)",
     "props": [
       {
         "name": "label",
@@ -424,7 +410,6 @@
   "file-upload": {
     "component": "FileUpload",
     "install": "file-upload",
-    "description": "FileUpload — KRDS `.krds-file-upload` 래퍼",
     "props": [
       {
         "name": "modelValue",
@@ -538,7 +523,6 @@
   "footer": {
     "component": "Footer",
     "install": "footer",
-    "description": "Footer — KRDS `footer#krds-footer`",
     "props": [
       {
         "name": "logoText",
@@ -624,7 +608,6 @@
   "form-field": {
     "component": "FormField",
     "install": "form-field",
-    "description": "FormField — KRDS `.form-group` 래퍼",
     "props": [
       {
         "name": "label",
@@ -682,7 +665,6 @@
   "header": {
     "component": "Header",
     "install": "header",
-    "description": "Header — KRDS `header#krds-header` 뼈대",
     "props": [
       {
         "name": "logoHref",
@@ -726,7 +708,6 @@
   "identifier": {
     "component": "Identifier",
     "install": "identifier",
-    "description": "Identifier — KRDS `.krds-identifier` 운영기관 식별자 (\"이 누리집은 ○○부 누리집입니다.\")",
     "props": [
       {
         "name": "text",
@@ -756,7 +737,6 @@
   "in-page-navigation": {
     "component": "InPageNavigation",
     "install": "in-page-navigation",
-    "description": "InPageNavigation — KRDS `.krds-in-page-navigation-area` 본문 내 탐색(이 페이지의 구성)",
     "props": [
       {
         "name": "title",
@@ -786,7 +766,6 @@
   "input": {
     "component": "Input",
     "install": "input",
-    "description": "Input — KRDS `input.krds-input` 래퍼",
     "props": [
       {
         "name": "modelValue",
@@ -883,7 +862,6 @@
   "main-menu": {
     "component": "MainMenu",
     "install": "main-menu",
-    "description": "MainMenu — KRDS `nav.krds-main-menu` PC 주메뉴 (메가메뉴)",
     "props": [
       {
         "name": "items",
@@ -906,7 +884,6 @@
   "masthead": {
     "component": "Masthead",
     "install": "masthead",
-    "description": "Masthead — KRDS `#krds-masthead` 공식 누리집 표시 배너",
     "props": [
       {
         "name": "text",
@@ -922,7 +899,6 @@
   "mobile-menu": {
     "component": "MobileMenu",
     "install": "mobile-menu",
-    "description": "MobileMenu — KRDS `.krds-main-menu-mobile` 모바일 전체메뉴 (기본형: 왼쪽 1depth 탭 + 오른쪽 목록)",
     "props": [
       {
         "name": "open",
@@ -972,7 +948,6 @@
   "modal": {
     "component": "Modal",
     "install": "modal",
-    "description": "Modal — KRDS `section.krds-modal` 래퍼",
     "props": [
       {
         "name": "open",
@@ -1067,7 +1042,6 @@
   "pagination": {
     "component": "Pagination",
     "install": "pagination",
-    "description": "Pagination — KRDS `.krds-pagination` 래퍼",
     "props": [
       {
         "name": "modelValue",
@@ -1131,7 +1105,6 @@
   "radio": {
     "component": "Radio",
     "install": "radio",
-    "description": "Radio — KRDS `.krds-form-check > input[type=radio] + label` 래퍼",
     "props": [
       {
         "name": "modelValue",
@@ -1221,7 +1194,6 @@
   "select": {
     "component": "Select",
     "install": "select",
-    "description": "Select — KRDS `select.krds-form-select` / `select.krds-form-select-sort` 래퍼",
     "props": [
       {
         "name": "modelValue",
@@ -1299,7 +1271,6 @@
   "side-navigation": {
     "component": "SideNavigation",
     "install": "side-navigation",
-    "description": "SideNavigation — KRDS `nav.krds-side-navigation` 사이드 메뉴(LNB)",
     "props": [
       {
         "name": "title",
@@ -1322,7 +1293,6 @@
   "skiplink": {
     "component": "SkipLink",
     "install": "skip-link",
-    "description": "SkipLink — KRDS `#krds-skip-link` 건너뛰기 링크",
     "props": [
       {
         "name": "links",
@@ -1338,7 +1308,6 @@
   "spinner": {
     "component": "Spinner",
     "install": "spinner",
-    "description": "Spinner — KRDS `.krds-spinner[role=\"status\"]` 로딩 표시",
     "props": [
       {
         "name": "label",
@@ -1354,7 +1323,6 @@
   "tab": {
     "component": "Tab",
     "install": "tab",
-    "description": "Tab — KRDS `.krds-tab-area` 래퍼",
     "props": [
       {
         "name": "items",
@@ -1411,7 +1379,6 @@
   "table": {
     "component": "Table",
     "install": "table",
-    "description": "Table — KRDS `.krds-table-wrap > table.tbl.col.data` 래퍼",
     "props": [
       {
         "name": "caption",
@@ -1469,7 +1436,6 @@
   "textarea": {
     "component": "Textarea",
     "install": "textarea",
-    "description": "Textarea — KRDS `textarea.krds-input` 래퍼",
     "props": [
       {
         "name": "modelValue",

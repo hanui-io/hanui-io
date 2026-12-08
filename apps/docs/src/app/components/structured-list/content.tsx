@@ -1,6 +1,7 @@
 'use client';
 
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { StructuredListVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import React from 'react';
@@ -106,7 +107,9 @@ export default function StructuredListPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <StructuredListVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* 1. 개요 */}
             <Section level="h2">
@@ -277,7 +280,12 @@ const items = [
           <VueApiReference />
           <UnlessVueApi>
             <Section level="h2">
-              <Heading level="h2" id="api" title="API 레퍼런스" />
+              <Heading
+                level="h2"
+                id="api"
+                title="API 레퍼런스"
+                className="sr-only"
+              />
 
               <Subsection level="h3">
                 <Heading level="h3" title="StructuredList Props" />

@@ -1,7 +1,8 @@
 'use client';
 
 // Docs layout components
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { HeaderVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -28,6 +29,10 @@ import {
   NavigationMenuItem,
   MegaMenuColumn,
   PanelMenuItem,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
 } from '@hanui/react';
 
 // 샘플 데이터 - 개발자 거짓말 시리즈
@@ -166,74 +171,89 @@ export default function HeaderPage() {
         description="KRDS 표준 헤더 컴포넌트. 메뉴 타입에 따라 3가지 버전을 제공합니다."
       />
 
-      {/* 컴포넌트 목록 */}
-      <VueOverviewPending />
-      <UnlessVueApi>
-        <Section level="h2">
-          <Heading level="h2" id="overview" title="컴포넌트 목록" />
+      <Tabs defaultValue="overview">
+        <TabsList>
+          <TabsTrigger value="overview">개요</TabsTrigger>
+          <TabsTrigger value="api">API 레퍼런스</TabsTrigger>
+        </TabsList>
 
-          <Table className="mb-8">
-            <TableHeader>
-              <TableRow>
-                <TableHead>컴포넌트</TableHead>
-                <TableHead>메뉴 타입</TableHead>
-                <TableHead>설치</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow>
-                <TableCell>
-                  <strong>HeaderWithPanelMenu</strong>
-                </TableCell>
-                <TableCell>PanelMenu (KRDS 스타일, 클릭 기반)</TableCell>
-                <TableCell>
-                  <Code variant="inline">npx hanui add header-panel</Code>
-                </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>
-                  <strong>HeaderWithNavigation</strong>
-                </TableCell>
-                <TableCell>NavigationMenu (Radix UI 기반)</TableCell>
-                <TableCell>
-                  <Code variant="inline">npx hanui add header-navigation</Code>
-                </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>
-                  <strong>HeaderWithMegaMenu</strong>
-                </TableCell>
-                <TableCell>MegaMenu (hover 기반)</TableCell>
-                <TableCell>
-                  <Code variant="inline">npx hanui add header-mega</Code>
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
-        </Section>
+        <TabsContent value="overview">
+          {/* 컴포넌트 목록 */}
+          <WhenVueApi>
+            <HeaderVueContent />
+          </WhenVueApi>
+          <UnlessVueApi>
+            <Section level="h2">
+              <Heading level="h2" id="overview" title="컴포넌트 목록" />
 
-        {/* HeaderWithPanelMenu */}
-        <Section level="h2">
-          <Heading level="h2" id="header-panel" title="HeaderWithPanelMenu" />
-          <Body className="mb-4">
-            KRDS 스타일 패널형 메뉴. 클릭 시 2depth 패널이 열리고 3depth
-            서브콘텐츠를 지원합니다.
-          </Body>
+              <Table className="mb-8">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>컴포넌트</TableHead>
+                    <TableHead>메뉴 타입</TableHead>
+                    <TableHead>설치</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell>
+                      <strong>HeaderWithPanelMenu</strong>
+                    </TableCell>
+                    <TableCell>PanelMenu (KRDS 스타일, 클릭 기반)</TableCell>
+                    <TableCell>
+                      <Code variant="inline">npx hanui add header-panel</Code>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <strong>HeaderWithNavigation</strong>
+                    </TableCell>
+                    <TableCell>NavigationMenu (Radix UI 기반)</TableCell>
+                    <TableCell>
+                      <Code variant="inline">
+                        npx hanui add header-navigation
+                      </Code>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>
+                      <strong>HeaderWithMegaMenu</strong>
+                    </TableCell>
+                    <TableCell>MegaMenu (hover 기반)</TableCell>
+                    <TableCell>
+                      <Code variant="inline">npx hanui add header-mega</Code>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </Section>
 
-          <ComponentPreview className="h-[500px] overflow-hidden">
-            <div
-              className="scale-[0.65] origin-top w-[1400px]"
-              style={{ height: '770px' }}
-            >
-              <HeaderWithPanelMenu
-                className="w-[1400px]"
-                panelItems={panelItems}
+            {/* HeaderWithPanelMenu */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="header-panel"
+                title="HeaderWithPanelMenu"
               />
-            </div>
-          </ComponentPreview>
+              <Body className="mb-4">
+                KRDS 스타일 패널형 메뉴. 클릭 시 2depth 패널이 열리고 3depth
+                서브콘텐츠를 지원합니다.
+              </Body>
 
-          <Code variant="block" language="tsx" className="mt-4">
-            {`import { HeaderWithPanelMenu, PanelMenuItem } from '@/components/hanui/header'
+              <ComponentPreview className="h-[500px] overflow-hidden">
+                <div
+                  className="scale-[0.65] origin-top w-[1400px]"
+                  style={{ height: '770px' }}
+                >
+                  <HeaderWithPanelMenu
+                    className="w-[1400px]"
+                    panelItems={panelItems}
+                  />
+                </div>
+              </ComponentPreview>
+
+              <Code variant="block" language="tsx" className="mt-4">
+                {`import { HeaderWithPanelMenu, PanelMenuItem } from '@/components/hanui/header'
 
         const panelItems: PanelMenuItem[] = [
           {
@@ -256,35 +276,35 @@ export default function HeaderPage() {
         ]
 
         <HeaderWithPanelMenu panelItems={panelItems} />`}
-          </Code>
-        </Section>
+              </Code>
+            </Section>
 
-        {/* HeaderWithNavigation */}
-        <Section level="h2">
-          <Heading
-            level="h2"
-            id="header-navigation"
-            title="HeaderWithNavigation"
-          />
-          <Body className="mb-4">
-            Radix UI 기반 네비게이션 메뉴. 일부 항목에만 드롭다운이 필요하거나
-            간단한 메뉴 구조에 적합합니다.
-          </Body>
-
-          <ComponentPreview className="h-[400px] overflow-hidden">
-            <div
-              className="scale-[0.65] origin-top w-[1400px]"
-              style={{ height: '615px' }}
-            >
-              <HeaderWithNavigation
-                className="w-[1400px]"
-                navigationItems={navigationItems}
+            {/* HeaderWithNavigation */}
+            <Section level="h2">
+              <Heading
+                level="h2"
+                id="header-navigation"
+                title="HeaderWithNavigation"
               />
-            </div>
-          </ComponentPreview>
+              <Body className="mb-4">
+                Radix UI 기반 네비게이션 메뉴. 일부 항목에만 드롭다운이
+                필요하거나 간단한 메뉴 구조에 적합합니다.
+              </Body>
 
-          <Code variant="block" language="tsx" className="mt-4">
-            {`import { HeaderWithNavigation, NavigationMenuItem } from '@/components/hanui/header'
+              <ComponentPreview className="h-[400px] overflow-hidden">
+                <div
+                  className="scale-[0.65] origin-top w-[1400px]"
+                  style={{ height: '615px' }}
+                >
+                  <HeaderWithNavigation
+                    className="w-[1400px]"
+                    navigationItems={navigationItems}
+                  />
+                </div>
+              </ComponentPreview>
+
+              <Code variant="block" language="tsx" className="mt-4">
+                {`import { HeaderWithNavigation, NavigationMenuItem } from '@/components/hanui/header'
 
 const navigationItems: NavigationMenuItem[] = [
   { label: '금방 돼', href: '/' },
@@ -300,31 +320,31 @@ const navigationItems: NavigationMenuItem[] = [
 ]
 
 <HeaderWithNavigation navigationItems={navigationItems} />`}
-          </Code>
-        </Section>
+              </Code>
+            </Section>
 
-        {/* HeaderWithMegaMenu */}
-        <Section level="h2">
-          <Heading level="h2" id="header-mega" title="HeaderWithMegaMenu" />
-          <Body className="mb-4">
-            Tailwind CSS 기반 메가메뉴. 모든 서브메뉴가 hover 시 한번에
-            표시됩니다.
-          </Body>
+            {/* HeaderWithMegaMenu */}
+            <Section level="h2">
+              <Heading level="h2" id="header-mega" title="HeaderWithMegaMenu" />
+              <Body className="mb-4">
+                Tailwind CSS 기반 메가메뉴. 모든 서브메뉴가 hover 시 한번에
+                표시됩니다.
+              </Body>
 
-          <ComponentPreview className="h-[450px] overflow-hidden">
-            <div
-              className="scale-[0.65] origin-top w-[1400px]"
-              style={{ height: '690px' }}
-            >
-              <HeaderWithMegaMenu
-                className="w-[1400px]"
-                megaColumns={megaColumns}
-              />
-            </div>
-          </ComponentPreview>
+              <ComponentPreview className="h-[450px] overflow-hidden">
+                <div
+                  className="scale-[0.65] origin-top w-[1400px]"
+                  style={{ height: '690px' }}
+                >
+                  <HeaderWithMegaMenu
+                    className="w-[1400px]"
+                    megaColumns={megaColumns}
+                  />
+                </div>
+              </ComponentPreview>
 
-          <Code variant="block" language="tsx" className="mt-4">
-            {`import { HeaderWithMegaMenu, MegaMenuColumn } from '@/components/hanui/header'
+              <Code variant="block" language="tsx" className="mt-4">
+                {`import { HeaderWithMegaMenu, MegaMenuColumn } from '@/components/hanui/header'
 
 const megaColumns: MegaMenuColumn[] = [
   {
@@ -345,16 +365,21 @@ const megaColumns: MegaMenuColumn[] = [
 ]
 
 <HeaderWithMegaMenu megaColumns={megaColumns} />`}
-          </Code>
-        </Section>
+              </Code>
+            </Section>
+          </UnlessVueApi>
+        </TabsContent>
 
-        {/* 공통 Props */}
-        <Section level="h2">
-          <Heading level="h2" id="common-props" title="공통 Props" />
+        <TabsContent value="api">
+          <VueApiReference />
+          <UnlessVueApi>
+            {/* 공통 Props */}
+            <Section level="h2">
+              <Heading level="h2" id="common-props" title="공통 Props" />
 
-          <Card className="p-4">
-            <Code variant="block" language="tsx">
-              {`// 모든 Header 컴포넌트에서 사용 가능한 공통 props
+              <Card className="p-4">
+                <Code variant="block" language="tsx">
+                  {`// 모든 Header 컴포넌트에서 사용 가능한 공통 props
 interface HeaderProps {
   logo?: string;                    // 로고 이미지 URL
   logoAlt?: string;                 // 로고 대체 텍스트 (기본: "대한민국정부")
@@ -364,12 +389,12 @@ interface HeaderProps {
   stickyBehavior?: 'always' | 'auto' | 'never';  // 스크롤 시 헤더 동작
   className?: string;               // 추가 CSS 클래스
 }`}
-            </Code>
-          </Card>
-        </Section>
-      </UnlessVueApi>
-
-      <VueApiReference />
+                </Code>
+              </Card>
+            </Section>
+          </UnlessVueApi>
+        </TabsContent>
+      </Tabs>
 
       <PageNavigation
         prev={{ title: 'Grid', href: '/components/grid' }}

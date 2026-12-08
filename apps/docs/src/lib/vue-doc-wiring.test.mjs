@@ -197,3 +197,205 @@ describe('Vue API 배선', () => {
     );
   });
 });
+
+/**
+ * React 문서에 Vue 예제를 더한 경우의 배선(docs/component-doc-page.md).
+ *
+ * `WhenVueApi`(Vue일 때만 보임)와 `VueOverviewPending`("준비 중" 안내)은
+ * **같은 자리를 다툰다.** 둘 다 있으면 Vue 주소에서 안내와 본문이 겹쳐 나오고,
+ * 둘 다 없으면 개요가 빈 칸이 된다. 어느 쪽이든 **빌드는 통과한다.**
+ */
+describe('Vue 개요 배선', () => {
+  // Vue 컴포넌트가 있고, Vue 기준으로 새로 쓴 문서는 아닌 것 = React 문서
+  const reactDocsWithVue = pages
+    .filter((p) => Object.prototype.hasOwnProperty.call(vueApi, p.slug))
+    .filter((p) => !p.src.includes('@framework vue'));
+
+  test('대상 문서를 읽었다 — 경로가 바뀌면 이 검사가 조용히 비어버린다', () => {
+    assert.ok(
+      reactDocsWithVue.length > 15,
+      `${reactDocsWithVue.length}개만 읽혔다`
+    );
+  });
+
+  test('개요 자리가 비어 있지 않다 — 안내든 본문이든 하나는 있다', () => {
+    const empty = reactDocsWithVue
+      .filter(
+        (p) =>
+          !p.src.includes('<VueOverviewPending />') &&
+          !p.src.includes('<WhenVueApi>')
+      )
+      .map((p) => p.slug);
+    assert.deepEqual(empty, [], `Vue 개요가 없는 문서: ${empty.join(', ')}`);
+  });
+
+  test('안내와 본문이 같이 있지 않다 — 겹쳐 나온다', () => {
+    const both = reactDocsWithVue
+      .filter(
+        (p) =>
+          p.src.includes('<VueOverviewPending />') &&
+          p.src.includes('<WhenVueApi>')
+      )
+      .map((p) => p.slug);
+    assert.deepEqual(both, [], `안내와 본문이 겹친 문서: ${both.join(', ')}`);
+  });
+
+  test('WhenVueApi를 쓰면 vue-content.tsx가 옆에 있다', () => {
+    const missing = reactDocsWithVue
+      .filter((p) => p.src.includes('<WhenVueApi>'))
+      .filter(
+        (p) => !existsSync(join(componentsDir, p.slug, 'vue-content.tsx'))
+      )
+      .map((p) => p.slug);
+    assert.deepEqual(
+      missing,
+      [],
+      `vue-content.tsx가 없는 문서: ${missing.join(', ')}`
+    );
+  });
+
+  test('WhenVueApi는 여닫는 짝이 맞는다', () => {
+    const broken = pages
+      .filter((p) => p.src.includes('<WhenVueApi>'))
+      .filter(
+        (p) =>
+          p.src.split('<WhenVueApi>').length !==
+          p.src.split('</WhenVueApi>').length
+      )
+      .map((p) => p.slug);
+    assert.deepEqual(
+      broken,
+      [],
+      `여닫는 짝이 안 맞는 문서: ${broken.join(', ')}`
+    );
+  });
+});
+
+/**
+ * Vue 개요가 쓰는 미리보기 예제가 실제로 있는지 본다.
+ *
+ * 없으면 틀 안에 "미리보기 예제가 없습니다"가 뜬다 — 빌드도 CI도 통과하고
+ * 화면만 그렇게 된다. 슬러그 오타가 가장 흔하다.
+ */
+describe('Vue 미리보기 예제', () => {
+  const examplesDir = join(here, '../../../vue-preview/src/examples');
+  const vueContents = readdirSync(componentsDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => ({
+      slug: d.name,
+      file: join(componentsDir, d.name, 'vue-content.tsx'),
+    }))
+    .filter((p) => existsSync(p.file))
+    .map((p) => ({ ...p, src: readFileSync(p.file, 'utf8') }));
+
+  test('vue-content.tsx가 하나라도 있다', () => {
+    assert.ok(vueContents.length > 0, 'vue-content.tsx를 찾지 못했다');
+  });
+
+  test('가리키는 예제 파일이 모두 있다', () => {
+    const missing = [];
+    for (const page of vueContents) {
+      for (const [, slug] of page.src.matchAll(
+        /<VuePreview\s+slug="([^"]+)"/g
+      )) {
+        if (!existsSync(join(examplesDir, `${slug}.vue`))) {
+          missing.push(`${page.slug} → ${slug}.vue`);
+        }
+      }
+    }
+    assert.deepEqual(missing, [], `없는 예제: ${missing.join(', ')}`);
+  });
+
+  test('미리보기에는 이름이 붙어 있다 — iframe은 이름이 없으면 지나칠 수 없다', () => {
+    const unnamed = vueContents
+      .filter((p) => {
+        const previews = p.src.match(/<VuePreview[\s\S]*?\/>/g) ?? [];
+        return previews.some((tag) => !tag.includes('title='));
+      })
+      .map((p) => p.slug);
+    assert.deepEqual(unnamed, [], `title 없는 미리보기: ${unnamed.join(', ')}`);
+  });
+});
+
+/**
+ * API 레퍼런스는 **탭 안에** 들어가야 한다.
+ *
+ * 왜 — `VueApiReference`를 탭 밖에 두면 개요를 끝까지 스크롤한 자리에 표가
+ * 그냥 이어 붙는다. 화면은 멀쩡해 보이지만 "API 레퍼런스" 탭이 아예 없어서,
+ * 찾아 들어갈 길이 사라진다. 2026-12-03에 `main-menu`·`header` 두 곳이
+ * 실제로 그 상태였고 빌드·타입·린트가 모두 통과하고 있었다.
+ *
+ * 규격은 docs/component-doc-page.md.
+ */
+describe('API 레퍼런스 탭', () => {
+  const withApi = pages.filter((p) => p.src.includes('<VueApiReference />'));
+
+  test('대상 문서를 읽었다 — 경로가 바뀌면 이 검사가 조용히 비어버린다', () => {
+    assert.ok(
+      withApi.length > 50,
+      `VueApiReference를 쓰는 문서가 ${withApi.length}개뿐이다. 경로를 확인하라.`
+    );
+  });
+
+  test('VueApiReference를 쓰면 탭도 있다', () => {
+    const 탭없음 = withApi
+      .filter((p) => !p.src.includes('<TabsTrigger value="api">'))
+      .map((p) => p.slug);
+    assert.deepEqual(
+      탭없음,
+      [],
+      `API 레퍼런스가 탭 밖에 있다 — 들어갈 길이 없다: ${탭없음.join(', ')}`
+    );
+  });
+
+  test('API 탭 이름이 같다 — 문서마다 다르면 찾지 못한다', () => {
+    const 다른이름 = withApi
+      .filter((p) => !p.src.includes('<TabsTrigger value="api">API 레퍼런스'))
+      .map((p) => p.slug);
+    assert.deepEqual(
+      다른이름,
+      [],
+      `API 탭 이름이 다르다: ${다른이름.join(', ')}`
+    );
+  });
+});
+
+/**
+ * 탭 이름과 같은 제목은 **화면에서 감춘다.**
+ *
+ * 왜 지우지 않는가 — 탭 이름은 `tab` 역할이지 제목이 아니다. h2를 없애면 그
+ * 탭의 표들이 제목 없는 영역에 떠 있게 되고, 화면낭독기의 제목 목록에서
+ * 사라진다. 그래서 `sr-only`로 둔다. 개요 탭의 `id="overview"`가 이미 그렇게
+ * 되어 있었는데 API 탭만 빠져 있었다(2026-12-03, 48개 문서).
+ *
+ * 탭이 없는 문서는 그 h2가 유일한 제목이라 보이는 것이 맞다 — 그래서 탭이
+ * 있는 문서만 본다.
+ */
+describe('탭 이름과 겹치는 제목', () => {
+  const tabbed = pages.filter((p) =>
+    p.src.includes('<TabsTrigger value="api">')
+  );
+
+  test('대상 문서를 읽었다 — 경로가 바뀌면 이 검사가 조용히 비어버린다', () => {
+    assert.ok(tabbed.length > 50, `탭이 있는 문서가 ${tabbed.length}개뿐이다.`);
+  });
+
+  // **글자가 같은 것만** 본다. `header`·`main-menu`처럼 개요 자리에
+  // "컴포넌트 목록" 같은 다른 제목을 쓴 문서는 겹치지 않으므로 보여야 한다.
+  for (const 이름 of ['개요', 'API 레퍼런스']) {
+    test(`탭 이름과 같은 "${이름}" 제목은 sr-only다`, () => {
+      const 보이는것 = tabbed
+        .filter((p) =>
+          [...p.src.matchAll(/<Heading[^>]*?\/>/gs)].some(
+            (m) => m[0].includes(`title="${이름}"`) && !m[0].includes('sr-only')
+          )
+        )
+        .map((p) => p.slug);
+      assert.deepEqual(
+        보이는것,
+        [],
+        `탭 이름과 같은 글자가 화면에 두 번 나온다: ${보이는것.join(', ')}`
+      );
+    });
+  }
+});

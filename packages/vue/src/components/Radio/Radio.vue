@@ -3,7 +3,12 @@
  * Radio — KRDS `.krds-form-check > input[type=radio] + label` 래퍼
  *
  * 마크업은 Checkbox와 **완전히 같다** — KRDS 원본에서도 `type`만 다르다
- * (checkbox.html과 radio_button.html의 클래스 구성이 동일). 전용 JS는 없다.
+ * (checkbox.html과 radio_button.html의 클래스 구성이 동일).
+ *
+ * 보통 모양은 순수 CSS지만 **chip은 다르다.** chip의 포커스 테두리는
+ * `.krds-form-chip.focus` 에만 걸려 있고(`_form_chip.scss:168`), 그 클래스는
+ * 원본 `ui-script.js`의 `formChipFocus()`가 붙인다. 그래서 chip일 때만
+ * 포커스 상태를 들고 클래스를 붙인다.
  *
  * v-model은 고른 값 하나다. `value`가 그 값이 된다.
  *
@@ -14,7 +19,7 @@
  * 기준: reference/krds-uiux/html/code/radio_button.html, radio_size.html, radio_chip.html,
  *       resources/scss/component/_form_check.scss
  */
-import { computed, inject, useId, useSlots } from 'vue';
+import { computed, inject, ref, useId, useSlots } from 'vue';
 import { useFormField } from '../../composables/useFormField';
 import { CHECK_AREA_KEY } from '../CheckArea/check-area';
 
@@ -85,8 +90,17 @@ if (import.meta.env.DEV) {
   }
 }
 
+/**
+ * chip의 포커스 테두리는 `.krds-form-chip.focus`에만 걸려 있다.
+ * KRDS는 `ui-script.js`의 `formChipFocus()`가 DOM을 훑어 붙이는데,
+ * 여기서는 자기 input의 포커스만 보면 된다 — 훑을 필요가 없다.
+ */
+const focused = ref(false);
+
 const wrapClass = computed(() =>
-  props.chip ? 'krds-form-chip' : ['krds-form-check', props.size]
+  props.chip
+    ? ['krds-form-chip', { focus: focused.value }]
+    : ['krds-form-check', props.size]
 );
 </script>
 
@@ -103,6 +117,8 @@ const wrapClass = computed(() =>
       :required="isRequired"
       v-bind="$attrs"
       @change="onChange"
+      @focus="focused = true"
+      @focusout="focused = false"
     />
     <label :for="id" :class="chip ? 'krds-form-chip-outline' : undefined">
       <slot>{{ label }}</slot>

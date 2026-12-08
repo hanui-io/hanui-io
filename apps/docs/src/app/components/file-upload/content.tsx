@@ -1,6 +1,7 @@
 'use client';
 
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { FileUploadVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
@@ -88,7 +89,9 @@ export default function FileUploadPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <FileUploadVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             <Section level="h2">
               <Heading
@@ -522,7 +525,12 @@ const handleDownload = (file: UploadedFile) => {
           <VueApiReference />
           <UnlessVueApi>
             <Section level="h2">
-              <Heading level="h2" id="api" title="API 레퍼런스" />
+              <Heading
+                level="h2"
+                id="api"
+                title="API 레퍼런스"
+                className="sr-only"
+              />
 
               <Subsection level="h3">
                 <Heading level="h3" title="Props" />

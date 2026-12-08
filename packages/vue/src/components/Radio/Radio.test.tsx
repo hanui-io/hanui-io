@@ -114,3 +114,27 @@ describe('Radio 접근성', () => {
     group.unmount();
   });
 });
+
+describe('Radio chip 포커스 (KRDS ui-script.js formChipFocus 기준)', () => {
+  // Checkbox와 같은 이유다 — chip의 테두리는 `.krds-form-chip.focus`에만 있다.
+  it('chip에 포커스가 들어오면 .focus가 붙고 나가면 떨어진다', async () => {
+    const wrapper = mount(Radio, {
+      props: { label: '복지', value: 'a', chip: true },
+    });
+    const input = wrapper.get('input');
+
+    expect(wrapper.classes()).not.toContain('focus');
+
+    await input.trigger('focus');
+    expect(wrapper.classes()).toContain('focus');
+
+    await input.trigger('focusout');
+    expect(wrapper.classes()).not.toContain('focus');
+  });
+
+  it('보통 모양에는 .focus를 붙이지 않는다 — 순수 CSS로 처리된다', async () => {
+    const wrapper = mount(Radio, { props: { label: '가', value: 'a' } });
+    await wrapper.get('input').trigger('focus');
+    expect(wrapper.classes()).not.toContain('focus');
+  });
+});

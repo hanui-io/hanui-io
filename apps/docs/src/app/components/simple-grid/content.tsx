@@ -408,7 +408,12 @@ export default function SimpleGridPage() {
           <VueApiReference />
           <UnlessVueApi>
             <Section level="h2">
-              <Heading level="h2" id="api" title="API Reference" />
+              <Heading
+                level="h2"
+                id="api"
+                title="API 레퍼런스"
+                className="sr-only"
+              />
 
               <Subsection level="h3">
                 <Heading level="h3" title="SimpleGrid Props" />

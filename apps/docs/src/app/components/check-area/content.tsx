@@ -111,44 +111,40 @@ const method = ref('parcel');
             <Heading level="h2" id="examples" title="예제" />
 
             <Subsection level="h3">
-              <Heading level="h3" title="이름을 화면에서 숨기기" />
+              <Heading level="h3" title="그룹 이름은 화면낭독기 전용입니다" />
               <Body className="leading-relaxed mb-3">
-                표 안이나 이미 제목이 있는 자리처럼 화면에 또 쓰면 군더더기일 때
-                씁니다. 이름 자체를 빼는 것과는 다릅니다.
-              </Body>
-              <Body className="leading-relaxed mb-3">
-                <strong>
-                  다만 지금은 <Code>legend-hidden</Code>을 주지 않아도 화면에
-                  보이지 않습니다.
-                </strong>{' '}
-                KRDS reset이 <Code>legend</Code>를 요소 단위로{' '}
+                <Code>legend</Code>를 주면 진짜 <Code>&lt;fieldset&gt;</Code>·
+                <Code>&lt;legend&gt;</Code>로 렌더되어 그룹에 이름이 생깁니다.{' '}
+                <strong>다만 그 이름은 화면에 보이지 않습니다.</strong> KRDS
+                reset이 <Code>legend</Code>를 요소 단위로{' '}
                 <Code>!important</Code>와 함께 숨기기 때문입니다 (
-                <Code>.sr-only, legend, caption</Code>). KRDS 원본에는{' '}
-                <Code>&lt;fieldset&gt;</Code>·<Code>&lt;legend&gt;</Code>가 한
-                곳도 없어 생긴 일입니다 — 그룹 이름은 hanui가 접근성을 위해 더한
-                것입니다. 그래서 이름은{' '}
-                <strong>어느 쪽이든 화면낭독기에만 읽힙니다.</strong> 보이게
-                하는 것은 KRDS 리셋을 거스르는 일이라 따로 판단합니다.
+                <Code>.sr-only, legend, caption</Code>에{' '}
+                <Code>position: absolute; clip</Code>). 재 보면 1×1px입니다.
               </Body>
-              <VuePreview
-                slug="check-area-legend-hidden"
-                title="legend를 화면에서 숨긴 CheckArea"
-              />
+              <Body className="leading-relaxed mb-3">
+                그래서{' '}
+                <strong>
+                  &ldquo;화면에서 숨기기&rdquo; 선택지는 두지 않습니다.
+                </strong>{' '}
+                전에 있던 <Code>legend-hidden</Code>은 클래스만 붙였을 뿐
+                아무것도 바꾸지 못했습니다 — 0.7.0에서 지웠습니다.
+              </Body>
+              <Body className="leading-relaxed mb-3">
+                <strong>눈에 보이는 그룹 제목이 필요하다면</strong> KRDS가 하는
+                대로 FormField의 레이블(<Code>.form-tit</Code>)을 쓰거나, 바깥에
+                제목을 따로 두세요. KRDS 원본에는 <Code>&lt;fieldset&gt;</Code>·
+                <Code>&lt;legend&gt;</Code>가 한 곳도 없습니다 — 그룹 이름은
+                hanui가 접근성을 위해 더한 것입니다.
+              </Body>
               <div className="mt-4">
                 <CodeBlock
                   language="vue"
-                  code={`<CheckArea name="sort" legend="정렬 기준" legend-hidden>
+                  code={`<CheckArea name="sort" legend="정렬 기준">
   <Radio v-model="sort" value="new" label="최신순" chip />
   <Radio v-model="sort" value="view" label="조회순" chip />
 </CheckArea>`}
                 />
               </div>
-              <Body className="leading-relaxed mt-3 text-sm text-krds-gray-60">
-                미리보기에 &lsquo;정렬 기준&rsquo;이 보이지 않는 것이
-                정상입니다. <Code>legend</Code>는 지워진 게 아니라
-                화면낭독기에만 읽힙니다. 위 미리보기(<Code>legend-hidden</Code>{' '}
-                없음)도 마찬가지로 보이지 않습니다.
-              </Body>
             </Subsection>
 
             <Subsection level="h3">
@@ -181,21 +177,31 @@ const method = ref('parcel');
             </Subsection>
 
             <Subsection level="h3">
-              <Heading level="h3" title="chip 가로 배치" />
+              <Heading level="h3" title="chip 균등 배치 (라디오 전용)" />
               <Body className="leading-relaxed mb-3">
-                <Code>chip-wrap</Code>은 KRDS <Code>.chip-wrap</Code>으로 chip을
-                가로로 균등하게 늘어놓습니다.
+                <Code>chip-wrap</Code>은 KRDS <Code>.chip-wrap</Code>으로 chip이
+                한 줄을 똑같이 나눠 갖게 합니다. 선택지가 대등해서{' '}
+                <strong>칸 크기로 우열을 말하지 않아야 할 때</strong> 씁니다 —
+                기간·등급처럼.
+              </Body>
+              <Body className="leading-relaxed mb-3">
+                <strong>라디오 chip에만 씁니다.</strong> KRDS에서 이 틀의 자식
+                규칙은 전부 <Code>.radio</Code>를 가리킵니다 — chip을{' '}
+                <Code>width: 100%</Code>로 늘리고 좌우 여백을 지웁니다. 체크박스
+                chip에 씌우면 <Code>justify-content: space-between</Code>만 걸려
+                chip이 제 너비 그대로 흩어집니다. 체크박스 chip은 기본 틀을
+                쓰세요.
               </Body>
               <VuePreview
                 slug="check-area-chip-wrap"
-                title="chip을 가로로 배치한 CheckArea"
+                title="chip이 한 줄을 균등하게 나눠 가진 CheckArea"
               />
               <div className="mt-4">
                 <CodeBlock
                   language="vue"
-                  code={`<CheckArea legend="관심 분야" chip-wrap>
-  <Checkbox v-model="tags" value="public" label="공공" chip />
-  <Checkbox v-model="tags" value="edu" label="교육" chip />
+                  code={`<CheckArea legend="신청 등급" name="grade" chip-wrap>
+  <Radio v-model="grade" value="a" label="1등급" chip />
+  <Radio v-model="grade" value="b" label="2등급" chip />
 </CheckArea>`}
                 />
               </div>
@@ -242,9 +248,9 @@ const method = ref('parcel');
                   </Body>
                   <Body className="mt-3">
                     <Code>legend</Code>를 주면 진짜 <Code>fieldset</Code>·
-                    <Code>legend</Code>로 렌더합니다. 화면에 보이지 않아야
-                    한다면 <Code>legend-hidden</Code>을 함께 주세요 —
-                    스크린리더에만 남습니다.
+                    <Code>legend</Code>로 렌더합니다. KRDS reset이{' '}
+                    <Code>legend</Code>를 감추므로 이 이름은{' '}
+                    <strong>화면낭독기에만 읽힙니다.</strong>
                   </Body>
                 </CardBody>
               </Card>

@@ -87,6 +87,11 @@ jobs:
       - name: 발행 큐 날짜 판정 테스트
         run: node --test apps/docs/src/lib/blog-queue.test.mjs
 
+      # series를 빠뜨려도 빌드는 통과하고 글은 멀쩡히 보인다. 시리즈 목차와
+      # 목록 필터에서만 조용히 빠진다 — 85편 중 28편이 그렇게 빠져 있었다.
+      - name: 블로그 시리즈 배정 검사
+        run: node --test apps/docs/src/lib/blog-series.test.mjs
+
   typecheck:
     name: Type Check
     runs-on: ubuntu-latest
@@ -185,3 +190,6 @@ jobs:
       # (매일 거짓 알람) 밀린 발행을 못 잡는다. 위 단계와 달리 **실패를 삼키지 않는다.**
       - name: 예약 발행 날짜 경계 테스트
         run: pnpm test:blog-queue
+
+      - name: 블로그 시리즈 배정 검사
+        run: pnpm test:blog-series

@@ -1,6 +1,7 @@
 'use client';
 
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { SkipLinkVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { SkipLink } from '@hanui/react';
@@ -46,7 +47,9 @@ export default function SkipLinkPage() {
         </TabsList>
 
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <SkipLinkVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* 개요 */}
             <Section level="h2">
@@ -227,7 +230,12 @@ export default function RootLayout({ children }) {
           <VueApiReference />
           <UnlessVueApi>
             <Section level="h2">
-              <Heading level="h2" id="api-reference" title="API Reference" />
+              <Heading
+                level="h2"
+                id="api"
+                title="API 레퍼런스"
+                className="sr-only"
+              />
 
               <Subsection level="h3">
                 <Heading level="h3" title="SkipLink Props" />

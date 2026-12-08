@@ -1,6 +1,7 @@
 'use client';
 
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { TableVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import React from 'react';
@@ -68,7 +69,9 @@ export default function TablePage() {
         {/* 개요 탭 - 기본 Table */}
         {/* ============================================ */}
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <TableVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* 1. 개요 */}
             <Section level="h2">
@@ -510,7 +513,12 @@ const handleSort = (column: string) => {
           <VueApiReference />
           <UnlessVueApi>
             <Section level="h2">
-              <Heading level="h2" id="api" title="API 레퍼런스" />
+              <Heading
+                level="h2"
+                id="api"
+                title="API 레퍼런스"
+                className="sr-only"
+              />
 
               {/* Table Props */}
               <Subsection level="h3">
