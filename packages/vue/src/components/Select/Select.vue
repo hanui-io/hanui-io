@@ -61,11 +61,11 @@ const id = computed(() => props.id ?? field?.id.value);
 const isDisabled = computed(() => props.disabled || !!field?.disabled.value);
 const isRequired = computed(() => props.required || !!field?.required.value);
 const isInvalid = computed(() => field?.status.value === 'error' || undefined);
-const describedBy = computed(
-  () =>
-    (attrs['aria-describedby'] as string | undefined) ??
-    field?.describedBy.value
-);
+// 합친다. 고르지 않는다 — Input.vue의 같은 자리 주석 참고
+const describedBy = computed(() => {
+  const ids = [attrs['aria-describedby'] as string | undefined, field?.describedBy.value];
+  return ids.filter(Boolean).join(' ') || undefined;
+});
 
 // KRDS 기본 크기: 폼용은 large, 정렬용은 medium (CSS 기본값과 같으므로 클래스는 지정했을 때만 붙인다)
 const classes = computed(() => [
