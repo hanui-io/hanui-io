@@ -2,8 +2,14 @@
 /**
  * Checkbox — KRDS `.krds-form-check > input[type=checkbox] + label` 래퍼
  *
- * 마크업과 클래스는 KRDS checkbox.html 그대로다. 이 컴포넌트에는 JS 동작이 없다 —
- * KRDS 체크박스는 순수 CSS라 원본 ui-script.js에도 전용 핸들러가 없다.
+ * 마크업과 클래스는 KRDS checkbox.html 그대로다.
+ *
+ * 보통 모양(`.krds-form-check`)은 순수 CSS다 — `input:focus ~ label`로 포커스
+ * 테두리가 나온다(`_form_check.scss:240`). **chip은 다르다.** chip의 테두리는
+ * `.krds-form-chip.focus` 에만 걸려 있고(`_form_chip.scss:168`), 그 클래스는
+ * 원본 `ui-script.js`의 `formChipFocus()`가 붙인다. 그래서 chip일 때만
+ * 포커스 상태를 들고 클래스를 붙인다 — 이게 없으면 탭으로 들어가도
+ * **아무 표시가 안 난다.**
  *
  * v-model 두 가지를 받는다:
  *   boolean  — 단일 체크박스 (동의 여부 등)
@@ -16,7 +22,7 @@
  * 기준: reference/krds-uiux/html/code/checkbox.html, checkbox_size.html, checkbox_chip.html,
  *       resources/scss/component/_form_check.scss
  */
-import { computed, useId, useSlots } from 'vue';
+import { computed, ref, useId, useSlots } from 'vue';
 import { useFormField } from '../../composables/useFormField';
 
 /** KRDS `.krds-form-check`의 크기. 기본 medium (KRDS 기본값) */
@@ -103,8 +109,17 @@ if (import.meta.env.DEV) {
   }
 }
 
+/**
+ * chip의 포커스 테두리는 `.krds-form-chip.focus`에만 걸려 있다.
+ * KRDS는 `ui-script.js`의 `formChipFocus()`가 DOM을 훑어 붙이는데,
+ * 여기서는 자기 input의 포커스만 보면 된다 — 훑을 필요가 없다.
+ */
+const focused = ref(false);
+
 const wrapClass = computed(() =>
-  props.chip ? 'krds-form-chip' : ['krds-form-check', props.size]
+  props.chip
+    ? ['krds-form-chip', { focus: focused.value }]
+    : ['krds-form-check', props.size]
 );
 </script>
 
@@ -120,6 +135,8 @@ const wrapClass = computed(() =>
       :required="isRequired"
       v-bind="$attrs"
       @change="onChange"
+      @focus="focused = true"
+      @focusout="focused = false"
     />
     <label :for="id" :class="chip ? 'krds-form-chip-outline' : undefined">
       <slot>{{ label }}</slot>

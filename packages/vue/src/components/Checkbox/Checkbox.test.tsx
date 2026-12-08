@@ -151,3 +151,36 @@ describe('Checkbox 접근성', () => {
     wrapper.unmount();
   });
 });
+
+describe('Checkbox chip 포커스 (KRDS ui-script.js formChipFocus 기준)', () => {
+  // chip의 포커스 테두리는 `.krds-form-chip.focus`에만 걸려 있다
+  // (_form_chip.scss:168). 클래스가 없으면 탭으로 들어가도 화면에 아무 표시가
+  // 나지 않는다 — 보이지 않을 뿐 포커스는 들어가 있어서 더 나쁘다.
+  it('chip에 포커스가 들어오면 .focus가 붙고 나가면 떨어진다', async () => {
+    const wrapper = mount(Checkbox, { props: { label: '복지', chip: true } });
+    const input = wrapper.get('input');
+
+    expect(wrapper.classes()).not.toContain('focus');
+
+    await input.trigger('focus');
+    expect(wrapper.classes()).toContain('focus');
+
+    await input.trigger('focusout');
+    expect(wrapper.classes()).not.toContain('focus');
+  });
+
+  it('보통 모양에는 .focus를 붙이지 않는다 — 순수 CSS로 처리된다', async () => {
+    const wrapper = mount(Checkbox, { props: { label: '동의' } });
+    await wrapper.get('input').trigger('focus');
+    expect(wrapper.classes()).not.toContain('focus');
+  });
+
+  it('chip의 input은 숨겨져도 탭 순서에 남는다 — sr-only는 clip 방식이다', () => {
+    const wrapper = mount(Checkbox, { props: { label: '복지', chip: true } });
+    const input = wrapper.get('input');
+    // display:none / hidden / tabindex=-1 중 하나라도 있으면 포커스가 안 들어간다
+    expect(input.attributes('hidden')).toBeUndefined();
+    expect(input.attributes('tabindex')).toBeUndefined();
+    expect(input.attributes('type')).toBe('checkbox');
+  });
+});
