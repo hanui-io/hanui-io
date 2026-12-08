@@ -7,7 +7,7 @@
  * FormField 안에 있으면 id·aria-describedby·aria-invalid·required·disabled를 자동으로 잇는다.
  * 기준: reference/krds-uiux/html/code/textarea.html, resources/scss/component/_input.scss
  */
-import { computed, ref, useAttrs, useId } from 'vue';
+import { computed, onBeforeUnmount, ref, useAttrs, useId, watchEffect } from 'vue';
 import { useFormField } from '../../composables/useFormField';
 
 export interface TextareaProps {
@@ -44,6 +44,19 @@ const field = useFormField();
 
 const generatedId = useId();
 const id = computed(() => props.id ?? field?.id.value ?? `hanui-textarea-${generatedId}`);
+
+// 레이블이 이 컨트롤을 가리키게 한다. 쓰는 쪽이 `id="email"`처럼 직접 준 경우
+// 알리지 않으면 `label[for]`가 FormField의 자동 id를 가리켜 **연결이 끊긴다**
+// (`input.labels.length === 0`). 사유는 useFormField.ts
+//
+// **SSR 한계.** FormField는 `<label>`을 슬롯보다 **먼저** 그리므로, 서버가 뽑는
+// 첫 HTML의 `for`는 아직 자동 id다. 물을 준 뒤(hydration)에 바로잡히지만, 그
+// 사이의 HTML은 틀려 있다. SSR에서도 처음부터 맞추려면 **id를 FormField에**
+// 주면 된다 — `<FormField id="email" label="이메일"><Input /></FormField>`.
+if (field) {
+  watchEffect(() => field.setControlId(id.value));
+  onBeforeUnmount(() => field.setControlId(undefined));
+}
 const countId = computed(() => `${id.value}-count`);
 
 const isDisabled = computed(() => props.disabled || !!field?.disabled.value);

@@ -21,6 +21,7 @@ import {
   useId,
   watch,
 } from 'vue';
+import { getFocusables as pickFocusables } from '../../composables/focusables';
 import { popModal, pushModal } from './modal-stack';
 
 export type ModalSize = 'sm' | 'md' | 'lg';
@@ -96,16 +97,8 @@ let returnFocusTo: HTMLElement | null = null;
 let closeTimer: ReturnType<typeof setTimeout> | undefined;
 let isRegistered = false;
 
-// KRDS 초점 대상 선택자 (ui-script.js common.focusTrap 과 같음) + 비활성·숨김 제외
-const FOCUSABLE =
-  'a[href], button:not([disabled]), [tabindex="0"], input:not([disabled]), textarea:not([disabled]), select:not([disabled])';
-
-const getFocusables = () =>
-  Array.from(
-    contentRef.value?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []
-  ).filter(
-    (el) => !el.closest('[inert]') && el.getAttribute('aria-hidden') !== 'true'
-  );
+// 숨겨진 요소를 거르는 이유는 composables/focusables.ts에 적었다
+const getFocusables = () => pickFocusables(contentRef.value);
 
 const focusFirst = () => {
   const [first] = getFocusables();

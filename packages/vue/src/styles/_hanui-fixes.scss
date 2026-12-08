@@ -183,3 +183,20 @@
   appearance: none;
   -webkit-appearance: none;
 }
+
+// ---------------------------------------------------------------------------
+// 10. 스크롤로 감춘 Header에 Tab 초점이 들어가는 것 (KRDS v1.1.0)
+// `_header.scss:166`의 `#wrap.scroll-down ... .header-in { transform: translateY(-100%) }`는
+// 헤더를 화면 위로 **밀어낼 뿐** Tab 순서에서 빼지 않는다. 아래로 스크롤해 헤더가 사라진
+// 상태에서 Tab을 누르면 로고 링크가 초점을 받는데, 그 링크는 화면 밖에 있다
+// (WCAG 2.4.7 초점 표시). `transform`은 그려지는 자리만 옮기고 접근성 트리는 그대로다.
+//
+// 초점이 들어온 동안만 헤더를 제자리로 되돌린다. `transition: none`은 초점이 들어간
+// 뒤에야 0.4초에 걸쳐 내려오면 그 사이 초점 표시가 보이지 않기 때문이다.
+// 숨기는 쪽(`display:none`·`visibility:hidden`)으로 고치지 않는 이유 — 그러면 스크롤
+// 중에도 헤더가 Tab 순서에서 사라져, 원본이 의도한 "다시 올리면 나타난다"가 깨진다.
+// ---------------------------------------------------------------------------
+#wrap.scroll-down #krds-header:not(.sample) .header-in:focus-within {
+  transform: translateY(0);
+  transition: none;
+}

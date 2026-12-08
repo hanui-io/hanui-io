@@ -1,8 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
+import { nextTick, ref } from 'vue';
 import { axe } from '../../test/setup';
 import FormField from './FormField.vue';
 import Input from '../Input/Input.vue';
+import Select from '../Select/Select.vue';
+import Textarea from '../Textarea/Textarea.vue';
 
 const mountField = (
   props: Record<string, unknown>,
@@ -111,6 +114,60 @@ describe('FormField 접근성', () => {
   ])('%s 상태는 접근성 위반이 없다', async (_n, props) => {
     const wrapper = mountField(props);
     expect(await axe(wrapper.element)).toHaveNoViolations();
+    wrapper.unmount();
+  });
+});
+
+describe('자식 컨트롤이 자기 id를 가질 때 레이블 연결 (2026-12-08 접근성 리뷰 3번)', () => {
+  it.each([
+    ['Input', Input],
+    ['Select', Select],
+    ['Textarea', Textarea],
+  ])('%s에 id를 주면 label[for]가 그 id를 가리킨다', async (_name, Control) => {
+    const wrapper = mount(FormField, {
+      props: { label: '이메일', hint: '도움말' },
+      slots: { default: () => [<Control id="email" />] },
+      attachTo: document.body,
+    });
+    await nextTick();
+    const label = wrapper.find('label').element as HTMLLabelElement;
+    const control = wrapper.find('input,select,textarea')
+      .element as HTMLInputElement;
+
+    expect(control.id).toBe('email');
+    expect(label.getAttribute('for')).toBe('email');
+    expect(label.control).toBe(control);
+
+    // 도움말 연결은 FormField의 id에 그대로 매달려 있어야 한다
+    const describedBy = control.getAttribute('aria-describedby');
+    expect(describedBy).toBeTruthy();
+    expect(wrapper.find('.form-hint').attributes('id')).toBe(describedBy);
+    wrapper.unmount();
+  });
+
+  it('id를 안 주면 FormField가 만든 id를 쓴다', async () => {
+    const wrapper = mountField({});
+    await nextTick();
+    const label = wrapper.find('label').element as HTMLLabelElement;
+    const input = wrapper.find('input').element as HTMLInputElement;
+    expect(input.id).toMatch(/^hanui-field-/);
+    expect(label.getAttribute('for')).toBe(input.id);
+    wrapper.unmount();
+  });
+
+  it('컨트롤이 사라지면 label[for]가 FormField의 id로 되돌아간다', async () => {
+    const show = ref(true);
+    const wrapper = mount(FormField, {
+      props: { label: '이메일' },
+      slots: { default: () => (show.value ? [<Input id="email" />] : []) },
+      attachTo: document.body,
+    });
+    await nextTick();
+    expect(wrapper.find('label').attributes('for')).toBe('email');
+
+    show.value = false;
+    await nextTick();
+    expect(wrapper.find('label').attributes('for')).toMatch(/^hanui-field-/);
     wrapper.unmount();
   });
 });

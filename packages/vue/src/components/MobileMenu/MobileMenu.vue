@@ -21,6 +21,7 @@ import {
   watch,
 } from 'vue';
 import { popModal, pushModal } from '../Modal/modal-stack';
+import { getFocusables as pickFocusables } from '../../composables/focusables';
 import { focusWhenReady } from '../../composables/focusWhenReady';
 
 /** 1~4depth 공통 노드. children이 다음 depth */
@@ -105,14 +106,10 @@ let returnFocusTo: HTMLElement | null = null;
 let closeTimer: ReturnType<typeof setTimeout> | undefined;
 let registered = false;
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]';
-
+// 접힌 3depth(.depth3-wrap:not(.is-open))는 visibility:hidden이라 초점을 받지 않는다.
+// 숨겨진 요소를 거르는 나머지 이유는 composables/focusables.ts에 적었다
 const focusables = (container: HTMLElement | null) =>
-  Array.from(container?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []).filter(
-    // 접힌 3depth(.depth3-wrap:not(.is-open))는 visibility:hidden이라 초점을 받지 않는다
-    (el) => !el.closest('[inert], .depth3-wrap:not(.is-open)')
-  );
+  pickFocusables(container, '.depth3-wrap:not(.is-open)');
 
 // ---------- 열기 · 닫기 ----------
 const scrollToTab = (i: number, smooth = true) => {

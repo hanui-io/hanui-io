@@ -4,8 +4,15 @@ export type FormFieldStatus = 'error' | 'success' | 'information';
 
 /** FormField가 하위 폼 컨트롤(Input, Textarea, Select…)에 제공하는 연결 정보 */
 export interface FormFieldContext {
-  /** 컨트롤의 id. label[for]와 연결된다 */
+  /** FormField가 만든 기본 id. 컨트롤이 자기 id를 안 주면 이것을 쓴다 */
   id: Ref<string>;
+  /**
+   * 컨트롤이 **자기 id를 직접 가진 경우** 그것을 FormField에 알린다.
+   * 알리지 않으면 `label[for]`는 위의 `id`를 가리키는데, 컨트롤이 `id="email"`처럼
+   * 다른 값을 쓰면 **레이블 연결이 끊긴다**(`input.labels.length === 0`).
+   * 떠날 때는 `undefined`로 되돌린다.
+   */
+  setControlId: (id: string | undefined) => void;
   /** 힌트·상태 메시지 요소의 id 목록 (aria-describedby용) */
   describedBy: Ref<string | undefined>;
   status: Ref<FormFieldStatus | undefined>;

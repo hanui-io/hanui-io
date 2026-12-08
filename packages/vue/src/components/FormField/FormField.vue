@@ -38,6 +38,12 @@ const id = computed(() => props.id ?? `hanui-field-${generatedId}`);
 const hintId = computed(() => `${id.value}-hint`);
 const messageId = computed(() => `${id.value}-message`);
 
+// 컨트롤이 자기 id를 가지면 레이블은 그쪽을 가리켜야 한다. 도움말·메시지 id는
+// 위의 `id`에 그대로 매달아 둔다 — `<p :id="hintId">`와 컨트롤의 aria-describedby가
+// 같은 값을 봐야 하고, 컨트롤 id가 바뀐다고 그 둘이 따라 움직이면 안 된다.
+const controlId = ref<string>();
+const labelFor = computed(() => controlId.value ?? id.value);
+
 const showMessage = computed(() => !!props.status && !!props.message);
 
 const describedBy = computed(() => {
@@ -75,6 +81,9 @@ const contsClass = computed(() => [
 
 provideFormField({
   id,
+  setControlId: (value) => {
+    controlId.value = value;
+  },
   describedBy,
   status: toRef(props, 'status'),
   required: toRef(props, 'required'),
@@ -90,7 +99,7 @@ provideFormField({
   <div class="form-group">
     <div class="form-tit">
       <!-- 필수 표시는 눈으로 보이게(WCAG 3.3.2). 화면낭독기는 컨트롤의 aria-required로 듣으므로 중복 낭독을 피해 숨긴다 -->
-      <label :for="id">{{ label }}<span v-if="required" class="hanui-required" aria-hidden="true"> (필수)</span></label>
+      <label :for="labelFor">{{ label }}<span v-if="required" class="hanui-required" aria-hidden="true"> (필수)</span></label>
     </div>
     <div :class="contsClass" :data-delete="deletable ? 'true' : undefined">
       <slot />
