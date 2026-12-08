@@ -16,9 +16,3 @@ import { Spinner } from '@hanui/vue';
     <Spinner />
   </div>
 </template>
-
-<style scoped>
-.preview-root {
-  padding: 24px;
-}
-</style>

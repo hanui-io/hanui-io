@@ -60,16 +60,12 @@ onMounted(() => menu.value?.open(0));
 </script>
 
 <template>
-  <div class="preview-root">
+  <div class="preview-root bleed">
     <MainMenu ref="menu" :items="items" label="주메뉴" />
   </div>
 </template>
 
 <style scoped>
-.preview-root {
-  padding: 24px 0 0;
-}
-
 /*
   **미리보기 전용 보정.** MainMenu를 Header 밖에 홀로 두면 **자기 배경막에
   덮인다** — `.gnb-backdrop`이 `z-index: 60`인데 `.krds-main-menu` 자체에는

@@ -38,13 +38,9 @@ const links = [
 </template>
 
 <style scoped>
-.preview-root {
-  padding: 24px;
-}
 .hint {
   margin: 0 0 16px;
-  font: 1.4rem/1.6 system-ui, sans-serif;
-  color: #4b4b4b;
+  font-size: 1.4rem;
 }
 .hint kbd {
   padding: 1px 5px;

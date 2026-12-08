@@ -42,9 +42,6 @@ const items = [
 </template>
 
 <style scoped>
-.preview-root {
-  padding: 24px;
-}
 /* 미리보기용 설명. KRDS 컴포넌트의 일부가 아니다 */
 .caption {
   margin: 0 0 8px;

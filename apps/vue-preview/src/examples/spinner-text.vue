@@ -17,9 +17,3 @@ import { Spinner } from '@hanui/vue';
     <Spinner>통계를 불러오는 중입니다</Spinner>
   </div>
 </template>
-
-<style scoped>
-.preview-root {
-  padding: 24px;
-}
-</style>

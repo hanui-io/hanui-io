@@ -42,13 +42,9 @@ import { SkipLink } from '@hanui/vue';
 
 <style scoped>
 /* KRDS가 body를 직접 그린다. 여백은 바깥이 아니라 여기서 준다. */
-.preview-root {
-  padding: 24px;
-}
 .hint {
   margin: 0 0 16px;
-  font: 1.4rem/1.6 system-ui, sans-serif;
-  color: #4b4b4b;
+  font-size: 1.4rem;
 }
 .hint kbd {
   padding: 1px 5px;
