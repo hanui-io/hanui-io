@@ -86,7 +86,7 @@ onMounted(() => menu.value?.open(0));
 </script>
 
 <template>
-  <div class="preview-root">
+  <div class="preview-root bleed">
     <!-- 안내 문구를 두지 않는다. 메뉴가 열린 동안 배경막(.gnb-backdrop)이
          아래를 덮어 읽을 수 없다 — 실제로 그렇게 가려지는 것이 맞는 모양이다. -->
     <MainMenu ref="menu" :items="items" label="주메뉴" />
@@ -94,10 +94,6 @@ onMounted(() => menu.value?.open(0));
 </template>
 
 <style scoped>
-.preview-root {
-  padding: 24px 0 0;
-}
-
 /*
   **미리보기 전용 보정.** MainMenu를 Header 밖에 홀로 두면 **자기 배경막에
   덮인다** — `.gnb-backdrop`이 `z-index: 60`인데 `.krds-main-menu` 자체에는

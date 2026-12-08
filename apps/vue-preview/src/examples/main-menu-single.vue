@@ -53,7 +53,7 @@ onMounted(() => menu.value?.open(0));
 </script>
 
 <template>
-  <div class="preview-root">
+  <div class="preview-root bleed">
     <MainMenu ref="menu" :items="items" label="주메뉴">
       <template #banner="{ sub }">
         <span class="krds-badge bg-secondary">신규</span>
@@ -64,9 +64,6 @@ onMounted(() => menu.value?.open(0));
 </template>
 
 <style scoped>
-.preview-root {
-  padding: 24px 0 0;
-}
 .banner-txt {
   margin: 8px 0 0;
   font-size: 1.4rem;

@@ -7,6 +7,9 @@
  */
 import { createApp, type Component } from 'vue';
 
+// 미리보기 틀의 공통 여백. 예제마다 적지 않는다 — preview.css 주석 참고
+import './preview.css';
+
 const examples = import.meta.glob<{ default: Component }>('./examples/*.vue');
 
 const slug = new URLSearchParams(location.search).get('c') ?? '';

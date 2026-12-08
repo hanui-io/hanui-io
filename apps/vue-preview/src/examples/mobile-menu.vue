@@ -59,9 +59,3 @@ const items = [
     <MobileMenu id="mobile-nav" v-model:open="open" :items="items" />
   </div>
 </template>
-
-<style scoped>
-.preview-root {
-  padding: 24px;
-}
-</style>

@@ -14,13 +14,7 @@ import { Masthead } from '@hanui/vue';
 
 <template>
   <!-- 여백을 주지 않는다. 이 띠는 화면 맨 위에 가장자리까지 붙는 것이 맞다. -->
-  <div class="preview-root">
+  <div class="preview-root bleed">
     <Masthead />
   </div>
 </template>
-
-<style scoped>
-.preview-root {
-  padding: 0;
-}
-</style>

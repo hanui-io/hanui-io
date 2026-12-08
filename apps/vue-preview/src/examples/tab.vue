@@ -37,7 +37,4 @@ const items = [
 
 <style scoped>
 /* KRDS가 body를 직접 그린다. 여백은 바깥이 아니라 여기서 준다. */
-.preview-root {
-  padding: 24px;
-}
 </style>

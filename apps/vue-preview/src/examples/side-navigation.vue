@@ -44,7 +44,6 @@ const items: SideNavNode[] = [
 
 <style scoped>
 .preview-root {
-  padding: 24px;
   /* 실제 페이지에서는 2단 배치의 왼쪽 칸이다. 폭을 주지 않으면 iframe 전체로
      늘어나 실제보다 넓게 보인다. */
   max-width: 280px;

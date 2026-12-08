@@ -24,9 +24,3 @@ const method = ref('parcel');
     </CheckArea>
   </div>
 </template>
-
-<style scoped>
-.preview-root {
-  padding: 24px;
-}
-</style>

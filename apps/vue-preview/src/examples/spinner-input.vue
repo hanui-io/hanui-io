@@ -25,9 +25,3 @@ import { Spinner, Input, FormField } from '@hanui/vue';
     </FormField>
   </div>
 </template>
-
-<style scoped>
-.preview-root {
-  padding: 24px;
-}
-</style>
