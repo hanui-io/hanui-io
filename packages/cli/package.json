@@ -16,7 +16,7 @@
   "homepage": "https://hanui.io",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hanui-io/hanui-io.git",
+    "url": "git+https://github.com/hanui-io/hanui-io.git",
     "directory": "packages/cli"
   },
   "bugs": {
