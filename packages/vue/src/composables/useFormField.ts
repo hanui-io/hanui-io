@@ -13,6 +13,11 @@ export interface FormFieldContext {
    * 떠날 때는 `undefined`로 되돌린다.
    */
   setControlId: (id: string | undefined) => void;
+  /**
+   * `<label>` 자신의 id. 컨트롤이 **자기 id를 가진 경우** `aria-labelledby`로
+   * 이것을 가리켜, SSR의 첫 HTML에서도 이름이 서게 한다 (`setControlId` 참고).
+   */
+  labelId: Ref<string>;
   /** 힌트·상태 메시지 요소의 id 목록 (aria-describedby용) */
   describedBy: Ref<string | undefined>;
   status: Ref<FormFieldStatus | undefined>;

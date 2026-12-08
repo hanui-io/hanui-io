@@ -14,19 +14,26 @@ export const FOCUSABLE_SELECTOR =
 /**
  * 화면에 그려져 있는가.
  *
- * `display`는 상속되지 않으므로 조상까지 거슬러 본다. 상자 검사(`getClientRects`)는
- * **레이아웃이 있는 환경에서만** 한다 — jsdom은 레이아웃이 없어 늘 0을 주므로,
- * 그대로 쓰면 테스트에서 모든 요소가 숨겨진 것으로 판정된다. 기준점(root)이
- * 상자를 가질 때만 상자 검사를 켜서 둘 다 만족시킨다.
+ * `display`는 **상속되지 않으므로** 조상까지 거슬러 본다.
+ *
+ * `visibility`는 반대로 **상속되고 자식이 되돌릴 수 있다.** 조상이 `hidden`이어도
+ * 자식이 `visibility: visible`이면 그 자식은 보이고 초점도 받는다. 그래서 조상을
+ * 훑지 않고 **대상 요소의 계산값만** 본다 — 계산값에 이미 상속 결과가 들어 있다.
+ *
+ * 상자 검사(`getClientRects`)는 **레이아웃이 있는 환경에서만** 한다 — jsdom은
+ * 레이아웃이 없어 늘 0을 주므로, 그대로 쓰면 테스트에서 모든 요소가 숨겨진 것으로
+ * 판정된다. 기준점(root)이 상자를 가질 때만 켜서 둘 다 만족시킨다.
  */
 const isDisplayed = (el: HTMLElement, root: HTMLElement | null): boolean => {
   if (typeof getComputedStyle !== 'function') return true;
+
+  const { visibility } = getComputedStyle(el);
+  if (visibility === 'hidden' || visibility === 'collapse') return false;
+
   for (let node: HTMLElement | null = el; node; node = node.parentElement) {
-    const style = getComputedStyle(node);
-    if (style.display === 'none') return false;
-    if (style.visibility === 'hidden' || style.visibility === 'collapse')
-      return false;
+    if (getComputedStyle(node).display === 'none') return false;
   }
+
   if (root && root.getClientRects().length > 0)
     return el.getClientRects().length > 0;
   return true;
@@ -49,7 +56,9 @@ export const getFocusables = (
   ).filter(
     (el) =>
       el.tabIndex >= 0 &&
-      !el.matches('input[type="hidden"]') &&
+      // `:disabled`는 **조상 `fieldset[disabled]` 때문에** 비활성인 컨트롤까지
+      // 잡는다. 선택자 쪽의 `:not([disabled])`는 자기 속성만 보므로 그것을 놓쳤다.
+      !el.matches(':disabled, input[type="hidden"]') &&
       !el.closest(hidden) &&
       isDisplayed(el, root ?? null)
   );

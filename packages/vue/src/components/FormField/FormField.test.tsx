@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
-import { nextTick, ref } from 'vue';
+import { createSSRApp, h, nextTick, ref } from 'vue';
+import { renderToString } from 'vue/server-renderer';
 import { axe } from '../../test/setup';
 import FormField from './FormField.vue';
 import Input from '../Input/Input.vue';
@@ -169,5 +170,51 @@ describe('자식 컨트롤이 자기 id를 가질 때 레이블 연결 (2026-12-
     await nextTick();
     expect(wrapper.find('label').attributes('for')).toMatch(/^hanui-field-/);
     wrapper.unmount();
+  });
+});
+
+describe('서버 렌더링의 레이블 연결 (2026-12-08 재리뷰 2번)', () => {
+  const ssr = (
+    fieldProps: Record<string, unknown>,
+    controlProps: Record<string, unknown> = {}
+  ) =>
+    renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            FormField,
+            { label: '이메일', ...fieldProps },
+            {
+              default: () => h(Input, controlProps),
+            }
+          ),
+      })
+    );
+
+  it('FormField에 id를 주면 첫 HTML에서 for와 id가 같다', async () => {
+    const html = await ssr({ id: 'email' });
+    expect(/<label[^>]*for="email"/.test(html)).toBe(true);
+    expect(/<input[^>]*id="email"/.test(html)).toBe(true);
+  });
+
+  // 자식에 id를 주면 for는 물을 준 뒤에야 맞는다(레이블이 슬롯보다 먼저
+  // 그려진다). 그동안 이름이 비지 않도록 aria-labelledby로 레이블을 가리킨다.
+  it('자식에 id를 주면 첫 HTML에서 aria-labelledby로 이름이 선다', async () => {
+    const html = await ssr({}, { id: 'email' });
+    const labelId = /<label[^>]*id="([^"]*)"/.exec(html)?.[1];
+    const labelledBy = /<input[^>]*aria-labelledby="([^"]*)"/.exec(html)?.[1];
+    expect(labelId).toBeTruthy();
+    expect(labelledBy).toBe(labelId);
+  });
+
+  it('자식에 id가 없으면 aria-labelledby를 붙이지 않는다 (for로 충분하다)', async () => {
+    const html = await ssr({});
+    expect(html).not.toContain('aria-labelledby');
+  });
+
+  it('쓰는 쪽이 이름을 직접 주면 건드리지 않는다', async () => {
+    const html = await ssr({}, { id: 'email', 'aria-label': '직접 준 이름' });
+    expect(html).not.toContain('aria-labelledby');
+    expect(html).toContain('aria-label="직접 준 이름"');
   });
 });

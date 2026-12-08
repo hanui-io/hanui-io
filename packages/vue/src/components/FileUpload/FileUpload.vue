@@ -179,9 +179,14 @@ watch(
   (next, previous) => {
     const before = new Map((previous ?? []).map(({ id, status }) => [id, status]));
     const messages = next.flatMap(({ id, name, status, error }) => {
-      if (!before.has(id)) return []; // 새로 추가된 것은 addFiles가 이미 알렸다
       if (before.get(id) === status) return [];
+      // 업로드 시작만은 **새 항목에도** 알린다. 쓰는 쪽이 @add에서 곧바로
+      // uploading으로 바꾸면 추가와 시작이 같은 갱신 주기에 들어오는데,
+      // 새 id라고 건너뛰면 진행 중이라는 사실이 아무 데도 안 남는다.
       if (status === 'uploading') return [`${name} 업로드 중입니다.`];
+      // 나머지는 이미 있던 항목만. 새 항목의 형식·용량 오류는 addFiles가
+      // "이 중 N개는 오류가 있습니다"로 이미 알렸다 — 두 번 읽지 않는다.
+      if (!before.has(id)) return [];
       if (status === 'done') return [`${name} 업로드를 마쳤습니다.`];
       if (status === 'error')
         return [`${name} 업로드에 실패했습니다.${error ? ` ${error}` : ''}`];

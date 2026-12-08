@@ -44,6 +44,12 @@ const messageId = computed(() => `${id.value}-message`);
 const controlId = ref<string>();
 const labelFor = computed(() => controlId.value ?? id.value);
 
+// 레이블 자신의 id. 서버가 뽑는 첫 HTML에서는 위의 `labelFor`가 아직 자동 id를
+// 가리키므로(슬롯보다 레이블이 먼저 그려진다) 컨트롤에 **이름이 없다**.
+// 컨트롤이 자기 id를 가진 경우에 한해 `aria-labelledby`로 이 id를 가리키게 해서
+// 이름만은 처음부터 서게 한다. 레이블 클릭(for/id)은 물을 준 뒤에 맞춰진다.
+const labelId = computed(() => `${id.value}-label`);
+
 const showMessage = computed(() => !!props.status && !!props.message);
 
 const describedBy = computed(() => {
@@ -81,6 +87,7 @@ const contsClass = computed(() => [
 
 provideFormField({
   id,
+  labelId,
   setControlId: (value) => {
     controlId.value = value;
   },
@@ -99,7 +106,7 @@ provideFormField({
   <div class="form-group">
     <div class="form-tit">
       <!-- 필수 표시는 눈으로 보이게(WCAG 3.3.2). 화면낭독기는 컨트롤의 aria-required로 듣으므로 중복 낭독을 피해 숨긴다 -->
-      <label :for="labelFor">{{ label }}<span v-if="required" class="hanui-required" aria-hidden="true"> (필수)</span></label>
+      <label :id="labelId" :for="labelFor">{{ label }}<span v-if="required" class="hanui-required" aria-hidden="true"> (필수)</span></label>
     </div>
     <div :class="contsClass" :data-delete="deletable ? 'true' : undefined">
       <slot />

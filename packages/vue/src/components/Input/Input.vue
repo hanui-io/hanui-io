@@ -67,6 +67,16 @@ if (field) {
   watchEffect(() => field.setControlId(id.value));
   onBeforeUnmount(() => field.setControlId(undefined));
 }
+
+// 컨트롤이 자기 id를 가진 경우에만 레이블을 `aria-labelledby`로도 가리킨다.
+// 그 경우 서버가 뽑는 첫 HTML의 `label[for]`가 아직 FormField의 자동 id라
+// **이름이 없는 컨트롤**이 되기 때문이다(FormField.vue의 labelId 주석).
+// 쓰는 쪽이 이름을 직접 준 경우에는 건드리지 않는다.
+const labelledBy = computed(() =>
+  field && props.id && !attrs['aria-label'] && !attrs['aria-labelledby']
+    ? field.labelId.value
+    : undefined
+);
 const isDisabled = computed(() => props.disabled || !!field?.disabled.value);
 const isRequired = computed(() => props.required || !!field?.required.value);
 // **합친다. 고르지 않는다.** `??`로 두면 쓰는 쪽이 직접 준 id가 FormField의
@@ -141,6 +151,7 @@ defineExpose({
     :required="isRequired"
     :aria-required="isRequired || undefined"
     :aria-invalid="ariaInvalid"
+    :aria-labelledby="labelledBy"
     :aria-describedby="describedBy"
     @input="onInput"
   />

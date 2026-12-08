@@ -474,4 +474,23 @@ describe('서버 상태 전이를 알린다 (2026-12-08 접근성 리뷰 5번)',
     expect(liveText()).toContain('파일 1개를 추가했습니다.');
     expect(liveText()).not.toContain('업로드 중');
   });
+  it('새로 추가한 항목의 형식·용량 오류는 추가 알림으로만 읽는다 (중복 낭독 방지)', async () => {
+    const { wrapper } = mountWithModel({ accept: '.pdf' });
+    await selectFiles(wrapper, [new File(['x'], '그림.png')]);
+    expect(liveText()).toContain('파일 1개를 추가했습니다.');
+    expect(liveText()).not.toContain('업로드에 실패했습니다');
+  });
+
+  // 2026-12-08 재리뷰 4번. @add에서 곧바로 uploading으로 바꾸면 추가와
+  // 시작이 같은 갱신 주기에 들어와, 새 id라고 건너뛰면 진행이 안 남았다.
+  it('추가와 동시에 uploading이 되면 진행도 함께 알린다', async () => {
+    const { wrapper, items } = mountWithModel();
+    await selectFiles(wrapper, [new File(['x'], '보고서.pdf')]);
+    // 쓰는 쪽이 @add 처리기에서 곧바로 올리기 시작한 상황
+    items.value = items.value.map((it) => ({ ...it, status: 'uploading' }));
+    await flushPromises();
+
+    expect(liveText()).toContain('보고서.pdf');
+    expect(liveText()).toContain('업로드 중');
+  });
 });

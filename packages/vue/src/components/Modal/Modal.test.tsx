@@ -423,6 +423,43 @@ describe('Modal 초점 가두기', () => {
     expect(document.activeElement?.id).toBe('a');
   });
 
+  // 2026-12-08 재리뷰 1번. 선택자의 :not([disabled])는 자기 속성만 본다.
+  it('fieldset[disabled] 안의 버튼은 뺀다', async () => {
+    mountTemplate(
+      `
+          <Modal v-model:open="open" title="t" hide-close>
+            <fieldset disabled><button id="off" type="button">저장</button></fieldset>
+            <button id="a" type="button">A</button>
+            <button id="b" type="button">B</button>
+          </Modal>`,
+      () => ({ open: ref(true) })
+    );
+    await flushPromises();
+    expect(document.activeElement?.id).toBe('a');
+    $<HTMLElement>('#b')?.focus();
+    await press('Tab');
+    expect(document.activeElement?.id).toBe('a');
+  });
+
+  // 2026-12-08 재리뷰 3번. visibility는 상속되고 자식이 되돌릴 수 있다.
+  it('조상이 visibility:hidden이어도 자신이 visible이면 남긴다', async () => {
+    mountTemplate(
+      `
+          <Modal v-model:open="open" title="t" hide-close>
+            <span style="visibility:hidden">
+              <button id="shown" type="button" style="visibility:visible">보임</button>
+            </span>
+            <button id="b" type="button">B</button>
+          </Modal>`,
+      () => ({ open: ref(true) })
+    );
+    await flushPromises();
+    expect(document.activeElement?.id).toBe('shown');
+    $<HTMLElement>('#b')?.focus();
+    await press('Tab');
+    expect(document.activeElement?.id).toBe('shown');
+  });
+
   it('초점 가능한 요소가 없으면 .modal-content에 초점을 둔다', async () => {
     const wrapper = mount(Modal, {
       props: { title: 't', open: true, hideClose: true },
