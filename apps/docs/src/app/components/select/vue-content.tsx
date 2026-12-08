@@ -141,37 +141,44 @@ const options = [
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            네이티브 요소라{' '}
-            <strong>
-              키보드 조작과 화면낭독기 읽기를 브라우저가 맡습니다.
-            </strong>{' '}
-            모바일에서는 그 기기의 선택기가 뜹니다.
-          </ListItem>
-          <ListItem>
-            단독으로 쓸 때는 <Code>aria-label</Code>이 필요합니다. 없으면 이름
-            없는 컨트롤이 됩니다.
-          </ListItem>
-          <ListItem>
-            FormField 안에서는 <Code>aria-describedby</Code>·
-            <Code>aria-invalid</Code>·<Code>aria-required</Code>가 자동으로
-            이어집니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                네이티브 요소라{' '}
+                <strong>
+                  키보드 조작과 화면낭독기 읽기를 브라우저가 맡습니다.
+                </strong>{' '}
+                모바일에서는 그 기기의 선택기가 뜹니다.
+              </ListItem>
+              <ListItem>
+                단독으로 쓸 때는 <Code>aria-label</Code>이 필요합니다. 없으면
+                이름 없는 컨트롤이 됩니다.
+              </ListItem>
+              <ListItem>
+                FormField 안에서는 <Code>aria-describedby</Code>·
+                <Code>aria-invalid</Code>·<Code>aria-required</Code>가 자동으로
+                이어집니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>
-              <Code>option</Code>마다 <Code>selected</Code>를 붙입니다.
-            </strong>{' '}
-            <Code>select</Code>의 <Code>value</Code>는 DOM 속성이라 HTML에 남지
-            않습니다. 서버 렌더링(SSR)을 쓰면{' '}
-            <strong>JS가 실행되기 전까지 첫 항목이 선택돼 보입니다</strong> —
-            고른 값이 잠깐 다른 값으로 보이는 셈입니다. 속성으로 박아 두면 그
-            사이에도 맞는 값이 보입니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>
+                  <Code>option</Code>마다 <Code>selected</Code>를 붙입니다.
+                </strong>{' '}
+                <Code>select</Code>의 <Code>value</Code>는 DOM 속성이라 HTML에
+                남지 않습니다. 서버 렌더링(SSR)을 쓰면{' '}
+                <strong>JS가 실행되기 전까지 첫 항목이 선택돼 보입니다</strong>{' '}
+                — 고른 값이 잠깐 다른 값으로 보이는 셈입니다. 속성으로 박아 두면
+                그 사이에도 맞는 값이 보입니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

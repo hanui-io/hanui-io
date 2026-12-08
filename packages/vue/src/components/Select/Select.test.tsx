@@ -258,3 +258,22 @@ describe('Select 서버 렌더링', () => {
     expect(await renderToString(app)).toMatch(/<option value selected>/);
   });
 });
+
+describe('Select aria-describedby 합치기', () => {
+  it('직접 준 aria-describedby가 FormField의 도움말을 덮지 않는다', () => {
+    const wrapper = mount(FormField, {
+      props: { label: '게시 상태', hint: '도움말' },
+      slots: {
+        default: () => [
+          <Select options={options} aria-describedby="내-설명" />,
+        ],
+      },
+      attachTo: document.body,
+    });
+    const hintId = wrapper.find('p.form-hint').attributes('id');
+    const described = wrapper.find('select').attributes('aria-describedby');
+    expect(described).toContain('내-설명');
+    expect(described).toContain(hintId!);
+    wrapper.unmount();
+  });
+});

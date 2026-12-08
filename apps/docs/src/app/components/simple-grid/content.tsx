@@ -36,6 +36,7 @@ import {
   TabsList,
   TabsTrigger,
   TabsContent,
+  CardBody,
 } from '@hanui/react';
 
 export default function SimpleGridPage() {
@@ -384,21 +385,26 @@ export default function SimpleGridPage() {
                 title="접근성"
                 description="SimpleGrid는 WCAG 2.1 / KWCAG 2.2 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>시맨틱 마크업:</strong> 의미론적으로 중립적인{' '}
-                  <Code>&lt;div&gt;</Code> 요소를 사용합니다. 필요시 적절한 ARIA
-                  역할을 추가하세요.
-                </ListItem>
-                <ListItem>
-                  <strong>반응형 레이아웃:</strong> minChildWidth를 사용하면
-                  다양한 화면 크기에서 자동으로 최적화된 레이아웃을 제공합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> 그리드 내 요소들의 Tab
-                  순서가 자연스럽게 유지됩니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>시맨틱 마크업:</strong> 의미론적으로 중립적인{' '}
+                      <Code>&lt;div&gt;</Code> 요소를 사용합니다. 필요시 적절한
+                      ARIA 역할을 추가하세요.
+                    </ListItem>
+                    <ListItem>
+                      <strong>반응형 레이아웃:</strong> minChildWidth를 사용하면
+                      다양한 화면 크기에서 자동으로 최적화된 레이아웃을
+                      제공합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> 그리드 내 요소들의 Tab
+                      순서가 자연스럽게 유지됩니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

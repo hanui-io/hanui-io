@@ -82,34 +82,42 @@ export function MastheadVueContent() {
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            글자는 <strong>진짜 텍스트</strong>입니다. 이미지로 만든 띠와 달리
-            확대해도 깨지지 않고 화면낭독기가 그대로 읽습니다.
-          </ListItem>
-          <ListItem>
-            태극기는 장식이라 배경 아이콘(<Code>::before</Code>)입니다. 읽을
-            내용이 없으므로 화면낭독기가 지나갑니다 — 맞는 처리입니다.
-          </ListItem>
-          <ListItem>
-            고대비 모드(<Code>data-krds-mode=&quot;high-contrast&quot;</Code>
-            )에서 배경색이 바뀝니다. 색만으로 뜻을 전하지 않으므로 그대로
-            읽힙니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                글자는 <strong>진짜 텍스트</strong>입니다. 이미지로 만든 띠와
+                달리 확대해도 깨지지 않고 화면낭독기가 그대로 읽습니다.
+              </ListItem>
+              <ListItem>
+                태극기는 장식이라 배경 아이콘(<Code>::before</Code>)입니다. 읽을
+                내용이 없으므로 화면낭독기가 지나갑니다 — 맞는 처리입니다.
+              </ListItem>
+              <ListItem>
+                고대비 모드(
+                <Code>data-krds-mode=&quot;high-contrast&quot;</Code>
+                )에서 배경색이 바뀝니다. 색만으로 뜻을 전하지 않으므로 그대로
+                읽힙니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>없습니다 — 마크업이 원본 그대로입니다.</strong> 다만 알아둘
-            것이 하나 있습니다. 바깥의 <Code>.toggle-wrap</Code>·
-            <Code>.toggle-head</Code>는 펼침 영역을 염두에 둔 이름인데{' '}
-            <strong>KRDS에 그 펼침 부분이 없습니다.</strong>{' '}
-            <Code>.toggle-body</Code> CSS는 있지만 쓰는 마크업이 없고, 원본
-            SCSS에 작성자가 <Code>{'// 마크업 삭제여부 결정해야함'}</Code>이라고
-            적어뒀습니다. 지우지 않고 원본대로 둡니다 — KRDS가 나중에 채우면
-            그대로 따라갑니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>없습니다 — 마크업이 원본 그대로입니다.</strong> 다만
+                알아둘 것이 하나 있습니다. 바깥의 <Code>.toggle-wrap</Code>·
+                <Code>.toggle-head</Code>는 펼침 영역을 염두에 둔 이름인데{' '}
+                <strong>KRDS에 그 펼침 부분이 없습니다.</strong>{' '}
+                <Code>.toggle-body</Code> CSS는 있지만 쓰는 마크업이 없고, 원본
+                SCSS에 작성자가 <Code>{'// 마크업 삭제여부 결정해야함'}</Code>
+                이라고 적어뒀습니다. 지우지 않고 원본대로 둡니다 — KRDS가 나중에
+                채우면 그대로 따라갑니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

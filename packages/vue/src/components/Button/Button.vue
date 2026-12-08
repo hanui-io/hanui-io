@@ -26,6 +26,17 @@ export interface ButtonProps {
   pure?: boolean;
   /** link 계층: 본문 텍스트 색 (`.basic`) */
   basic?: boolean;
+  /**
+   * link 계층의 밑줄. 기본 켜짐.
+   *
+   * KRDS는 밑줄을 `.link`가 아니라 **글자를 감싼 `<span class="underline">`에**
+   * 건다(`link.html:2-18`의 다섯 예제 전부, 규칙은 `common/_reset.scss:289`).
+   * 그래서 감싸지 않으면 **색만 다른 글자**가 되어 색각 이상·흑백 인쇄·고대비에서
+   * 링크임을 알 수 없다(WCAG 1.4.1).
+   *
+   * 끄면 원본 `link.html:16`의 "밑줄 없음" 예제와 같아진다.
+   */
+  underline?: boolean;
   /** 비활성. `<button>`은 native disabled, `<a>`는 href 제거 + aria-disabled */
   disabled?: boolean;
   /** `<button>` type. 기본 button (폼 안 submit 오작동 방지) */
@@ -44,6 +55,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   label: undefined,
   pure: false,
   basic: false,
+  underline: true,
   disabled: false,
   type: 'button',
   href: undefined,
@@ -61,6 +73,8 @@ const attrs = useAttrs();
 const slots = useSlots();
 
 const isLink = computed(() => !!props.href);
+// 밑줄은 link 계층에서만 뜻이 있다. 다른 계층에 `.underline`을 붙이면 원본에 없는 꼴이 된다.
+const isUnderlined = computed(() => props.variant === 'link' && props.underline);
 const isInactive = computed(() => props.disabled);
 
 const classes = computed(() => [
@@ -121,7 +135,13 @@ onMounted(() => {
     @click="onClick"
   >
     <span v-if="label" class="sr-only">{{ label }}</span>
-    <slot />
+    <!--
+      아이콘은 밑줄 바깥이다. `.svg-icon`이 `display:inline-flex`(원자 인라인)여서
+      안에 넣으면 아이콘 아래까지 선이 그어진다 — 원본 `link.html:2-5`도 바깥에 둔다.
+    -->
+    <span v-if="isUnderlined" class="underline"><slot /></span>
+    <slot v-else />
+    <slot name="icon" />
   </a>
   <button
     v-else
@@ -132,6 +152,8 @@ onMounted(() => {
     @click="onClick"
   >
     <span v-if="label" class="sr-only">{{ label }}</span>
-    <slot />
+    <span v-if="isUnderlined" class="underline"><slot /></span>
+    <slot v-else />
+    <slot name="icon" />
   </button>
 </template>

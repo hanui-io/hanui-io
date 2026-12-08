@@ -4,10 +4,11 @@
 
 **Tab이 KRDS 기준 모양으로 나옵니다. 화면이 바뀝니다.**
 
-`Tab`을 아무 옵션 없이 쓰면 지금까지는 `tab line`으로 그려졌습니다. KRDS 원본
-HTML(`tab.html`)은 `tab line full` 한 조합만 쓰고, **탭 전체를 가로지르는 회색
-기준선**은 `.tab.line.full .btn-tab`의 `border-bottom`에서만 나옵니다. 즉
-기본값이 원본에 없는 모양이었습니다.
+`Tab`을 아무 옵션 없이 쓰면 지금까지는 `tab line`으로 그려졌습니다. KRDS의 대표
+탭 예제(`tab.html`)는 `tab line full`이고, **탭 전체를 가로지르는 회색 기준선**은
+`.tab.line.full .btn-tab`의 `border-bottom`에서만 나옵니다. 즉 기본값이 대표
+예제와 다른 모양이었습니다. (`tab line` 조합 자체는 KRDS에 있습니다 —
+`help_panel.html:19`, `tutorial_panel.html:19`.)
 
 - `full` 기본값을 `false` → **`true`**로 바꿨습니다. 예전 모양이 필요하면
   `:full="false"`를 넘기세요.
@@ -35,3 +36,9 @@ HTML(`tab.html`)은 `tab line full` 한 조합만 쓰고, **탭 전체를 가로
 같은 종류를 앞으로 잡도록 `component-map.test.mjs`에 검사를 하나 더 넣었습니다 —
 전에는 `krds-` 접두사 클래스만 봤는데, 접두사 없는 KRDS 클래스
 (`.fieldset`, `.sch-input`, `.chip-wrap`)도 보게 했습니다.
+
+**`Tab`에 `:line="false"`를 넘기면 개발 중 경고가 나옵니다.** KRDS는 선택된 탭을
+구별하는 `.active` 규칙을 `.tab.line`과 `.tab.fill` 안에만 두는데
+(`_tab.scss:125-131`, `:176-183`), 이 컴포넌트는 `.fill`을 내지 않습니다.
+그래서 `line`을 끄면 **고른 탭이 나머지와 똑같이 보입니다.** 좁은 화면이
+걱정이면 `line`이 아니라 `full`을 끄세요.

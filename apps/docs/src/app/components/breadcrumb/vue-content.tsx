@@ -132,39 +132,47 @@ const items = [
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <Code>nav</Code> 랜드마크에 이름(<Code>label</Code>, 기본
-            &ldquo;현재 경로&rdquo;)이 붙습니다. 한 화면에 <Code>nav</Code>가
-            여럿이면 이 이름으로 구별됩니다.
-          </ListItem>
-          <ListItem>
-            마지막 항목에 <Code>aria-current=&quot;page&quot;</Code>가 붙습니다.
-            화면낭독기가 &ldquo;현재 페이지&rdquo;라고 알립니다.
-          </ListItem>
-          <ListItem>
-            순서가 있는 목록(<Code>ol</Code>)이라 &ldquo;4개 중 3번째&rdquo;
-            처럼 읽힙니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <Code>nav</Code> 랜드마크에 이름(<Code>label</Code>, 기본
+                &ldquo;현재 경로&rdquo;)이 붙습니다. 한 화면에 <Code>nav</Code>
+                가 여럿이면 이 이름으로 구별됩니다.
+              </ListItem>
+              <ListItem>
+                마지막 항목에 <Code>aria-current=&quot;page&quot;</Code>가
+                붙습니다. 화면낭독기가 &ldquo;현재 페이지&rdquo;라고 알립니다.
+              </ListItem>
+              <ListItem>
+                순서가 있는 목록(<Code>ol</Code>)이라 &ldquo;4개 중 3번째&rdquo;
+                처럼 읽힙니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed mb-3">
-            <strong>
-              좁은 화면에서 감춘 항목이 Tab 초점을 받으면 다시 보이게 했습니다.
-            </strong>{' '}
-            KRDS 원본은 767px 이하에서 가운데 항목을 화면 밖으로 밀어내는데(
-            <Code>clip</Code>), <strong>초점은 그대로 들어갑니다.</strong>{' '}
-            키보드로 Tab을 누르면 보이지 않는 곳에 초점이 가 있어 어디에 있는지
-            알 수 없었습니다(WCAG 2.4.11 초점 가림).{' '}
-            <Code>_hanui-fixes.scss</Code>에서 <Code>:focus-within</Code>일 때
-            원래 자리로 되돌립니다.
-          </Body>
-          <Body className="leading-relaxed">
-            마지막 항목의 <Code>aria-current=&quot;page&quot;</Code>도 원본에
-            없어 보탠 것입니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed mb-3">
+                <strong>
+                  좁은 화면에서 감춘 항목이 Tab 초점을 받으면 다시 보이게
+                  했습니다.
+                </strong>{' '}
+                KRDS 원본은 767px 이하에서 가운데 항목을 화면 밖으로 밀어내는데(
+                <Code>clip</Code>), <strong>초점은 그대로 들어갑니다.</strong>{' '}
+                키보드로 Tab을 누르면 보이지 않는 곳에 초점이 가 있어 어디에
+                있는지 알 수 없었습니다(WCAG 2.4.11 초점 가림).{' '}
+                <Code>_hanui-fixes.scss</Code>에서 <Code>:focus-within</Code>일
+                때 원래 자리로 되돌립니다.
+              </Body>
+              <Body className="leading-relaxed">
+                마지막 항목의 <Code>aria-current=&quot;page&quot;</Code>도
+                원본에 없어 보탠 것입니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

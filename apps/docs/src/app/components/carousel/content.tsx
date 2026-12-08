@@ -29,6 +29,8 @@ import {
   TabsList,
   TabsTrigger,
   TabsContent,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import type {
   HeroCarouselSlide,
@@ -382,24 +384,28 @@ export default function CarouselPage() {
                 title="접근성"
                 description="모든 Carousel은 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>Swiper A11y 모듈:</strong> 스크린 리더용 안내 메시지
-                  자동 제공
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> 좌/우 화살표로 슬라이드
-                  이동
-                </ListItem>
-                <ListItem>
-                  <strong>자동 재생 제어:</strong> 재생/정지 버튼으로 사용자
-                  제어 가능
-                </ListItem>
-                <ListItem>
-                  <strong>aria-label:</strong> 모든 컨트롤 버튼에 명확한 레이블
-                  제공
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>Swiper A11y 모듈:</strong> 스크린 리더용 안내
+                      메시지 자동 제공
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> 좌/우 화살표로
+                      슬라이드 이동
+                    </ListItem>
+                    <ListItem>
+                      <strong>자동 재생 제어:</strong> 재생/정지 버튼으로 사용자
+                      제어 가능
+                    </ListItem>
+                    <ListItem>
+                      <strong>aria-label:</strong> 모든 컨트롤 버튼에 명확한
+                      레이블 제공
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

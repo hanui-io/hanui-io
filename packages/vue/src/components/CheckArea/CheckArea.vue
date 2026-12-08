@@ -78,6 +78,15 @@ provide(CHECK_AREA_KEY, { name: toRef(props, 'name') });
  * 게다가 `.chip-wrap .krds-form-chip .radio ~ .krds-form-chip-outline`은 **좌우
  * 여백을 0으로 지운다**(_form_check.scss:33). 늘어난다는 전제가 있어서다.
  * 늘어나지 못한 채 여백만 사라지니 라디오 칩이 글자에 달라붙었다.
+ *
+ * **그런데 겹침을 푸는 것만으로는 절반만 고쳐졌다.** `legend`를 주면 루트가
+ * `<fieldset class="fieldset">`가 되고, 그 클래스도 `align-items: flex-start`인
+ * column flex라서(`_form_layout.scss:23-26`) 똑같이 쪼그라든다. 같은 날 다시 재서
+ * 찾았다 — 852px 틀에서 `.chip-wrap` 179px, 칩 라벨 **31px**. CheckArea는 radio
+ * 묶음에 legend를 쓰라고 경고까지 띄우니 **망가진 쪽이 권장 경로였다.**
+ *
+ * 그래서 `.chip-wrap { align-self: stretch }`를 `_hanui-fixes.scss` 8번에 넣었다.
+ * 부모가 어떤 flex든(또는 flex가 아니든) 늘어난다. 자세한 사유는 그쪽 주석.
  */
 const areaClass = computed(() =>
   props.chipWrap ? 'chip-wrap' : ['krds-check-area', { 'chk-column': props.column }]

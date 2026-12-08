@@ -97,6 +97,13 @@ export const componentStyles = {
     partials: ['component/footer', 'component/identifier', 'component/button'],
   },
   FormField: { slug: 'form-field', partials: ['component/form_layout'] },
+  // `component/button`을 **넣지 않는다.** KRDS는 utility 슬롯의 링크에
+  // `class="krds-btn small text"`를 쓰지만(`header.html:11`), 그것을 그리는 쪽은
+  // Header가 아니라 쓰는 사람이다. 넣으면 utility를 안 쓰는 사람까지 값을 치른다 —
+  // 2026-12-08 실측: `header.css` 49.2 kB(gzip 7.5) → 105.2 kB(gzip 11.7).
+  // Input·MainMenu가 `component/button`을 선언하는 것은 **그 컴포넌트가 직접**
+  // `.krds-btn`을 그리기 때문이고, Header는 그렇지 않다.
+  // utility에 버튼 모양을 쓸 사람은 `@hanui/vue/styles/button.css`를 함께 불러온다.
   Header: { slug: 'header', partials: ['component/header'] },
   Identifier: { slug: 'identifier', partials: ['component/identifier'] },
   InPageNavigation: {

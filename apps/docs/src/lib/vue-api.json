@@ -146,6 +146,13 @@
         "default": "false"
       },
       {
+        "name": "underline",
+        "type": "boolean",
+        "required": false,
+        "description": "link 계층의 밑줄. 기본 켜짐. KRDS는 밑줄을 `.link`가 아니라 **글자를 감싼 `<span class=\"underline\">`에** 건다(`link.html:2-18`의 다섯 예제 전부, 규칙은 `common/_reset.scss:289`). 그래서 감싸지 않으면 **색만 다른 글자**가 되어 색각 이상·흑백 인쇄·고대비에서 링크임을 알 수 없다(WCAG 1.4.1). 끄면 원본 `link.html:16`의 \"밑줄 없음\" 예제와 같아진다.",
+        "default": "true"
+      },
+      {
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -188,7 +195,7 @@
         "description": ""
       }
     ],
-    "slots": ["default"]
+    "slots": ["default", "icon"]
   },
   "structured-list": {
     "component": "CardList",
@@ -584,7 +591,7 @@
         "name": "identifier",
         "type": "string",
         "required": false,
-        "description": "운영기관 식별자 문구. 없으면 식별자를 렌더하지 않는다",
+        "description": "운영기관 식별자 문구. 없으면 식별자를 렌더하지 않는다. **기관 이름만 넣지 않는다.** KRDS가 정한 것은 문장이다 — `identifier.html:6`이 \"이 누리집은 보건복지부 누리집입니다.\"다. 이름만 넣으면 이 줄이 무엇을 말하는지 알 수 없다.",
         "default": null
       },
       {
@@ -713,7 +720,7 @@
         "name": "text",
         "type": "string",
         "required": true,
-        "description": "식별 문구",
+        "description": "식별 문구. **문장으로 넣는다** — KRDS 원본은 \"이 누리집은 보건복지부 누리집입니다.\"다(`identifier.html:6`). 기관 이름만 넣으면 이 줄의 뜻이 사라진다.",
         "default": null
       },
       {
@@ -1342,21 +1349,21 @@
         "name": "line",
         "type": "boolean",
         "required": false,
-        "description": "KRDS 모양. line은 밑줄형",
+        "description": "밑줄형(`.tab.line`). **끄지 않는 것이 좋다.** KRDS가 정의한 탭 모양은 `.line`과 `.fill` 둘뿐이고, **선택된 탭을 구별하는 `.active` 규칙이 그 둘 안에만 있다**(`_tab.scss:125-131`, `:176-183`). 이 컴포넌트는 `.fill`을 내지 않으므로, `line`을 끄면 `.tab.full`만 남아 **고른 탭이 나머지와 똑같이 보인다**(WCAG 1.4.1·2.4.7). KRDS 원본 HTML에도 `tab full`(line 없이) 조합은 한 곳도 없다.",
         "default": "true"
       },
       {
         "name": "full",
         "type": "boolean",
         "required": false,
-        "description": "탭 너비를 균등하게 하고 탭 전체를 가로지르는 **회색 기준선**을 만든다. 기본값이 `true`인 이유 — KRDS 원본 HTML은 `tab line full` 한 조합만 쓴다. 기준선은 `.tab.line.full .btn-tab`의 `border-bottom`에서만 나오므로, `full`을 빼면 원본에 없는 모양이 된다. 탭이 많고 화면이 좁다면 끈다 — `.tab.full > ul`은 `gap: 0`에 `flex-wrap: wrap`이라 글자가 붙거나 줄바꿈된다. 끄면 탭이 제 너비를 지키고 가로로 스크롤된다(대신 기준선이 없다).",
+        "description": "탭 너비를 균등하게 하고 탭 전체를 가로지르는 **회색 기준선**을 만든다. 기본값이 `true`인 이유 — 기준선이 `.tab.line.full .btn-tab`의 `border-bottom`에서만 나오고, KRDS의 대표 예제(`tab.html`)가 이 조합이다. **`full`을 빼는 것은 원본에 있는 조합이다** — `class=\"tab line\"`이 `help_panel.html:19`·`tutorial_panel.html:19` 두 곳에 있다. 탭이 많고 화면이 좁으면 끈다. `.tab.full > ul`은 `gap: 0`에 `flex-wrap: wrap`이고 `li`가 `equal-width`라 **글자가 서로 겹쳐 읽을 수 없게 된다**(375px·탭 7개 실측: li 47px인데 안의 버튼이 64px). 끄면 `.tab > ul`의 `overflow-x: auto`와 `white-space: nowrap`이 살아 가로로 스크롤된다(대신 기준선이 없다).",
         "default": "true"
       },
       {
         "name": "layer",
         "type": "boolean",
         "required": false,
-        "description": "KRDS `.layer` — 레이어 안에 놓인 탭의 여백",
+        "description": "KRDS `.layer` 클래스를 붙인다. **화면은 달라지지 않는다** — `.krds-tab-area.layer` 규칙이 KRDS 스타일시트 어디에도 없다(2026-12-08 확인). 원래 KRDS 자바스크립트가 탭을 찾던 선택자였고, 이 컴포넌트는 그 의존을 없앴다. 레이어 안에서 직접 여백을 줄 때 걸이로 쓴다.",
         "default": "false"
       },
       {

@@ -134,39 +134,47 @@ const picked = ref<string[]>(['sms']);
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <Code>label</Code>이나 기본 슬롯이 없으면{' '}
-            <strong>이름을 읽을 수 없습니다.</strong> 개발 모드에서 경고합니다.
-          </ListItem>
-          <ListItem>
-            FormField 안에 있으면 <Code>id</Code>·<Code>disabled</Code>·
-            <Code>required</Code>를 잇습니다. 다만 <Code>aria-describedby</Code>
-            는 <strong>잇지 않습니다</strong> — 체크박스는 보통 그룹으로 쓰여,
-            같은 도움말이 항목마다 되풀이됩니다. 그룹 설명은 CheckArea가
-            맡습니다.
-          </ListItem>
-          <ListItem>
-            묶음은 CheckArea의 <Code>legend</Code>로 이름을 줍니다. 그래야
-            화면낭독기가 &ldquo;받을 알림, 문자&rdquo;처럼 무엇에 대한 선택인지
-            함께 읽습니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <Code>label</Code>이나 기본 슬롯이 없으면{' '}
+                <strong>이름을 읽을 수 없습니다.</strong> 개발 모드에서
+                경고합니다.
+              </ListItem>
+              <ListItem>
+                FormField 안에 있으면 <Code>id</Code>·<Code>disabled</Code>·
+                <Code>required</Code>를 잇습니다. 다만{' '}
+                <Code>aria-describedby</Code>는 <strong>잇지 않습니다</strong> —
+                체크박스는 보통 그룹으로 쓰여, 같은 도움말이 항목마다
+                되풀이됩니다. 그룹 설명은 CheckArea가 맡습니다.
+              </ListItem>
+              <ListItem>
+                묶음은 CheckArea의 <Code>legend</Code>로 이름을 줍니다. 그래야
+                화면낭독기가 &ldquo;받을 알림, 문자&rdquo;처럼 무엇에 대한
+                선택인지 함께 읽습니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>그룹 이름을 더했습니다.</strong> KRDS v1.1.0의{' '}
-            <Code>checkbox.html</Code>은 바깥을{' '}
-            <Code>&lt;div class=&quot;fieldset&quot;&gt;</Code>로 감쌀 뿐{' '}
-            <strong>
-              진짜 <Code>&lt;fieldset&gt;</Code>도 <Code>&lt;legend&gt;</Code>도
-              없습니다
-            </strong>{' '}
-            (두 요소 모두 0건). 그래서 그룹에 접근 가능한 이름이 없었습니다.
-            CheckArea에 <Code>legend</Code>를 주면 진짜 <Code>fieldset</Code>·
-            <Code>legend</Code>로 렌더합니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>그룹 이름을 더했습니다.</strong> KRDS v1.1.0의{' '}
+                <Code>checkbox.html</Code>은 바깥을{' '}
+                <Code>&lt;div class=&quot;fieldset&quot;&gt;</Code>로 감쌀 뿐{' '}
+                <strong>
+                  진짜 <Code>&lt;fieldset&gt;</Code>도{' '}
+                  <Code>&lt;legend&gt;</Code>도 없습니다
+                </strong>{' '}
+                (두 요소 모두 0건). 그래서 그룹에 접근 가능한 이름이 없었습니다.
+                CheckArea에 <Code>legend</Code>를 주면 진짜{' '}
+                <Code>fieldset</Code>·<Code>legend</Code>로 렌더합니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

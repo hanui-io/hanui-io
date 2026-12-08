@@ -160,56 +160,67 @@ export function SideNavigationVueContent() {
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            펼침 버튼에 <Code>aria-expanded</Code>와 <Code>aria-controls</Code>
-            가 붙습니다. 접힌 채로도 &ldquo;펼칠 수 있다&rdquo;는 것이 읽힙니다.
-          </ListItem>
-          <ListItem>
-            현재 페이지에 <Code>aria-current=&quot;page&quot;</Code>가 붙습니다.
-            색이나 굵기만으로 알리지 않습니다.
-          </ListItem>
-          <ListItem>
-            <Code>nav</Code>의 이름을 제목(<Code>h2.lnb-tit</Code>)으로
-            연결합니다. 화면낭독기의 랜드마크 목록에서 &ldquo;기관 소개
-            내비게이션&rdquo;으로 찾을 수 있습니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                펼침 버튼에 <Code>aria-expanded</Code>와{' '}
+                <Code>aria-controls</Code>가 붙습니다. 접힌 채로도 &ldquo;펼칠
+                수 있다&rdquo;는 것이 읽힙니다.
+              </ListItem>
+              <ListItem>
+                현재 페이지에 <Code>aria-current=&quot;page&quot;</Code>가
+                붙습니다. 색이나 굵기만으로 알리지 않습니다.
+              </ListItem>
+              <ListItem>
+                <Code>nav</Code>의 이름을 제목(<Code>h2.lnb-tit</Code>)으로
+                연결합니다. 화면낭독기의 랜드마크 목록에서 &ldquo;기관 소개
+                내비게이션&rdquo;으로 찾을 수 있습니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed mb-3">
-            원본(<Code>krds_sideNavigation</Code>, v1.1.0)에서 세 가지를
-            바꿨습니다.
-          </Body>
-          <List>
-            <ListItem>
-              <strong>
-                <Code>menubar</Code>·<Code>menu</Code>·<Code>menuitem</Code>{' '}
-                역할을 쓰지 않습니다.
-              </strong>{' '}
-              원본은 이 역할들을 붙여 두는데(실측: <Code>menuitem</Code> 21곳)
-              <strong> 방향키 동작이 없습니다.</strong> 그 역할은 화면낭독기
-              사용자에게 &ldquo;방향키로 움직이는 메뉴&rdquo;라고 약속하는
-              것이라, 약속해 놓고 안 되면 안 붙인 것만 못합니다. 사이트
-              내비게이션 권고(APG disclosure navigation)대로{' '}
-              <strong>
-                목록 + <Code>aria-expanded</Code> 버튼
-              </strong>
-              으로 두었습니다.
-            </ListItem>
-            <ListItem>
-              <strong>팝업 밖으로 나갈 때 초점을 끌고 오지 않습니다.</strong>{' '}
-              원본은 Tab으로 팝업을 벗어나면 초점을 열었던 버튼으로 되돌립니다 —
-              사용자가 가려던 곳으로 못 갑니다. Vue는 조용히 닫기만 하고,{' '}
-              <Code>Esc</Code>나 제목 버튼으로{' '}
-              <strong>닫기를 택했을 때만</strong> 되돌립니다.
-            </ListItem>
-            <ListItem>
-              원본 <Code>&lt;nav&gt;</Code>에는 이름이 없습니다. 제목과
-              연결했습니다.
-            </ListItem>
-          </List>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed mb-3">
+                원본(<Code>krds_sideNavigation</Code>, v1.1.0)에서 세 가지를
+                바꿨습니다.
+              </Body>
+              <List>
+                <ListItem>
+                  <strong>
+                    <Code>menubar</Code>·<Code>menu</Code>·<Code>menuitem</Code>{' '}
+                    역할을 쓰지 않습니다.
+                  </strong>{' '}
+                  원본은 이 역할들을 붙여 두는데(실측: <Code>menuitem</Code>{' '}
+                  21곳)
+                  <strong> 방향키 동작이 없습니다.</strong> 그 역할은 화면낭독기
+                  사용자에게 &ldquo;방향키로 움직이는 메뉴&rdquo;라고 약속하는
+                  것이라, 약속해 놓고 안 되면 안 붙인 것만 못합니다. 사이트
+                  내비게이션 권고(APG disclosure navigation)대로{' '}
+                  <strong>
+                    목록 + <Code>aria-expanded</Code> 버튼
+                  </strong>
+                  으로 두었습니다.
+                </ListItem>
+                <ListItem>
+                  <strong>
+                    팝업 밖으로 나갈 때 초점을 끌고 오지 않습니다.
+                  </strong>{' '}
+                  원본은 Tab으로 팝업을 벗어나면 초점을 열었던 버튼으로
+                  되돌립니다 — 사용자가 가려던 곳으로 못 갑니다. Vue는 조용히
+                  닫기만 하고, <Code>Esc</Code>나 제목 버튼으로{' '}
+                  <strong>닫기를 택했을 때만</strong> 되돌립니다.
+                </ListItem>
+                <ListItem>
+                  원본 <Code>&lt;nav&gt;</Code>에는 이름이 없습니다. 제목과
+                  연결했습니다.
+                </ListItem>
+              </List>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

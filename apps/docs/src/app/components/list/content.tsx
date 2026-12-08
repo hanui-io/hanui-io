@@ -28,6 +28,8 @@ import {
   TabsList,
   TabsTrigger,
   TabsContent,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 export default function ListPage() {
@@ -420,23 +422,27 @@ export default function ListPage() {
                 title="접근성"
                 description="List는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>시맨틱 HTML:</strong> <Code>&lt;ul&gt;</Code>,{' '}
-                  <Code>&lt;ol&gt;</Code>, <Code>&lt;li&gt;</Code> 태그를
-                  사용하여 스크린 리더를 지원합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>자동 중첩 처리:</strong> ListItem 안에 List를 넣으면
-                  자동으로 depth가 증가하며 적절한 들여쓰기와 아이콘을
-                  제공합니다 (최대 3depth).
-                </ListItem>
-                <ListItem>
-                  <strong>CSS ::before 활용:</strong> 인디케이터는{' '}
-                  <Code>::before</Code> 가상 요소로 구현되어 깔끔한 마크업을
-                  유지합니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>시맨틱 HTML:</strong> <Code>&lt;ul&gt;</Code>,{' '}
+                      <Code>&lt;ol&gt;</Code>, <Code>&lt;li&gt;</Code> 태그를
+                      사용하여 스크린 리더를 지원합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>자동 중첩 처리:</strong> ListItem 안에 List를
+                      넣으면 자동으로 depth가 증가하며 적절한 들여쓰기와
+                      아이콘을 제공합니다 (최대 3depth).
+                    </ListItem>
+                    <ListItem>
+                      <strong>CSS ::before 활용:</strong> 인디케이터는{' '}
+                      <Code>::before</Code> 가상 요소로 구현되어 깔끔한 마크업을
+                      유지합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

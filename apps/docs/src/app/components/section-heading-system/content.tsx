@@ -31,6 +31,7 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  CardBody,
 } from '@hanui/react';
 
 export default function HeadingSystemPage() {
@@ -404,31 +405,35 @@ export default function HeadingSystemPage() {
                 title="접근성"
                 description="Section Heading System은 웹 접근성을 자동으로 보장합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>시맨틱 HTML:</strong> 모든 헤딩은 올바른 시맨틱 HTML
-                  요소(h1, h2, h3, h4, h5)를 사용합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>명확한 문서 구조:</strong> Section, Subsection 등의
-                  wrapper 컴포넌트는 명확한 문서 계층 구조를 제공하여 스크린
-                  리더가 페이지 구조를 정확히 파악할 수 있습니다.
-                </ListItem>
-                <ListItem>
-                  <strong>앵커 링크:</strong> 자동 생성된 ID를 통해 페이지 내
-                  네비게이션이 가능하며, 키보드 사용자가 특정 섹션으로 빠르게
-                  이동할 수 있습니다.
-                </ListItem>
-                <ListItem>
-                  <strong>올바른 헤딩 순서:</strong> h1 → h2 → h3 순서를
-                  준수하여 스크린 리더 사용자가 문서 구조를 쉽게 탐색할 수
-                  있습니다.
-                </ListItem>
-                <ListItem>
-                  CSS 인접 선택자를 통한 자동 간격 관리로 일관된 시각적 계층
-                  구조를 제공합니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>시맨틱 HTML:</strong> 모든 헤딩은 올바른 시맨틱
+                      HTML 요소(h1, h2, h3, h4, h5)를 사용합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>명확한 문서 구조:</strong> Section, Subsection
+                      등의 wrapper 컴포넌트는 명확한 문서 계층 구조를 제공하여
+                      스크린 리더가 페이지 구조를 정확히 파악할 수 있습니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>앵커 링크:</strong> 자동 생성된 ID를 통해 페이지
+                      내 네비게이션이 가능하며, 키보드 사용자가 특정 섹션으로
+                      빠르게 이동할 수 있습니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>올바른 헤딩 순서:</strong> h1 → h2 → h3 순서를
+                      준수하여 스크린 리더 사용자가 문서 구조를 쉽게 탐색할 수
+                      있습니다.
+                    </ListItem>
+                    <ListItem>
+                      CSS 인접 선택자를 통한 자동 간격 관리로 일관된 시각적 계층
+                      구조를 제공합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

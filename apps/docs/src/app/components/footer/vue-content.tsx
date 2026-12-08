@@ -73,7 +73,7 @@ import '@hanui/vue/styles/footer.css';
       { label: '저작권 정책', href: '/copyright' },
     ]"
     copyright="© Hanui City. All rights reserved."
-    identifier="한우이시 청"
+    identifier="이 누리집은 한우이시 청 누리집입니다."
   />
 </template>`}
         />
@@ -103,7 +103,7 @@ import '@hanui/vue/styles/footer.css';
           />
           <CodeBlock
             language="vue"
-            code={`<Footer logo-text="한우이시 청" identifier="한우이시 청">
+            code={`<Footer logo-text="한우이시 청" identifier="이 누리집은 한우이시 청 누리집입니다.">
   <template #quick>
     <!-- DropMenu 등 관련 사이트 목록 -->
   </template>
@@ -115,44 +115,52 @@ import '@hanui/vue/styles/footer.css';
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <Code>&lt;footer&gt;</Code> 요소로 나갑니다. 화면낭독기의 랜드마크
-            목록에서 &lsquo;바닥글&rsquo;로 바로 갈 수 있습니다.
-          </ListItem>
-          <ListItem>
-            SNS 링크의 이름은 <Code>label</Code>에서 가져옵니다 — 아이콘만으로는
-            무슨 서비스인지 전해지지 않습니다.
-          </ListItem>
-          <ListItem>
-            <Code>external: true</Code>인 링크는 새 창으로 열리고{' '}
-            <Code>title=&quot;새 창 열기&quot;</Code>와{' '}
-            <Code>rel=&quot;noopener noreferrer&quot;</Code>가 붙습니다. 예고
-            없이 창이 바뀌면 뒤로 가기가 듣지 않아 길을 잃기 때문입니다.
-            <br />
-            <strong>
-              다만 <Code>title</Code>은 링크의 <em>이름</em>이 아니라{' '}
-              <em>설명</em>입니다.
-            </strong>{' '}
-            화면낭독기에 따라 읽지 않거나 설정에 따라 꺼져 있어,{' '}
-            <strong>새 창이라는 것이 전해지지 않을 수 있습니다.</strong> 꼭
-            알려야 한다면 <Code>label</Code>에 직접 적으세요 — 예:{' '}
-            <Code>&apos;공공데이터 개방(새 창)&apos;</Code>.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <Code>&lt;footer&gt;</Code> 요소로 나갑니다. 화면낭독기의
+                랜드마크 목록에서 &lsquo;바닥글&rsquo;로 바로 갈 수 있습니다.
+              </ListItem>
+              <ListItem>
+                SNS 링크의 이름은 <Code>label</Code>에서 가져옵니다 —
+                아이콘만으로는 무슨 서비스인지 전해지지 않습니다.
+              </ListItem>
+              <ListItem>
+                <Code>external: true</Code>인 링크는 새 창으로 열리고{' '}
+                <Code>title=&quot;새 창 열기&quot;</Code>와{' '}
+                <Code>rel=&quot;noopener noreferrer&quot;</Code>가 붙습니다.
+                예고 없이 창이 바뀌면 뒤로 가기가 듣지 않아 길을 잃기
+                때문입니다.
+                <br />
+                <strong>
+                  다만 <Code>title</Code>은 링크의 <em>이름</em>이 아니라{' '}
+                  <em>설명</em>입니다.
+                </strong>{' '}
+                화면낭독기에 따라 읽지 않거나 설정에 따라 꺼져 있어,{' '}
+                <strong>새 창이라는 것이 전해지지 않을 수 있습니다.</strong> 꼭
+                알려야 한다면 <Code>label</Code>에 직접 적으세요 — 예:{' '}
+                <Code>&apos;공공데이터 개방(새 창)&apos;</Code>.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>
-              장식 아이콘에 <Code>aria-hidden</Code>, 새 창 링크에{' '}
-              <Code>rel</Code>을 더했습니다.
-            </strong>{' '}
-            KRDS 원본의 아이콘은 그대로 두면 화면낭독기가{' '}
-            <strong>의미 없는 이름을 읽거나 빈 링크로 셉니다.</strong> 새 창
-            링크의 <Code>rel=&quot;noopener noreferrer&quot;</Code>는 연 쪽
-            페이지가 원래 창을 건드리지 못하게 막습니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>
+                  장식 아이콘에 <Code>aria-hidden</Code>, 새 창 링크에{' '}
+                  <Code>rel</Code>을 더했습니다.
+                </strong>{' '}
+                KRDS 원본의 아이콘은 그대로 두면 화면낭독기가{' '}
+                <strong>의미 없는 이름을 읽거나 빈 링크로 셉니다.</strong> 새 창
+                링크의 <Code>rel=&quot;noopener noreferrer&quot;</Code>는 연 쪽
+                페이지가 원래 창을 건드리지 못하게 막습니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

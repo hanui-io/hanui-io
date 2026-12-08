@@ -58,7 +58,13 @@ export interface FooterProps {
   policies?: FooterPolicy[];
   /** 저작권 (.f-copy) */
   copyright?: string;
-  /** 운영기관 식별자 문구. 없으면 식별자를 렌더하지 않는다 */
+  /**
+   * 운영기관 식별자 문구. 없으면 식별자를 렌더하지 않는다.
+   *
+   * **기관 이름만 넣지 않는다.** KRDS가 정한 것은 문장이다 —
+   * `identifier.html:6`이 "이 누리집은 보건복지부 누리집입니다."다.
+   * 이름만 넣으면 이 줄이 무엇을 말하는지 알 수 없다.
+   */
   identifier?: string;
   /** 식별자 로고 대체 텍스트 */
   identifierLogoText?: string;

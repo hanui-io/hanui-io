@@ -34,6 +34,8 @@ import {
   TableCell,
   List,
   ListItem,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { Star, TrendingUp, Zap } from 'lucide-react';
 
@@ -421,27 +423,33 @@ const clearAllFilters = () => {
                 title="접근성"
                 description="Tag는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>SelectableTag:</strong> role=&quot;checkbox&quot;와
-                  aria-checked 속성으로 선택 상태를 스크린리더에 전달합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>RemovableTag:</strong> 삭제 버튼에 aria-label로 명확한
-                  레이블을 제공합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> Tab으로 포커스 이동, Enter
-                  또는 Space로 선택/삭제가 가능합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 표시:</strong> 대화형 태그에 명확한 포커스 링이
-                  표시됩니다.
-                </ListItem>
-                <ListItem>
-                  명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>SelectableTag:</strong>{' '}
+                      role=&quot;checkbox&quot;와 aria-checked 속성으로 선택
+                      상태를 스크린리더에 전달합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>RemovableTag:</strong> 삭제 버튼에 aria-label로
+                      명확한 레이블을 제공합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> Tab으로 포커스 이동,
+                      Enter 또는 Space로 선택/삭제가 가능합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>포커스 표시:</strong> 대화형 태그에 명확한 포커스
+                      링이 표시됩니다.
+                    </ListItem>
+                    <ListItem>
+                      명도 대비 4.5:1 이상을 준수하여 시각적 접근성을
+                      보장합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

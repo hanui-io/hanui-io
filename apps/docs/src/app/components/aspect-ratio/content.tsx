@@ -30,6 +30,7 @@ import {
   Card,
   List,
   ListItem,
+  CardBody,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 
@@ -204,26 +205,30 @@ export default function AspectRatioPage() {
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
               />
-              <List variant="check" className="text-krds-gray-90">
-                <ListItem>
-                  <strong>시맨틱 마크업:</strong> AspectRatio는 의미론적으로
-                  중립적인 <Code>&lt;div&gt;</Code> 래퍼를 사용합니다. 내부
-                  콘텐츠에 적절한 시맨틱 태그 사용 권장
-                </ListItem>
-                <ListItem>
-                  <strong>임베드 콘텐츠:</strong> iframe, video 등을 사용할 때는
-                  적절한 <Code>title</Code> 속성을 제공하여 스크린 리더
-                  사용자에게 콘텐츠를 설명
-                </ListItem>
-                <ListItem>
-                  <strong>이미지 대체 텍스트:</strong> AspectRatio 내부의
-                  이미지는 반드시 <Code>alt</Code> 속성을 포함해야 합니다
-                </ListItem>
-                <ListItem>
-                  <strong>반응형 비율:</strong> 반응형 비율 사용 시 모든
-                  브레이크포인트에서 콘텐츠가 적절히 표시되는지 확인
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check" className="text-krds-gray-90">
+                    <ListItem>
+                      <strong>시맨틱 마크업:</strong> AspectRatio는 의미론적으로
+                      중립적인 <Code>&lt;div&gt;</Code> 래퍼를 사용합니다. 내부
+                      콘텐츠에 적절한 시맨틱 태그 사용 권장
+                    </ListItem>
+                    <ListItem>
+                      <strong>임베드 콘텐츠:</strong> iframe, video 등을 사용할
+                      때는 적절한 <Code>title</Code> 속성을 제공하여 스크린 리더
+                      사용자에게 콘텐츠를 설명
+                    </ListItem>
+                    <ListItem>
+                      <strong>이미지 대체 텍스트:</strong> AspectRatio 내부의
+                      이미지는 반드시 <Code>alt</Code> 속성을 포함해야 합니다
+                    </ListItem>
+                    <ListItem>
+                      <strong>반응형 비율:</strong> 반응형 비율 사용 시 모든
+                      브레이크포인트에서 콘텐츠가 적절히 표시되는지 확인
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

@@ -123,32 +123,40 @@ const body = ref('');
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            글자수 표시의 <Code>id</Code>가 <Code>aria-describedby</Code>에
-            들어갑니다. 화면낭독기는 입력칸에 들어갈 때{' '}
-            <strong>&ldquo;12/200&rdquo;을 같이 읽습니다</strong> — 눈으로만
-            세는 표시가 아닙니다.
-          </ListItem>
-          <ListItem>
-            FormField의 도움말이 있으면 그 <Code>id</Code>와 함께 이어붙습니다.
-            둘 다 읽힙니다.
-          </ListItem>
-          <ListItem>
-            <Code>focus()</Code>와 실제 <Code>textarea</Code> 요소를{' '}
-            <Code>defineExpose</Code>로 내놓습니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                글자수 표시의 <Code>id</Code>가 <Code>aria-describedby</Code>에
+                들어갑니다. 화면낭독기는 입력칸에 들어갈 때{' '}
+                <strong>&ldquo;12/200&rdquo;을 같이 읽습니다</strong> — 눈으로만
+                세는 표시가 아닙니다.
+              </ListItem>
+              <ListItem>
+                FormField의 도움말이 있으면 그 <Code>id</Code>와 함께
+                이어붙습니다. 둘 다 읽힙니다.
+              </ListItem>
+              <ListItem>
+                <Code>focus()</Code>와 실제 <Code>textarea</Code> 요소를{' '}
+                <Code>defineExpose</Code>로 내놓습니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>글자수 표시를 읽히게 했습니다.</strong> KRDS{' '}
-            <Code>textarea.html</Code>의 <Code>.textarea-count</Code>는 입력칸과
-            이어져 있지 않습니다. 보는 사람에게만 남는 숫자라,{' '}
-            <strong>화면낭독기 사용자는 한도가 얼마인지 모른 채</strong> 적다가
-            잘립니다. <Code>aria-describedby</Code>로 이어 붙였습니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>글자수 표시를 읽히게 했습니다.</strong> KRDS{' '}
+                <Code>textarea.html</Code>의 <Code>.textarea-count</Code>는
+                입력칸과 이어져 있지 않습니다. 보는 사람에게만 남는 숫자라,{' '}
+                <strong>화면낭독기 사용자는 한도가 얼마인지 모른 채</strong>{' '}
+                적다가 잘립니다. <Code>aria-describedby</Code>로 이어
+                붙였습니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

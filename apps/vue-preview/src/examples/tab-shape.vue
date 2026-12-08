@@ -4,7 +4,9 @@
  *
  * 이 예제의 요점은 **회색 기준선**이다. KRDS에서 그 선은
  * `.tab.line.full .btn-tab`의 `border-bottom`에서만 나온다. `full`을 빼면
- * 선이 사라지는데, 그 조합(`tab line`)은 KRDS 원본 HTML에 없다.
+ * 선이 사라진다. 다만 그 조합(`tab line`) 자체는 KRDS 원본에 있다 —
+ * `help_panel.html:19`·`tutorial_panel.html:19`가 쓴다. 기본값이 `full`인 것은
+ * 대표 예제(`tab.html`)가 `tab line full`이기 때문이지, 다른 쪽이 없어서가 아니다.
  */
 import '@hanui/vue/styles/base.css';
 import '@hanui/vue/styles/tab.css';
@@ -31,7 +33,7 @@ const items = [
     </Tab>
 
     <p class="caption">
-      full 없음 — 기준선이 없다. KRDS 원본에 없는 조합이라 기본값이 아니다
+      full 없음 — 기준선이 없다. KRDS에도 있는 조합이지만 기본값은 아니다
     </p>
     <Tab v-model="b" :items="items" label="full 없는 예시" :full="false">
       <template #panel-0>에디터가 들어갑니다.</template>

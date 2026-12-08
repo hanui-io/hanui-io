@@ -56,9 +56,13 @@ const field = useFormField();
 const id = computed(() => props.id ?? field?.id.value);
 const isDisabled = computed(() => props.disabled || !!field?.disabled.value);
 const isRequired = computed(() => props.required || !!field?.required.value);
-const describedBy = computed(
-  () => (attrs['aria-describedby'] as string | undefined) ?? field?.describedBy.value
-);
+// **합친다. 고르지 않는다.** `??`로 두면 쓰는 쪽이 직접 준 id가 FormField의
+// 도움말·오류 id를 **덮어써서** 화면낭독기가 그것을 더 이상 읽지 않는다.
+// Textarea가 처음부터 합치는 쪽이었다 — 셋이 같게 동작해야 한다.
+const describedBy = computed(() => {
+  const ids = [attrs['aria-describedby'] as string | undefined, field?.describedBy.value];
+  return ids.filter(Boolean).join(' ') || undefined;
+});
 const isInvalid = computed(() => field?.status.value === 'error' || undefined);
 
 const classes = computed(() => ['krds-input', props.size]);

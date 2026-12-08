@@ -243,3 +243,40 @@ describe('Tab 접근성', () => {
     w.unmount();
   });
 });
+
+describe('Tab line 끄기 (2026-12-08 KRDS 대조에서 찾음)', () => {
+  // KRDS는 선택된 탭의 `.active` 규칙을 `.tab.line`과 `.tab.fill` 안에만 둔다
+  // (_tab.scss:125-131, :176-183). 이 컴포넌트는 .fill을 내지 않으므로
+  // line을 끄면 `.tab.full`만 남고 고른 탭이 나머지와 똑같이 보인다.
+  it('line을 끄면 개발 중 경고한다 — 선택 표시가 사라진다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    mount(Tab, {
+      props: {
+        items: [{ label: '하나' }, { label: '둘' }],
+        label: 'L',
+        line: false,
+      },
+    });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('line을 끄면'));
+  });
+
+  it('기본값(line 켜짐)에는 경고하지 않는다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    mount(Tab, {
+      props: { items: [{ label: '하나' }, { label: '둘' }], label: 'L' },
+    });
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('full만 꺼도 경고하지 않는다 — KRDS에 있는 조합이다', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    mount(Tab, {
+      props: {
+        items: [{ label: '하나' }, { label: '둘' }],
+        label: 'L',
+        full: false,
+      },
+    });
+    expect(warn).not.toHaveBeenCalled();
+  });
+});

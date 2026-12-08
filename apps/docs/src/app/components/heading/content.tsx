@@ -31,6 +31,8 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 export default function HeadingPage() {
@@ -279,59 +281,62 @@ export default function HeadingPage() {
             {/* 접근성 */}
             <Section level="h2">
               <Heading level="h2" id="accessibility" title="접근성" />
-
-              <List variant="check" spacing="default">
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    시맨틱 HTML
-                  </Body>
-                  <Body size="sm" as="span">
-                    : h1-h5 태그를 사용하여 스크린 리더를 지원합니다
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    명확한 계층
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 명확한 계층 구조로 콘텐츠 탐색이 용이합니다
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    단일 h1
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 페이지당 h1은 하나만 사용하여 주제를 명확히 합니다
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    순차적 레벨
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 순차적 레벨 사용으로 문서 구조 이해가 개선됩니다 (h2 다음
-                    h4는 지양)
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    자동 ID
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 자동 ID 생성으로 TOC 링크를 지원합니다
-                  </Body>
-                </ListItem>
-                <ListItem>
-                  <Body size="sm" weight="bold" as="span">
-                    명도 대비
-                  </Body>
-                  <Body size="sm" as="span">
-                    : 4.5:1 이상의 명도 대비로 가독성을 보장합니다 (WCAG 2.1 /
-                    KWCAG 2.2 Level AA)
-                  </Body>
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check" spacing="default">
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        시맨틱 HTML
+                      </Body>
+                      <Body size="sm" as="span">
+                        : h1-h5 태그를 사용하여 스크린 리더를 지원합니다
+                      </Body>
+                    </ListItem>
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        명확한 계층
+                      </Body>
+                      <Body size="sm" as="span">
+                        : 명확한 계층 구조로 콘텐츠 탐색이 용이합니다
+                      </Body>
+                    </ListItem>
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        단일 h1
+                      </Body>
+                      <Body size="sm" as="span">
+                        : 페이지당 h1은 하나만 사용하여 주제를 명확히 합니다
+                      </Body>
+                    </ListItem>
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        순차적 레벨
+                      </Body>
+                      <Body size="sm" as="span">
+                        : 순차적 레벨 사용으로 문서 구조 이해가 개선됩니다 (h2
+                        다음 h4는 지양)
+                      </Body>
+                    </ListItem>
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        자동 ID
+                      </Body>
+                      <Body size="sm" as="span">
+                        : 자동 ID 생성으로 TOC 링크를 지원합니다
+                      </Body>
+                    </ListItem>
+                    <ListItem>
+                      <Body size="sm" weight="bold" as="span">
+                        명도 대비
+                      </Body>
+                      <Body size="sm" as="span">
+                        : 4.5:1 이상의 명도 대비로 가독성을 보장합니다 (WCAG 2.1
+                        / KWCAG 2.2 Level AA)
+                      </Body>
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

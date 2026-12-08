@@ -31,6 +31,8 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 export default function SkeletonPage() {
@@ -278,25 +280,30 @@ export default function SkeletonPage() {
                 title="접근성"
                 description="Skeleton은 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>aria-hidden:</strong> 모든 Skeleton 컴포넌트에
-                  aria-hidden=&quot;true&quot;가 적용되어 스크린 리더가
-                  무시합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>aria-busy:</strong> 실제 로딩 상태는 상위 컨테이너에서
-                  aria-busy=&quot;true&quot;로 전달하세요.
-                </ListItem>
-                <ListItem>
-                  <strong>prefers-reduced-motion:</strong> 시스템의 모션 감소
-                  설정을 존중합니다. Tailwind의 animate-pulse는 자동으로
-                  지원합니다.
-                </ListItem>
-                <ListItem>
-                  로딩이 완료되면 실제 콘텐츠로 교체하고 aria-busy를 제거하세요.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>aria-hidden:</strong> 모든 Skeleton 컴포넌트에
+                      aria-hidden=&quot;true&quot;가 적용되어 스크린 리더가
+                      무시합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>aria-busy:</strong> 실제 로딩 상태는 상위
+                      컨테이너에서 aria-busy=&quot;true&quot;로 전달하세요.
+                    </ListItem>
+                    <ListItem>
+                      <strong>prefers-reduced-motion:</strong> 시스템의 모션
+                      감소 설정을 존중합니다. Tailwind의 animate-pulse는
+                      자동으로 지원합니다.
+                    </ListItem>
+                    <ListItem>
+                      로딩이 완료되면 실제 콘텐츠로 교체하고 aria-busy를
+                      제거하세요.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

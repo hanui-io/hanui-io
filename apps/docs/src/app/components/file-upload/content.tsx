@@ -33,6 +33,8 @@ import {
   ListItem,
   FileUpload,
   type UploadedFile,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 export default function FileUploadPage() {
@@ -492,30 +494,34 @@ const handleDownload = (file: UploadedFile) => {
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
               />
-              <List variant="check" className="text-krds-gray-90">
-                <ListItem>
-                  <strong>키보드 접근성:</strong> 파일 입력은 숨겨져 있지만{' '}
-                  <Code>sr-only</Code> 클래스를 사용하여 스크린 리더에 접근
-                  가능합니다
-                </ListItem>
-                <ListItem>
-                  <strong>드래그 앤 드롭:</strong> 마우스 없이도 버튼을 통해
-                  파일 선택이 가능합니다
-                </ListItem>
-                <ListItem>
-                  <strong>상태 표시:</strong> 업로드 중, 완료, 에러 상태가
-                  시각적 아이콘과 텍스트로 명확히 표시됩니다
-                </ListItem>
-                <ListItem>
-                  <strong>ARIA 속성:</strong> 진행률 표시줄에{' '}
-                  <Code>role="progressbar"</Code>와 적절한 aria 속성이
-                  적용됩니다
-                </ListItem>
-                <ListItem>
-                  <strong>에러 처리:</strong> 검증 실패 시 명확한 에러 메시지를
-                  제공합니다
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check" className="text-krds-gray-90">
+                    <ListItem>
+                      <strong>키보드 접근성:</strong> 파일 입력은 숨겨져 있지만{' '}
+                      <Code>sr-only</Code> 클래스를 사용하여 스크린 리더에 접근
+                      가능합니다
+                    </ListItem>
+                    <ListItem>
+                      <strong>드래그 앤 드롭:</strong> 마우스 없이도 버튼을 통해
+                      파일 선택이 가능합니다
+                    </ListItem>
+                    <ListItem>
+                      <strong>상태 표시:</strong> 업로드 중, 완료, 에러 상태가
+                      시각적 아이콘과 텍스트로 명확히 표시됩니다
+                    </ListItem>
+                    <ListItem>
+                      <strong>ARIA 속성:</strong> 진행률 표시줄에{' '}
+                      <Code>role="progressbar"</Code>와 적절한 aria 속성이
+                      적용됩니다
+                    </ListItem>
+                    <ListItem>
+                      <strong>에러 처리:</strong> 검증 실패 시 명확한 에러
+                      메시지를 제공합니다
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

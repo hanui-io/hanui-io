@@ -60,7 +60,7 @@ export const Hierarchy: Story = {
       <Button variant="secondary">secondary</Button>
       <Button variant="tertiary">tertiary</Button>
       <Button variant="text">text <i class="svg-icon ico-more" /></Button>
-      <Button variant="link" href="#">link <i class="svg-icon ico-go" /></Button>
+      <Button variant="link" href="#">link<template #icon><i class="svg-icon ico-go" /></template></Button>
     `),
 };
 

@@ -32,6 +32,7 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  CardBody,
 } from '@hanui/react';
 
 export default function TabsPage() {
@@ -371,30 +372,33 @@ export default function TabsPage() {
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 AA 레벨을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>ARIA 자동화:</strong> role=&quot;tablist&quot;,
-                  role=&quot;tab&quot;, role=&quot;tabpanel&quot;이 자동으로
-                  적용됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>선택 상태:</strong> aria-selected, aria-controls,
-                  aria-labelledby가 자동으로 연결됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> Arrow Left/Right로 탭 간
-                  이동, Home/End로 첫/마지막 탭 이동이 가능합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 가시성:</strong> WCAG 2.1 Focus Visible (AA)
-                  기준을 충족하는 명확한 포커스 표시를 제공합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>색상 독립성:</strong> 선택 상태를 색상만으로 구별하지
-                  않고 밑줄, 배경 등 시각적 요소를 추가합니다.
-                </ListItem>
-              </List>
-
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>ARIA 자동화:</strong> role=&quot;tablist&quot;,
+                      role=&quot;tab&quot;, role=&quot;tabpanel&quot;이 자동으로
+                      적용됩니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>선택 상태:</strong> aria-selected, aria-controls,
+                      aria-labelledby가 자동으로 연결됩니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> Arrow Left/Right로 탭
+                      간 이동, Home/End로 첫/마지막 탭 이동이 가능합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>포커스 가시성:</strong> WCAG 2.1 Focus Visible
+                      (AA) 기준을 충족하는 명확한 포커스 표시를 제공합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>색상 독립성:</strong> 선택 상태를 색상만으로
+                      구별하지 않고 밑줄, 배경 등 시각적 요소를 추가합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
               <Subsection level="h3">
                 <Heading level="h3" title="키보드 단축키" />
                 <Table small>

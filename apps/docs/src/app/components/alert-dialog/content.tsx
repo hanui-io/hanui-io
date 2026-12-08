@@ -40,6 +40,8 @@ import {
   TableCell,
   List,
   ListItem,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 
@@ -327,27 +329,33 @@ export default function AlertDialogPage() {
                 title="접근성"
                 description="AlertDialog는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>Radix UI 기반:</strong> role=&quot;alertdialog&quot;와
-                  aria-modal=&quot;true&quot;가 자동 적용됩니다.
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 트래핑:</strong> 다이얼로그 열림 시 포커스가
-                  내부에 갇히고, 닫힘 시 트리거로 복귀합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 접근:</strong> Escape로 닫기, Tab으로 버튼 간
-                  이동이 가능합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>스크린리더:</strong> aria-labelledby와
-                  aria-describedby로 제목/설명이 연결됩니다.
-                </ListItem>
-                <ListItem>
-                  명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>Radix UI 기반:</strong>{' '}
+                      role=&quot;alertdialog&quot;와
+                      aria-modal=&quot;true&quot;가 자동 적용됩니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>포커스 트래핑:</strong> 다이얼로그 열림 시
+                      포커스가 내부에 갇히고, 닫힘 시 트리거로 복귀합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 접근:</strong> Escape로 닫기, Tab으로 버튼
+                      간 이동이 가능합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>스크린리더:</strong> aria-labelledby와
+                      aria-describedby로 제목/설명이 연결됩니다.
+                    </ListItem>
+                    <ListItem>
+                      명도 대비 4.5:1 이상을 준수하여 시각적 접근성을
+                      보장합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

@@ -29,6 +29,8 @@ import {
   AspectRatio,
   List,
   ListItem,
+  CardBody,
+  Card,
 } from '@hanui/react';
 import { ComponentPreview } from '@/components/content/ComponentPreview';
 
@@ -394,31 +396,36 @@ pnpm optimize-images ./src/assets/images ./public/optimized`}
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 AA 기준을 준수합니다."
               />
-              <List variant="check" className="text-krds-gray-90">
-                <ListItem>
-                  <strong>대체 텍스트 (필수):</strong> 모든 이미지에 의미 있는{' '}
-                  <Code>alt</Code> 속성을 제공해야 합니다. 장식적 이미지는{' '}
-                  <Code>alt=""</Code> 사용
-                </ListItem>
-                <ListItem>
-                  <strong>로딩 전략:</strong> LCP(Largest Contentful Paint)
-                  이미지는 <Code>priority</Code> 또는{' '}
-                  <Code>loading="eager"</Code> 사용하여 성능 최적화
-                </ListItem>
-                <ListItem>
-                  <strong>반응형 이미지:</strong> <Code>srcSet</Code>과{' '}
-                  <Code>sizes</Code>를 사용하여 다양한 화면 크기에 적합한 이미지
-                  제공
-                </ListItem>
-                <ListItem>
-                  <strong>에러 처리:</strong> <Code>fallbackSrc</Code>나{' '}
-                  <Code>fallback</Code>으로 이미지 로드 실패 시 대체 콘텐츠 제공
-                </ListItem>
-                <ListItem>
-                  <strong>비동기 디코딩:</strong> 일반 img 태그는 자동으로{' '}
-                  <Code>decoding="async"</Code>가 적용되어 렌더링 차단 방지
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check" className="text-krds-gray-90">
+                    <ListItem>
+                      <strong>대체 텍스트 (필수):</strong> 모든 이미지에 의미
+                      있는 <Code>alt</Code> 속성을 제공해야 합니다. 장식적
+                      이미지는 <Code>alt=""</Code> 사용
+                    </ListItem>
+                    <ListItem>
+                      <strong>로딩 전략:</strong> LCP(Largest Contentful Paint)
+                      이미지는 <Code>priority</Code> 또는{' '}
+                      <Code>loading="eager"</Code> 사용하여 성능 최적화
+                    </ListItem>
+                    <ListItem>
+                      <strong>반응형 이미지:</strong> <Code>srcSet</Code>과{' '}
+                      <Code>sizes</Code>를 사용하여 다양한 화면 크기에 적합한
+                      이미지 제공
+                    </ListItem>
+                    <ListItem>
+                      <strong>에러 처리:</strong> <Code>fallbackSrc</Code>나{' '}
+                      <Code>fallback</Code>으로 이미지 로드 실패 시 대체 콘텐츠
+                      제공
+                    </ListItem>
+                    <ListItem>
+                      <strong>비동기 디코딩:</strong> 일반 img 태그는 자동으로{' '}
+                      <Code>decoding="async"</Code>가 적용되어 렌더링 차단 방지
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

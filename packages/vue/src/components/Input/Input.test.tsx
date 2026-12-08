@@ -170,3 +170,32 @@ describe('Input 접근성', () => {
     wrapper.unmount();
   });
 });
+
+describe('Input aria-describedby 합치기', () => {
+  it('직접 준 aria-describedby가 FormField의 도움말을 덮지 않는다', () => {
+    const wrapper = mount(FormField, {
+      props: { label: '이름', hint: '도움말' },
+      slots: { default: () => [<Input aria-describedby="내-설명" />] },
+      attachTo: document.body,
+    });
+    const hintId = wrapper.find('p.form-hint').attributes('id');
+    const described = wrapper.find('input').attributes('aria-describedby');
+    // 덮어쓰면 화면낭독기가 도움말·오류를 더 이상 읽지 않는다
+    expect(described).toContain('내-설명');
+    expect(described).toContain(hintId!);
+    wrapper.unmount();
+  });
+
+  it('오류 메시지도 함께 남는다', () => {
+    const wrapper = mount(FormField, {
+      props: { label: '이름', status: 'error', message: '이름을 입력하세요' },
+      slots: { default: () => [<Input aria-describedby="내-설명" />] },
+      attachTo: document.body,
+    });
+    const msgId = wrapper.find('p.form-hint-invalid').attributes('id');
+    const described = wrapper.find('input').attributes('aria-describedby');
+    expect(described).toContain('내-설명');
+    expect(described).toContain(msgId!);
+    wrapper.unmount();
+  });
+});

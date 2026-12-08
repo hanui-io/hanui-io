@@ -224,79 +224,91 @@ export function MainMenuVueContent() {
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            펼침 버튼에 <Code>aria-expanded</Code>·<Code>aria-controls</Code>·
-            <Code>aria-haspopup</Code>이 붙습니다.
-          </ListItem>
-          <ListItem>
-            <strong>방향키가 축을 가릅니다.</strong> 1depth는 가로로 놓여 있으니{' '}
-            <Code>←</Code> <Code>→</Code>가 형제 이동이고, <Code>↓</Code>는{' '}
-            <strong>하위 메뉴를 열면서 그 안으로 들어갑니다</strong> (
-            <Code>↑</Code>는 열고 마지막 항목으로). 패널 안은 세로로 놓여 있으니{' '}
-            <Code>↑</Code> <Code>↓</Code>가 형제 이동, <Code>→</Code>가 3depth
-            진입, <Code>←</Code>가 한 단계 위입니다. <Code>Home</Code>·
-            <Code>End</Code>는 그 단계의 처음·끝, 끝에서 더 가면 처음으로
-            돌아옵니다.
-          </ListItem>
-          <ListItem>
-            <Code>←</Code>는 <strong>닫지 않고 초점만 위로 올립니다.</strong>{' '}
-            닫는 것은 <Code>Esc</Code>가 맡습니다 — 둘을 겹치면 한 단계 뒤로
-            가려다 메뉴 전체가 사라집니다.
-          </ListItem>
-          <ListItem>
-            <Code>Esc</Code>로 닫으면 <strong>눌렀던 1depth 버튼으로</strong>{' '}
-            초점이 돌아옵니다. 초점이 문서 맨 위로 튕기지 않습니다.
-          </ListItem>
-          <ListItem>
-            <Code>label</Code>이 <Code>nav</Code> 랜드마크의 이름이 됩니다. 한
-            페이지에 내비게이션이 여럿일 때(주메뉴·LNB·푸터) 구분됩니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                펼침 버튼에 <Code>aria-expanded</Code>·
+                <Code>aria-controls</Code>·<Code>aria-haspopup</Code>이
+                붙습니다.
+              </ListItem>
+              <ListItem>
+                <strong>방향키가 축을 가릅니다.</strong> 1depth는 가로로 놓여
+                있으니 <Code>←</Code> <Code>→</Code>가 형제 이동이고,{' '}
+                <Code>↓</Code>는{' '}
+                <strong>하위 메뉴를 열면서 그 안으로 들어갑니다</strong> (
+                <Code>↑</Code>는 열고 마지막 항목으로). 패널 안은 세로로 놓여
+                있으니 <Code>↑</Code> <Code>↓</Code>가 형제 이동, <Code>→</Code>
+                가 3depth 진입, <Code>←</Code>가 한 단계 위입니다.{' '}
+                <Code>Home</Code>·<Code>End</Code>는 그 단계의 처음·끝, 끝에서
+                더 가면 처음으로 돌아옵니다.
+              </ListItem>
+              <ListItem>
+                <Code>←</Code>는{' '}
+                <strong>닫지 않고 초점만 위로 올립니다.</strong> 닫는 것은{' '}
+                <Code>Esc</Code>가 맡습니다 — 둘을 겹치면 한 단계 뒤로 가려다
+                메뉴 전체가 사라집니다.
+              </ListItem>
+              <ListItem>
+                <Code>Esc</Code>로 닫으면{' '}
+                <strong>눌렀던 1depth 버튼으로</strong> 초점이 돌아옵니다.
+                초점이 문서 맨 위로 튕기지 않습니다.
+              </ListItem>
+              <ListItem>
+                <Code>label</Code>이 <Code>nav</Code> 랜드마크의 이름이 됩니다.
+                한 페이지에 내비게이션이 여럿일 때(주메뉴·LNB·푸터) 구분됩니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed mb-3">
-            원본 마크업(<Code>main_menu_pc.html</Code>)에는{' '}
-            <strong>
-              ARIA 속성이 한 개도 없습니다 — <Code>aria-expanded</Code>도{' '}
-              <Code>aria-controls</Code>도 없습니다
-            </strong>
-            (실측 0건). 펼침 상태가 화면낭독기에 전해지지 않습니다. Vue
-            MainMenu는 동작(<Code>krds_mainMenuPC</Code>)은 따르되 ARIA를 채워
-            넣었고, 그 밖에 셋을 더 바꿨습니다.
-          </Body>
-          <List>
-            <ListItem>
-              원본은{' '}
-              <strong>
-                네 방향키를 모두 &ldquo;같은 단계의 이전·다음&rdquo;으로
-              </strong>{' '}
-              다룹니다. 가로로 놓인 1depth에서 <Code>↓</Code>를 눌러도 하위가
-              열리지 않고 옆 메뉴로 가, 키보드로는 메가메뉴 안을 방향키로 훑을
-              수 없었습니다. APG menubar 권고대로{' '}
-              <strong>축을 가르도록 고쳤습니다.</strong>
-            </ListItem>
-            <ListItem>
-              원본은 <Code>Home</Code>·<Code>End</Code>가 2depth에서도 1depth의
-              처음·끝으로 튑니다. <strong>같은 단계 안에서</strong> 움직이도록
-              고쳤습니다.
-            </ListItem>
-            <ListItem>
-              원본은 <Code>Esc</Code>로 닫아도 초점을 1depth 버튼에 돌려주지
-              않습니다. 돌려줍니다.
-            </ListItem>
-            <ListItem>
-              원본은 &ldquo;메인 메뉴&rdquo;라는 이름을 <Code>ul</Code>에 붙여
-              랜드마크로 찾을 수 없습니다. <Code>nav</Code>에 붙였습니다.
-            </ListItem>
-            <ListItem>
-              제목 옆 &ldquo;바로가기&rdquo; 링크가 원본에는 모두 같은
-              글자입니다. 화면낭독기로 링크 목록을 보면 &ldquo;바로가기&rdquo;만
-              여섯 줄이라 어디로 가는지 알 수 없습니다(WCAG 2.4.4). 뒤에 메뉴
-              이름을 sr-only로 덧붙였습니다.
-            </ListItem>
-          </List>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed mb-3">
+                원본 마크업(<Code>main_menu_pc.html</Code>)에는{' '}
+                <strong>
+                  ARIA 속성이 한 개도 없습니다 — <Code>aria-expanded</Code>도{' '}
+                  <Code>aria-controls</Code>도 없습니다
+                </strong>
+                (실측 0건). 펼침 상태가 화면낭독기에 전해지지 않습니다. Vue
+                MainMenu는 동작(<Code>krds_mainMenuPC</Code>)은 따르되 ARIA를
+                채워 넣었고, 그 밖에 셋을 더 바꿨습니다.
+              </Body>
+              <List>
+                <ListItem>
+                  원본은{' '}
+                  <strong>
+                    네 방향키를 모두 &ldquo;같은 단계의 이전·다음&rdquo;으로
+                  </strong>{' '}
+                  다룹니다. 가로로 놓인 1depth에서 <Code>↓</Code>를 눌러도
+                  하위가 열리지 않고 옆 메뉴로 가, 키보드로는 메가메뉴 안을
+                  방향키로 훑을 수 없었습니다. APG menubar 권고대로{' '}
+                  <strong>축을 가르도록 고쳤습니다.</strong>
+                </ListItem>
+                <ListItem>
+                  원본은 <Code>Home</Code>·<Code>End</Code>가 2depth에서도
+                  1depth의 처음·끝으로 튑니다. <strong>같은 단계 안에서</strong>{' '}
+                  움직이도록 고쳤습니다.
+                </ListItem>
+                <ListItem>
+                  원본은 <Code>Esc</Code>로 닫아도 초점을 1depth 버튼에 돌려주지
+                  않습니다. 돌려줍니다.
+                </ListItem>
+                <ListItem>
+                  원본은 &ldquo;메인 메뉴&rdquo;라는 이름을 <Code>ul</Code>에
+                  붙여 랜드마크로 찾을 수 없습니다. <Code>nav</Code>에
+                  붙였습니다.
+                </ListItem>
+                <ListItem>
+                  제목 옆 &ldquo;바로가기&rdquo; 링크가 원본에는 모두 같은
+                  글자입니다. 화면낭독기로 링크 목록을 보면
+                  &ldquo;바로가기&rdquo;만 여섯 줄이라 어디로 가는지 알 수
+                  없습니다(WCAG 2.4.4). 뒤에 메뉴 이름을 sr-only로 덧붙였습니다.
+                </ListItem>
+              </List>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

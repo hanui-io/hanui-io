@@ -70,8 +70,9 @@ onMounted(() => menu.value?.open(0));
   <div class="preview-root">
     <Header logo-text="하누이구청" logo-href="#none">
       <template #utility>
-        <li><a href="#none">누리집 안내</a></li>
-        <li><a href="#none">기관 소개</a></li>
+        <!-- KRDS는 utility 링크에 `krds-btn small text`를 붙인다(header.html:11) -->
+        <li><a href="#none" class="krds-btn small text">누리집 안내</a></li>
+        <li><a href="#none" class="krds-btn small text">기관 소개</a></li>
       </template>
 
       <template #actions>

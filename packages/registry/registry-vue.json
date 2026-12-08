@@ -63,6 +63,7 @@
     "name": "checkbox",
     "type": "ui",
     "description": "Checkbox — KRDS `.krds-form-check > input[type=checkbox] + label` 래퍼",
+    "registryDependencies": ["check-area"],
     "files": [
       {
         "path": "components/Checkbox/Checkbox.vue",

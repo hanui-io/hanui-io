@@ -141,39 +141,46 @@ const items: InPageNavItem[] = [
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <Code>nav</Code>에 이름이 붙습니다 — <Code>caption</Code>(기본
-            &ldquo;이 페이지의 구성&rdquo;)이 그 이름입니다. 한 화면에{' '}
-            <Code>nav</Code>가 여럿이면 이것으로 구별되므로 비우지 않습니다.
-          </ListItem>
-          <ListItem>
-            <strong>
-              <Code>prefers-reduced-motion</Code>을 지킵니다.
-            </strong>{' '}
-            움직임을 줄이도록 설정한 기기에서는 부드럽게 미끄러지지 않고 바로
-            이동합니다.
-          </ListItem>
-          <ListItem>
-            목록이 진짜 링크(<Code>&lt;a href&gt;</Code>)라 Tab으로 넘나들고
-            Enter로 이동합니다. 새 탭으로 열기 같은 브라우저 기능도 그대로
-            됩니다.
-          </ListItem>
-          <ListItem>
-            이동할 때 머리글 높이(마스트헤드 + 헤더)를 빼고 멈춥니다 — 고정
-            머리글이 구역 제목을 덮지 않게 하려는 것입니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <Code>nav</Code>에 이름이 붙습니다 — <Code>caption</Code>(기본
+                &ldquo;이 페이지의 구성&rdquo;)이 그 이름입니다. 한 화면에{' '}
+                <Code>nav</Code>가 여럿이면 이것으로 구별되므로 비우지 않습니다.
+              </ListItem>
+              <ListItem>
+                <strong>
+                  <Code>prefers-reduced-motion</Code>을 지킵니다.
+                </strong>{' '}
+                움직임을 줄이도록 설정한 기기에서는 부드럽게 미끄러지지 않고
+                바로 이동합니다.
+              </ListItem>
+              <ListItem>
+                목록이 진짜 링크(<Code>&lt;a href&gt;</Code>)라 Tab으로 넘나들고
+                Enter로 이동합니다. 새 탭으로 열기 같은 브라우저 기능도 그대로
+                됩니다.
+              </ListItem>
+              <ListItem>
+                이동할 때 머리글 높이(마스트헤드 + 헤더)를 빼고 멈춥니다 — 고정
+                머리글이 구역 제목을 덮지 않게 하려는 것입니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>
-              <Code>prefers-reduced-motion</Code> 처리를 더했습니다.
-            </strong>{' '}
-            KRDS 원본은 언제나 부드럽게 미끄러집니다. 마크업과 CSS는 원본
-            그대로이고, 배치를 바깥에 맡긴 것도 원본 구조를 따른 것입니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>
+                  <Code>prefers-reduced-motion</Code> 처리를 더했습니다.
+                </strong>{' '}
+                KRDS 원본은 언제나 부드럽게 미끄러집니다. 마크업과 CSS는 원본
+                그대로이고, 배치를 바깥에 맡긴 것도 원본 구조를 따른 것입니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

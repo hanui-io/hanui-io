@@ -114,29 +114,36 @@ import '@hanui/vue/styles/identifier.css';
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            식별 문구는 <strong>진짜 텍스트</strong>입니다. 확대해도 깨지지 않고
-            화면낭독기가 그대로 읽습니다.
-          </ListItem>
-          <ListItem>
-            기본 로고는 CSS 배경 이미지라 읽을 내용이 없습니다 — 기관 이름이
-            바로 옆 문구에 이미 있으므로 맞는 처리입니다.
-          </ListItem>
-          <ListItem>
-            <Code>logoSrc</Code>를 주면 <Code>logoText</Code>가 <Code>alt</Code>
-            가 됩니다. 비우면 이미지의 이름이 없어집니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                식별 문구는 <strong>진짜 텍스트</strong>입니다. 확대해도 깨지지
+                않고 화면낭독기가 그대로 읽습니다.
+              </ListItem>
+              <ListItem>
+                기본 로고는 CSS 배경 이미지라 읽을 내용이 없습니다 — 기관 이름이
+                바로 옆 문구에 이미 있으므로 맞는 처리입니다.
+              </ListItem>
+              <ListItem>
+                <Code>logoSrc</Code>를 주면 <Code>logoText</Code>가{' '}
+                <Code>alt</Code>가 됩니다. 비우면 이미지의 이름이 없어집니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed">
-            <strong>없습니다 — 마크업이 원본 그대로입니다.</strong> 기관 로고를
-            넣는 <Code>logoSrc</Code>만 더했습니다. KRDS 원본은 로고를 CSS
-            배경으로만 다뤄, 기관마다 다른 로고를 넣으려면 CSS를 덮어써야
-            했습니다.
-          </Body>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed">
+                <strong>없습니다 — 마크업이 원본 그대로입니다.</strong> 기관
+                로고를 넣는 <Code>logoSrc</Code>만 더했습니다. KRDS 원본은
+                로고를 CSS 배경으로만 다뤄, 기관마다 다른 로고를 넣으려면 CSS를
+                덮어써야 했습니다.
+              </Body>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

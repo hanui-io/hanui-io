@@ -2,6 +2,8 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { axe } from '../../test/setup';
 import Checkbox from './Checkbox.vue';
+import CheckArea from '../CheckArea/CheckArea.vue';
+import FormField from '../FormField/FormField.vue';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -182,5 +184,83 @@ describe('Checkbox chip 포커스 (KRDS ui-script.js formChipFocus 기준)', () 
     expect(input.attributes('hidden')).toBeUndefined();
     expect(input.attributes('tabindex')).toBeUndefined();
     expect(input.attributes('type')).toBe('checkbox');
+  });
+});
+
+describe('Checkbox가 묶음 안에 있을 때 (2026-12-08 KRDS 대조에서 찾음)', () => {
+  // 전에는 `props.id ?? field?.id.value ?? autoId`였다. 체크박스는 거의 언제나
+  // 여럿이 한 FormField 안에 들어가므로 **항목 전부가 같은 id**가 됐고,
+  // 각자의 label[for]이 전부 첫 항목을 가리켜 두 번째 레이블을 눌러도 첫 번째가 켜졌다.
+  it('한 FormField 안의 체크박스들이 서로 다른 id를 갖는다', () => {
+    const group = mount({
+      components: { FormField, Checkbox },
+      template: `<FormField label="관심 분야">
+        <Checkbox label="교통" value="traffic" />
+        <Checkbox label="복지" value="welfare" />
+      </FormField>`,
+    });
+    const ids = group.findAll('input').map((i) => i.attributes('id'));
+    expect(ids[0]).toBeTruthy();
+    expect(ids[0]).not.toBe(ids[1]);
+
+    // label[for]이 제 짝을 가리킨다
+    const fors = group.findAll('label[for]').map((l) => l.attributes('for'));
+    expect(fors).toContain(ids[0]);
+    expect(fors).toContain(ids[1]);
+  });
+
+  // 체크박스의 required는 "이 항목 하나가 반드시 켜져야 한다"는 뜻이다.
+  // FormField가 required라고 항목마다 붙이면 브라우저가 전부 체크하라고 막는다.
+  it('FormField의 required를 항목마다 내리지 않는다', () => {
+    const group = mount({
+      components: { FormField, Checkbox },
+      template: `<FormField label="관심 분야" required>
+        <Checkbox label="교통" />
+        <Checkbox label="복지" />
+      </FormField>`,
+    });
+    for (const input of group.findAll('input')) {
+      expect(input.attributes('required')).toBeUndefined();
+    }
+  });
+
+  it('직접 준 required는 그대로 붙는다', () => {
+    const wrapper = mount(Checkbox, {
+      props: { label: '동의', required: true },
+    });
+    expect(wrapper.get('input').attributes('required')).toBeDefined();
+  });
+
+  // KRDS checkbox.html도 네 항목이 name="chk_1"을 공유한다.
+  it('CheckArea 안에서는 name을 물려받는다 — Radio와 같다', () => {
+    const group = mount({
+      components: { CheckArea, Checkbox },
+      template: `<CheckArea name="관심" legend="관심 분야">
+        <Checkbox label="교통" value="traffic" />
+        <Checkbox label="복지" value="welfare" />
+      </CheckArea>`,
+    });
+    const names = group.findAll('input').map((i) => i.attributes('name'));
+    expect(names).toEqual(['관심', '관심']);
+  });
+
+  it('직접 준 name이 CheckArea의 name보다 우선한다', () => {
+    const group = mount({
+      components: { CheckArea, Checkbox },
+      template: `<CheckArea name="그룹" legend="L">
+        <Checkbox label="따로" name="직접" />
+      </CheckArea>`,
+    });
+    expect(group.get('input').attributes('name')).toBe('직접');
+  });
+
+  it('FormField의 disabled는 그대로 잇는다', () => {
+    const group = mount({
+      components: { FormField, Checkbox },
+      template: `<FormField label="관심 분야" disabled>
+        <Checkbox label="교통" />
+      </FormField>`,
+    });
+    expect(group.get('input').attributes('disabled')).toBeDefined();
   });
 });

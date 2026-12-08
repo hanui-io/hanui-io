@@ -4,7 +4,7 @@ import { WhenVueApi } from '@/components/content/WhenVueApi';
 import { SkipLinkVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
-import { SkipLink } from '@hanui/react';
+import { SkipLink, Card, CardBody } from '@hanui/react';
 import {
   PageSection as Section,
   Heading,
@@ -200,28 +200,33 @@ export default function RootLayout({ children }) {
                 title="접근성"
                 description="WCAG 2.1 / KWCAG 2.2 AA 레벨을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>Bypass Blocks (2.4.1):</strong> Level A 필수 기준으로,
-                  반복되는 콘텐츠 블록을 건너뛸 수 있는 메커니즘 제공
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 접근성:</strong> Tab 키로 포커스, Enter 키로
-                  이동
-                </ListItem>
-                <ListItem>
-                  <strong>포커스 관리:</strong> 링크 클릭 시 대상 요소로 자동
-                  스크롤 및 포커스 이동
-                </ListItem>
-                <ListItem>
-                  <strong>시각적 피드백:</strong> 포커스 시 명확한 포커스 링
-                  표시
-                </ListItem>
-                <ListItem>
-                  <strong>Semantic HTML:</strong> <Code>&lt;nav&gt;</Code>{' '}
-                  요소와 <Code>aria-label</Code> 속성으로 스크린 리더 지원
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>Bypass Blocks (2.4.1):</strong> Level A 필수
+                      기준으로, 반복되는 콘텐츠 블록을 건너뛸 수 있는 메커니즘
+                      제공
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 접근성:</strong> Tab 키로 포커스, Enter
+                      키로 이동
+                    </ListItem>
+                    <ListItem>
+                      <strong>포커스 관리:</strong> 링크 클릭 시 대상 요소로
+                      자동 스크롤 및 포커스 이동
+                    </ListItem>
+                    <ListItem>
+                      <strong>시각적 피드백:</strong> 포커스 시 명확한 포커스 링
+                      표시
+                    </ListItem>
+                    <ListItem>
+                      <strong>Semantic HTML:</strong> <Code>&lt;nav&gt;</Code>{' '}
+                      요소와 <Code>aria-label</Code> 속성으로 스크린 리더 지원
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

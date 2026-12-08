@@ -31,6 +31,8 @@ import {
   TabsList,
   TabsTrigger,
   TabsContent,
+  CardBody,
+  Card,
 } from '@hanui/react';
 
 export default function DateInputPage() {
@@ -382,24 +384,31 @@ const [endDate, setEndDate] = useState('');
                 title="접근성"
                 description="Date Input은 WCAG 2.1 / KWCAG 2.2 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>aria-label:</strong> 각 입력 필드에 명확한 레이블 제공
-                </ListItem>
-                <ListItem>
-                  <strong>inputMode:</strong> 모바일에서 숫자 키패드 활성화
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 탐색:</strong> Tab/Shift+Tab으로 필드 간 이동
-                </ListItem>
-                <ListItem>
-                  <strong>달력 접근성:</strong> 화살표 키로 날짜 이동, Enter로
-                  선택, Escape로 닫기
-                </ListItem>
-                <ListItem>
-                  <strong>에러 상태:</strong> 아이콘과 색상으로 명확하게 표시
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>aria-label:</strong> 각 입력 필드에 명확한 레이블
+                      제공
+                    </ListItem>
+                    <ListItem>
+                      <strong>inputMode:</strong> 모바일에서 숫자 키패드 활성화
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 탐색:</strong> Tab/Shift+Tab으로 필드 간
+                      이동
+                    </ListItem>
+                    <ListItem>
+                      <strong>달력 접근성:</strong> 화살표 키로 날짜 이동,
+                      Enter로 선택, Escape로 닫기
+                    </ListItem>
+                    <ListItem>
+                      <strong>에러 상태:</strong> 아이콘과 색상으로 명확하게
+                      표시
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

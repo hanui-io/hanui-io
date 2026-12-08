@@ -136,49 +136,57 @@ export function SkipLinkVueContent() {
       {/* 5. 접근성 */}
       <Section level="h2">
         <Heading level="h2" id="accessibility" title="접근성" />
-        <List>
-          <ListItem>
-            <strong>초점을 받으면 보입니다.</strong> 화면에서 숨긴 채 Tab 순서에
-            남겨두면 &ldquo;보이지 않는 곳에 초점이 있는&rdquo; 상태가 되어 WCAG
-            2.4.7(초점 표시)에 걸립니다.
-          </ListItem>
-          <ListItem>
-            <strong>초점이 실제로 옮겨집니다.</strong> 아래에 적었듯 브라우저에
-            맡기지 않고 직접 옮깁니다.
-          </ListItem>
-          <ListItem>
-            <Code>z-index: 10000</Code>으로 떠 있습니다. 고정 머리글 아래 가려져
-            보이지 않는 일을 막습니다.
-          </ListItem>
-        </List>
-
+        <Card variant="filled">
+          <CardBody>
+            <List>
+              <ListItem>
+                <strong>초점을 받으면 보입니다.</strong> 화면에서 숨긴 채 Tab
+                순서에 남겨두면 &ldquo;보이지 않는 곳에 초점이 있는&rdquo;
+                상태가 되어 WCAG 2.4.7(초점 표시)에 걸립니다.
+              </ListItem>
+              <ListItem>
+                <strong>초점이 실제로 옮겨집니다.</strong> 아래에 적었듯
+                브라우저에 맡기지 않고 직접 옮깁니다.
+              </ListItem>
+              <ListItem>
+                <Code>z-index: 10000</Code>으로 떠 있습니다. 고정 머리글 아래
+                가려져 보이지 않는 일을 막습니다.
+              </ListItem>
+            </List>
+          </CardBody>
+        </Card>
         <Subsection level="h3">
           <Heading level="h3" title="KRDS 원본에서 보완한 것" />
-          <Body className="leading-relaxed mb-3">
-            원본은 <Code>&lt;a href=&quot;#대상&quot;&gt;</Code>만 둡니다.
-            그러면 두 가지가 생깁니다.
-          </Body>
-          <List>
-            <ListItem>
-              <strong>초점이 따라가지 않는 브라우저가 있습니다.</strong>{' '}
-              <Code>&lt;main&gt;</Code>처럼 원래 초점을 받지 않는 요소로는
-              화면만 스크롤되고 초점은 링크에 남습니다. 그러면 다음 Tab이 건너뛴
-              메뉴로 되돌아갑니다 — 건너뛴 의미가 사라집니다. Vue SkipLink는
-              클릭을 가로채 대상에 <Code>focus()</Code>를 주고, 필요하면{' '}
-              <Code>tabindex=&quot;-1&quot;</Code>을 붙입니다. 이미 초점을 받을
-              수 있는 요소(링크·버튼·입력)에는 붙이지 않습니다.
-            </ListItem>
-            <ListItem>
-              <strong>해시 라우터에서는 주소가 바뀝니다.</strong> <Code>#</Code>
-              로 경로를 가르는 라우터라면 <Code>#main-content</Code>가 라우트
-              이동으로 해석됩니다. 기본 동작을 막아 두었습니다.
-            </ListItem>
-            <ListItem>
-              원본 예제의 도착지는 <Code>#breadcrumb</Code>입니다 — 글자는
-              &ldquo;본문 바로가기&rdquo;인데 실제로는 이동 경로로 보냅니다. Vue
-              기본값은 <Code>main-content</Code>입니다.
-            </ListItem>
-          </List>
+          <Card variant="filled">
+            <CardBody>
+              <Body className="leading-relaxed mb-3">
+                원본은 <Code>&lt;a href=&quot;#대상&quot;&gt;</Code>만 둡니다.
+                그러면 두 가지가 생깁니다.
+              </Body>
+              <List>
+                <ListItem>
+                  <strong>초점이 따라가지 않는 브라우저가 있습니다.</strong>{' '}
+                  <Code>&lt;main&gt;</Code>처럼 원래 초점을 받지 않는 요소로는
+                  화면만 스크롤되고 초점은 링크에 남습니다. 그러면 다음 Tab이
+                  건너뛴 메뉴로 되돌아갑니다 — 건너뛴 의미가 사라집니다. Vue
+                  SkipLink는 클릭을 가로채 대상에 <Code>focus()</Code>를 주고,
+                  필요하면 <Code>tabindex=&quot;-1&quot;</Code>을 붙입니다. 이미
+                  초점을 받을 수 있는 요소(링크·버튼·입력)에는 붙이지 않습니다.
+                </ListItem>
+                <ListItem>
+                  <strong>해시 라우터에서는 주소가 바뀝니다.</strong>{' '}
+                  <Code>#</Code>로 경로를 가르는 라우터라면{' '}
+                  <Code>#main-content</Code>가 라우트 이동으로 해석됩니다. 기본
+                  동작을 막아 두었습니다.
+                </ListItem>
+                <ListItem>
+                  원본 예제의 도착지는 <Code>#breadcrumb</Code>입니다 — 글자는
+                  &ldquo;본문 바로가기&rdquo;인데 실제로는 이동 경로로 보냅니다.
+                  Vue 기본값은 <Code>main-content</Code>입니다.
+                </ListItem>
+              </List>
+            </CardBody>
+          </Card>
         </Subsection>
       </Section>
     </>

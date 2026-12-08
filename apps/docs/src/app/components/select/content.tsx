@@ -37,6 +37,7 @@ import {
   TableHead,
   TableCell,
   Label,
+  CardBody,
 } from '@hanui/react';
 import { useState } from 'react';
 
@@ -383,39 +384,44 @@ import { FormField, FormLabel, FormError } from '@/components/hanui/form-field';
                 title="접근성"
                 description="Select는 WCAG 2.1 / KWCAG 2.2 Level AA 기준을 준수합니다."
               />
-              <List variant="check">
-                <ListItem>
-                  <strong>Radix UI 기반:</strong> @radix-ui/react-select를
-                  사용하여 완전한 접근성과 ARIA 속성을 자동으로 제공합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>FormField 통합:</strong> FormField와 함께 사용하면
-                  aria-invalid, aria-required, aria-describedby 속성이 자동으로
-                  연결되어 에러 메시지와 도움말을 스크린 리더가 읽을 수
-                  있습니다.
-                </ListItem>
-                <ListItem>
-                  <strong>키보드 네비게이션:</strong> Arrow Up/Down (옵션 이동),
-                  Enter (선택), Escape (닫기), Space (열기) 키로 완전한 키보드
-                  탐색을 지원합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>스크린 리더:</strong> role="combobox" 및
-                  aria-expanded로 드롭다운 상태를 전달하며, 선택된 옵션을 명확히
-                  알립니다.
-                </ListItem>
-                <ListItem>
-                  <strong>Focus Management:</strong> 드롭다운 열기/닫기 시 자동
-                  포커스 관리 및 focus trap을 제공합니다.
-                </ListItem>
-                <ListItem>
-                  <strong>Type-ahead:</strong> 키보드 입력으로 옵션을 빠르게
-                  검색할 수 있습니다.
-                </ListItem>
-                <ListItem>
-                  명도 대비 4.5:1 이상을 준수하여 시각적 접근성을 보장합니다.
-                </ListItem>
-              </List>
+              <Card variant="filled">
+                <CardBody>
+                  <List variant="check">
+                    <ListItem>
+                      <strong>Radix UI 기반:</strong> @radix-ui/react-select를
+                      사용하여 완전한 접근성과 ARIA 속성을 자동으로 제공합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>FormField 통합:</strong> FormField와 함께 사용하면
+                      aria-invalid, aria-required, aria-describedby 속성이
+                      자동으로 연결되어 에러 메시지와 도움말을 스크린 리더가
+                      읽을 수 있습니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>키보드 네비게이션:</strong> Arrow Up/Down (옵션
+                      이동), Enter (선택), Escape (닫기), Space (열기) 키로
+                      완전한 키보드 탐색을 지원합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>스크린 리더:</strong> role="combobox" 및
+                      aria-expanded로 드롭다운 상태를 전달하며, 선택된 옵션을
+                      명확히 알립니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>Focus Management:</strong> 드롭다운 열기/닫기 시
+                      자동 포커스 관리 및 focus trap을 제공합니다.
+                    </ListItem>
+                    <ListItem>
+                      <strong>Type-ahead:</strong> 키보드 입력으로 옵션을 빠르게
+                      검색할 수 있습니다.
+                    </ListItem>
+                    <ListItem>
+                      명도 대비 4.5:1 이상을 준수하여 시각적 접근성을
+                      보장합니다.
+                    </ListItem>
+                  </List>
+                </CardBody>
+              </Card>
             </Section>
           </UnlessVueApi>
         </TabsContent>

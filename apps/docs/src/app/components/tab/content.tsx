@@ -135,9 +135,11 @@ const items = [
                 <strong>
                   <Code>full</Code>은 기본값입니다.
                 </strong>{' '}
-                KRDS 원본 HTML이 <Code>tab line full</Code> 한 조합만 쓰기
-                때문입니다 — 끄려면 <Code>:full=&quot;false&quot;</Code>를
-                넘기세요.
+                KRDS의 대표 탭 예제(<Code>tab.html</Code>)가{' '}
+                <Code>tab line full</Code>이기 때문입니다. 끄려면{' '}
+                <Code>:full=&quot;false&quot;</Code>를 넘기세요 —{' '}
+                <Code>tab line</Code>도 KRDS에 있는 조합입니다(
+                <Code>help_panel.html</Code>, <Code>tutorial_panel.html</Code>).
               </Body>
               <VuePreview
                 slug="tab-shape"
