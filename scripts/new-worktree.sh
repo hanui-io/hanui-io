@@ -14,6 +14,10 @@
 #   3. **개발 서버 포트는 기계 하나에서 공유된다.** 워크트리를 갈라도 문서 사이트
 #      4000이 두 곳에서 충돌한다. 그래서 워크트리마다 포트 오프셋을 배정해
 #      `.worktree-port`에 적어 둔다(scripts/port.mjs가 읽는다).
+#   4. **빌드 산출물이 없다.** `packages/vue/dist`와 `apps/docs/public/vue-preview`도
+#      .gitignore다. 없으면 문서 사이트는 멀쩡히 뜨는데 **Vue 미리보기 iframe
+#      전부가 404**다(2026-12-08 실측). vue-preview 빌드는 `@hanui/vue`의 dist를
+#      먼저 필요로 하므로 순서가 있다. 건너뛰려면 SKIP_BUILD=1.
 #
 # 쓰는 법:
 #   scripts/new-worktree.sh <이름> [브랜치] [시작점]
@@ -37,8 +41,15 @@ BRANCH="${2:-wt/$NAME}"
 START="${3:-origin/main}"
 
 ROOT="$(git rev-parse --show-toplevel)"
+
+# 기준은 **main 체크아웃**이다. `--show-toplevel`을 쓰면 워크트리 안에서 돌렸을 때
+# hanui-worktrees/hanui-worktrees/... 로 중첩된다(2026-12-08에 실제로 그랬다).
+# `--git-common-dir`은 어느 워크트리에서 물어도 main 체크아웃의 .git을 가리킨다.
+MAIN_ROOT="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
 # 저장소 **밖**에 둔다. 안에 두면 작업 트리에 잡혀서 실수로 커밋된다.
-DEST="$(dirname "$ROOT")/hanui-worktrees/$NAME"
+DEST="$MAIN_ROOT/../hanui-worktrees/$NAME"
+# `..`가 남으면 안내문과 git worktree list의 경로가 지저분해진다. 눌러서 정리한다.
+DEST="$(cd "$(dirname "$DEST")" 2>/dev/null && pwd)/$NAME" || DEST="$MAIN_ROOT/../hanui-worktrees/$NAME"
 
 if [ -e "$DEST" ]; then
   echo "이미 있다: $DEST" >&2
@@ -106,6 +117,24 @@ echo "   오프셋 $OFFSET"
 echo "==> pnpm install (오래 걸린다)"
 (cd "$DEST" && pnpm install --frozen-lockfile)
 
+if [ -n "${SKIP_BUILD:-}" ]; then
+  echo "==> 빌드 건너뜀 (SKIP_BUILD) — Vue 미리보기는 404가 된다"
+else
+  # 순서가 있다: vue-preview가 `@hanui/vue`를 import하므로 그쪽 dist가 먼저다.
+  # 없으면 "Failed to resolve entry for package @hanui/vue"로 죽는다.
+  echo "==> @hanui/vue 빌드 (vue-preview가 이것을 쓴다)"
+  (cd "$DEST" && pnpm --filter @hanui/vue build)
+
+  echo "==> vue-preview 빌드 (문서 사이트 iframe이 이것을 쓴다)"
+  (cd "$DEST" && pnpm --filter vue-preview build)
+
+  # 조용히 비는 것이 이 단계가 막으려는 결함이다. 실제로 확인한다.
+  if [ ! -f "$DEST/apps/docs/public/vue-preview/index.html" ]; then
+    echo "vue-preview 산출물이 없다 — 문서 사이트의 Vue 미리보기가 전부 404가 된다." >&2
+    exit 1
+  fi
+fi
+
 cat <<MSG
 
 됐다: $DEST
@@ -120,6 +149,9 @@ cat <<MSG
 
   한 번만 다른 포트로 띄우려면 PORT를 준다 — PORT=5000 pnpm dev:docs
 
-다 끝나면 지운다:
-  git worktree remove $DEST
+다 끝나면 지운다 — **--force가 필요하다.** 이 저장소는 서브모듈을 쓰고,
+git은 서브모듈이 든 워크트리를 그냥은 지우지 않는다("working trees containing
+submodules cannot be moved or removed"). 브랜치는 따로 지운다.
+  git worktree remove --force $DEST
+  git branch -d $BRANCH
 MSG

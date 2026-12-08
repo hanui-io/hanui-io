@@ -334,6 +334,37 @@ export default function ExamplePage() {
 - 테스트·검사 추가, 린트·타입 오류 수정
 - 찾은 결함을 그 자리에서 고치기
 
+### 어디서 일하나 — 파일을 고치기 전에 확인한다
+
+**main 체크아웃(`hanui-workspace/hanui`)에서 파일을 고치지 않는다.** 그 디렉터리는
+세션 여럿이 공유하고, git에서 **브랜치·인덱스·미커밋 수정은 디렉터리당 하나**다.
+2026-12-08에 실제로 커밋 단위가 섞였고(`bacce86`), 작업 중에 브랜치가 바뀌었다.
+한쪽이 `git checkout`·`stash`·`reset --hard`를 하면 다른 쪽 미커밋 작업은
+**복구 경로 없이** 사라진다.
+
+그래서 **코드나 문서를 고치기 전에** 지금 위치를 본다:
+
+```
+git rev-parse --show-toplevel   # main 체크아웃이면 .../hanui-workspace/hanui
+```
+
+main 체크아웃이면 워크트리를 만들어 **거기서** 일한다. 묻지 않고 한다:
+
+```
+scripts/new-worktree.sh <작업이름>   # → hanui-worktrees/<작업이름>, 브랜치 wt/<작업이름>
+cd ../hanui-worktrees/<작업이름>
+```
+
+손으로 `git worktree add`를 쓰지 않는다 — 서브모듈·`node_modules`·포트 오프셋·
+빌드 산출물을 빠뜨리고, **넷 다 조용히 깨진다**(자세한 것은 스크립트 머리말).
+
+**조회만 하는 세션은 옮기지 않는다.** "이 파일 뭐야", "어디에 있어" 같은 질문은
+main 체크아웃에서 그대로 답한다. 워크트리를 만드는 값(`pnpm install` + 빌드 +
+디스크)이 얻는 것보다 크다. 옮기는 기준은 **파일을 고치느냐**다.
+
+이미 워크트리 안이면(`hanui-worktrees/*`, `conductor/workspaces/*`) 그대로 일한다.
+Conductor로 띄운 세션은 이미 자기 워크트리를 갖고 있다.
+
 ### 반드시 확인받는 것
 
 - **배포.** `npm publish`, `gh release create`, 릴리스 워크플로 수동 실행.
