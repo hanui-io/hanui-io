@@ -28,9 +28,28 @@ export function PageNav() {
       level: parseInt(element.tagName.substring(1)),
     }));
 
+    // **쪽이 바뀌면 활성 표시도 되돌린다.** 안 되돌리면 이전 쪽에서 고른 항목이
+    // 그대로 남는다 — 컴포넌트 문서는 h2 id가 전부 같아서(overview/installation/
+    // usage/examples/accessibility) 새 쪽에서도 맞아떨어지기 때문이다.
+    //
+    // 아래 관찰자가 바로잡아 주지 않는다. 관찰 띠가 화면 위 80px~20%인데 첫 h2는
+    // 그보다 아래에 있어(2026-12-08 실측: 띠 80~163px, 첫 h2 408px) **맨 위에서는
+    // 아무것도 교차하지 않아 한 번도 울리지 않는다.** 그래서 여기서 정해 준다.
+    //
+    // 주소에 조각(#)이 있으면 그쪽이 맞다 — 목차 링크나 외부 링크로 들어온 경우다.
+    const fromHash = decodeURIComponent(window.location.hash.slice(1));
+    const initialActive = items.some((item) => item.id === fromHash)
+      ? fromHash
+      : (items[0]?.id ?? '');
+
     // Update headings state in a separate microtask to avoid cascading renders
     // 0개여도 반영한다. 안 그러면 거르기 전 목차가 그대로 남는다.
-    Promise.resolve().then(() => setHeadings(items));
+    // 활성 표시도 **같이** 미룬다 — effect 본문에서 바로 부르면
+    // `react-hooks/set-state-in-effect`에 걸린다.
+    Promise.resolve().then(() => {
+      setHeadings(items);
+      setActiveId(initialActive);
+    });
 
     // Set up intersection observer for active section highlighting
     if (elements.length > 0) {
