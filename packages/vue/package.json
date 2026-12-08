@@ -55,7 +55,7 @@
     "lint": "eslint src --ext .ts,.tsx,.vue",
     "test": "vitest run",
     "test:watch": "vitest",
-    "storybook": "storybook dev -p 6006",
+    "storybook": "storybook dev -p $(node ../../scripts/port.mjs storybook)",
     "build-storybook": "storybook build",
     "clean": "rm -rf dist",
     "build:styles": "node scripts/build-styles.mjs"

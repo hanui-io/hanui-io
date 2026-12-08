@@ -367,7 +367,17 @@ export default function ExamplePage() {
 
 ## 띄우는 방법
 
-이 저장소만 쓸 때는 `pnpm dev:docs`(문서 사이트 4000), `pnpm dev:vue`(Vue 샌드박스 4100).
+이 저장소만 쓸 때는 `pnpm dev:docs`(문서 사이트), `pnpm dev:vue`(Vue 샌드박스).
+
+**포트는 워크트리마다 다르다.** 기준 포트(문서 4000, 샌드박스 4100, 스토리북 6006)에
+그 워크트리의 오프셋을 더한다. 오프셋은 저장소 루트의 `.worktree-port`에 있고
+(추적하지 않는다) `scripts/new-worktree.sh`가 겹치지 않게 배정한다. 없으면 0이다.
+계산은 `scripts/port.mjs`가 한다 — 띄울 때 로그에 실제 주소가 찍히니 그것을 본다.
+
+워크트리를 새로 만들 때는 `scripts/new-worktree.sh <이름>`을 쓴다. 손으로
+`git worktree add`를 하면 서브모듈·`node_modules`·포트 오프셋을 빠뜨린다.
+
+한 번만 다른 포트로 띄우려면 `PORT`를 준다 — `PORT=5000 pnpm dev:docs`.
 
 **세 레포를 한 폴더에 두고 오갈 때의 명령과 포트는 hanui-cms에 있다** —
 <https://github.com/hanui-io/hanui-cms/blob/main/docs/running.md>.

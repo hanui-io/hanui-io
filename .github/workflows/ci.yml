@@ -84,6 +84,11 @@ jobs:
       - name: 컴포넌트 CSS 매핑 검사
         run: node --test packages/vue/src/styles/component-map.test.mjs
 
+      # 포트 계산이 틀어지면 **워크트리 둘이 같은 포트를 잡는다.** 두 번째로
+      # 띄우는 쪽만 죽어서 "내 쪽만 안 된다"로 보인다.
+      - name: 개발 서버 포트 계산 검사
+        run: node --test scripts/port.test.mjs
+
       - name: 발행 큐 날짜 판정 테스트
         run: node --test apps/docs/src/lib/blog-queue.test.mjs
 

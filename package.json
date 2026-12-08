@@ -27,6 +27,7 @@
     "release": "pnpm build && changeset publish",
     "hanui": "node packages/cli/dist/hanui.mjs",
     "optimize-images": "node scripts/optimize-images.js",
+    "test:port": "node --test scripts/port.test.mjs",
     "test:blog-queue": "node --test apps/docs/src/lib/blog-queue.test.mjs",
     "test:blog-series": "node --test apps/docs/src/lib/blog-series.test.mjs",
     "dev:vue": "pnpm --filter vue-sandbox dev",

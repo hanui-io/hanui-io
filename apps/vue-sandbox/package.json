@@ -5,8 +5,8 @@
   "description": "@hanui/vue를 실제로 써 보는 앱. 전체 묶음 CSS와 컴포넌트별 CSS를 같은 화면으로 비교한다.",
   "type": "module",
   "scripts": {
-    "dev": "vite --port ${PORT:-4100}",
-    "preview": "vite preview --port ${PORT:-4100}",
+    "dev": "vite --port $(node ../../scripts/port.mjs sandbox)",
+    "preview": "vite preview --port $(node ../../scripts/port.mjs sandbox)",
     "sizes": "vite build && node scripts/report-sizes.mjs",
     "clean": "rm -rf dist node_modules/.vite"
   },

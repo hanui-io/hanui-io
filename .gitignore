@@ -92,3 +92,7 @@ apps/docs/public/vue-preview/
 
 storybook-static/
 .playwright-mcp/
+
+# 워크트리별 개발 서버 포트 오프셋 (scripts/new-worktree.sh가 쓴다).
+# 워크트리마다 달라야 하므로 추적하지 않는다 — scripts/port.mjs 주석 참고.
+.worktree-port
