@@ -112,3 +112,40 @@
 .krds-tab-area .tab {
   max-width: 100%;
 }
+
+// ---------------------------------------------------------------------------
+// 8. 칩 묶음(`.chip-wrap`)이 flex 부모 안에서 쪼그라드는 것 (KRDS v1.1.0)
+// `.chip-wrap`은 `justify-content: space-between` + 자식 `flex: 1`로 **늘어난다는
+// 전제**의 틀이다(`_form_check.scss:17-36`). 그런데 KRDS가 이것을 넣는 자리들이
+// 하나같이 `align-items: flex-start`인 column flex다 —
+// `.fieldset`(`_form_layout.scss:23-26`)과 `.form-conts`(`:57-59`)가 둘 다
+// `flex-layout($fd: column)`이고, 그 믹스인의 기본값이 `$ai: flex-start`다
+// (`common/mixins/_utils.scss:35-40`). 그래서 자식이 **내용 너비로 줄어든다.**
+//
+// 겹쳐서 더 나빠진다 — `_form_check.scss:33`이 그 안의 radio 칩 라벨에
+// `padding: 0`을 주므로, 쪼그라든 상태에서는 글자가 테두리에 달라붙어 읽을 수 없다.
+//
+// 2026-12-08 실측(852px 틀, `dist/vue.css`, 칩 4개):
+//   legend 있음(`<fieldset class="fieldset">` 경로) → `.chip-wrap` 179px, 칩 라벨 31px
+//   legend 없음(`.chip-wrap`이 루트)              → `.chip-wrap` 852px, 칩 라벨 207px
+// CheckArea는 radio 묶음에 legend를 쓰라고 경고까지 띄우므로 **망가진 쪽이
+// 권장 경로였다.**
+//
+// 고친 뒤 다시 실측(같은 852px 틀, 칩 4개, 세 중첩 경로 전부):
+//   `<fieldset class="fieldset"><legend>` 안      → 852px / 라벨 207px
+//   `.chip-wrap`이 루트                           → 852px / 라벨 207px
+//   `.fieldset > .form-group > .form-conts` 안    → 852px / 라벨 207px
+// legend 없는 경우와 같아졌다.
+//
+// `width: 100%`가 아니라 `align-self: stretch`인 이유 — 부모가 flex가 아니면
+// 조용히 무시된다. `width`로 적으면 flex가 아닌 자리에서도 폭을 건드리고,
+// `.chip-wrap`에 폭을 주는 다른 규칙과 순서를 다툰다.
+//
+// 미리보기에서는 재현되지 않았다. 컴포넌트별 CSS 매핑이 `_form_layout.scss`를
+// 일부러 빼서 `.fieldset`이 `display: block`으로 남기 때문이다
+// (`component-map.mjs`의 CheckArea 주석). 전체 묶음(`@hanui/vue/styles.css`)을
+// 쓰는 사용자에게만 깨졌다 — **어느 시트를 싣는지로 결과가 갈렸다.**
+// ---------------------------------------------------------------------------
+.chip-wrap {
+  align-self: stretch;
+}

@@ -11,6 +11,8 @@
  * - nav 이름을 머리말(`.quick-caption`)로 연결한다.
  * - 이동한 제목에 마우스·키보드 모두 초점을 옮긴다(원본은 키보드만). 다음 Tab이 그 구역에서 이어진다.
  * - prefers-reduced-motion이면 부드러운 스크롤을 끈다.
+ * - **보이지 않는 구역은 세지 않는다.** 원본은 `data-quick-nav="true"`인 활성 탭
+ *   패널로 범위를 좁히는데, 여기서는 보이는지로 거른다 — 아래 `isVisible` 주석 참고.
  * 기준: reference/krds-uiux/html/code/in_page_navigation.html, resources/scss/component/_in_page_navigation.scss
  */
 import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
@@ -52,10 +54,28 @@ const headerHeight = () =>
   (document.querySelector('#krds-masthead')?.clientHeight ?? 0) +
   (document.querySelector('#krds-header .header-in')?.clientHeight ?? 0);
 
+/**
+ * 화면에 그려지는 구역인지 본다.
+ *
+ * **숨은 구역을 빼지 않으면 현재 위치 표시가 통째로 틀린다.** 숨겨진 요소는
+ * `getBoundingClientRect().top`이 0이라 아래 비교에서 늘 "이미 지나온 구역"으로
+ * 잡히고, 그 중 마지막 것이 `.active`를 가져간다. 스크롤이 어디에 있든 마찬가지다.
+ * Tab 안에 구역을 두면 바로 이 꼴이 된다 — 안 보이는 탭의 패널이 `[hidden]`이다.
+ *
+ * KRDS는 이것을 `data-quick-nav="true"`인 **활성 탭 패널 안**으로 범위를 좁혀
+ * 피한다(`ui-script.js:1746-1759`). 여기서는 "보이는 것만 센다"로 푼다 —
+ * 탭이든 아코디언이든 `display: none`이든 같은 규칙 하나로 걸린다.
+ */
+const isVisible = (el: HTMLElement) =>
+  typeof el.checkVisibility === 'function'
+    ? el.checkVisibility()
+    : !el.closest('[hidden]');
+
 const updateActive = () => {
   const sections = props.items
     .map((item) => ({ href: item.href, el: targetOf(item.href) }))
-    .filter((s): s is { href: string; el: HTMLElement } => !!s.el);
+    .filter((s): s is { href: string; el: HTMLElement } => !!s.el)
+    .filter((s) => isVisible(s.el));
   if (!sections.length) return;
 
   const scrollBottom = window.scrollY + window.innerHeight;

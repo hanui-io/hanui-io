@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
-import { h } from 'vue';
+import { h, nextTick } from 'vue';
 import { axe } from '../../test/setup';
 import InPageNavigation, { type InPageNavItem } from './InPageNavigation.vue';
 
@@ -111,5 +111,44 @@ describe('InPageNavigation 접근성', () => {
   it('axe 위반이 없다', async () => {
     const wrapper = mountNav();
     expect(await axe(wrapper.element)).toHaveNoViolations();
+  });
+});
+
+describe('숨은 구역은 세지 않는다 (2026-12-08 KRDS 대조에서 찾음)', () => {
+  // 숨겨진 요소는 getBoundingClientRect().top이 0이라 "이미 지나온 구역"으로 잡힌다.
+  // 거르지 않으면 숨은 것 중 마지막이 늘 .active를 가져간다 — Tab 안에 구역을 두면
+  // 안 보이는 탭의 내용이 현재 위치가 된다.
+  const makeSections = (hiddenFrom: number) => {
+    for (const [i, item] of items.entries()) {
+      const section = document.createElement('section');
+      section.id = item.href.slice(1);
+      if (i >= hiddenFrom) {
+        const panel = document.createElement('div');
+        panel.setAttribute('hidden', '');
+        panel.appendChild(section);
+        document.body.appendChild(panel);
+      } else {
+        document.body.appendChild(section);
+      }
+    }
+  };
+
+  it('[hidden] 안의 구역이 현재 위치를 가로채지 않는다', async () => {
+    makeSections(1);
+    const wrapper = mountNav();
+    // onMounted의 updateActive가 바꾼 값이 DOM에 닿는 것은 다음 tick이다.
+    // 이것을 기다리지 않으면 **첫 렌더(= 기본값)**를 보게 되어 어떤 결함도 못 잡는다.
+    await nextTick();
+    const links = wrapper.findAll('nav.in-page-navigation-list a');
+    expect(links[0]!.attributes('aria-current')).toBe('location');
+    expect(links[2]!.attributes('aria-current')).toBeUndefined();
+  });
+
+  it('구역이 전부 숨겨져 있으면 표시를 바꾸지 않는다', async () => {
+    makeSections(0);
+    const wrapper = mountNav();
+    await nextTick();
+    const links = wrapper.findAll('nav.in-page-navigation-list a');
+    expect(links[0]!.attributes('aria-current')).toBe('location');
   });
 });

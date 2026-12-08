@@ -15,15 +15,17 @@
  *   boolean  — 단일 체크박스 (동의 여부 등)
  *   배열     — 여러 개 중 고르기. `value`가 배열에 들어가고 빠진다.
  *
- * FormField 안에 있으면 id·disabled·required를 잇는다. 다만 `aria-describedby`는
- * **잇지 않는다** — 체크박스는 보통 그룹으로 쓰여 FormField의 힌트가 항목 하나에만
- * 붙으면 같은 문구를 스크린리더가 항목마다 되풀이한다. 그룹 설명은 CheckArea가 맡는다.
+ * FormField 안에 있으면 **disabled만** 잇는다. id·required·`aria-describedby`는
+ * 잇지 않는다 — 체크박스는 보통 그룹으로 쓰이기 때문이다. 셋 다 "항목 하나"를 가리키는
+ * 값이라 그룹에 내려보내면 각각 중복 id·전부 필수·같은 문구 반복이 된다.
+ * 자세한 사유는 아래 `id`·`isRequired`의 주석. 그룹 설명과 name은 CheckArea가 맡는다.
  *
  * 기준: reference/krds-uiux/html/code/checkbox.html, checkbox_size.html, checkbox_chip.html,
  *       resources/scss/component/_form_check.scss
  */
-import { computed, ref, useId, useSlots } from 'vue';
+import { computed, inject, ref, useId, useSlots } from 'vue';
 import { useFormField } from '../../composables/useFormField';
+import { CHECK_AREA_KEY } from '../CheckArea/check-area';
 
 /** KRDS `.krds-form-check`의 크기. 기본 medium (KRDS 기본값) */
 export type CheckboxSize = 'medium' | 'large';
@@ -67,11 +69,34 @@ const emit = defineEmits<{
 
 const slots = useSlots();
 const field = useFormField();
+const area = inject(CHECK_AREA_KEY, undefined);
 const autoId = useId();
 
-const id = computed(() => props.id ?? field?.id.value ?? autoId);
+/**
+ * **FormField의 id를 가져오지 않는다.** 전에는 `props.id ?? field?.id.value ?? autoId`였는데,
+ * 체크박스는 거의 언제나 여럿이 한 FormField 안에 들어간다 — 그러면 **항목 전부가 같은 id를
+ * 갖고**, 문서에 중복 id가 생기고, 각자의 `<label for>`가 전부 첫 항목을 가리킨다.
+ * 두 번째 레이블을 눌러도 첫 번째가 켜졌다. Radio가 처음부터 `props.id ?? autoId`였다
+ * (`Radio.vue`의 같은 자리) — 셋이 같게 동작해야 한다.
+ *
+ * FormField의 `<label for>`가 갈 곳을 잃는 것은 Radio도 마찬가지이고, 묶음에는
+ * FormField가 아니라 CheckArea(`<fieldset><legend>`)를 쓰라는 것이 이 라이브러리의 안내다.
+ */
+const id = computed(() => props.id ?? autoId);
+
+/** CheckArea에 한 번 적은 name을 받는다. KRDS checkbox.html도 네 항목이 `name="chk_1"`을 공유한다 */
+const groupName = computed(() => props.name ?? area?.name.value);
+
 const isDisabled = computed(() => props.disabled || !!field?.disabled.value);
-const isRequired = computed(() => props.required || !!field?.required.value);
+
+/**
+ * **FormField의 required를 가져오지 않는다.** 체크박스에서 `required`는 "이 항목 하나가
+ * 반드시 켜져야 한다"는 뜻이다(라디오처럼 그룹 단위가 아니다). FormField가 required일 때
+ * 안쪽 항목마다 붙이면 브라우저가 **전부 체크하라고 막는다.** 묶음의 필수 여부는
+ * 사람이 판단할 일이라 항목에 자동으로 내리지 않는다 — `aria-describedby`를 잇지 않는
+ * 위 설명과 같은 이유다.
+ */
+const isRequired = computed(() => props.required);
 
 /** 배열 v-model이면 포함 여부로, 아니면 boolean 그대로 */
 const checked = computed(() =>
@@ -129,7 +154,7 @@ const wrapClass = computed(() =>
       :id="id"
       type="checkbox"
       :class="chip ? 'checkbox' : undefined"
-      :name="name"
+      :name="groupName"
       :checked="checked"
       :disabled="isDisabled"
       :required="isRequired"

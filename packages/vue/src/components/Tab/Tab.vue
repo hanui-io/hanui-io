@@ -38,21 +38,36 @@ export interface TabProps {
   items: TabItem[];
   /** 고른 탭의 value */
   modelValue?: string | number;
-  /** KRDS 모양. line은 밑줄형 */
+  /**
+   * 밑줄형(`.tab.line`). **끄지 않는 것이 좋다.**
+   *
+   * KRDS가 정의한 탭 모양은 `.line`과 `.fill` 둘뿐이고, **선택된 탭을 구별하는
+   * `.active` 규칙이 그 둘 안에만 있다**(`_tab.scss:125-131`, `:176-183`).
+   * 이 컴포넌트는 `.fill`을 내지 않으므로, `line`을 끄면 `.tab.full`만 남아
+   * **고른 탭이 나머지와 똑같이 보인다**(WCAG 1.4.1·2.4.7).
+   * KRDS 원본 HTML에도 `tab full`(line 없이) 조합은 한 곳도 없다.
+   */
   line?: boolean;
   /**
    * 탭 너비를 균등하게 하고 탭 전체를 가로지르는 **회색 기준선**을 만든다.
    *
-   * 기본값이 `true`인 이유 — KRDS 원본 HTML은 `tab line full` 한 조합만 쓴다.
-   * 기준선은 `.tab.line.full .btn-tab`의 `border-bottom`에서만 나오므로,
-   * `full`을 빼면 원본에 없는 모양이 된다.
+   * 기본값이 `true`인 이유 — 기준선이 `.tab.line.full .btn-tab`의
+   * `border-bottom`에서만 나오고, KRDS의 대표 예제(`tab.html`)가 이 조합이다.
    *
-   * 탭이 많고 화면이 좁다면 끈다 — `.tab.full > ul`은 `gap: 0`에
-   * `flex-wrap: wrap`이라 글자가 붙거나 줄바꿈된다. 끄면 탭이 제 너비를 지키고
-   * 가로로 스크롤된다(대신 기준선이 없다).
+   * **`full`을 빼는 것은 원본에 있는 조합이다** — `class="tab line"`이
+   * `help_panel.html:19`·`tutorial_panel.html:19` 두 곳에 있다. 탭이 많고 화면이
+   * 좁으면 끈다. `.tab.full > ul`은 `gap: 0`에 `flex-wrap: wrap`이고 `li`가
+   * `equal-width`라 **글자가 서로 겹쳐 읽을 수 없게 된다**(375px·탭 7개 실측:
+   * li 47px인데 안의 버튼이 64px). 끄면 `.tab > ul`의 `overflow-x: auto`와
+   * `white-space: nowrap`이 살아 가로로 스크롤된다(대신 기준선이 없다).
    */
   full?: boolean;
-  /** KRDS `.layer` — 레이어 안에 놓인 탭의 여백 */
+  /**
+   * KRDS `.layer` 클래스를 붙인다. **화면은 달라지지 않는다** —
+   * `.krds-tab-area.layer` 규칙이 KRDS 스타일시트 어디에도 없다(2026-12-08 확인).
+   * 원래 KRDS 자바스크립트가 탭을 찾던 선택자였고, 이 컴포넌트는 그 의존을 없앴다.
+   * 레이어 안에서 직접 여백을 줄 때 걸이로 쓴다.
+   */
   layer?: boolean;
   /** tablist의 접근 이름. 한 화면에 탭이 둘 이상이면 꼭 준다 */
   label?: string;
@@ -133,6 +148,15 @@ if (import.meta.env.DEV) {
   }
   if (props.items.every((item) => item.disabled)) {
     console.warn('[hanui] Tab: 모든 탭이 disabled라 고를 수 있는 탭이 없습니다.');
+  }
+  // KRDS의 `.active` 규칙은 `.line`과 `.fill` 안에만 있다(_tab.scss:125, :176).
+  // 이 컴포넌트는 `.fill`을 내지 않으므로 line을 끄면 선택 표시가 통째로 사라진다.
+  if (!props.line) {
+    console.warn(
+      '[hanui] Tab: line을 끄면 고른 탭을 구별할 CSS가 없습니다 — ' +
+        'KRDS는 선택 표시를 .tab.line / .tab.fill 안에만 두고, 이 컴포넌트는 fill을 내지 않습니다. ' +
+        '탭이 많아 좁은 화면이 걱정이면 line이 아니라 full을 끄세요.'
+    );
   }
 }
 

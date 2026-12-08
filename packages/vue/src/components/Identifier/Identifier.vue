@@ -6,7 +6,11 @@
  * 기준: reference/krds-uiux/html/code/identifier.html, resources/scss/component/_identifier.scss
  */
 export interface IdentifierProps {
-  /** 식별 문구 */
+  /**
+   * 식별 문구. **문장으로 넣는다** — KRDS 원본은
+   * "이 누리집은 보건복지부 누리집입니다."다(`identifier.html:6`).
+   * 기관 이름만 넣으면 이 줄의 뜻이 사라진다.
+   */
   text: string;
   /** 로고 대체 텍스트 (기관명) */
   logoText?: string;

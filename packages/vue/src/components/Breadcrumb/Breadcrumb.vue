@@ -4,6 +4,10 @@
  *
  * KRDS 브레드크럼은 JS 동작이 없는 순수 마크업이다(모바일에서 홈·현재 위치만 보이는 것도 CSS).
  * 첫 항목에 `.home`(홈 아이콘)을 붙이고, 원본에 없는 `aria-current="page"`를 마지막 항목에 보탠다.
+ * **`href`가 없는 항목은 `<a>`가 아니라 `<span class="txt">`로 낸다.** 원본은 마지막(현재 페이지)까지
+ * `<a href="#">`로 두는데, 지금 보고 있는 쪽으로 가는 링크는 뜻이 없다. 모양은 그대로다 —
+ * `.txt`의 배경·여백은 요소를 가리지 않고(`_breadcrumb.scss:40-46`), 밑줄과 hover만 `a.txt`에 있어
+ * 링크가 아닌 항목에서 빠지는 것이 맞다.
  * 기준: reference/krds-uiux/html/code/breadcrumb.html, resources/scss/component/_breadcrumb.scss
  */
 export interface BreadcrumbItem {

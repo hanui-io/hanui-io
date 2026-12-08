@@ -2,7 +2,11 @@
 /**
  * FileUpload — KRDS `.krds-file-upload` 래퍼
  *
- * 마크업·클래스(file-head / file-upload(.active) / file-list / upload-list / is-error / file-hint-invalid)는 KRDS 그대로다.
+ * 마크업·클래스(file-head / file-upload(.active) / file-list / upload-list / is-error / file-hint-invalid)는 KRDS를 따르되
+ * **한 군데 다르다**: `.file-hint-invalid`의 내용을 `<span>` 하나로 감싼다. 원본은 글자와 `<br>`을
+ * 바로 넣는데, 이 요소가 `display: flex`라(`_file_upload.scss:169-172`) 글자 덩어리와 `<br>`이
+ * **각각 flex 항목이 되어 줄바꿈이 먹지 않고** `gap`도 글자 사이에 끼어든다. 감싸면 아이콘(::before)과
+ * 문구 두 항목이 되어 원본이 의도한 모양이 나온다.
  * KRDS ui-script.js krds_fileUpload는 "drag 임시"로 드롭해도 아무것도 하지 않으므로 동작은 여기서 채운다.
  * - 선택·드롭한 파일을 목록(v-model)에 추가, 크기·형식 오류는 KRDS처럼 목록에 is-error + 안내 문구로 표시
  * - 개수 초과는 추가하지 않고 알린다 (reject 이벤트)
@@ -337,8 +341,16 @@ defineExpose({
                     :disabled="disabled"
                     @click="remove(item)"
                   >
-                    삭제<span class="sr-only"> {{ item.name }}</span>
-                    <i class="svg-icon ico-delete-fill" aria-hidden="true"></i>
+                    <!--
+                      `{{ ' ' }}`로 공백을 **명시한다.** 원본은 `삭제 <i …>`로
+                      글자와 아이콘 사이에 띄어쓰기가 있는데(`file_upload.html:51`),
+                      Vue 템플릿은 기본값(whitespace: 'condense')으로 요소 사이의
+                      줄바꿈 공백을 지운다. `.krds-btn.text`는 inline-block이라
+                      그 공백이 유일한 간격이었다 — 지우면 글자에 아이콘이 붙는다
+                      (2026-12-08 실측: 간격 0px).
+                    -->
+                    삭제<span class="sr-only"> {{ item.name }}</span>{{ ' '
+                    }}<i class="svg-icon ico-delete-fill" aria-hidden="true"></i>
                   </button>
                 </slot>
               </template>

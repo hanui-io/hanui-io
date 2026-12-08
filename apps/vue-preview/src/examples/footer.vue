@@ -40,7 +40,7 @@ import { Footer } from '@hanui/vue';
         { label: '웹 접근성 안내', href: '#' },
       ]"
       copyright="© Hanui City. All rights reserved."
-      identifier="한우이시 청"
+      identifier="이 누리집은 한우이시 청 누리집입니다."
     />
   </div>
 </template>

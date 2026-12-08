@@ -25,6 +25,9 @@
  */
 import '@hanui/vue/styles/base.css';
 import '@hanui/vue/styles/header.css';
+// utility 링크의 `krds-btn small text` 때문에 필요하다 — header.css에는
+// `.krds-btn` 규칙이 없다(component-map.mjs의 Header 주석 참고)
+import '@hanui/vue/styles/button.css';
 
 import { Header } from '@hanui/vue';
 </script>
@@ -33,9 +36,10 @@ import { Header } from '@hanui/vue';
   <div class="preview-root">
     <Header logo-text="하누이구청" logo-href="#none">
       <template #utility>
-        <li><a href="#none">누리집 안내</a></li>
-        <li><a href="#none">민원 안내</a></li>
-        <li><a href="#none">기관 소개</a></li>
+        <!-- KRDS는 utility 링크에 `krds-btn small text`를 붙인다(header.html:11) -->
+        <li><a href="#none" class="krds-btn small text">누리집 안내</a></li>
+        <li><a href="#none" class="krds-btn small text">민원 안내</a></li>
+        <li><a href="#none" class="krds-btn small text">기관 소개</a></li>
       </template>
 
       <template #actions>

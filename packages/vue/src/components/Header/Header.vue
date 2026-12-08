@@ -33,7 +33,17 @@ const props = withDefaults(defineProps<HeaderProps>(), {
 });
 
 defineSlots<{
-  /** 상단 기타 메뉴 (.header-utility > ul.utility-list 안의 li들) */
+  /**
+   * 상단 기타 메뉴 (.header-utility > ul.utility-list 안의 li들).
+   *
+   * 안의 링크·버튼에는 **`class="krds-btn small text"`를 붙인다** —
+   * KRDS 원본이 그렇다(`header.html:11`). 안 붙이면 버튼의 여백과 hover 배경이
+   * 없는 맨 링크가 된다(초점 표시는 어느 쪽이든 남는다 — 전역 `a:focus`가 그린다).
+   *
+   * 컴포넌트별 CSS를 쓴다면 **`@hanui/vue/styles/button.css`도 함께 불러온다.**
+   * `header.css`에는 `.krds-btn` 규칙이 없다 — Header 자신은 그 클래스를 그리지
+   * 않는데 넣으면 utility를 안 쓰는 사람까지 gzip 4.2 kB를 더 받기 때문이다.
+   */
   utility?: () => unknown;
   /** 로고 오른쪽 버튼 (.header-actions: 통합검색·로그인·전체메뉴 등 .btn-navi) */
   actions?: () => unknown;

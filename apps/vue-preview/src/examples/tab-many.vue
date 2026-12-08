@@ -2,9 +2,14 @@
 /**
  * 탭이 많을 때 — 좁은 폭에서 어떻게 되는지 보는 예제.
  *
- * KRDS는 `.tab > ul`에 `overflow-x: auto`를 둔다. 좁아지면 줄바꿈이 아니라
- * **가로 스크롤**이다. 모바일 분기(`max-width: 767px`)에서는 글자 크기도
- * 작아진다(`--krds-tab--full-button-mobile-font-size`).
+ * **이 예제는 깨지는 쪽을 보여준다.** `full`이 붙으면 `.tab.full > ul`이
+ * `flex-wrap: wrap; gap: 0`로 덮이고 `li`가 `equal-width`가 되어, 기본
+ * `.tab > ul`의 `overflow-x: auto`는 스크롤할 거리를 못 만든다. 대신 `li`가
+ * 균등 분할되는데 안의 버튼은 `white-space: nowrap`이라 **글자가 서로 겹친다.**
+ * 375px·탭 7개 실측: `li` 47px, 안의 버튼 64px, ul은 clientWidth 327 /
+ * scrollWidth 337 — 스크롤이 아니다.
+ *
+ * 가로 스크롤이 필요하면 `full`을 뺀다. 그 모양은 `tab-scroll.vue`에 있다.
  */
 import '@hanui/vue/styles/base.css';
 import '@hanui/vue/styles/tab.css';

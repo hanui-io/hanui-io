@@ -194,3 +194,42 @@ describe('Button 접근성 (axe)', () => {
     wrapper.unmount();
   });
 });
+
+describe('Button link 밑줄 (KRDS link.html 기준)', () => {
+  it('variant=link면 글자를 span.underline으로 감싼다', () => {
+    const wrapper = mount(Button, {
+      props: { variant: 'link', href: '#' },
+      slots: { default: '관련 서식 내려받기' },
+    });
+    const span = wrapper.find('span.underline');
+    expect(span.exists()).toBe(true);
+    expect(span.text()).toBe('관련 서식 내려받기');
+  });
+
+  it('underline=false면 감싸지 않는다 (원본 "밑줄 없음" 예제)', () => {
+    const wrapper = mount(Button, {
+      props: { variant: 'link', href: '#', underline: false },
+      slots: { default: '밑줄 없음' },
+    });
+    expect(wrapper.find('span.underline').exists()).toBe(false);
+    expect(wrapper.text()).toBe('밑줄 없음');
+  });
+
+  it('link가 아닌 계층에는 붙지 않는다 — 원본에 없는 꼴이 된다', () => {
+    const wrapper = mount(Button, {
+      props: { variant: 'primary' },
+      slots: { default: '저장' },
+    });
+    expect(wrapper.find('span.underline').exists()).toBe(false);
+  });
+
+  it('icon 슬롯은 밑줄 바깥에 온다 — .svg-icon이 원자 인라인이라 안에 넣으면 선이 그어진다', () => {
+    const wrapper = mount(Button, {
+      props: { variant: 'link', href: '#' },
+      slots: { default: 'link', icon: '<i class="svg-icon ico-go"></i>' },
+    });
+    const span = wrapper.find('span.underline');
+    expect(span.find('i.svg-icon').exists()).toBe(false);
+    expect(wrapper.find('i.svg-icon').exists()).toBe(true);
+  });
+});
