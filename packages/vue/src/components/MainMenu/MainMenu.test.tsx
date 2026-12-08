@@ -84,12 +84,13 @@ describe('MainMenu 구조 (KRDS main_menu_pc.html 기준)', () => {
     );
   });
 
-  it('하위 메뉴가 있는 1depth는 button(aria-controls·expanded·haspopup), 없으면 a.is-link', () => {
+  it('하위 메뉴가 있는 1depth는 button(aria-controls·expanded), 없으면 a.is-link', () => {
     const wrapper = mountMenu();
     const [about, , civil] = mainTriggers(wrapper);
     expect(about.element.tagName).toBe('BUTTON');
     expect(about.attributes('aria-expanded')).toBe('false');
-    expect(about.attributes('aria-haspopup')).toBe('true');
+    // aria-haspopup은 ARIA 메뉴를 뜻하는데 여기 열리는 것은 링크 목록이다 (2026-12-08 리뷰 8번)
+    expect(about.attributes('aria-haspopup')).toBeUndefined();
     const wrap = wrapper.find(`#${about.attributes('aria-controls')}`);
     expect(wrap.classes()).toContain('gnb-toggle-wrap');
     expect(civil.element.tagName).toBe('A');

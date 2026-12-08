@@ -10,6 +10,9 @@
  *   동작하지 않으므로, 사이트 내비게이션 권고(APG disclosure navigation)대로 목록 + aria-expanded 버튼으로 둔다.
  * - 팝업 밖으로 Tab 이동 시 초점을 여는 버튼으로 끌고 가지 않는다 (Esc·제목 버튼으로 닫을 때만 되돌린다).
  * - nav 이름을 제목(h2.lnb-tit)으로 연결한다.
+ * - `aria-haspopup`을 쓰지 않는다. 그 값은 ARIA "메뉴"(role=menu/menuitem)를 뜻하는데 여기 열리는 것은
+ *   평범한 링크 목록이라, 화면낭독기가 메뉴 조작법을 안내해도 실제로는 그렇게 움직이지 않는다(WCAG 4.1.2).
+ *   APG disclosure navigation대로 aria-expanded + aria-controls만 쓴다. KRDS 원본 HTML에도 이 속성은 없다.
  * 기준: reference/krds-uiux/html/code/side_navigation.html, resources/scss/component/_side_navigation.scss
  */
 import { reactive, ref, useId } from 'vue';
@@ -139,7 +142,6 @@ const linkAttrs = (node: SideNavNode) => ({
                     :aria-expanded="
                       openPopup === `${i}-${j}` ? 'true' : 'false'
                     "
-                    aria-haspopup="true"
                     @click="showPopup(`${i}-${j}`)"
                   >
                     {{ sub.label }}

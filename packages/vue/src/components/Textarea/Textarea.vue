@@ -63,6 +63,15 @@ const isDisabled = computed(() => props.disabled || !!field?.disabled.value);
 const isRequired = computed(() => props.required || !!field?.required.value);
 const isInvalid = computed(() => field?.status.value === 'error' || undefined);
 
+// 쓰는 쪽이 직접 준 `aria-invalid`를 합친다. 템플릿에서 이 바인딩이
+// `v-bind="attrs"`보다 **뒤에** 오므로, 합치지 않으면 FormField에 오류가
+// 없을 때 `undefined`가 쓰는 쪽 값을 **덮어써서 속성이 사라진다**(WCAG 4.1.2).
+// 클래스(.is-error)는 FormField의 상태만 따른다 — 그쪽은 KRDS 표시 규칙이다.
+type AriaInvalid = boolean | 'true' | 'false' | 'grammar' | 'spelling';
+const ariaInvalid = computed<AriaInvalid | undefined>(
+  () => isInvalid.value ?? (attrs['aria-invalid'] as AriaInvalid | undefined)
+);
+
 const showCount = computed(() => props.maxlength !== undefined);
 const length = computed(() => Array.from(props.modelValue).length);
 
@@ -101,7 +110,7 @@ defineExpose({
       :required="isRequired"
       :maxlength="maxlength"
       :aria-required="isRequired || undefined"
-      :aria-invalid="isInvalid"
+      :aria-invalid="ariaInvalid"
       :aria-describedby="describedBy"
       @input="onInput"
     />

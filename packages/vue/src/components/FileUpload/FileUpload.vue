@@ -16,7 +16,7 @@
  * 원본 JS처럼 버튼 클릭으로 input을 연다.
  * 기준: reference/krds-uiux/html/code/file_upload.html, resources/scss/component/_file_upload.scss
  */
-import { computed, nextTick, ref, useId } from 'vue';
+import { computed, nextTick, ref, useId, watch } from 'vue';
 import { formatFileSize } from './file-size';
 
 export type FileUploadStatus = 'idle' | 'uploading' | 'done' | 'error';
@@ -149,12 +149,48 @@ const toItem = (file: File): FileUploadItem => {
   return item;
 };
 
+// 한 갱신 주기에 여러 번 불려도 **마지막 것만 남지 않도록** 모아서 한 번에 넣는다.
+// 추가·삭제 알림과 상태 전이 알림이 같은 tick에 겹칠 수 있다.
+let pending: string[] = [];
+
 const announce = async (message: string) => {
+  pending.push(message);
   // 같은 문구가 연달아 와도 다시 읽히도록 비웠다가 넣는다
   announcement.value = '';
   await nextTick();
-  announcement.value = message;
+  if (!pending.length) return;
+  announcement.value = pending.join(' ');
+  pending = [];
 };
+
+// 앱이 항목의 status를 바꾸는 것(uploading → done/error)은 **화면에만** 보였다.
+// 상시 라이브 영역에는 "파일 N개를 추가했습니다."가 그대로 남아, 서버 오류가
+// 떠도 화면낭독기는 아무 일도 없었던 것처럼 들렸다(WCAG 4.1.3 상태 메시지).
+// 목록 안에 끼워 넣는 role="status" 스피너로는 안 된다 — 라이브 영역은 내용이
+// 바뀌기 **전부터** 있어야 읽힌다.
+watch(
+  () =>
+    items.value.map(({ id, name, status, error }) => ({
+      id,
+      name,
+      status,
+      error,
+    })),
+  (next, previous) => {
+    const before = new Map((previous ?? []).map(({ id, status }) => [id, status]));
+    const messages = next.flatMap(({ id, name, status, error }) => {
+      if (!before.has(id)) return []; // 새로 추가된 것은 addFiles가 이미 알렸다
+      if (before.get(id) === status) return [];
+      if (status === 'uploading') return [`${name} 업로드 중입니다.`];
+      if (status === 'done') return [`${name} 업로드를 마쳤습니다.`];
+      if (status === 'error')
+        return [`${name} 업로드에 실패했습니다.${error ? ` ${error}` : ''}`];
+      return [];
+    });
+    if (messages.length) void announce(messages.join(' '));
+  },
+  { deep: true }
+);
 
 const addFiles = (fileList: FileList | File[] | null | undefined) => {
   if (props.disabled || !fileList) return;

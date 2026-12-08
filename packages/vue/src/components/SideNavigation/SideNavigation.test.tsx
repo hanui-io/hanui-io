@@ -85,10 +85,11 @@ describe('SideNavigation 구조 (KRDS side_navigation.html 기준)', () => {
     expect(a.attributes('aria-current')).toBe('page');
   });
 
-  it('3depth 팝업: button.lnb-toggle-popup(aria-haspopup) + .lnb-submenu-lv2 > button.lnb-btn-tit + ul > li > a.lnb-btn', () => {
+  it('3depth 팝업: button.lnb-toggle-popup + .lnb-submenu-lv2 > button.lnb-btn-tit + ul > li > a.lnb-btn', () => {
     const wrapper = mountNav();
     const trigger = wrapper.find('button.lnb-toggle-popup');
-    expect(trigger.attributes('aria-haspopup')).toBe('true');
+    // aria-haspopup은 ARIA 메뉴를 뜻하는데 여기 열리는 것은 링크 목록이다 (2026-12-08 리뷰 8번)
+    expect(trigger.attributes('aria-haspopup')).toBeUndefined();
     expect(trigger.attributes('aria-expanded')).toBe('false');
     const popup = wrapper.find(`#${trigger.attributes('aria-controls')}`);
     expect(popup.classes()).toContain('lnb-submenu-lv2');

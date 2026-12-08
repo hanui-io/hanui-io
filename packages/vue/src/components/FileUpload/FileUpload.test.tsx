@@ -425,3 +425,53 @@ describe('FileUpload 접근성', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations();
   });
 });
+
+describe('서버 상태 전이를 알린다 (2026-12-08 접근성 리뷰 5번)', () => {
+  const one = (over: Partial<FileUploadItem> = {}): FileUploadItem => ({
+    id: 'f1',
+    name: '보고서.pdf',
+    size: 1024,
+    status: 'idle',
+    ...over,
+  });
+
+  /** 앱이 항목의 status를 바꾸는 상황 (업로드는 앱이 담당한다) */
+  const setStatus = async (
+    items: Ref<FileUploadItem[]>,
+    over: Partial<FileUploadItem>
+  ) => {
+    items.value = items.value.map((it) => ({ ...it, ...over }));
+    await flushPromises();
+  };
+
+  it('uploading → done을 라이브 영역에 알린다', async () => {
+    const { items } = mountWithModel({}, [one()]);
+    await setStatus(items, { status: 'uploading' });
+    expect(liveText()).toContain('업로드 중');
+
+    await setStatus(items, { status: 'done' });
+    expect(liveText()).toContain('업로드를 마쳤습니다');
+    expect(liveText()).toContain('보고서.pdf');
+  });
+
+  it('error면 서버가 준 사유까지 읽는다', async () => {
+    const { items } = mountWithModel({}, [one({ status: 'uploading' })]);
+    await setStatus(items, { status: 'error', error: '용량이 큽니다.' });
+    expect(liveText()).toContain('업로드에 실패했습니다');
+    expect(liveText()).toContain('용량이 큽니다.');
+  });
+
+  it('상태가 그대로면 다시 알리지 않는다', async () => {
+    const { items } = mountWithModel({}, [one({ status: 'done' })]);
+    items.value = [...items.value];
+    await flushPromises();
+    expect(liveText()).toBe('');
+  });
+
+  it('새로 추가한 항목은 추가 알림만 내보낸다 (중복 낭독 방지)', async () => {
+    const { wrapper } = mountWithModel();
+    await selectFiles(wrapper, [new File(['x'], '새파일.pdf')]);
+    expect(liveText()).toContain('파일 1개를 추가했습니다.');
+    expect(liveText()).not.toContain('업로드 중');
+  });
+});
