@@ -37,6 +37,17 @@ KRDS는 선택된 탭의 `.active` 규칙을 `.tab.line`과 `.tab.fill` 안에�
 원본은 `삭제 <i …>`로 띄어쓰기가 있는데(`file_upload.html:51`), Vue 템플릿이
 요소 사이 줄바꿈 공백을 지워 **간격이 0px**이었습니다.
 
+**Input — `type="search"` + `clearable`일 때 지우기 ×가 하나만 보입니다.**
+
+브라우저가 `<input type="search">`에 자기 지우기 버튼을 붙이는데
+(`::-webkit-search-cancel-button`), KRDS reset은 옛 IE용 `::-ms-clear`만 지우고
+이것은 남겨 뒀습니다(`common/_reset.scss:235-237`). `appearance: none`으로는
+지워지지 않습니다 — 그 속성은 입력칸 본체에만 듣습니다. 그래서 **×가 둘** 보였습니다.
+
+**우리 삭제 버튼이 있을 때만** 끕니다(`.form-conts[data-delete='true']` 안).
+`type="search"`를 그냥 쓰는 입력칸은 브라우저 버튼이 유일한 지우기 수단이라
+그대로 둡니다.
+
 **문서 정정**
 
 - `Tab`의 `full` 설명에서 "KRDS 원본은 `tab line full` 한 조합만 쓴다"는 틀렸습니다.
