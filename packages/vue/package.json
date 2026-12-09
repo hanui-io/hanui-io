@@ -74,6 +74,7 @@
     "@vue/test-utils": "^2.4.6",
     "axe-core": "^4.11.0",
     "eslint-plugin-vue": "^10.6.2",
+    "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "jsdom": "^27.2.0",
     "sass-embedded": "^1.83.0",
     "storybook": "^10.6.0",
