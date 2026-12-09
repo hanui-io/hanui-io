@@ -215,6 +215,10 @@
       {
         "path": "composables/focusWhenReady.ts",
         "type": "lib"
+      },
+      {
+        "path": "composables/focusables.ts",
+        "type": "lib"
       }
     ]
   },
@@ -229,6 +233,10 @@
       },
       {
         "path": "components/Modal/modal-stack.ts",
+        "type": "lib"
+      },
+      {
+        "path": "composables/focusables.ts",
         "type": "lib"
       }
     ]

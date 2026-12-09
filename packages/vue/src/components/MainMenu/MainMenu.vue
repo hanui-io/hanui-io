@@ -10,6 +10,9 @@
  * 원본과 다른 점: Home/End는 같은 단계 안에서 이동, Esc로 닫으면 1depth 버튼에 초점을 돌려준다,
  * "메인 메뉴" 이름을 ul이 아닌 nav 랜드마크에 붙인다,
  * 방향키가 축을 가른다(원본은 네 방향키가 모두 같은 단계의 이전·다음이다 — onKeydown 주석 참고).
+ * - `aria-haspopup`을 쓰지 않는다. 그 값은 ARIA "메뉴"(role=menu/menuitem)를 뜻하는데 여기 열리는 것은
+ *   평범한 링크 목록이라, 화면낭독기가 메뉴 조작법을 안내해도 실제로는 그렇게 움직이지 않는다(WCAG 4.1.2).
+ *   APG disclosure navigation대로 aria-expanded + aria-controls만 쓴다. KRDS 원본 HTML에도 이 속성은 없다.
  * 기준: reference/krds-uiux/html/code/main_menu_pc.html, resources/scss/component/_main_menu.scss
  */
 import {
@@ -354,7 +357,6 @@ defineExpose({ close: closeMenu, open: openMenu });
               ]"
               :aria-controls="toggleId(i)"
               :aria-expanded="openIndex === i ? 'true' : 'false'"
-              aria-haspopup="true"
               data-trigger="gnb"
               @click="toggleMain(i)"
             >
@@ -390,7 +392,6 @@ defineExpose({ close: closeMenu, open: openMenu });
                         ]"
                         :aria-controls="subId(i, j)"
                         :aria-expanded="activeSub[i] === j ? 'true' : 'false'"
-                        aria-haspopup="true"
                         data-trigger="gnb"
                         @click="selectSub(i, j)"
                       >

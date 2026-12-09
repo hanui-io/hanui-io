@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { mount, flushPromises, type VueWrapper } from '@vue/test-utils';
 import { defineComponent, ref } from 'vue';
 import { axe } from '../../test/setup';
@@ -36,7 +36,23 @@ const items: MobileMenuNode[] = [
 ];
 
 const mounted: VueWrapper[] = [];
+
+/**
+ * 폭을 모바일로 맞춘다.
+ *
+ * jsdom 기본값이 **정확히 1024px**인데, KRDS는 이 메뉴를 `min-width: 1024px`에서
+ * 숨긴다(`mixins/_breakpoints.scss:28` size-large-more). 즉 기본값은 데스크톱이라
+ * 이 메뉴가 열려서는 안 되는 폭이다. 여기 테스트는 모바일 동작을 보는 것이므로
+ * 매번 모바일 폭으로 맞춘다.
+ */
+const setWidth = (value: number) =>
+  Object.defineProperty(window, 'innerWidth', { value, configurable: true });
+
+const originalWidth = window.innerWidth;
+beforeEach(() => setWidth(390));
+
 afterEach(() => {
+  setWidth(originalWidth);
   mounted.splice(0).forEach((w) => w.unmount());
   resetModalStack();
   document.body.innerHTML = '';
@@ -244,18 +260,20 @@ describe('MobileMenu 열기·닫기', () => {
   it('PC 폭(1024px 이상)이 되면 닫는다', async () => {
     const wrapper = mountPage();
     await openMenu(wrapper);
-    const original = window.innerWidth;
-    Object.defineProperty(window, 'innerWidth', {
-      value: 1280,
-      configurable: true,
-    });
+    setWidth(1280);
     window.dispatchEvent(new Event('resize'));
     await flushPromises();
     expect(root().classList.contains('is-open')).toBe(false);
-    Object.defineProperty(window, 'innerWidth', {
-      value: original,
-      configurable: true,
-    });
+  });
+
+  // 2026-12-08 접근성 리뷰 6번. 전에는 resize가 일어날 때만 닫아서,
+  // 폭을 바꾸지 않고 open을 true로 되살리면 PC에서도 메뉴가 떴다.
+  it('PC 폭에서 open을 켜면 열지 않고 되돌린다', async () => {
+    const wrapper = mountPage();
+    setWidth(1280);
+    await openMenu(wrapper);
+    expect(root().classList.contains('is-open')).toBe(false);
+    expect(document.body.classList.contains('is-gnb-mobile')).toBe(false);
   });
 });
 

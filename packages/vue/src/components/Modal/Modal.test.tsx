@@ -375,6 +375,91 @@ describe('Modal 초점 가두기', () => {
     expect(document.activeElement?.id).toBe('a');
   });
 
+  // 2026-12-08 접근성 리뷰 1번. KRDS common.focusTrap은 선택자만 보고
+  // 표시 여부를 보지 않아, 숨긴 요소가 첫 후보가 되면 focus()가 조용히
+  // 무시되고 초점이 body에 남았다 (WCAG 2.4.3).
+  it('display:none인 요소는 초기 초점과 가두기에서 뺀다', async () => {
+    mountTemplate(
+      `
+          <Modal v-model:open="open" title="t" hide-close>
+            <button id="hidden" type="button" style="display:none">숨김</button>
+            <button id="a" type="button">A</button>
+            <button id="b" type="button">B</button>
+          </Modal>`,
+      () => ({ open: ref(true) })
+    );
+    await flushPromises();
+    // 초기 초점이 숨긴 버튼을 건너뛴다
+    expect(document.activeElement?.id).toBe('a');
+    // 마지막에서 Tab이면 숨긴 버튼이 아니라 'a'로 돌아온다
+    $<HTMLElement>('#b')?.focus();
+    await press('Tab');
+    expect(document.activeElement?.id).toBe('a');
+  });
+
+  it('visibility:hidden인 요소도 뺀다', async () => {
+    mountTemplate(
+      `
+          <Modal v-model:open="open" title="t" hide-close>
+            <button id="hidden" type="button" style="visibility:hidden">숨김</button>
+            <button id="a" type="button">A</button>
+          </Modal>`,
+      () => ({ open: ref(true) })
+    );
+    await flushPromises();
+    expect(document.activeElement?.id).toBe('a');
+  });
+
+  it('tabindex="-1"인 링크는 뺀다', async () => {
+    mountTemplate(
+      `
+          <Modal v-model:open="open" title="t" hide-close>
+            <a id="skip" href="#x" tabindex="-1">건너뜀</a>
+            <button id="a" type="button">A</button>
+          </Modal>`,
+      () => ({ open: ref(true) })
+    );
+    await flushPromises();
+    expect(document.activeElement?.id).toBe('a');
+  });
+
+  // 2026-12-08 재리뷰 1번. 선택자의 :not([disabled])는 자기 속성만 본다.
+  it('fieldset[disabled] 안의 버튼은 뺀다', async () => {
+    mountTemplate(
+      `
+          <Modal v-model:open="open" title="t" hide-close>
+            <fieldset disabled><button id="off" type="button">저장</button></fieldset>
+            <button id="a" type="button">A</button>
+            <button id="b" type="button">B</button>
+          </Modal>`,
+      () => ({ open: ref(true) })
+    );
+    await flushPromises();
+    expect(document.activeElement?.id).toBe('a');
+    $<HTMLElement>('#b')?.focus();
+    await press('Tab');
+    expect(document.activeElement?.id).toBe('a');
+  });
+
+  // 2026-12-08 재리뷰 3번. visibility는 상속되고 자식이 되돌릴 수 있다.
+  it('조상이 visibility:hidden이어도 자신이 visible이면 남긴다', async () => {
+    mountTemplate(
+      `
+          <Modal v-model:open="open" title="t" hide-close>
+            <span style="visibility:hidden">
+              <button id="shown" type="button" style="visibility:visible">보임</button>
+            </span>
+            <button id="b" type="button">B</button>
+          </Modal>`,
+      () => ({ open: ref(true) })
+    );
+    await flushPromises();
+    expect(document.activeElement?.id).toBe('shown');
+    $<HTMLElement>('#b')?.focus();
+    await press('Tab');
+    expect(document.activeElement?.id).toBe('shown');
+  });
+
   it('초점 가능한 요소가 없으면 .modal-content에 초점을 둔다', async () => {
     const wrapper = mount(Modal, {
       props: { title: 't', open: true, hideClose: true },

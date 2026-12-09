@@ -277,3 +277,28 @@ describe('Select aria-describedby 합치기', () => {
     wrapper.unmount();
   });
 });
+
+describe('Select의 aria-invalid (2026-12-08 접근성 리뷰 4번)', () => {
+  it('밖에서 준 aria-invalid를 지우지 않는다', () => {
+    const wrapper = mount(Select, { attrs: { 'aria-invalid': 'true' } });
+    expect(wrapper.find('select').attributes('aria-invalid')).toBe('true');
+  });
+
+  it("aria-invalid='false'도 그대로 둔다", () => {
+    const wrapper = mount(Select, { attrs: { 'aria-invalid': 'false' } });
+    expect(wrapper.find('select').attributes('aria-invalid')).toBe('false');
+  });
+
+  it('FormField가 error면 밖에서 준 값보다 그쪽이 이긴다', () => {
+    const wrapper = mount(FormField, {
+      props: { label: 'L', status: 'error', message: '오류' },
+      slots: { default: () => [<Select aria-invalid="false" />] },
+    });
+    expect(wrapper.find('select').attributes('aria-invalid')).toBe('true');
+  });
+
+  it('아무도 안 주면 속성이 없다', () => {
+    const wrapper = mount(Select);
+    expect(wrapper.find('select').attributes('aria-invalid')).toBeUndefined();
+  });
+});

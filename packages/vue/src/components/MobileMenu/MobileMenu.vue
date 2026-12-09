@@ -21,6 +21,7 @@ import {
   watch,
 } from 'vue';
 import { popModal, pushModal } from '../Modal/modal-stack';
+import { getFocusables as pickFocusables } from '../../composables/focusables';
 import { focusWhenReady } from '../../composables/focusWhenReady';
 
 /** 1~4depth 공통 노드. children이 다음 depth */
@@ -105,16 +106,17 @@ let returnFocusTo: HTMLElement | null = null;
 let closeTimer: ReturnType<typeof setTimeout> | undefined;
 let registered = false;
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]';
-
+// 접힌 3depth(.depth3-wrap:not(.is-open))는 visibility:hidden이라 초점을 받지 않는다.
+// 숨겨진 요소를 거르는 나머지 이유는 composables/focusables.ts에 적었다
 const focusables = (container: HTMLElement | null) =>
-  Array.from(container?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []).filter(
-    // 접힌 3depth(.depth3-wrap:not(.is-open))는 visibility:hidden이라 초점을 받지 않는다
-    (el) => !el.closest('[inert], .depth3-wrap:not(.is-open)')
-  );
+  pickFocusables(container, '.depth3-wrap:not(.is-open)');
 
 // ---------- 열기 · 닫기 ----------
+
+const close = () => emit('update:open', false);
+
+/** KRDS가 이 메뉴를 숨기는 폭. `mixins/_breakpoints.scss:28` size-large-more와 같다 */
+const isDesktop = () => window.innerWidth >= 1024;
 const scrollToTab = (i: number, smooth = true) => {
   const body = bodyRef.value;
   const panel = document.getElementById(panelId(i));
@@ -131,6 +133,15 @@ const scrollToTab = (i: number, smooth = true) => {
 };
 
 const show = async () => {
+  // PC 폭에서는 열지 않는다. KRDS는 이 메뉴를 `@media (min-width: 1024px)`에서
+  // 숨기는데(`mixins/_breakpoints.scss:28`의 size-large-more), 이쪽은 인라인
+  // `display`를 직접 쓰므로 **그 규칙을 이긴다.** 폭을 바꾸지 않고 open을 true로
+  // 되살리면(저장된 상태 복원 등) PC에서 메뉴가 뜨고 body 스크롤까지 잠겼다.
+  // 전에는 resize가 일어날 때만 닫아서 이 경로가 빠져 있었다.
+  if (isDesktop()) {
+    close();
+    return;
+  }
   clearTimeout(closeTimer);
   const active = document.activeElement;
   returnFocusTo =
@@ -170,7 +181,6 @@ const hide = () => {
   }, 400);
 };
 
-const close = () => emit('update:open', false);
 
 watch(
   () => props.open,
@@ -277,7 +287,7 @@ const onRootClick = (event: MouseEvent) => {
 
 // PC 폭이 되면 닫는다 (KRDS resize)
 const onResize = () => {
-  if (props.open && window.innerWidth >= 1024) close();
+  if (props.open && isDesktop()) close();
 };
 
 onMounted(() => {

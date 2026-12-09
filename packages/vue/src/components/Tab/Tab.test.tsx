@@ -280,3 +280,57 @@ describe('Tab line 끄기 (2026-12-08 KRDS 대조에서 찾음)', () => {
     expect(warn).not.toHaveBeenCalled();
   });
 });
+
+describe('v-model 없이 쓸 때 (2026-12-08 접근성 리뷰 7번)', () => {
+  const mountBare = () =>
+    mount(Tab, { props: { items }, attachTo: document.body });
+
+  it('ArrowRight면 선택과 tabindex가 함께 따라온다', async () => {
+    const wrapper = mountBare();
+    const tabs = wrapper.findAll('[role="tab"]');
+    await tabs[0]!.trigger('keydown', { key: 'ArrowRight' });
+
+    expect(tabs[1]!.attributes('aria-selected')).toBe('true');
+    expect(tabs[0]!.attributes('aria-selected')).toBe('false');
+    expect(tabs[1]!.attributes('tabindex')).toBe('0');
+    expect(tabs[0]!.attributes('tabindex')).toBe('-1');
+    wrapper.unmount();
+  });
+
+  it('패널도 함께 바뀐다', async () => {
+    const wrapper = mountBare();
+    const tabs = wrapper.findAll('[role="tab"]');
+    await tabs[0]!.trigger('keydown', { key: 'ArrowRight' });
+
+    const shown = wrapper
+      .findAll('[role="tabpanel"]')
+      // hidden은 있으면 빈 문자열("")이라 !p.attributes(...)로는 못 거른다
+      .filter((p) => p.attributes('hidden') === undefined);
+    expect(shown).toHaveLength(1);
+    expect(shown[0]!.attributes('id')).toBe(
+      tabs[1]!.attributes('aria-controls')
+    );
+    wrapper.unmount();
+  });
+
+  it('클릭으로도 선택이 남는다', async () => {
+    const wrapper = mountBare();
+    const tabs = wrapper.findAll('[role="tab"]');
+    await tabs[1]!.trigger('click');
+    expect(tabs[1]!.attributes('aria-selected')).toBe('true');
+    wrapper.unmount();
+  });
+
+  it('밖에서 v-model을 주면 그쪽이 이긴다', async () => {
+    const wrapper = mount(Tab, {
+      props: { items, modelValue: 'a' },
+      attachTo: document.body,
+    });
+    const tabs = wrapper.findAll('[role="tab"]');
+    await tabs[0]!.trigger('keydown', { key: 'ArrowRight' });
+    // emit은 보내지만 modelValue가 안 바뀌었으니 선택은 그대로다
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['b']);
+    expect(tabs[0]!.attributes('aria-selected')).toBe('true');
+    wrapper.unmount();
+  });
+});

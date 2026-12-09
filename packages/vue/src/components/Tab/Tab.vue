@@ -92,9 +92,18 @@ const valueOf = (item: TabItem, i: number) => item.value ?? i;
 const tabId = (i: number) => `${uid}-tab-${i}`;
 const panelId = (i: number) => `${uid}-panel-${i}`;
 
+// v-model 없이 쓰는 경우를 위한 내부 선택값.
+// 이것이 없으면 `modelValue`가 영영 undefined라, 화살표로 옮겨도 선택과
+// `tabindex`가 첫 탭에 남고 패널도 안 바뀐다(W3C APG 탭 패턴, 자동 활성화).
+// 밖에서 v-model을 주면 그쪽이 이긴다 — emit은 그대로 보낸다.
+const localValue = ref<string | number | undefined>(undefined);
+const selectedValue = computed(() => props.modelValue ?? localValue.value);
+
 /** 고른 탭의 순번. 값이 없거나 못 찾으면 비활성 아닌 첫 탭 */
 const activeIndex = computed(() => {
-  const at = props.items.findIndex((item, i) => valueOf(item, i) === props.modelValue);
+  const at = props.items.findIndex(
+    (item, i) => !item.disabled && valueOf(item, i) === selectedValue.value
+  );
   if (at !== -1) return at;
   const first = props.items.findIndex((item) => !item.disabled);
   return first === -1 ? 0 : first;
@@ -103,7 +112,9 @@ const activeIndex = computed(() => {
 const select = (i: number) => {
   const item = props.items[i];
   if (!item || item.disabled) return;
-  emit('update:modelValue', valueOf(item, i));
+  const value = valueOf(item, i);
+  localValue.value = value;
+  emit('update:modelValue', value);
 };
 
 /** 비활성 탭은 건너뛰며 다음 후보를 찾는다. 끝에 닿으면 반대쪽으로 돈다 */
