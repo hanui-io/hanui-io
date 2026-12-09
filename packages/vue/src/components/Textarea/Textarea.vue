@@ -122,7 +122,7 @@ defineExpose({
       :aria-required="isRequired || undefined"
       :aria-invalid="ariaInvalid"
       :aria-labelledby="labelledBy"
-    :aria-describedby="describedBy"
+      :aria-describedby="describedBy"
       @input="onInput"
     />
     <p v-if="showCount" :id="countId" class="textarea-count">
