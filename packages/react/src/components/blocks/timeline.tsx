@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Body } from '../body';
 import { cn } from '@/lib/utils';
 

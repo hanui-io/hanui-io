@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Group } from '@visx/group';
 import { Bar } from '@visx/shape';
 import { AxisBottom, AxisLeft } from '@visx/axis';
