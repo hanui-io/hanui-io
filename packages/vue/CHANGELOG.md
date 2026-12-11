@@ -1,5 +1,68 @@
 # @hanui/vue
 
+## 0.7.1
+
+### Patch Changes
+
+- f9cb308: 접근성 재리뷰 4건을 고쳤다. 두 건은 **앞선 수정이 만든 결함**이다.
+  - **`fieldset[disabled]` 안의 버튼이 초점 덫 후보로 남았다.** 선택자의
+    `:not([disabled])`는 버튼 자신의 속성만 본다. 조상 때문에 비활성인 컨트롤은
+    `focus()`가 실패해, 그 버튼이 첫 후보면 초점이 멈췄다(WCAG 2.1.1·2.4.3).
+    `:disabled` 의사 클래스로 검사한다 — 이쪽은 조상의 비활성까지 반영한다.
+  - **조상이 `visibility: hidden`이면 자식이 `visible`이어도 후보에서 빠졌다.**
+    `visibility`는 상속되지만 **자식이 되돌릴 수 있다.** 조상을 훑지 않고 대상
+    요소의 계산값만 본다 — 계산값에 상속 결과가 이미 들어 있다(WCAG 2.4.3).
+    `display`는 상속되지 않으므로 조상 검사를 그대로 둔다.
+  - **FileUpload에서 추가와 동시에 시작한 업로드가 안 들렸다.** 쓰는 쪽이
+    `@add`에서 곧바로 `uploading`으로 바꾸면 추가와 시작이 같은 갱신 주기에
+    들어오는데, 새 id라고 건너뛰어 진행이 아무 데도 안 남았다(WCAG 4.1.3).
+    업로드 시작만은 새 항목에도 알린다. 형식·용량 오류는 전처럼 추가 알림으로만
+    읽어 중복 낭독을 피한다.
+  - **SSR 첫 HTML에서 자식 id를 준 컨트롤에 이름이 없었다.** FormField가
+    `<label>`을 슬롯보다 먼저 그려 `for`가 아직 자동 id였다(WCAG 1.3.1·4.1.2).
+    레이블에 안정된 id를 주고, **컨트롤이 자기 id를 가진 경우에만**
+    `aria-labelledby`로 가리키게 해서 처음부터 이름이 서게 했다. 레이블 클릭은
+    전처럼 물을 준 뒤 `for`가 맞춰질 때 동작한다. `id`를 FormField에 주면
+    `for`·`id`도 서버 HTML에서 바로 맞는다.
+
+- f9cb308: 접근성 리뷰에서 나온 높음 3건을 고쳤다.
+  - **Modal·MobileMenu의 초점 덫이 숨겨진 요소를 골랐다.** KRDS `common.focusTrap`은
+    선택자만 보고 표시 여부를 보지 않아, 슬롯에 `display:none`인 버튼이 있으면
+    그것이 첫 후보가 되고 `focus()`가 조용히 무시돼 **초점이 `body`에 남았다**.
+    Tab 경계도 같은 목록을 써서 마지막에서 Tab을 눌러도 처음으로 못 돌아왔다
+    (WCAG 2.1.1·2.4.3). 표시 여부·`tabindex`·`input[type=hidden]`을 함께 보는
+    공용 `getFocusables`로 바꿨다.
+  - **스크롤로 감춘 Header가 Tab 초점을 받았다.** `transform: translateY(-100%)`는
+    헤더를 화면 밖으로 밀 뿐 Tab 순서에서 빼지 않아, 보이지 않는 로고 링크에
+    초점이 갔다(WCAG 2.4.7). `:focus-within`일 때 제자리로 되돌린다.
+  - **자식 컨트롤에 id를 주면 FormField 레이블 연결이 끊겼다.**
+    `<FormField label="이메일"><Input id="email" /></FormField>`에서 `label[for]`는
+    자동 id를, `input.id`는 `email`을 가리켜 `input.labels.length`가 0이었다
+    (WCAG 1.3.1·4.1.2). 컨트롤이 자기 id를 FormField에 알리게 했다.
+    도움말·오류 id는 FormField의 id에 그대로 둬 `aria-describedby`는 안 바뀐다.
+
+- f9cb308: 접근성 리뷰의 나머지 5건을 고쳤다.
+  - **Input·Select·Textarea에 준 `aria-invalid`가 지워졌다.** 템플릿에서 이 바인딩이
+    `v-bind="attrs"`보다 뒤에 와, FormField에 오류가 없으면 `undefined`가 쓰는 쪽
+    값을 덮어썼다(WCAG 4.1.2). 이제 둘을 합친다 — FormField의 오류가 우선이고,
+    없으면 쓰는 쪽 값(`"false"` 포함)을 그대로 둔다. `.is-error` 클래스는 전과
+    같이 FormField의 상태만 따른다.
+  - **FileUpload의 서버 상태 변경이 화면낭독기에 안 들렸다.** 앱이 항목을
+    `uploading → done/error`로 바꿔도 상시 라이브 영역에는 "파일 N개를 추가했습니다."가
+    남아 있었다(WCAG 4.1.3). 상태 전이를 그 영역으로 보낸다. 한 갱신 주기에 알림이
+    겹쳐도 마지막 것만 남지 않도록 모아서 내보낸다.
+  - **MobileMenu가 PC 폭에서도 열렸다.** 전에는 `resize`가 일어날 때만 닫아서,
+    폭을 바꾸지 않고 `open`을 켜면 메뉴가 뜨고 body 스크롤까지 잠겼다. 인라인
+    `display`가 KRDS의 `min-width: 1024px` 숨김 규칙을 이기기 때문이다.
+    여는 경로에도 같은 기준을 둔다.
+  - **v-model 없는 Tab에서 초점과 선택이 어긋났다.** 화살표로 옮겨도
+    `aria-selected`·`tabindex`가 첫 탭에 남고 패널도 안 바뀌었다(W3C APG 탭 패턴).
+    내부 선택값을 두되, 밖에서 v-model을 주면 그쪽이 이긴다. emit은 그대로다.
+  - **MainMenu·SideNavigation이 링크 목록을 ARIA 메뉴로 알렸다.**
+    `aria-haspopup="true"`는 `role=menu`를 뜻하는데 실제로 열리는 것은 평범한
+    링크 목록이라, 안내받은 조작이 동작하지 않았다(WCAG 4.1.2). 속성을 뺐다 —
+    KRDS 원본 HTML에도 없던 것이다. `aria-expanded`·`aria-controls`는 그대로다.
+
 ## 0.7.0
 
 ### Minor Changes
