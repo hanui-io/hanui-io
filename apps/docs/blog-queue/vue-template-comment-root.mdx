@@ -1,0 +1,232 @@
+---
+title: '린트 주석 한 줄을 넣었더니 테스트 3개가 깨졌어요 — Vue 템플릿 주석은 노드입니다'
+description: 'eslint-disable 주석을 템플릿 루트 요소 앞에 넣었습니다. 린트는 통과했고 테스트가 깨졌어요. Vue는 템플릿 주석을 DOM 노드로 내보내서, 루트 앞에 주석이 붙으면 컴포넌트가 다중 루트가 되고 속성 전달이 끊깁니다.'
+date: '2026-12-14'
+tags: ['개발자', 'Vue', '자동화']
+author: 'odada'
+series: 'Vue 컴포넌트 개편'
+seriesOrder: 3
+---
+
+Vue 컴포넌트 27개에 접근성 린트를 붙였습니다. 규칙 하나가 6곳에서 걸렸는데, **전부 끄는 게 맞는 경우**였어요. 그래서 자리마다 예외를 적었습니다.
+
+```html
+<!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -->
+<div ref="wrapRef" @keydown="onKeydown" @focusout="onFocusout">
+```
+
+린트는 깨끗해졌습니다. **그리고 테스트 3개가 깨졌어요.**
+
+```
+AssertionError: expected [] to include 'krds-drop-wrap'
+  ❯ src/components/DropMenu/DropMenu.test.tsx:37:31
+```
+
+빈 배열입니다. `wrapper.classes()`가 **아무것도 반환하지 않았어요.**
+
+> 확인 기준: Vue **3**, `@vue/test-utils`, vitest + jsdom. `@hanui/vue` 0.7.1 작업 중 2026-12-11에 겪은 것입니다.
+
+## 재현 조건
+
+**`.vue` 파일의 `<template>` 안, 루트 요소 바로 앞에 주석을 넣으면** 됩니다. 주석 내용은 상관없어요. `eslint-disable`이든 설명이든 똑같습니다.
+
+```html
+<!-- 이 주석이 원인입니다 -->
+<template>
+  <!-- 아무 주석 -->
+  <div class="my-root">...</div>
+</template>
+```
+
+컴포넌트를 붙이고 이걸 찍어보면 빈 배열이 나옵니다.
+
+```js
+mount(MyComponent, { attrs: { class: 'from-outside' } }).classes();
+// []
+```
+
+## 왜 그러나
+
+**Vue는 템플릿 주석을 버리지 않습니다.** DOM 주석 노드로 내보내요.
+
+주석을 보존하는 건 의도된 동작입니다 — 개발 중 디버깅에 쓰이고, `v-if`가 꺼진 자리에도 Vue가 주석 노드(`<!---->`)를 남겨 위치를 기억해요.
+
+그래서 제 템플릿의 **실제 루트가 둘**이 됐습니다.
+
+```
+루트 1: 주석 노드   ← 제가 넣은 것
+루트 2: <div class="krds-drop-wrap">
+```
+
+Vue에서 루트가 둘 이상인 컴포넌트를 **프래그먼트**라고 부릅니다. 그리고 프래그먼트에서는 한 가지가 동작하지 않아요.
+
+## 속성 전달이 끊긴다
+
+Vue는 **props로 선언하지 않은 속성**을 루트 요소에 자동으로 붙여줍니다. `$attrs` 전달(fallthrough)이에요.
+
+```html
+<!-- 쓰는 쪽 -->
+<DropMenu class="my-drop" data-testid="menu" />
+```
+
+```html
+<!-- 루트가 하나면 — 자동으로 붙는다 -->
+<div class="krds-drop-wrap my-drop" data-testid="menu">
+```
+
+**루트가 둘이면 Vue는 어디에 붙여야 할지 모릅니다.** 그래서 안 붙이고, 개발 모드에서 경고를 냅니다.
+
+```
+Extraneous non-props attributes (class) were passed to component
+but could not be automatically inherited because component renders fragment
+or text root nodes.
+```
+
+`wrapper.classes()`는 **루트 요소의 클래스**를 읽습니다. 루트가 주석 노드가 되어 버렸으니 읽을 클래스가 없었던 거예요.
+
+## 린트은 통과하고 테스트만 깨진다
+
+이게 이 결함의 성질입니다.
+
+| 검사 | 결과 |
+| --- | --- |
+| eslint | **통과** (주석이 목적대로 규칙을 껐다) |
+| `vue-tsc` | **통과** (타입은 그대로다) |
+| 빌드 | **통과** |
+| 테스트 | **깨짐** |
+
+**테스트를 안 돌렸으면 그대로 올렸을 겁니다.** 그리고 쓰는 쪽에서 `class`를 줘도 안 먹는 컴포넌트가 됐겠죠. 그쪽에서 보면 "왜 스타일이 안 먹지"로 나타나고, 원인이 린트 주석이라는 건 아무도 짐작하지 못합니다.
+
+운영 빌드에서는 더 조용합니다. Vue는 **운영 빌드에서 주석을 지웁니다**(`comments: false`가 기본). 그러니 개발에서만 깨지거나, 테스트에서만 깨지거나, 설정에 따라 양쪽에서 깨집니다. **"내 쪽에서는 되는데요"**가 나오기 좋은 모양이에요.
+
+## 어떻게 고쳤나
+
+주석을 템플릿에서 빼고, 예외를 **eslint 설정 파일**로 옮겼습니다.
+
+```js
+// `no-static-element-interactions`를 이 6개 파일에서만 끈다.
+//
+// 여섯 자리 모두 감싸개에 건 키보드·배경막 처리다 — 가짜 버튼이 아니다.
+//   DropMenu       div  @keydown(방향키·Esc) @focusout(밖 누르면 닫기)
+//   MainMenu       nav  @keydown — 방향키를 위임받는다
+//   Modal          section role="dialog" @click(배경막) @keydown(Esc)
+//   ...
+//
+// 줄마다 eslint-disable-next-line을 넣으려다 실패했다. Vue는 템플릿 주석을
+// DOM 주석 노드로 내보내서, 루트 요소 앞에 주석이 붙으면 다중 루트가 된다.
+// 실측: DropMenu에서 wrapper.classes()가 []가 되어 테스트 3개가 깨졌다.
+{
+  files: [
+    'src/components/DropMenu/DropMenu.vue',
+    'src/components/MainMenu/MainMenu.vue',
+    // ...
+  ],
+  rules: {
+    'vuejs-accessibility/no-static-element-interactions': 'off',
+  },
+}
+```
+
+설정 파일이 **더 나은 자리**이기도 했습니다. 여섯 곳의 판단 근거를 **한 곳에 모아** 비교하며 읽을 수 있어요. 흩어진 주석 여섯 개보다 낫습니다.
+
+## 파일 단위로 끄면 새 결함을 놓친다
+
+다만 파일 단위 예외에는 값이 있습니다. **그 파일에 새로 생기는 같은 결함도 안 잡혀요.**
+
+그래서 **위험한 쪽은 켜 뒀습니다.** 두 규칙의 역할이 다릅니다.
+
+| 규칙 | 무엇을 잡나 |
+| --- | --- |
+| `no-static-element-interactions` | 비대화형 요소에 조작 핸들러가 붙었다 |
+| `click-events-have-key-events` | **클릭은 되는데 키보드로 못 쓴다** |
+
+제가 끈 건 앞의 것입니다. 여섯 자리는 전부 **감싸개에 건 키보드 처리**였어요 — `@keydown`으로 방향키를 위임받거나, 배경막 클릭과 Esc를 같이 받는 자리입니다. 키보드 경로가 **이미 있어서** 뒤의 규칙에는 걸리지 않습니다.
+
+**확인했습니다.** 예외 파일인 Modal에 가짜 코드를 넣어 봤어요.
+
+```html
+<div @click="() => {}">가짜</div>
+```
+
+```
+259:3  error  Visible, non-interactive elements with click handlers
+               must have at least one keyboard listener
+               vuejs-accessibility/click-events-have-key-events
+```
+
+**예외 파일 안에서도 잡힙니다.** 끈 규칙과 안 끈 규칙이 다르니까요. 이걸 확인하지 않으면 "파일을 통째로 열어줬다"고 오해하기 쉽습니다.
+
+## 덤: 규칙 하나는 끄지 않고 완화했다
+
+같은 작업에서 `label-has-for`가 3건 걸렸습니다. 이 린트를 처음 붙이려다 닫힌 옛 PR에서는 이 규칙을 **통째로 껐었어요.**
+
+기본값이 이렇습니다.
+
+```
+required: { every: ['nesting', 'id'] }
+```
+
+**`for`가 있어도 레이블이 컨트롤을 감싸기까지** 해야 통과합니다. 그런데 KRDS 마크업은 `<input>`과 `<label for>`를 **형제로** 둡니다.
+
+```html
+<input type="checkbox" id="agree" />
+<label for="agree">동의합니다</label>
+```
+
+감싸는 쪽으로 바꾸면 **KRDS CSS의 `input + label` 선택자가 전부 어긋납니다.** 마크업을 규칙에 맞추는 게 아니라 규칙을 마크업에 맞춰야 할 경우예요.
+
+```js
+'vuejs-accessibility/label-has-for': [
+  'error',
+  { required: { some: ['nesting', 'id'] } },
+],
+```
+
+`some`이면 둘 중 하나로 충분합니다. **완화해도 잡는지 확인했어요** — `for` 없는 레이블을 넣으니 그대로 걸렸습니다.
+
+**끄기와 완화는 다릅니다.** 끄면 아무것도 안 잡히고, 완화하면 원래 잡아야 할 것은 잡습니다.
+
+## 숫자
+
+27개 컴포넌트에 **10건**이었습니다. 생각보다 적었어요.
+
+| 규칙 | 건수 | 처리 |
+| --- | --- | --- |
+| `no-static-element-interactions` | 6 | 파일별 예외 + 이유 기록 |
+| `label-has-for` | 3 | `some`으로 완화 |
+| `vue/html-indent` | 1 | 접근성과 무관. `--fix` |
+
+붙인 뒤 일부러 5가지를 어겨 **전부 `severity=2`(error)로 잡히는 것**을 확인했습니다. 경고였으면 CI가 조용히 통과했을 거예요.
+
+## 오늘 정리
+
+1. **Vue 템플릿 주석은 DOM 노드입니다.** 루트 요소 앞에 두면 컴포넌트가 다중 루트가 되고 `$attrs` 전달이 끊깁니다.
+2. **린트 주석이 제품 동작을 바꿀 수 있습니다.** 린트·타입·빌드가 전부 통과하고 테스트만 깨지는 모양이라, 테스트가 없으면 그대로 나갑니다.
+3. **예외는 설정 파일이 더 좋은 자리입니다.** 여러 곳의 판단 근거를 한눈에 비교할 수 있어요.
+4. **규칙을 끄기 전에 완화를 보세요.** 기본값이 과한 것과 규칙이 틀린 것은 다릅니다.
+5. **파일 단위로 껐으면, 안 끈 규칙이 여전히 작동하는지 확인하세요.** 가짜 코드를 한 줄 넣어보면 됩니다.
+
+## 20초 확인
+
+템플릿 바로 아래가 주석인 `.vue` 파일을 찾습니다.
+
+```bash
+grep -rA1 --include='*.vue' '^<template>' src | grep '<!--'
+```
+
+나오는 파일이 있으면 그 컴포넌트에 밖에서 `class`를 줘보세요.
+
+```js
+mount(That, { attrs: { class: 'x' } }).classes();
+// []가 나오면 같은 문제입니다
+```
+
+개발 모드라면 콘솔에 `could not be automatically inherited` 경고도 떠 있을 겁니다.
+
+## 관련 링크
+
+- [Fallthrough Attributes — Vue 공식 문서](https://vuejs.org/guide/components/attrs.html)
+- [여러 루트 노드에서의 속성 상속 — Vue 공식 문서](https://vuejs.org/guide/components/attrs.html#attribute-inheritance-on-multiple-root-nodes)
+- [`comments` 컴파일러 옵션 — Vue](https://vuejs.org/api/application.html#app-config-compileroptions-comments)
+- [eslint-plugin-vuejs-accessibility](https://vue-a11y.github.io/eslint-plugin-vuejs-accessibility/)
+- [@hanui/vue](https://www.npmjs.com/package/@hanui/vue)

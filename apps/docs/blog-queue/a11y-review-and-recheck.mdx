@@ -1,0 +1,288 @@
+---
+title: '외부 접근성 리뷰 8건을 받았는데 전부 사실이었어요 — 그리고 고친 뒤 4건이 더 나왔습니다'
+description: '리뷰 지적 8건을 고치기 전에 전부 실측으로 대조했습니다. 하나도 틀리지 않았어요. 고친 뒤 재리뷰에서 4건이 더 나왔고, 그중 둘은 제 수정이 만든 결함이었습니다. display와 visibility를 한 반복문에서 같이 본 탓이에요.'
+date: '2026-12-13'
+tags: ['개발자', '접근성', 'Vue', 'KRDS']
+author: 'odada'
+series: '접근성'
+seriesOrder: 12
+---
+
+접근성 리뷰 문서를 받았습니다. `@hanui/vue` 컴포넌트에 대한 지적 **8건**이었어요.
+
+**고치기 전에 전부 대조했습니다.** 리뷰가 적은 수치를 제가 직접 재서 맞는지 봤어요. 결론부터 적으면 **하나도 틀리지 않았습니다.**
+
+그리고 고친 뒤 재리뷰에서 **4건이 더 나왔습니다.** 그중 **둘은 제 수정이 만든 결함**이었어요. 이 글은 그 과정입니다.
+
+> 확인 기준: `@hanui/vue` **0.7.0** 기준으로 재고, **0.7.1**로 고쳐 배포했습니다. KRDS v1.1.0, Vue 3, vitest + jsdom. 수치는 2026-12-08 ~ 12-09에 직접 돌린 값입니다.
+
+## 재현 조건을 먼저 적습니다
+
+아래 결함들은 **조건이 좁습니다.** "모바일에서 안 돼요" 같은 말로는 재현이 안 되니, 각 항목마다 어떤 조합에서 나오는지 먼저 적을게요.
+
+| 결함 | 재현 조건 |
+| --- | --- |
+| 초점 덫이 멈춘다 | Modal·MobileMenu 슬롯 **맨 앞**에 `display:none` 요소가 있을 때 |
+| 감춘 Header에 Tab 초점 | 스크롤을 내려 헤더가 `translateY(-100%)`로 밀린 상태에서 Tab |
+| 레이블 연결 끊김 | `<FormField label="..."><Input id="email" /></FormField>` — **자식에 id를 줄 때** |
+| `aria-invalid`가 지워짐 | FormField **밖**에서 `aria-invalid`를 줄 때(FormField에 오류가 없는 상태) |
+| MobileMenu가 PC에서 열림 | 폭을 **바꾸지 않고** `open`을 켤 때(1024px 이상) |
+| Tab 선택이 안 따라옴 | **v-model 없이** Tab을 쓰고 화살표로 이동할 때 |
+
+## 대조: 리뷰가 적은 숫자를 직접 쟀다
+
+임시 vitest를 띄워 셋을 재봤습니다.
+
+**레이블 연결** — 리뷰가 적은 글자와 그대로 같았어요.
+
+```
+label.for         = hanui-field-v-0
+input.id          = email
+input.labels.length = 0
+```
+
+`label[for]`는 자동 생성 id를 가리키고 `input.id`는 `email`입니다. **둘이 안 만나요.** 화면낭독기는 이 입력칸의 이름을 읽지 못합니다(WCAG 1.3.1·4.1.2).
+
+**`aria-invalid`** — Input·Select·Textarea 셋 다 `null`이었습니다. 밖에서 `aria-invalid="true"`를 줬는데도요.
+
+**Tab 화살표** — ArrowRight를 누른 뒤를 재니 이랬어요.
+
+```
+aria-selected = ['true', 'false']
+tabindex      = ['0', '-1']
+```
+
+**초점만 2번 탭으로 가고 선택은 1번에 남습니다.** W3C APG 탭 패턴과 어긋나요.
+
+리뷰 문서가 적은 "Vitest 459개와 Vue 타입 검사 통과"도 그대로 재현됐습니다. **리뷰가 실제로 코드를 돌려보고 썼다는 뜻**이에요. 이게 확인되면 나머지 지적도 믿고 읽을 수 있습니다.
+
+## 높음 3건을 고쳤다
+
+### 초점 덫이 숨은 요소를 골랐다
+
+KRDS의 `common.focusTrap`은 **선택자만 보고 표시 여부를 보지 않습니다.**
+
+```js
+// KRDS 원본 — 보이는지 안 보는지 묻지 않는다
+var focusable = container.querySelectorAll(
+  'a[href], button:not([disabled]), input:not([disabled]), ...'
+);
+```
+
+슬롯 맨 앞에 `display:none`인 버튼이 있으면 그게 **첫 후보**가 됩니다. 그리고 `focus()`는 숨은 요소에서 **조용히 무시돼요.** 예외도 안 나고, 반환값도 없습니다.
+
+결과는 **초점이 `body`에 남는 것**입니다. 모달을 열었는데 Tab을 누르면 모달 밖으로 나가요(WCAG 2.1.1·2.4.3).
+
+표시 여부와 `tabindex`를 함께 보는 공용 함수로 묶었습니다.
+
+### 감춘 Header가 Tab 초점을 받았다
+
+스크롤을 내리면 헤더가 올라갑니다.
+
+```css
+#wrap.scroll-down #krds-header {
+  transform: translateY(-100%);
+}
+```
+
+**`transform`은 화면 밖으로 밀 뿐 Tab 순서에서 빼지 않습니다.** 보이지 않는 로고 링크에 초점이 가고, 사용자는 초점이 어디 있는지 알 수 없어요(WCAG 2.4.7).
+
+`:focus-within`일 때 제자리로 돌려놨습니다. **명세도를 세서** KRDS 원본을 확실히 이기게 했어요 — 원본이 (2,3,0), 이쪽이 (2,4,0)입니다. 로드 순서에 의존하지 않습니다.
+
+### 자식에 id를 주면 레이블이 끊겼다
+
+컨트롤이 **자기 id를 FormField에 알리게** 했습니다. 도움말·오류 id는 그대로 둬서 `aria-describedby`는 안 바뀌어요.
+
+**이건 클라이언트에서만 풀렸습니다.** 뒤에서 다시 적을게요.
+
+## jsdom에 함정이 하나 있었다
+
+표시 여부 검사를 리뷰가 제안한 대로 넣었더니 **테스트 459개가 와르르 깨졌습니다.**
+
+원인은 이것이었어요.
+
+```js
+el.getClientRects().length > 0; // jsdom에서 늘 0
+```
+
+**jsdom은 레이아웃 엔진이 없습니다.** 모든 요소의 상자가 0이에요. 그래서 이 검사를 그대로 넣으면 **테스트 환경에서 모든 요소가 "숨겨진 것"으로 판정**됩니다.
+
+기준점이 상자를 가질 때만 상자 검사를 켜서 피했습니다.
+
+```ts
+// 기준점(root)이 상자를 갖는 환경에서만 상자 검사를 켠다.
+// jsdom은 레이아웃이 없어 getClientRects()가 늘 0이다 — 그대로 켜면 전부 숨은 것으로 본다.
+const useBoxCheck = root.getClientRects().length > 0;
+```
+
+**브라우저에서는 정확하고, jsdom에서는 비활성**이 됩니다. jsdom에서 못 보는 것(실제로 가려진 요소)은 브라우저로 따로 확인했어요.
+
+## 재리뷰 4건 — 둘은 제가 만든 것이었다
+
+고친 뒤 다시 리뷰를 받았습니다. 4건이 나왔고 **둘이 제 수정의 결함**이었어요.
+
+### `:not([disabled])`는 조상을 안 본다
+
+제가 쓴 선택자에 이게 있었습니다.
+
+```
+button:not([disabled])
+```
+
+**속성 선택자는 그 요소 자신의 속성만 봅니다.** 그런데 이렇게 쓰면 안쪽 버튼이 전부 비활성이 돼요.
+
+```html
+<fieldset disabled>
+  <button>확인</button>
+  <!-- disabled 속성이 없지만 실제로는 비활성 -->
+</fieldset>
+```
+
+그 버튼이 첫 후보로 뽑히면 `focus()`가 실패하고 **초점이 또 멈춥니다.** 제가 고치려던 것과 똑같은 증상이에요.
+
+의사 클래스로 바꿨습니다.
+
+```diff
+- button:not([disabled])
++ button:not(:disabled)
+```
+
+**`:disabled`는 조상 때문에 비활성인 것까지 반영합니다.** 속성이 아니라 "상태"를 묻는 거예요.
+
+### display와 visibility는 성질이 반대다
+
+두 번째가 더 부끄럽습니다. 제가 둘을 **한 반복문에서 같이** 봤어요.
+
+```ts
+// 틀린 코드 — 조상을 훑으며 둘을 같이 본다
+for (let el = node; el; el = el.parentElement) {
+  const s = getComputedStyle(el);
+  if (s.display === 'none') return false;
+  if (s.visibility === 'hidden') return false; // ← 여기가 틀렸다
+}
+```
+
+둘은 성질이 **반대**입니다.
+
+| | 상속되나 | 자식이 되돌릴 수 있나 |
+| --- | --- | --- |
+| `display` | **아니오** | — (조상이 `none`이면 자식도 안 보인다) |
+| `visibility` | **예** | **예** (`visibility: visible`로 되돌린다) |
+
+그래서 이렇게 생긴 마크업이 잘못 판정됩니다.
+
+```html
+<div style="visibility: hidden">
+  <button style="visibility: visible">보인다</button>
+</div>
+```
+
+이 버튼은 **실제로 보이고 초점도 받습니다.** 그런데 제 코드는 조상이 `hidden`이라는 이유로 후보에서 뺐어요.
+
+`visibility`는 **대상 요소의 계산값만** 보면 됩니다. 계산값에 상속 결과가 이미 들어 있으니까요. `display`는 상속되지 않으니 조상 검사를 그대로 둡니다.
+
+```diff
+  for (let el = node; el; el = el.parentElement) {
+    if (getComputedStyle(el).display === 'none') return false;
+  }
+- // visibility를 같은 반복문에서 보지 않는다 — 상속되고, 자식이 되돌릴 수 있다
++ if (getComputedStyle(node).visibility === 'hidden') return false;
+```
+
+**"숨김"이라는 한 단어에 성질이 다른 속성이 둘 있다**는 걸 놓친 거예요.
+
+### 가드를 너무 넓게 잡았다
+
+FileUpload에서 상태 전이를 알리게 고치면서 중복 낭독을 막으려고 가드를 넣었습니다.
+
+```ts
+if (!before.has(id)) continue; // 새 항목은 건너뛴다
+```
+
+그런데 쓰는 쪽이 `@add`에서 **곧바로** 업로드를 시작하면 추가와 시작이 같은 갱신 주기에 들어옵니다. 그러면 이 가드가 **새 항목을 통째로 건너뛰어** 업로드 진행이 아무 데도 안 남아요(WCAG 4.1.3).
+
+업로드 시작만 통과시키게 좁혔습니다. 형식·용량 오류는 추가 알림이 이미 말해주니 그대로 뒀어요.
+
+## 못 고친 것 — SSR 첫 HTML
+
+정직하게 적으면 **서버가 뽑는 첫 HTML의 `label[for]`는 여전히 어긋납니다.**
+
+FormField가 `<label>`을 슬롯보다 **먼저** 그려요. 그 시점에 자식 컨트롤의 id를 아직 모릅니다.
+
+```
+서버 HTML:  <label for="hanui-field-v-0">  <input id="email">
+```
+
+물을 준 뒤에는 바로잡히지만, 한 번에 맞추려면 **마크업 순서를 바꾸거나 API를 바꿔야** 합니다. 그건 쓰는 쪽을 깨는 변경이에요.
+
+대신 레이블에 안정된 id를 주고 `aria-labelledby`로 가리키게 해서 **이름은 처음부터 서게** 했습니다. `for`가 틀린 것과 이름이 없는 것은 다릅니다 — 후자가 더 나쁘니 그쪽만 먼저 막았어요.
+
+소스 주석과 작업 기록에 적었고, 쓰는 쪽이 `id`를 FormField에 주면 서버 HTML에서도 맞습니다.
+
+## 제가 틀린 것 둘 더
+
+**테스트가 저를 속였습니다.** Select·Textarea에서 `label.labels.length`가 0으로 나와 한참 의심했는데, 제 테스트가 `attachTo: document.body`를 쓰고 **`unmount()`를 안 해서** 앞 반복의 DOM이 남아 있었어요. 같은 id가 문서에 둘 생긴 겁니다. `label.control`은 처음부터 맞게 가리키고 있었습니다.
+
+**개발 경고를 넣었다 뺐습니다.** "id가 없습니다" 류의 경고를 붙였는데 **정상 동작하는 코드에서도** 떴어요. 소음이라 지웠습니다.
+
+## 하나는 속성을 빼는 게 수정이었다
+
+MainMenu·SideNavigation에 `aria-haspopup="true"`가 붙어 있었습니다.
+
+이 속성은 **`role=menu`가 열린다는 뜻**입니다. 화면낭독기는 그 말을 듣고 사용자에게 메뉴 조작법을 안내해요. 그런데 실제로 열리는 건 **평범한 링크 목록**입니다. 안내받은 조작이 동작하지 않아요(WCAG 4.1.2).
+
+빼는 게 맞았습니다. **KRDS 원본 HTML에도 없던 속성**이었어요 — 누가 "메뉴니까 붙여야지" 하고 넣은 것으로 보입니다.
+
+`aria-expanded`·`aria-controls`는 그대로 뒀습니다. 그쪽은 링크 목록에도 맞는 말이에요.
+
+## 테스트 둘이 결함을 고정해 두고 있었다
+
+고치면서 **기존 테스트 두 종류가 틀렸던 것**이 드러났습니다.
+
+**MobileMenu 테스트 7개가 데스크톱 폭에서 모바일 동작을 검사하고 있었습니다.** jsdom의 기본 `innerWidth`가 **정확히 1024px**이고, KRDS는 그 폭**부터** 이 메뉴를 숨겨요. 경계에 딱 걸려 있었습니다. `beforeEach`로 390px에 맞췄어요.
+
+**`aria-haspopup="true"`를 단언하는 테스트가 둘 있었습니다.** 결함을 "맞다"고 못 박아 둔 거예요. `toBeUndefined()`로 뒤집었습니다.
+
+**테스트는 코드를 지키지만, 틀린 테스트는 결함을 지킵니다.**
+
+## 수치
+
+```
+vitest  459 → 467 → 488 → 496개 통과 (27개 파일)
+vue-tsc --noEmit  통과
+build-styles  파일 29개, 전체 묶음 gzip 102.6 kB
+```
+
+`@hanui/vue@0.7.1`로 나갔습니다.
+
+## 오늘 정리
+
+1. **리뷰를 고치기 전에 대조하세요.** 8건 전부 사실이었지만, 그걸 확인한 뒤에야 나머지 지적도 믿고 읽을 수 있었습니다. 수치가 재현되면 그 리뷰는 코드를 돌려본 리뷰예요.
+2. **고친 뒤 다시 보세요.** 재리뷰 4건 중 **둘이 제 수정이 만든 것**이었습니다. 접근성 수정은 선택자와 계산값을 건드려서, 한 곳을 고치면 옆이 틀어지기 쉽습니다.
+3. **`display`와 `visibility`를 같이 다루지 마세요.** 하나는 상속되지 않고, 하나는 상속되며 자식이 되돌립니다. 같은 반복문에 넣으면 틀립니다.
+4. **jsdom은 레이아웃이 없습니다.** `getClientRects()`가 늘 0이에요. 상자 기반 검사는 테스트에서 전부 "숨김"으로 판정됩니다.
+
+## 20초 확인
+
+본인 모달에서 이것만 해보세요. 슬롯 맨 앞에 숨은 버튼을 하나 넣고 모달을 엽니다.
+
+```html
+<button style="display: none">숨은 버튼</button>
+```
+
+그리고 콘솔에서 찍어보세요.
+
+```js
+document.activeElement;
+```
+
+`<body>`가 나오면 같은 문제입니다.
+
+## 관련 링크
+
+- [WCAG 2.4.3 Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)
+- [WCAG 4.1.3 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+- [`:disabled` 의사 클래스 — MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/:disabled)
+- [`visibility` — MDN (상속됨)](https://developer.mozilla.org/en-US/docs/Web/CSS/visibility)
+- [ARIA: `aria-haspopup` — MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-haspopup)
+- [@hanui/vue](https://www.npmjs.com/package/@hanui/vue)
