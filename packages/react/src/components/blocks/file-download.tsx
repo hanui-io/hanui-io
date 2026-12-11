@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Button } from '../button';
 import { Badge } from '../badge';
 import { Body } from '../body';

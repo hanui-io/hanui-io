@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Bell, LogOut, User, Settings } from 'lucide-react';
 import { NumberBadge } from '../badge';
 import { Button } from '../button';

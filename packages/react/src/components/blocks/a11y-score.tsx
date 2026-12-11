@@ -4,7 +4,6 @@
 // Types
 // ============================================================================
 
-import * as React from 'react';
 import {
   Card,
   CardHeader,

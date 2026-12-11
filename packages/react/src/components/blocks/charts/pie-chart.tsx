@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Group } from '@visx/group';
 import { Pie } from '@visx/shape';
 import { Text } from '@visx/text';
