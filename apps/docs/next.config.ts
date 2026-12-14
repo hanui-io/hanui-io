@@ -2,11 +2,49 @@ import type { NextConfig } from 'next';
 import createMDX from '@next/mdx';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
+import { reactOnlyComponentSlugs } from './src/lib/react-only-components.mjs';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
+    const reactOnlySlugs = reactOnlyComponentSlugs(process.cwd()).join('|');
     return [
+      // **React 전용 컴포넌트 문서 40쪽은 react.hanui.io에만 둔다.**
+      //
+      // 사이드바는 이미 걸러져서 vue.hanui.io에는 Vue 27개만 뜬다. 그런데 주소를
+      // 직접 치면 나머지가 열렸다 — 2026-12-14 실측으로 `/components/sidebar`가
+      // `@hanui/react`·`lucide-react` import를, `/components/code`가
+      // `import { useState } from 'react'`를 **Vue 주소에서** 보여줬다.
+      // 나머지 38쪽도 배너를 달고 React 예제를 끝까지 보여준다.
+      //
+      // 목록은 손으로 적지 않는다 — `vue-api.json`과 문서 폴더에서 매번 계산한다
+      // (이유는 `src/lib/react-only-components.mjs` 머리말).
+      //
+      // hanui.io 규칙을 **아래 일괄 규칙보다 먼저** 둔다. 먼저 매칭되는 것이
+      // 이기므로, 이게 없으면 hanui.io → vue.hanui.io → react.hanui.io로
+      // 리다이렉트가 두 번 일어난다.
+      {
+        source: `/components/:slug(${reactOnlySlugs})`,
+        has: [{ type: 'host', value: 'hanui.io' }],
+        destination: 'https://react.hanui.io/components/:slug',
+        permanent: false,
+      },
+      {
+        source: `/components/:slug(${reactOnlySlugs})`,
+        has: [{ type: 'host', value: 'vue.hanui.io' }],
+        destination: 'https://react.hanui.io/components/:slug',
+        permanent: false,
+      },
+
+      // `/docs`에는 페이지가 없다 — 하위 9쪽만 있다. 그런데 사이트맵이 이 주소를
+      // 싣고 있어서 2026-12-14까지 **404를 크롤러에 내보내고 있었다.**
+      // 밖에서 들어오던 링크를 끊지 않도록 첫 장으로 보낸다(사이트맵에서도 뺐다).
+      {
+        source: '/docs',
+        destination: '/docs/introduction',
+        permanent: false,
+      },
+
       // www → non-www 리다이렉트는 Vercel 도메인 설정에서 처리
       // (next.config에서 하면 Vercel 자체 리다이렉트와 충돌하여 무한 루프 발생)
 

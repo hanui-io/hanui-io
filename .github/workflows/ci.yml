@@ -71,6 +71,12 @@ jobs:
       - name: 컴포넌트 링크 검사
         run: node --test apps/docs/src/lib/component-links.test.mjs
 
+      # Vue 주소에서 React 전용 문서를 react.hanui.io로 보내는 목록이다.
+      # 틀리면 **빌드는 통과하고 주소만 조용히 어긋난다** — Vue 문서가 React 쪽으로
+      # 쫓겨나거나, React 예제가 Vue 주소에 그대로 남는다(2026-12-14에 겪은 쪽).
+      - name: React 전용 문서 목록 검사
+        run: node --test apps/docs/src/lib/react-only-components.test.mjs
+
       # VueApiReference와 UnlessVueApi는 짝으로만 뜻이 있다. 한쪽만 넣으면
       # props 표가 두 벌 쌓이거나 API 레퍼런스가 빈 칸이 되는데, 빌드는 통과한다.
       - name: Vue API 배선 검사

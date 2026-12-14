@@ -105,12 +105,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 1,
     },
-    {
-      url: `${baseUrl}/docs`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
+    // `/docs`는 싣지 않는다 — **페이지가 없다.** 하위 9쪽만 있어서 2026-12-14까지
+    // 이 주소가 404를 내면서도 사이트맵에 올라 있었다. 지금은 `/docs/introduction`
+    // 으로 리다이렉트하므로(`next.config.ts`), 사이트맵에는 목적지인 하위 9쪽만 둔다.
     {
       url: `${baseUrl}/components`,
       lastModified: new Date(),
