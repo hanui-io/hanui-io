@@ -39,7 +39,6 @@ export const DOC_SLUGS = [
  * `/typography`는 `layout.tsx`만 있고 `page.tsx`가 없어 404다.
  */
 const VUE_TOP = ['/components', '/a11y', '/blocks', '/showcase', '/kits'];
-const ROOT_TOP = ['/', '/community', '/blog'];
 
 /**
  * @param {object} input
