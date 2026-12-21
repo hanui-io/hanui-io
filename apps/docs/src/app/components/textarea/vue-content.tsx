@@ -95,25 +95,25 @@ const body = ref('');
             />
           </div>
           <Body className="leading-relaxed mt-3">
-            보이는 숫자는 <Code>Array.from</Code>으로 셉니다 — 이모지처럼 두
-            칸을 차지하는 글자도 한 자로 봅니다.
+            <strong>보이는 숫자와 실제 한도는 같습니다.</strong> 둘 다 UTF-16
+            코드 단위로 셉니다 — 브라우저의 <Code>maxlength</Code>가 쓰는 단위
+            그대로입니다. 한글·영문·숫자는 한 글자가 1이므로 세는 대로 보입니다.
           </Body>
           <Card variant="filled" className="mt-4">
             <CardBody>
               <Body className="leading-relaxed">
-                <strong>
-                  이모지를 쓰면 보이는 숫자와 실제 한도가 어긋납니다.
-                </strong>{' '}
-                브라우저의 <Code>maxlength</Code>는 UTF-16 단위로 세는데 표시는
-                글자 단위로 세기 때문입니다. 재 봤습니다 —{' '}
-                <Code>&apos;이모지도 한 자로 셉니다 🇰🇷&apos;</Code>는{' '}
-                <strong>16으로 보이지만 한도는 18을 씁니다.</strong> 한글·영문만
-                쓰면 둘이 같으므로 보통은 드러나지 않습니다.
+                <strong>이모지는 2칸 이상을 씁니다.</strong> 재 봤습니다 —{' '}
+                <Code>&apos;😀&apos;</Code>는 2, <Code>&apos;🇰🇷&apos;</Code>
+                (국기)는 4, <Code>&apos;👨‍👩‍👧‍👦&apos;</Code>(가족)는 11을 씁니다.
+                사람 눈에는 한 글자지만 한도는 그만큼 줄어듭니다. 표시도 같은
+                수를 보여주니 입력칸이 멈추는 지점과 숫자가 어긋나지는 않습니다.
               </Body>
               <Body className="leading-relaxed mt-3">
-                이모지가 많이 들어오는 입력칸이라면 <Code>maxlength</Code> 대신
-                제출 전에 직접 검사하세요. 고치는 방법은 <Code>#120</Code>에서
-                다룹니다.
+                이모지를 한 글자로 세고 싶다면 <Code>maxlength</Code>를 빼고
+                제출 전에 직접 검사하세요. 자소 단위로 막는 것은 컴포넌트에 넣지
+                않았습니다 — 한글 IME 조합 중 자르기·붙여넣기 자르기·되돌리기·
+                네이티브 폼 검증을 전부 직접 만들어야 해서, 공공 폼에서 흔치
+                않은 경우를 위해 흔한 경우를 위태롭게 하는 거래가 됩니다.
               </Body>
             </CardBody>
           </Card>
