@@ -39,6 +39,13 @@ export default [
       'vue/max-attributes-per-line': 'off',
       'vue/singleline-html-element-content-newline': 'off',
       'vue/html-self-closing': 'off',
+      // 이 규칙은 prettier와 **정면으로 충돌한다.** Textarea의 글자수 표시는
+      // `<span class="count-now">`와 `<span class="count-total">`이 **공백 없이**
+      // 붙어야 한다 — 사이에 공백이 생기면 `16`과 `/200` 사이가 벌어진다.
+      // 한 줄로 쓰면 97자라 `printWidth: 80`을 넘고, 공백을 안 만들면서 쪼개는
+      // 유일한 방법이 prettier가 쓰는 `</span\n>` 꼴인데 이 규칙이 그걸 지적한다.
+      // 서식은 prettier가 맡으므로 이쪽을 끈다(2026-12-21).
+      'vue/html-closing-bracket-newline': 'off',
 
       // **끄지 않고 완화한다.** 기본값은 `every: ['nesting','id']`라 `for`가 있어도
       // **레이블이 컨트롤을 감싸기까지** 해야 통과한다. KRDS 마크업은 체크박스·
