@@ -63,6 +63,76 @@ describe('Tab 구조 (KRDS tab.html 기준)', () => {
     expect(w.get('.tab').classes()).not.toContain('full');
     expect(w.get('.tab').classes()).toContain('line');
   });
+
+  // 이슈 #124. KRDS는 **선택된 탭을 구별하는 `.active` 규칙을 `.line`과 `.fill`
+  // 안에만** 둔다(`_tab.scss:125-131`, `:176-183`). 둘 중 하나도 안 붙으면
+  // 고른 탭이 나머지와 똑같이 보이는데, **마크업도 테스트도 멀쩡해 보인다** —
+  // 클래스 하나가 빠졌을 뿐이라 렌더도 ARIA도 통과한다.
+  describe('모양(variant) — .line / .fill 중 하나는 항상 붙는다 (#124)', () => {
+    it('variant="fill"이면 .fill이 붙고 .line은 안 붙는다', () => {
+      const classes = make({ variant: 'fill' }).get('.tab').classes();
+      expect(classes).toContain('fill');
+      expect(classes).not.toContain('line');
+    });
+
+    it('fill도 full과 조합된다 — KRDS가 li 모서리 처리를 .fill.full에 둔다', () => {
+      // `_tab.scss:133-160`이 first/last-of-type 모서리와 border-left:none을 그린다.
+      const classes = make({ variant: 'fill', full: true })
+        .get('.tab')
+        .classes();
+      expect(classes).toContain('fill');
+      expect(classes).toContain('full');
+    });
+
+    it.each([['line'], ['fill']] as const)(
+      'variant="%s"에서도 고른 탭에 .active가 그대로 붙는다',
+      (variant) => {
+        const w = make({ variant, modelValue: 'b' });
+        const items = w.findAll('ul[role=tablist] > li');
+        expect(items[1].classes()).toContain('active');
+        expect(items[0].classes()).not.toContain('active');
+      }
+    );
+
+    it('어떤 조합으로도 .line/.fill 없는 탭은 나오지 않는다', () => {
+      // 선택 표시가 통째로 사라지는 상태를 못 만들게 막는 검사다.
+      for (const p of [
+        {},
+        { full: false },
+        { layer: true },
+        { line: false },
+        { line: true },
+        { variant: 'line' as const },
+        { variant: 'fill' as const, full: false },
+      ]) {
+        const classes = make(p).get('.tab').classes();
+        expect(
+          classes.includes('line') || classes.includes('fill'),
+          `${JSON.stringify(p)} → ${classes.join(' ')}`
+        ).toBe(true);
+      }
+    });
+
+    it('line은 받아주되 화면을 바꾸지 않는다 — line:false도 .line이 그대로 붙는다', () => {
+      // 예전엔 여기서 `.tab.full`만 남아 선택 표시가 사라졌다.
+      expect(make({ line: false }).get('.tab').classes()).toContain('line');
+      expect(
+        make({ line: false, variant: 'fill' }).get('.tab').classes()
+      ).toContain('fill');
+    });
+
+    it('line을 주면 개발 중 경고가 뜬다 — 조용히 무시하면 모양이 바뀐 걸 모른다', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      make({ line: false });
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('line은 더 이상')
+      );
+      warn.mockClear();
+      make({ variant: 'fill' });
+      expect(warn).not.toHaveBeenCalled();
+      warn.mockRestore();
+    });
+  });
 });
 
 describe('Tab — 원본 결함 ①②: role=tab을 초점 받는 요소로', () => {

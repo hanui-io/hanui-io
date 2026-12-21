@@ -77,6 +77,18 @@ jobs:
       - name: React 전용 문서 목록 검사
         run: node --test apps/docs/src/lib/react-only-components.test.mjs
 
+      # 목차 활성 항목은 스크롤·IntersectionObserver·레이아웃이 있어야 도는 자리라
+      # apps/docs에 React 컴포넌트 테스트 틀이 없어 **브라우저로만** 확인되고 있었다
+      # (이슈 #127). 위치 → 항목 변환만 순수 함수로 떼어 여기서 고정한다.
+      - name: 목차 활성 항목 검사
+        run: node --test apps/docs/src/lib/page-nav-active.test.mjs
+
+      # 사이트맵은 호스트마다 다른 주소를 싣는다. 틀리면 **빌드도 검사도 통과하고**
+      # 크롤러만 남의 주소·리다이렉트되는 주소를 받는다(이슈 #137: 169개 전부가
+      # 남의 호스트였고 그중 76개가 307이었다).
+      - name: 사이트맵 호스트별 항목 검사
+        run: node --test apps/docs/src/lib/sitemap-entries.test.mjs
+
       # VueApiReference와 UnlessVueApi는 짝으로만 뜻이 있다. 한쪽만 넣으면
       # props 표가 두 벌 쌓이거나 API 레퍼런스가 빈 칸이 되는데, 빌드는 통과한다.
       - name: Vue API 배선 검사

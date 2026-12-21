@@ -22,6 +22,23 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+/**
+ * 순수한 쪽. **요청 때 도는 코드는 이것을 쓴다.**
+ *
+ * 아래 `reactOnlyComponentSlugs`는 파일 시스템을 읽는데, 그건 빌드 때(`next.config.ts`)
+ * 만 안전하다 — **배포된 서버리스 번들에는 `src/app/components/`가 없다.** 사이트맵
+ * 라우트처럼 요청 때 도는 자리는 생성물(`component-slugs.json`)을 import해서 이리로
+ * 넘긴다. 판정 규칙은 한 곳이고, 입력만 다르다.
+ *
+ * @param {string[]} allSlugs 문서가 있는 컴포넌트 슬러그 전부
+ * @param {string[]} vueSlugs Vue 버전이 있는 슬러그
+ * @returns {string[]} 정렬된 슬러그
+ */
+export function reactOnlySlugsFrom(allSlugs, vueSlugs) {
+  const vue = new Set(vueSlugs);
+  return allSlugs.filter((slug) => !vue.has(slug)).sort();
+}
+
 export function reactOnlyComponentSlugs(docsRoot) {
   const vueApi = JSON.parse(
     readFileSync(join(docsRoot, 'src/lib/vue-api.json'), 'utf8')
@@ -40,5 +57,5 @@ export function reactOnlyComponentSlugs(docsRoot) {
     );
   }
 
-  return all.filter((slug) => !(slug in vueApi)).sort();
+  return reactOnlySlugsFrom(all, Object.keys(vueApi));
 }

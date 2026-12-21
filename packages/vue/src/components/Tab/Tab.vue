@@ -39,13 +39,26 @@ export interface TabProps {
   /** 고른 탭의 value */
   modelValue?: string | number;
   /**
-   * 밑줄형(`.tab.line`). **끄지 않는 것이 좋다.**
+   * 탭 모양. KRDS가 정의한 둘 중 하나다.
    *
-   * KRDS가 정의한 탭 모양은 `.line`과 `.fill` 둘뿐이고, **선택된 탭을 구별하는
-   * `.active` 규칙이 그 둘 안에만 있다**(`_tab.scss:125-131`, `:176-183`).
-   * 이 컴포넌트는 `.fill`을 내지 않으므로, `line`을 끄면 `.tab.full`만 남아
-   * **고른 탭이 나머지와 똑같이 보인다**(WCAG 1.4.1·2.4.7).
-   * KRDS 원본 HTML에도 `tab full`(line 없이) 조합은 한 곳도 없다.
+   * - `'line'`(기본) — 밑줄형(`.tab.line`). KRDS 대표 예제(`tab.html`)가 이것이다.
+   * - `'fill'` — 배경형(`.tab.fill`). 고른 탭을 색으로 채운다.
+   *
+   * **`.fill`은 KRDS 원본 HTML에 예제가 없다**(`class="tab …"` 조합은 `tab line full`
+   * 1곳, `tab line` 2곳, `fill` 0곳). 그래도 정식 모양으로 본다 — `_tab.scss:116-161`에
+   * 규칙이 있고 전용 토큰 `--krds-tab--fill-button-*` 6개가 **라이트·고대비 양쪽에
+   * 정의돼 있다**(`resources/css/component/component.css`, 2026-12-21 확인: 정의 14건.
+   * 비교로 `.line`은 10건). 값이 비어 색이 안 나오는 죽은 CSS가 아니다.
+   */
+  variant?: 'line' | 'fill';
+  /**
+   * @deprecated `variant`를 쓴다. `line`은 한동안 받아만 주고 **화면에 영향을 주지 않는다.**
+   *
+   * 원래 `line: false`는 `.line`을 떼서 `.tab.full`만 남겼는데, KRDS는 **선택된 탭을
+   * 구별하는 `.active` 규칙을 `.line`과 `.fill` 안에만** 둔다(`_tab.scss:125-131`,
+   * `:176-183`). 그래서 끄면 고른 탭이 나머지와 똑같이 보였다(WCAG 1.4.1·2.4.7).
+   * **쓸 수 있는 상태가 아니었으므로 보존할 동작이 없다** — 이 자리를 없앴다(이슈 #124).
+   * 배경형을 원했던 것이라면 `variant="fill"`이다.
    */
   line?: boolean;
   /**
@@ -75,7 +88,10 @@ export interface TabProps {
 
 const props = withDefaults(defineProps<TabProps>(), {
   modelValue: undefined,
-  line: true,
+  // `line`에 기본값을 주지 않는다 — 쓰는 쪽이 **명시했는지**를 봐야
+  // deprecated 경고를 그때만 띄울 수 있다.
+  line: undefined,
+  variant: 'line',
   full: true,
   layer: false,
   label: undefined,
@@ -129,8 +145,11 @@ const step = (from: number, dir: 1 | -1) => {
 
 const edge = (dir: 1 | -1) => {
   const n = props.items.length;
-  const order = dir === 1 ? [...props.items.keys()] : [...props.items.keys()].reverse();
-  return order.find((i) => !props.items[i]?.disabled) ?? (dir === 1 ? 0 : n - 1);
+  const order =
+    dir === 1 ? [...props.items.keys()] : [...props.items.keys()].reverse();
+  return (
+    order.find((i) => !props.items[i]?.disabled) ?? (dir === 1 ? 0 : n - 1)
+  );
 };
 
 const focusTab = async (i: number) => {
@@ -158,21 +177,26 @@ if (import.meta.env.DEV) {
     console.warn('[hanui] Tab: items가 비어 있습니다.');
   }
   if (props.items.every((item) => item.disabled)) {
-    console.warn('[hanui] Tab: 모든 탭이 disabled라 고를 수 있는 탭이 없습니다.');
-  }
-  // KRDS의 `.active` 규칙은 `.line`과 `.fill` 안에만 있다(_tab.scss:125, :176).
-  // 이 컴포넌트는 `.fill`을 내지 않으므로 line을 끄면 선택 표시가 통째로 사라진다.
-  if (!props.line) {
     console.warn(
-      '[hanui] Tab: line을 끄면 고른 탭을 구별할 CSS가 없습니다 — ' +
-        'KRDS는 선택 표시를 .tab.line / .tab.fill 안에만 두고, 이 컴포넌트는 fill을 내지 않습니다. ' +
-        '탭이 많아 좁은 화면이 걱정이면 line이 아니라 full을 끄세요.'
+      '[hanui] Tab: 모든 탭이 disabled라 고를 수 있는 탭이 없습니다.'
+    );
+  }
+  // `line`은 이제 화면에 영향을 주지 않는다. 조용히 무시하면 `line: false`를
+  // 주던 쪽은 **모양이 바뀐 것을 모른 채** 지나간다 — 그래서 알린다.
+  if (props.line !== undefined) {
+    console.warn(
+      '[hanui] Tab: line은 더 이상 쓰지 않습니다(#124). variant="line" | "fill"을 쓰세요. ' +
+        'line은 화면에 영향을 주지 않습니다 — 예전에 line을 끄면 고른 탭을 구별할 CSS가 ' +
+        '통째로 없어졌기 때문에(KRDS는 .active를 .line/.fill 안에만 둡니다) 그 자리를 ' +
+        '없앴습니다. 배경형을 원했다면 variant="fill"입니다.'
     );
   }
 }
 
 const areaClass = computed(() => ['krds-tab-area', { layer: props.layer }]);
-const listClass = computed(() => ['tab', { line: props.line, full: props.full }]);
+// `variant`가 곧 KRDS 클래스 이름이다(`.line` / `.fill`). 둘 중 하나는 **항상**
+// 붙는다 — 어느 쪽도 없으면 선택 표시가 사라진다(이슈 #124).
+const listClass = computed(() => ['tab', props.variant, { full: props.full }]);
 </script>
 
 <template>

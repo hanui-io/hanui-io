@@ -219,10 +219,33 @@ for (const slug of VUE_ONLY) {
   }
 }
 
+/**
+ * 문서 페이지가 있는 **컴포넌트 슬러그 전부**. Vue·React 가리지 않는다.
+ *
+ * 왜 생성하나 — 사이트맵 라우트(`app/sitemap.xml/route.ts`)가 **요청 때** 이 목록을
+ * 쓴다. `src/app/components/`를 `readdirSync`로 읽으면 빌드 때는 되지만 **배포된
+ * 서버리스 번들에는 그 폴더가 없어 운영에서만 터진다.** 그래서 파일 목록을 빌드
+ * 때 JSON으로 굳혀 둔다 — 번들에 들어가고, `--check`가 어긋남을 잡는다.
+ */
+const ALL_SLUGS_OUT = 'apps/docs/src/lib/component-slugs.json';
+const allSlugs = fs
+  .readdirSync('apps/docs/src/app/components', { withFileTypes: true })
+  .filter((e) => e.isDirectory())
+  .map((e) => e.name)
+  .sort();
+
+if (allSlugs.length < 40) {
+  console.error(
+    `❌ 컴포넌트 문서 폴더가 ${allSlugs.length}개뿐입니다 — 경로가 바뀌었는지 확인하세요.`
+  );
+  process.exit(1);
+}
+
 const outputs = [
   [OUT, api, await format(api)],
   [BLOCKS_OUT, blocks, await format(blocks)],
   [VUE_ONLY_OUT, VUE_ONLY, await format(VUE_ONLY)],
+  [ALL_SLUGS_OUT, allSlugs, await format(allSlugs)],
 ];
 
 if (process.argv.includes('--check')) {

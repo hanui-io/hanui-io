@@ -123,6 +123,65 @@ const items = [
             <Heading level="h2" id="examples" title="예제" />
 
             <Subsection level="h3">
+              <Heading level="h3" title="line과 fill" />
+              <Body className="leading-relaxed mb-3">
+                KRDS가 정의한 탭 모양은 <strong>둘</strong>입니다.{' '}
+                <Code>variant=&quot;line&quot;</Code>(기본)은 고른 탭 아래
+                밑줄을 그리고, <Code>variant=&quot;fill&quot;</Code>은
+                배경색으로 채웁니다.
+              </Body>
+              <Body className="leading-relaxed mb-3">
+                <strong>둘 중 하나는 항상 붙습니다.</strong> KRDS가{' '}
+                <strong>
+                  선택된 탭을 구별하는 <Code>.active</Code> 규칙을{' '}
+                  <Code>.line</Code>과 <Code>.fill</Code> 안에만
+                </strong>{' '}
+                두기 때문입니다(<Code>_tab.scss:125-131</Code>,{' '}
+                <Code>:176-183</Code>). 어느 쪽도 없으면 고른 탭이 나머지와
+                똑같이 보입니다(<strong>WCAG 1.4.1 · 2.4.7</strong>).
+              </Body>
+              <VuePreview
+                slug="tab-fill"
+                title="line과 fill 비교"
+                minHeight={320}
+              />
+              <div className="mt-4">
+                <CodeBlock
+                  language="vue"
+                  code={`<!-- 기본값 -->
+<Tab v-model="tab" :items="items" label="구분" />
+
+<!-- 배경형 -->
+<Tab v-model="tab" :items="items" label="구분" variant="fill" />`}
+                />
+              </div>
+              <Card variant="filled" className="mt-4">
+                <CardBody>
+                  <Body className="leading-relaxed">
+                    <strong>
+                      <Code>.fill</Code>은 KRDS 원본 HTML에 예제가 없습니다.
+                    </strong>{' '}
+                    <Code>class=&quot;tab …&quot;</Code> 조합은{' '}
+                    <Code>tab line full</Code> 1곳, <Code>tab line</Code>{' '}
+                    2곳이고 <Code>fill</Code>은 0곳입니다. 그래도 정식 모양으로
+                    봤습니다 — 규칙이 <Code>_tab.scss:116-161</Code>에 있고 전용
+                    토큰 <Code>--krds-tab--fill-button-*</Code> 6개가{' '}
+                    <strong>라이트·고대비 양쪽에 정의돼 있습니다</strong>
+                    (2026-12-21 확인: 정의 14건, 비교로 <Code>.line</Code>은
+                    10건). 값이 비어 색이 안 나오는 죽은 CSS가 아닙니다.
+                  </Body>
+                  <Body className="leading-relaxed mt-3">
+                    <Code>line</Code> prop은 더 이상 쓰지 않습니다(
+                    <Code>#124</Code>). 받아만 주고 화면에 영향을 주지 않습니다
+                    — 예전엔 <Code>:line=&quot;false&quot;</Code>를 주면 선택
+                    표시가 통째로 사라졌기 때문에{' '}
+                    <strong>그 자리를 없앴습니다.</strong>
+                  </Body>
+                </CardBody>
+              </Card>
+            </Subsection>
+
+            <Subsection level="h3">
               <Heading level="h3" title="모양 바꾸기" />
               <Body className="leading-relaxed mb-3">
                 <Code>full</Code>은 탭 너비를 균등하게 하고{' '}
