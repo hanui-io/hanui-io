@@ -34,12 +34,54 @@ describe('Textarea 구조 (KRDS textarea.html 기준)', () => {
     ).toBeUndefined();
   });
 
-  it('글자수는 코드포인트 기준으로 센다 (이모지 1글자)', () => {
-    const wrapper = mount(Textarea, {
-      props: { maxlength: 10, modelValue: '가😀' },
-      attrs: { 'aria-label': '본문' },
+  // 이 묶음이 이슈 #120이다. **표시와 네이티브 maxlength가 같은 단위를 써야 한다.**
+  // 어긋나면 "16/200"을 보면서 실제로는 182칸만 남아 있고, 이모지를 충분히 넣으면
+  // 여유가 있다고 적혀 있는데 더 타이핑되지 않는다. 빌드도 린트도 통과한다.
+  describe('글자수는 네이티브 maxlength와 같은 단위(UTF-16)로 센다 (#120)', () => {
+    const count = (modelValue: string) =>
+      mount(Textarea, {
+        props: { maxlength: 200, modelValue },
+        attrs: { 'aria-label': '본문' },
+      })
+        .find('.count-now')
+        .text();
+
+    // 2026-12-21 실측. 코드포인트 열은 2026-12-21까지 표시하던 값이다 —
+    // 자소와도 UTF-16과도 맞지 않았다.
+    it.each([
+      // 값, 자소, 코드포인트, UTF-16(= 표시해야 하는 값)
+      ['가나다', 3, 3, 3],
+      ['abc', 3, 3, 3],
+      ['가😀', 2, 2, 3],
+      ['🇰🇷', 1, 2, 4],
+      ['이모지도 한 자로 셉니다 🇰🇷', 15, 16, 18],
+      ['👨‍👩‍👧‍👦', 1, 7, 11],
+    ])('%s → %i자소 / %i코드포인트 / %iUTF-16', (value, _g, _cp, utf16) => {
+      expect(count(value as string)).toBe(String(utf16));
     });
-    expect(wrapper.find('.count-now').text()).toBe('2');
+
+    it('표시가 브라우저가 세는 값(String.length)과 항상 같다', () => {
+      // 위 표는 손으로 적은 값이라 표 자체가 틀릴 수 있다. 이 검사는 기준을
+      // 직접 대조해서, 표를 잘못 적어도 어긋남이 드러나게 한다.
+      for (const value of [
+        '',
+        'a',
+        '가',
+        '가나다라마바사',
+        '🇰🇷🇰🇷🇰🇷',
+        '😀 가 b 👨‍👩‍👧‍👦',
+        'e\u0301',
+      ]) {
+        expect(count(value)).toBe(String(value.length));
+      }
+    });
+
+    it('한글·영문만 쓰면 세 기준이 모두 같아 숫자가 달라지지 않는다', () => {
+      // 이 결함이 1년 넘게 안 드러난 이유다. 공공 폼 입력의 대부분이 여기 있다.
+      const plain = '민원 내용을 입력합니다 abc 123';
+      expect(count(plain)).toBe(String(Array.from(plain).length));
+      expect(count(plain)).toBe(String(plain.length));
+    });
   });
 
   it('placeholder·name·readonly·disabled·required가 반영된다', () => {
