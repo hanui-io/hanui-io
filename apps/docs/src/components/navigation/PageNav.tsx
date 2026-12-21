@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useFramework } from '@/components/FrameworkTabs';
+import { activeHeadingId } from '@/lib/page-nav-active.mjs';
 
 interface NavItem {
   id: string;
@@ -51,25 +52,59 @@ export function PageNav() {
       setActiveId(initialActive);
     });
 
-    // Set up intersection observer for active section highlighting
-    if (elements.length > 0) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveId(entry.target.id);
-            }
-          });
-        },
-        {
-          rootMargin: '-80px 0px -80% 0px',
-        }
+    // **활성 항목은 위치에서 다시 계산한다 — 교차 '사건'을 쌓지 않는다.**
+    //
+    // 2026-12-21까지는 `entry.isIntersecting`인 항목을 그대로 켰다. 그러면 관찰자가
+    // 울리지 않는 구간에서 **마지막에 켜진 값이 그대로 남는다.** 관찰 띠가 화면 위
+    // 80px~20%인데 첫 h2는 그보다 아래라(2026-12-08 실측: 띠 80~163px, 첫 h2 408px),
+    // 아래로 내렸다가 **맨 위로 되돌리면 아무것도 교차하지 않아 직전 항목이 켜진 채로
+    // 있었다**(이슈 #127).
+    //
+    // 그래서 "무엇이 교차했나"가 아니라 **"지금 어디에 있나"**를 묻는다 — 띠 아래쪽
+    // 경계보다 위에 있는 마지막 제목이 활성이고, 하나도 없으면(= 첫 제목보다 위에
+    // 있으면) 첫 항목이다. 이러면 되돌아온 경우가 **따로 다룰 예외가 아니게 된다.**
+    const BAND_TOP = 80;
+
+    // 규칙 자체는 `activeHeadingId`에 있다 — 순수 함수라 테스트로 고정돼 있다
+    // (`page-nav-active.test.mjs`). 여기서는 위치를 읽어 넘기기만 한다.
+    const activeFromPosition = () =>
+      activeHeadingId(
+        Array.from(elements, (element) => ({
+          id: element.id,
+          top: element.getBoundingClientRect().top,
+        })),
+        BAND_TOP
       );
 
+    if (elements.length > 0) {
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        setActiveId(activeFromPosition());
+      };
+      // 스크롤마다 레이아웃을 읽으면 비싸다. 프레임당 한 번으로 묶는다.
+      const schedule = () => {
+        if (frame) return;
+        frame = requestAnimationFrame(update);
+      };
+
+      // 관찰자는 그대로 둔다 — 띠를 지날 때 확실히 한 번 울려 주는 역할이다.
+      // 다만 **무엇이 울렸는지는 쓰지 않고** 다시 계산만 시킨다.
+      const observer = new IntersectionObserver(schedule, {
+        rootMargin: `-${BAND_TOP}px 0px -80% 0px`,
+      });
       elements.forEach((element) => observer.observe(element));
+
+      // 관찰자가 울리지 않는 구간(띠보다 위)을 메운다. passive라 스크롤을 막지 않고,
+      // rAF로 묶여 있어 한 프레임에 한 번만 레이아웃을 읽는다.
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
 
       return () => {
         observer.disconnect();
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+        if (frame) cancelAnimationFrame(frame);
       };
     }
   }, [pathname, framework]);
