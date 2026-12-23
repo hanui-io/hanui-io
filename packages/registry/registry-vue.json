@@ -375,6 +375,17 @@
       }
     ]
   },
+  "text-list": {
+    "name": "text-list",
+    "type": "ui",
+    "description": "TextList — KRDS `ul/ol.krds-info-list` 래퍼",
+    "files": [
+      {
+        "path": "components/TextList/TextList.vue",
+        "type": "component"
+      }
+    ]
+  },
   "textarea": {
     "name": "textarea",
     "type": "ui",

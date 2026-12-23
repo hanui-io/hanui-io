@@ -1595,6 +1595,42 @@
     ],
     "slots": []
   },
+  "list": {
+    "component": "TextList",
+    "install": "text-list",
+    "props": [
+      {
+        "name": "items",
+        "type": "TextListItem[]",
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      {
+        "name": "marker",
+        "type": "'dot' | 'dash' | 'hollow' | 'ordered'",
+        "required": false,
+        "description": "이 목록의 모양. 기본은 단계에 따라 점 → 하이픈 → 빈 원",
+        "default": null
+      },
+      {
+        "name": "depth",
+        "type": "number",
+        "required": false,
+        "description": "1부터. 중첩할 때 안쪽에서 올려 준다",
+        "default": "1"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    ],
+    "emits": [],
+    "slots": []
+  },
   "textarea": {
     "component": "Textarea",
     "install": "textarea",

@@ -47,7 +47,12 @@ const VUE_ONLY = ['drop-menu', 'mobile-menu', 'check-area', 'tab'];
 const VUE_ONLY_OUT = 'apps/docs/src/lib/vue-only.json';
 
 /** 문서 슬러그가 Vue 이름과 다른 경우 (build-registry-vue.mjs와 같은 규칙) */
-const DOC_SLUG = { SkipLink: 'skiplink', CardList: 'structured-list' };
+const DOC_SLUG = {
+  SkipLink: 'skiplink',
+  CardList: 'structured-list',
+  // KRDS 이름은 text_list, 문서 쪽은 React 시절의 List를 그대로 쓴다
+  TextList: 'list',
+};
 
 const kebab = (s) =>
   s

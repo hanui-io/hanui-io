@@ -1,7 +1,8 @@
 'use client';
 
 // Docs layout components
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { TextListVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import {
@@ -49,7 +50,9 @@ export default function ListPage() {
 
         {/* ========== 개요 탭 ========== */}
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <TextListVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* 1) 개요 - 기본 예제 */}
             <Section level="h2">

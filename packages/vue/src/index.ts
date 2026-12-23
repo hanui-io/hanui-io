@@ -3,6 +3,7 @@ import './styles/index.scss';
 export * from './components/Button';
 export * from './components/FormField';
 export * from './components/Input';
+export * from './components/TextList';
 export * from './components/Textarea';
 export * from './components/Select';
 export * from './components/Checkbox';
