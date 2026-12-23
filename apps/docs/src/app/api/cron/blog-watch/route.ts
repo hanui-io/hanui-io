@@ -12,6 +12,10 @@
  *   - 이 감시가 하루 빠져도 다음 날 똑같이 잡아낸다(멱등)
  *   - 하루 중 아무 때나 돌려도 된다(발행 창이 언제 열리는지 몰라도 된다)
  *
+ * 그 상태 판정에 **구멍이 하나 있었다.** 큐가 비면 볼 것이 없어 "부재 없음"으로 읽힌다.
+ * 2026-12-17부터 나흘 멎었을 때 실제로 그랬다(#142). 그래서 큐가 아니라 **결과**를
+ * 보는 알람을 하나 더 둔다 — 마지막으로 글이 올라간 날로부터 며칠 지났는지.
+ *
  * 어디까지 못 보나 — 이 라우트 자체가 죽으면 아무도 모른다. 감시자의 감시자는 없다.
  * 완전한 사각을 없애려면 "침묵이 곧 알람"인 외부 dead man's switch가 필요하다.
  * 지금은 발행(GitHub Actions)과 감시(Vercel)가 서로 다른 곳에서 죽는다는 것까지만 보장한다.
@@ -20,6 +24,8 @@
  *   CRON_SECRET               Vercel이 Authorization: Bearer 로 보내는 값. 없으면 503으로 거부한다.
  *   BLOG_WATCH_GITHUB_TOKEN   이슈를 열 권한(issues: write). 없으면 503 — 조용히 넘어가지 않는다.
  *   BLOG_WATCH_REPO           기본 'hanui-io/hanui-io'
+ *   BLOG_WATCH_MIN_STOCK      재고 알람 기준 편수. 기본 3. 숫자가 아니거나 0 이하면 기본값.
+ *   BLOG_WATCH_MAX_QUIET_DAYS 멎음 알람 기준 일수. 기본 3. 같은 규칙으로 기본값으로 떨어진다.
  *   BLOG_WATCH_REF            큐를 읽을 브랜치. 기본은 저장소 기본 브랜치.
  *                             알람이 실제로 울리는지 시험할 때, 발행일을 과거로 돌린 글을
  *                             시험용 브랜치에 올려 두고 이 값만 바꿔 쓴다 — main을 더럽히지 않는다.
@@ -29,10 +35,13 @@
 import { timingSafeEqual } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import {
+  addsAPost,
   daysLate,
   findOverdue,
   findUndated,
   findUpcoming,
+  isStalled,
+  kstDayOf,
   kstToday,
   readField,
   runsOutOn,
@@ -42,6 +51,7 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 const QUEUE_PATH = 'apps/docs/blog-queue';
+const POSTS_PATH = 'apps/docs/src/content/blog';
 
 /**
  * 알람 둘은 **뜻이 다르므로 라벨도 이슈도 따로 쓴다.**
@@ -50,6 +60,12 @@ const QUEUE_PATH = 'apps/docs/blog-queue';
  * 따로 뺀다). 둘은 원인도 할 일도 다르다 —
  *   MISSED : 글은 있는데 발행이 안 돌았다 → 워크플로우를 수동 실행한다
  *   RESTOCK: 발행은 도는데 쓸 글이 없다  → 글을 쓴다
+ *   STALLED: 이유가 무엇이든 **글이 안 올라가고 있다** → 위 둘 중 무엇이 막혔는지 본다
+ *
+ * STALLED가 따로 있는 이유 — 앞의 둘은 **큐를 본다.** 큐가 비면 MISSED는 볼 것이
+ * 없고(밀린 글 0편 = 부재 없음), RESTOCK만 남는다. 2026-12-17부터 나흘 멎었을 때
+ * 실제로 그랬다: RESTOCK은 열려 있었지만 "쓸 글이 없다"는 신호였고, 그게 무시되자
+ * 나흘 동안 아무도 발행이 끊긴 걸 몰랐다(#142). STALLED는 큐가 아니라 **결과**를 본다.
  *
  * 반대로 **같은 뜻이면 스케줄러가 달라도 같은 라벨을 쓴다.** 두 라벨 모두 발행
  * 워크플로우(.github/workflows/daily-publish.yml)도 같이 쓴다. 한 조건에 이슈가 둘로
@@ -62,12 +78,22 @@ const QUEUE_PATH = 'apps/docs/blog-queue';
  */
 const LABEL_MISSED = 'blog-publish-missed';
 const LABEL_RESTOCK = 'blog-restock';
+const LABEL_STALLED = 'blog-stalled';
 
 /**
  * 재고가 이 편수 **미만**이면 알린다. 0편이 되고 나서 알리면 이미 끊긴 뒤다.
  * 기본 3편 — 글 한 편 쓰는 데 하루는 걸린다고 보고 사흘 여유를 둔다.
  */
 const DEFAULT_MIN_STOCK = 3;
+
+/**
+ * 마지막 글이 올라간 지 이 일수 **이상** 지나면 알린다.
+ *
+ * 하루 한 편이 목표이므로 사흘이면 이틀을 건너뛴 것이다 — 하루는 지연일 수 있지만
+ * 사흘은 아니다. 연휴처럼 의도한 중단에는 이슈를 닫아 두면 되고, 다시 멎으면
+ * 다시 열린다(알람 하나가 상태를 따라간다).
+ */
+const DEFAULT_MAX_QUIET_DAYS = 3;
 const GITHUB_API = 'https://api.github.com';
 const UA = 'hanui-blog-watch';
 
@@ -145,6 +171,60 @@ async function readQueue(
       };
     })
   );
+}
+
+/**
+ * **글이 마지막으로 새로 올라간 날**(KST)을 찾는다.
+ *
+ * 왜 프론트매터를 안 읽나 — 발행된 글의 `date`를 전부 읽으면 정확하지만 글이 하루에
+ * 한 편씩 늘어난다. 지금 93편이고 1년 뒤면 450편이다. **감시가 해마다 무거워지는
+ * 구조는 언젠가 조용히 타임아웃된다** — 이 라우트가 고치려는 결함과 같은 모양이다.
+ * 커밋 목록은 몇 편이 쌓이든 요청 수가 그대로다.
+ *
+ * 왜 커밋 메시지로 거르지 않나 — `addsAPost` 주석에 적었다. 요약하면 `publish:`가
+ * 아닌 커밋으로 글이 올라간 적이 있고(2026-12-01), 옛 글 수정은 발행이 아니다.
+ *
+ * 목록 1번 + 커밋 상세 n번을 쓴다. 보통 n=1이다(최신 커밋이 발행 커밋).
+ * 최근 30개 안에 글 추가가 없으면 빈 문자열을 돌려주고, 그러면 `isStalled`가
+ * 멎은 것으로 본다 — 한 달 넘게 글이 없었다는 뜻이므로 그게 맞다.
+ */
+async function findLastPostDay(
+  repo: string,
+  token: string,
+  ref?: string
+): Promise<string> {
+  const q = new URLSearchParams({ path: POSTS_PATH, per_page: '30' });
+  if (ref) q.set('sha', ref);
+  const listRes = await fetch(
+    `${GITHUB_API}/repos/${repo}/commits?${q.toString()}`,
+    { headers: gh(token), cache: 'no-store' }
+  );
+  if (!listRes.ok) {
+    throw new Error(
+      `글 폴더 커밋 목록을 읽지 못했습니다 (HTTP ${listRes.status})`
+    );
+  }
+  const commits = (await listRes.json()) as { sha: string }[];
+
+  for (const { sha } of commits) {
+    const res = await fetch(`${GITHUB_API}/repos/${repo}/commits/${sha}`, {
+      headers: gh(token),
+      cache: 'no-store',
+    });
+    if (!res.ok) {
+      throw new Error(
+        `커밋 ${sha.slice(0, 7)}을 읽지 못했습니다 (HTTP ${res.status})`
+      );
+    }
+    const detail = (await res.json()) as {
+      files?: { filename: string; status: string }[];
+      commit: { committer: { date: string } };
+    };
+    if (addsAPost(detail.files, POSTS_PATH)) {
+      return kstDayOf(detail.commit.committer.date);
+    }
+  }
+  return '';
 }
 
 /** 라벨이 없으면 만든다. 이미 있으면(422) 그냥 넘어간다 */
@@ -282,6 +362,48 @@ function lowStockBody(
   return lines.join('\n');
 }
 
+/** 글이 멎었다는 알람 본문 */
+function stalledBody(
+  lastPostDay: string,
+  today: string,
+  maxQuietDays: number,
+  queued: number,
+  overdue: number
+): string {
+  const lines = lastPostDay
+    ? [
+        `마지막 글이 **${lastPostDay}**에 올라갔습니다. 오늘(${today} KST) 기준 **${daysLate(lastPostDay, today)}일째** 새 글이 없습니다. (기준 ${maxQuietDays}일)`,
+      ]
+    : [
+        `최근 커밋 30개 안에 **글이 새로 올라간 기록이 없습니다.** (기준일 ${today} KST)`,
+      ];
+
+  lines.push(
+    '',
+    '### 무슨 뜻인가',
+    '',
+    '이 알람은 **큐가 아니라 결과를 봅니다.** 원인은 묻지 않고 "글이 안 올라가고 있다"만 말합니다.',
+    '',
+    `밀린 글 알람(\`${LABEL_MISSED}\`)과 재고 알람(\`${LABEL_RESTOCK}\`)은 둘 다 큐를 봅니다.`,
+    '**큐가 비면 밀린 글은 0편이라 "부재 없음"으로 읽힙니다.** 2026-12-17부터 나흘 동안',
+    '글이 없었는데 부재 알람이 울리지 않은 이유가 이것입니다(#142). 재고 알람은 열려 있었지만',
+    '그건 "쓸 글이 없다"는 뜻이고, 무시되자 아무 신호도 남지 않았습니다.',
+    '',
+    '### 지금 할 일',
+    '',
+    `현재 큐에 **${queued}편**, 그중 발행일이 지난 글 **${overdue}편**입니다.`,
+    '',
+    overdue > 0
+      ? `- 밀린 글이 있습니다 → \`${LABEL_MISSED}\` 이슈를 따릅니다(워크플로우 수동 실행).`
+      : queued === 0
+        ? '- 큐가 비었습니다 → **글을 씁니다.** 발행이 고장난 게 아니라 쓸 글이 없습니다.'
+        : '- 큐에 앞으로 나갈 글은 있습니다 → 발행 워크플로우가 도는지 Actions 탭에서 확인합니다.',
+    '',
+    `다시 글이 올라가면 이 이슈는 **자동으로 닫힙니다.** 의도한 중단이면 그냥 닫아 두세요 — 다시 ${maxQuietDays}일이 비면 다시 열립니다.`
+  );
+  return lines.join('\n');
+}
+
 /**
  * 알람 하나를 현재 상태에 맞춘다 — 열고·갱신하고·조건이 풀리면 닫는다.
  *
@@ -376,6 +498,15 @@ export async function GET(request: NextRequest) {
       ? parsedMinStock
       : DEFAULT_MIN_STOCK;
 
+  const parsedMaxQuiet = Number.parseInt(
+    process.env.BLOG_WATCH_MAX_QUIET_DAYS ?? '',
+    10
+  );
+  const maxQuietDays =
+    Number.isInteger(parsedMaxQuiet) && parsedMaxQuiet > 0
+      ? parsedMaxQuiet
+      : DEFAULT_MAX_QUIET_DAYS;
+
   // 설정이 빠졌으면 통과시키지 않고 실패한다. 조용히 넘어가는 감시는 감시가 아니다 —
   // 이 라우트가 고치려는 결함이 바로 그것이다.
   if (!secret) {
@@ -420,6 +551,32 @@ export async function GET(request: NextRequest) {
       resolvedComment: `큐에 밀린 글이 없어졌습니다(기준일 ${today} KST). 자동으로 닫습니다.`,
     });
 
+    // 멎음 알람은 큐가 아니라 **결과**를 본다 — 앞의 둘이 큐가 비면 침묵하기 때문이다.
+    const lastPostDay = await findLastPostDay(repo, token, ref);
+    const quietDays = lastPostDay ? daysLate(lastPostDay, today) : -1;
+    const stalled = await syncAlarm({
+      repo,
+      token,
+      label: LABEL_STALLED,
+      labelColor: 'B60205',
+      labelDescription: '며칠째 새 글이 올라가지 않음 (결과 감지)',
+      firing: isStalled(lastPostDay, today, maxQuietDays),
+      title: lastPostDay
+        ? `🛑 블로그가 ${quietDays}일째 멎었습니다 (마지막 글 ${lastPostDay})`
+        : '🛑 블로그가 멎었습니다 (최근 커밋에 발행 기록 없음)',
+      body: stalledBody(
+        lastPostDay,
+        today,
+        maxQuietDays,
+        queue.length,
+        overdue.length
+      ),
+      recurComment: lastPostDay
+        ? `${today} 기준 **${quietDays}일째** 새 글이 없습니다. (마지막 글 ${lastPostDay})`
+        : `${today} 기준 여전히 발행 기록을 찾지 못했습니다.`,
+      resolvedComment: `${lastPostDay}에 새 글이 올라갔습니다(기준일 ${today} KST). 자동으로 닫습니다.`,
+    });
+
     const lowStock = await syncAlarm({
       repo,
       token,
@@ -447,8 +604,11 @@ export async function GET(request: NextRequest) {
       upcoming: upcoming.length,
       runsOutOn: runsOutOn(upcoming),
       minStock,
+      lastPostDay,
+      quietDays,
+      maxQuietDays,
       undated,
-      issues: { missed, lowStock },
+      issues: { missed, lowStock, stalled },
     });
   } catch (error) {
     console.error('[blog-watch]', error);
