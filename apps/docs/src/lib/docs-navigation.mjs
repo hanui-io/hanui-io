@@ -69,7 +69,7 @@ export const componentsNavigation = [
     title: 'Components',
     items: [
       { title: 'Overview', href: '/components' },
-      // { title: 'Accordion', href: '/components/accordion' },
+      { title: 'Accordion', href: '/components/accordion' },
       // { title: 'Alert', href: '/components/alert' },
       // { title: 'AlertDialog', href: '/components/alert-dialog' },
       // { title: 'AspectRatio', href: '/components/aspect-ratio' },
