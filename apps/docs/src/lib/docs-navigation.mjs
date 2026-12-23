@@ -107,7 +107,7 @@ export const componentsNavigation = [
       { title: 'Input', href: '/components/input' },
       // { title: 'Label', href: '/components/label' },
       // { title: 'Link', href: '/components/link' },
-      // { title: 'List', href: '/components/list' },
+      { title: 'List', href: '/components/list' },
       { title: 'Main Menu', href: '/components/main-menu' },
       { title: 'Masthead', href: '/components/masthead' },
       { title: 'Modal', href: '/components/modal' },
