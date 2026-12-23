@@ -89,6 +89,12 @@ jobs:
       - name: 사이트맵 호스트별 항목 검사
         run: node --test apps/docs/src/lib/sitemap-entries.test.mjs
 
+      # 예약 큐는 content/blog 밖이라 문서 빌드에 들어가지 않는다. 깨진 MDX를 넣으면
+      # **발행일에야 드러나고**, 그날 발행 스크립트가 그 파일을 content/blog로 옮겨
+      # main에 푸시한다 → 운영 빌드가 깨진다(이슈 #141).
+      - name: 예약 큐 MDX 컴파일 검사
+        run: node --test apps/docs/src/lib/blog-queue-mdx.test.mjs
+
       # VueApiReference와 UnlessVueApi는 짝으로만 뜻이 있다. 한쪽만 넣으면
       # props 표가 두 벌 쌓이거나 API 레퍼런스가 빈 칸이 되는데, 빌드는 통과한다.
       - name: Vue API 배선 검사

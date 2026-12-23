@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { compile, run } from '@mdx-js/mdx';
-import * as runtime from 'react/jsx-runtime';
-import remarkGfm from 'remark-gfm';
+import { compileMdx } from '@/lib/blog-mdx.mjs';
 import { getAllPosts, getPostBySlug, getSeriesByName } from '@/lib/blog';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 import { BlogMDXContent } from '@/components/blog/BlogMDXContent';
@@ -63,22 +61,6 @@ function formatDate(dateStr: string) {
   });
 }
 
-async function compileMDX(source: string) {
-  const code = String(
-    await compile(source, {
-      outputFormat: 'function-body',
-      remarkPlugins: [remarkGfm],
-    })
-  );
-
-  const { default: MDXContent } = await run(code, {
-    ...(runtime as any),
-    baseUrl: import.meta.url,
-  });
-
-  return MDXContent;
-}
-
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
@@ -87,7 +69,7 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
-  const MDXContent = await compileMDX(post.content);
+  const MDXContent = await compileMdx(post.content);
 
   // Get series info
   const seriesData = post.series ? getSeriesByName(post.series) : null;
