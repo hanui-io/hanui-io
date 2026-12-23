@@ -12,7 +12,9 @@
  * - nav 이름을 제목(h2.lnb-tit)으로 연결한다.
  * - `aria-haspopup`을 쓰지 않는다. 그 값은 ARIA "메뉴"(role=menu/menuitem)를 뜻하는데 여기 열리는 것은
  *   평범한 링크 목록이라, 화면낭독기가 메뉴 조작법을 안내해도 실제로는 그렇게 움직이지 않는다(WCAG 4.1.2).
- *   APG disclosure navigation대로 aria-expanded + aria-controls만 쓴다. KRDS 원본 HTML에도 이 속성은 없다.
+ *   APG disclosure navigation대로 aria-expanded + aria-controls만 쓴다.
+ *   KRDS 원본 side_navigation.html은 이 속성을 3군데 쓰지만 role="menuitem"(21군데)과
+ *   **함께** 쓴다. 역할을 뺀 이 구현에서 haspopup만 남기면 어긋난다 — 둘은 세트다.
  * 기준: reference/krds-uiux/html/code/side_navigation.html, resources/scss/component/_side_navigation.scss
  */
 import { reactive, ref, useId } from 'vue';
