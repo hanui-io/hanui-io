@@ -331,6 +331,17 @@
       }
     ]
   },
+  "step-indicator": {
+    "name": "step-indicator",
+    "type": "ui",
+    "description": "StepIndicator — KRDS `ol.krds-step-wrap` 래퍼",
+    "files": [
+      {
+        "path": "components/StepIndicator/StepIndicator.vue",
+        "type": "component"
+      }
+    ]
+  },
   "tab": {
     "name": "tab",
     "type": "ui",

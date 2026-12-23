@@ -38,6 +38,12 @@ const EXPECTED = [
     krds선택자: '.krds-accordion .accordion-item .accordion-collapse',
   },
   {
+    이름: 'StepIndicator 죽은 여백 변수 (12번)',
+    slug: 'step-indicator',
+    base선택자: '.krds-step-wrap.krds-step-wrap > li > span',
+    krds선택자: '.krds-step-wrap > li > span',
+  },
+  {
     이름: 'Select 비활성 글자색 (6번)',
     slug: 'select',
     base선택자: '.krds-form-select.krds-form-select',
@@ -127,6 +133,30 @@ describe('hanui 보완이 컴포넌트 CSS보다 세다 (빌드 후에만 확인
       'max-height: none이 없다 — KRDS의 max-height: 100vh가 살아나 긴 내용이 잘린다'
     );
     assert.match(body, /grid-template-rows:\s*1fr/, '펼친 쪽 1fr이 없다');
+  });
+
+  test('단계 표시기의 padding-right가 제 변수를 읽는다 (12번)', () => {
+    assert.ok(base, 'base.css 없음');
+    const body = ruleBody(base, '.krds-step-wrap.krds-step-wrap > li > span');
+    assert.match(
+      body,
+      /padding-right:\s*var\(--krds-step--padding-txt-right\)/,
+      'padding-right가 제 변수를 안 읽는다 — KRDS는 위쪽 여백 변수를 읽어 모바일에서 20px가 남는다'
+    );
+  });
+
+  test('긴 단계명이 1023px 이하에서 줄바꿈한다 — 가로 스크롤을 막는 자리다', () => {
+    assert.ok(base, 'base.css 없음');
+    const body = ruleBody(
+      base,
+      '.krds-step-wrap.krds-step-wrap > li .step-tit'
+    );
+    assert.match(
+      body,
+      /white-space:\s*normal/,
+      'white-space: normal이 없다 — KRDS의 nowrap이 살아나 칸이 글자만큼 벌어진다'
+    );
+    assert.match(body, /word-break:\s*keep-all/, '한국어 단어가 잘린다');
   });
 
   test('접힌 쪽은 아래 여백도 0이다 — 안 그러면 항목마다 빈 칸이 남는다', () => {

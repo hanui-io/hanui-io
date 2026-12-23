@@ -152,6 +152,10 @@ export const componentStyles = {
   },
   SkipLink: { slug: 'skiplink', partials: ['component/skip_link'] },
   Spinner: { slug: 'spinner', partials: ['component/spinner'] },
+  StepIndicator: {
+    slug: 'step-indicator',
+    partials: ['component/step_indicator'],
+  },
   Tab: { slug: 'tab', partials: ['component/tab'] },
   Table: { slug: 'table', partials: ['component/table'] },
   // 입력창과 같은 partial을 쓴다.

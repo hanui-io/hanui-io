@@ -130,11 +130,7 @@ export const componentsNavigation = [
       { title: 'Spinner', href: '/components/spinner' },
       { title: 'Structured List', href: '/components/structured-list' },
       // { title: 'Stack', href: '/components/stack', isNew: true },
-      // {
-      // title: 'Step Indicator',
-      // href: '/components/step-indicator',
-      // isNew: true,
-      // },
+      { title: 'Step Indicator', href: '/components/step-indicator' },
       // { title: 'Switch', href: '/components/switch' },
       // { title: 'Tab Bars', href: '/components/tabbars' },
       { title: 'Tab', href: '/components/tab' },
