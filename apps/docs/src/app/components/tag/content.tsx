@@ -1,6 +1,7 @@
 'use client';
 
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { TagVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import * as React from 'react';
@@ -77,7 +78,9 @@ export default function TagPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <TagVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* 1. 개요 */}
             <Section level="h2">

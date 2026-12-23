@@ -44,6 +44,12 @@ const EXPECTED = [
     krds선택자: '.krds-step-wrap > li > span',
   },
   {
+    이름: 'Tag 삭제 버튼 터치 영역 (13번)',
+    slug: 'tag',
+    base선택자: '.krds-tag-wrap.krds-tag-wrap .krds-btn-tag .btn-delete',
+    krds선택자: '.krds-tag-wrap .krds-btn-tag .btn-delete',
+  },
+  {
     이름: 'Select 비활성 글자색 (6번)',
     slug: 'select',
     base선택자: '.krds-form-select.krds-form-select',
@@ -157,6 +163,25 @@ describe('hanui 보완이 컴포넌트 CSS보다 세다 (빌드 후에만 확인
       'white-space: normal이 없다 — KRDS의 nowrap이 살아나 칸이 글자만큼 벌어진다'
     );
     assert.match(body, /word-break:\s*keep-all/, '한국어 단어가 잘린다');
+  });
+
+  test('태그 삭제 버튼의 터치 영역이 24px이다 (13번)', () => {
+    assert.ok(base, 'base.css 없음');
+    const body = ruleBody(
+      base,
+      '.krds-tag-wrap.krds-tag-wrap .krds-btn-tag .btn-delete::after'
+    );
+    assert.match(
+      body,
+      /width:\s*2\.4rem/,
+      '넓힌 영역의 가로가 24px이 아니다 — 버튼 상자는 16px뿐이다'
+    );
+    assert.match(body, /height:\s*2\.4rem/, '넓힌 영역의 세로가 24px이 아니다');
+    assert.match(
+      body,
+      /position:\s*absolute/,
+      'absolute가 아니면 상자를 넘어 넓어지지 않는다'
+    );
   });
 
   test('접힌 쪽은 아래 여백도 0이다 — 안 그러면 항목마다 빈 칸이 남는다', () => {

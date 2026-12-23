@@ -364,6 +364,17 @@
       }
     ]
   },
+  "tag": {
+    "name": "tag",
+    "type": "ui",
+    "description": "Tag — KRDS `div.krds-tag-wrap > span.krds-btn-tag` 래퍼",
+    "files": [
+      {
+        "path": "components/Tag/Tag.vue",
+        "type": "component"
+      }
+    ]
+  },
   "textarea": {
     "name": "textarea",
     "type": "ui",

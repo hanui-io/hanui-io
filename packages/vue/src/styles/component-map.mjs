@@ -158,6 +158,7 @@ export const componentStyles = {
   },
   Tab: { slug: 'tab', partials: ['component/tab'] },
   Table: { slug: 'table', partials: ['component/table'] },
+  Tag: { slug: 'tag', partials: ['component/tag'] },
   // 입력창과 같은 partial을 쓴다.
   Textarea: { slug: 'textarea', partials: ['component/input'] },
 };
