@@ -10,6 +10,7 @@ export * from './components/Radio';
 export * from './components/CheckArea';
 export * from './components/Tab';
 export * from './components/Table';
+export * from './components/Tag';
 export * from './components/CardList';
 export * from './components/Pagination';
 export * from './components/Accordion';

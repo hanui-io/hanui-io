@@ -136,7 +136,7 @@ export const componentsNavigation = [
       { title: 'Tab', href: '/components/tab' },
       { title: 'Table', href: '/components/table' },
       // { title: 'Tabs', href: '/components/tabs' },
-      // { title: 'Tag', href: '/components/tag' },
+      { title: 'Tag', href: '/components/tag' },
       { title: 'Textarea', href: '/components/textarea' },
       // { title: 'Toast', href: '/components/toast' },
       // { title: 'Tooltip', href: '/components/tooltip' },

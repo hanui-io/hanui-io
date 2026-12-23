@@ -301,3 +301,34 @@
     word-break: keep-all;
   }
 }
+
+// 13. 태그 삭제 버튼의 누를 수 있는 영역 (KRDS v1.1.0)
+//
+// 선택자를 두 번 적은 이유는 6번·11번·12번과 같다.
+//
+// 삭제 버튼이 세 크기 모두 **16×16px**이다(실측 2026-12-23). 이웃 버튼과 중심 간
+// 거리가 63~81px이라 WCAG 2.5.8의 **간격 예외로 기준 자체는 통과한다** — 위반이
+// 아니다. 다만 16px은 작아서 모바일에서 빗나가기 쉽고, 빗나가면 태그가 안 지워진다.
+//
+// **모양은 건드리지 않는다.** 버튼 상자를 키우면 아이콘도 같이 커지고(mask가
+// 상자를 따라간다) small 태그는 높이 24px이라 상자가 삐져나온다. 대신 투명한
+// `::after`로 누를 수 있는 영역만 24×24로 넓힌다.
+//
+// `.btn-delete`는 아이콘을 `mask`로 그린다. mask가 `::after`의 히트 테스트까지
+// 막는지 **브라우저에서 확인했다** — 막지 않는다. 상하좌우 3px 바깥에서 누른
+// 클릭 세 번이 모두 버튼에 닿았다.
+//
+// 넓혀도 이웃과 겹치지 않는다 — 중심 간 최소 63px, 영역 24px.
+.krds-tag-wrap.krds-tag-wrap .krds-btn-tag .btn-delete {
+  position: relative;
+}
+
+.krds-tag-wrap.krds-tag-wrap .krds-btn-tag .btn-delete::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  transform: translate(-50%, -50%);
+}
