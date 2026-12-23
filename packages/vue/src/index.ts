@@ -31,3 +31,4 @@ export * from './components/SideNavigation';
 export * from './components/InPageNavigation';
 export * from './components/Spinner';
 export * from './components/StepIndicator';
+export * from './components/Switch';

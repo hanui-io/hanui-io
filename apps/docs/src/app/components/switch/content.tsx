@@ -1,6 +1,7 @@
 'use client';
 
-import { VueOverviewPending } from '@/components/content/VueOverviewPending';
+import { WhenVueApi } from '@/components/content/WhenVueApi';
+import { SwitchVueContent } from './vue-content';
 import { UnlessVueApi } from '@/components/content/UnlessVueApi';
 import { VueApiReference } from '@/components/content/VueApiReference';
 import { useState } from 'react';
@@ -64,7 +65,9 @@ export default function SwitchPage() {
 
         {/* 개요 탭 */}
         <TabsContent value="overview">
-          <VueOverviewPending />
+          <WhenVueApi>
+            <SwitchVueContent />
+          </WhenVueApi>
           <UnlessVueApi>
             {/* 1. 기본 */}
             <Section level="h2">

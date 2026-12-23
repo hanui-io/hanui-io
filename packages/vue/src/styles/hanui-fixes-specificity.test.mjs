@@ -34,7 +34,8 @@ const EXPECTED = [
   {
     이름: 'Accordion 펼침 높이 (11번)',
     slug: 'accordion',
-    base선택자: '.krds-accordion.krds-accordion .accordion-item',
+    base선택자:
+      '.krds-accordion.krds-accordion .accordion-item .accordion-collapse',
     krds선택자: '.krds-accordion .accordion-item .accordion-collapse',
   },
   {
@@ -50,12 +51,31 @@ const EXPECTED = [
     krds선택자: '.krds-tag-wrap .krds-btn-tag .btn-delete',
   },
   {
+    이름: 'Switch 전환 끄기 (14번)',
+    slug: 'switch',
+    base선택자:
+      '.krds-form-toggle-switch.krds-form-toggle-switch [type=checkbox] ~ label .switch-toggle',
+    krds선택자:
+      '.krds-form-toggle-switch [type=checkbox] ~ label .switch-toggle',
+  },
+  {
     이름: 'Select 비활성 글자색 (6번)',
     slug: 'select',
     base선택자: '.krds-form-select.krds-form-select',
     krds선택자: '.krds-form-select',
   },
 ];
+
+/**
+ * 선택자가 **그 자리에서 끝나는지** 본다. `includes`만 쓰면 다른 선택자의 앞부분에
+ * 걸려 통과한다 — 2026-12-23에 실제로 그랬다. 14번 보완의 선택자를 한 번만 적도록
+ * 망가뜨렸는데도 검사가 통과했다. 같은 그룹의 두 번째 선택자
+ * (`… .switch-toggle > i`)가 첫 번째를 통째로 품고 있었기 때문이다.
+ */
+const hasSelector = (css, selector) =>
+  new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[,{]`).test(
+    css
+  );
 
 const read = (file) => {
   const path = join(DIST, file);
@@ -82,7 +102,7 @@ describe('hanui 보완이 컴포넌트 CSS보다 세다 (빌드 후에만 확인
     test(`${이름} — base.css에 올린 명시도로 들어 있다`, () => {
       assert.ok(base, 'base.css 없음');
       assert.ok(
-        base.includes(base선택자),
+        hasSelector(base, base선택자),
         `base.css에 ${base선택자}가 없다 — 선택자를 두 번 적은 것이 풀렸는지 확인한다`
       );
     });
@@ -91,11 +111,11 @@ describe('hanui 보완이 컴포넌트 CSS보다 세다 (빌드 후에만 확인
       const component = read(`${slug}.css`);
       assert.ok(component, `dist/styles/${slug}.css가 없다`);
       assert.ok(
-        component.includes(krds선택자),
+        hasSelector(component, krds선택자),
         `${slug}.css에 ${krds선택자}가 없다 — KRDS 쪽 선택자가 바뀌었다면 보완도 다시 본다`
       );
       assert.ok(
-        !component.includes(base선택자),
+        !hasSelector(component, base선택자),
         `${slug}.css가 보완 선택자를 들고 있다 — 보완이 컴포넌트 CSS로 샜다`
       );
     });
@@ -181,6 +201,49 @@ describe('hanui 보완이 컴포넌트 CSS보다 세다 (빌드 후에만 확인
       body,
       /position:\s*absolute/,
       'absolute가 아니면 상자를 넘어 넓어지지 않는다'
+    );
+  });
+
+  test('토글 스위치의 포커스 테두리가 CSS로 난다 (14번)', () => {
+    assert.ok(base, 'base.css 없음');
+    const body = ruleBody(
+      base,
+      '.krds-form-toggle-switch.krds-form-toggle-switch [type=checkbox]:focus-visible ~ label'
+    );
+    assert.match(
+      body,
+      /box-shadow:\s*var\(--krds-box-shadow-outline-inset\)/,
+      '포커스 테두리가 없다 — KRDS는 JS가 붙이는 .focus 클래스에만 걸어 둬서 탭으로 들어가도 표시가 안 난다'
+    );
+  });
+
+  test('움직임을 줄여 달라면 스위치 전환을 끈다 (14번)', () => {
+    assert.ok(base, 'base.css 없음');
+    const at = base.indexOf('@media (prefers-reduced-motion: reduce)');
+    assert.notEqual(at, -1, 'prefers-reduced-motion 블록이 없다');
+    const 스위치블록 = base
+      .slice(at)
+      .match(
+        /@media \(prefers-reduced-motion: reduce\) \{[^@]*?krds-form-toggle-switch[^@]*?\n\}/s
+      );
+    assert.ok(
+      스위치블록,
+      '스위치를 다루는 prefers-reduced-motion 블록이 없다 — 0.4s 전환이 그대로 돈다'
+    );
+    assert.match(
+      스위치블록[0],
+      /transition:\s*none/,
+      'transition: none이 없다'
+    );
+    // 선택자가 둘(트랙, 손잡이)이고 **둘 다** 올라가 있어야 한다.
+    // 하나만 올리면 나머지는 switch.css의 0.4s에 순서로 진다.
+    const 올린선택자 = 스위치블록[0].match(
+      /\.krds-form-toggle-switch\.krds-form-toggle-switch/g
+    );
+    assert.equal(
+      올린선택자?.length,
+      2,
+      '트랙과 손잡이 중 한쪽만 선택자를 두 번 적었다 — 나머지는 컴포넌트 CSS에 순서로 진다'
     );
   });
 

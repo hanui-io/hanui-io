@@ -342,6 +342,22 @@
       }
     ]
   },
+  "switch": {
+    "name": "switch",
+    "type": "ui",
+    "description": "Switch — KRDS `.krds-form-toggle-switch > input[type=checkbox] + label` 래퍼",
+    "dependencies": ["@hanui/vue"],
+    "files": [
+      {
+        "path": "components/Switch/Switch.vue",
+        "type": "component"
+      },
+      {
+        "path": "composables/useFormField.ts",
+        "type": "lib"
+      }
+    ]
+  },
   "tab": {
     "name": "tab",
     "type": "ui",
