@@ -1,6 +1,6 @@
 # Vue 컴포넌트 목록
 
-2026-12-14 작성, 2026-12-23 Accordion 추가 반영. · **자동 생성한 사실 목록이다.** export·테스트 수·KRDS partial·문서 쪽은
+2026-12-14 작성, 2026-12-23 Accordion·StepIndicator 추가 반영. · **자동 생성한 사실 목록이다.** export·테스트 수·KRDS partial·문서 쪽은
 소스에서 뽑았고, 테스트 수는 `vitest run`이 센 값이다. **품질 통과표가 아니다** —
 KRDS 대조·수동 접근성 결과는 여기 없다. 그쪽은 [1차 점검](vue-audit.md)과
 [점검 기준](component-checklist.md)을 본다.
@@ -12,9 +12,9 @@ KRDS 대조·수동 접근성 결과는 여기 없다. 그쪽은 [1차 점검](v
 > 반대로 Vue에만 있는 CardList·CheckArea·DropMenu·MainMenu·MobileMenu·Tab은 한 줄도 없었다.
 > React 쪽 목록이 필요하면 `packages/react/src/components/`를 직접 본다.
 
-## 만든 것 — 28개
+## 만든 것 — 29개
 
-테스트 합계 552개(28개 파일), 전부 통과.
+테스트 합계 567개(29개 파일), 전부 통과.
 
 | 컴포넌트         | export | 테스트 | 스토리 | KRDS partial                | 문서 쪽            |
 | ---------------- | ------ | ------ | ------ | --------------------------- | ------------------ |
@@ -42,6 +42,7 @@ KRDS 대조·수동 접근성 결과는 여기 없다. 그쪽은 [1차 점검](v
 | Select           | 예     | 26     | 있음   | `select`                    | select             |
 | SideNavigation   | 예     | 14     | 있음   | `side_navigation`           | side-navigation    |
 | SkipLink         | 예     | 7      | 있음   | `skip_link`                 | skiplink           |
+| StepIndicator    | 예     | 15     | 있음   | `step_indicator`            | step-indicator     |
 | Spinner          | 예     | 4      | 있음   | `spinner`                   | spinner            |
 | Tab              | 예     | 39     | 없음   | `tab`                       | tab                |
 | Table            | 예     | 23     | 있음   | `table`                     | table              |
@@ -50,10 +51,10 @@ KRDS 대조·수동 접근성 결과는 여기 없다. 그쪽은 [1차 점검](v
 **KRDS partial을 안 쓰는 것이 하나 있다.** DropMenu는 `common/_dropdown.scss` 기반이라
 component partial을 하나도 쓰지 않는다. Header가 쓴다.
 
-## 안 만든 KRDS 컴포넌트 — 15개
+## 안 만든 KRDS 컴포넌트 — 14개
 
 KRDS component partial은 39개다(`component.scss`·`output.scss`는 모음 파일이라 뺀다).
-그중 24개를 위 28개가 덮는다 — `form_check` 하나를 Checkbox·Radio·CheckArea 셋이
+그중 25개를 위 29개가 덮는다 — `form_check` 하나를 Checkbox·Radio·CheckArea 셋이
 나눠 쓰는 식이라 수가 다르다.
 
 확인 방법은 둘이고 결과가 같다: ① Vue 소스가 인용한 scss, ② `src/styles/component-map.mjs`가
@@ -70,17 +71,15 @@ KRDS component partial은 39개다(`component.scss`·`output.scss`는 모음 파
 | `help_panel`        | 306        | help_panel                                |
 | `language_switcher` | 61         | language_switcher, language_switcher_page |
 | `resize`            | 100        | resize                                    |
-| `step_indicator`    | 167        | step_indicator                            |
 | `switch`            | 199        | toggle_switch, toggle_switch_size         |
 | `tag`               | 132        | tag, tag_link                             |
 | `text_list`         | 133        | text_list, text_list_ordered              |
 | `tooltip`           | 130        | tooltip, tooltip_box, tooltip_vertical    |
 | `tts`               | 296        | tts, tts_icon, tts_size                   |
 
-이 중 **9개는 React 구현이 남아 있다** — `calendar`(Calendar),
+이 중 **8개는 React 구현이 남아 있다** — `calendar`(Calendar),
 `carousel`(Carousel), `critical_alerts`(CriticalAlerts), `disclosure`(Disclosure),
-`step_indicator`(StepIndicator·Steps), `switch`(Switch), `tag`(Tag), `text_list`(List),
-`tooltip`(Tooltip). 백지가 아니라 KRDS 대조 + Vue 이식이다.
+`switch`(Switch), `tag`(Tag), `text_list`(List), `tooltip`(Tooltip). 백지가 아니라 KRDS 대조 + Vue 이식이다.
 나머지 **6개는 React에도 없다** — `coach_mark`, `contextual_help`, `help_panel`,
 `language_switcher`, `resize`, `tts`.
 

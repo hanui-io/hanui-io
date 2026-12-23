@@ -1376,6 +1376,42 @@
     "emits": [],
     "slots": ["default"]
   },
+  "step-indicator": {
+    "component": "StepIndicator",
+    "install": "step-indicator",
+    "props": [
+      {
+        "name": "items",
+        "type": "StepIndicatorItem[]",
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      {
+        "name": "current",
+        "type": "number",
+        "required": true,
+        "description": "현재 단계 (1부터). 범위를 벗어나면 개발 중 경고하고 그대로 그린다",
+        "default": null
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "`<ol>`의 aria-label. 한 쪽에 여럿이면 구분되게 적는다",
+        "default": "'진행 단계'"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "default": null
+      }
+    ],
+    "emits": [],
+    "slots": []
+  },
   "tab": {
     "component": "Tab",
     "install": "tab",
