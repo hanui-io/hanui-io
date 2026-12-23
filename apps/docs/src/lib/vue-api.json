@@ -1412,6 +1412,67 @@
     "emits": [],
     "slots": []
   },
+  "switch": {
+    "component": "Switch",
+    "install": "switch",
+    "props": [
+      {
+        "name": "modelValue",
+        "type": "boolean",
+        "required": false,
+        "description": "켜짐 여부",
+        "default": "false"
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "description": "레이블. 기본 슬롯으로 대신할 수 있다",
+        "default": null
+      },
+      {
+        "name": "size",
+        "type": "'medium' | 'large'",
+        "required": false,
+        "description": "",
+        "default": "'large'"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "",
+        "default": null
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "default": "false"
+      }
+    ],
+    "emits": [
+      {
+        "name": "update:modelValue",
+        "payload": "value: boolean",
+        "description": ""
+      },
+      {
+        "name": "change",
+        "payload": "event: Event",
+        "description": "네이티브 change. 원래 이벤트를 그대로 넘긴다"
+      }
+    ],
+    "slots": ["default"]
+  },
   "tab": {
     "component": "Tab",
     "install": "tab",

@@ -156,11 +156,13 @@ export const componentStyles = {
     slug: 'step-indicator',
     partials: ['component/step_indicator'],
   },
+  // KRDS partial 이름은 switch인데 HTML은 toggle_switch다.
+  Switch: { slug: 'switch', partials: ['component/switch'] },
   Tab: { slug: 'tab', partials: ['component/tab'] },
   Table: { slug: 'table', partials: ['component/table'] },
   Tag: { slug: 'tag', partials: ['component/tag'] },
-  // 입력창과 같은 partial을 쓴다.
   TextList: { slug: 'text-list', partials: ['component/text_list'] },
+  // 입력창과 같은 partial을 쓴다.
   Textarea: { slug: 'textarea', partials: ['component/input'] },
 };
 
