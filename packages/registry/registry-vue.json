@@ -1,4 +1,15 @@
 {
+  "accordion": {
+    "name": "accordion",
+    "type": "ui",
+    "description": "Accordion — KRDS `.krds-accordion`",
+    "files": [
+      {
+        "path": "components/Accordion/Accordion.vue",
+        "type": "component"
+      }
+    ]
+  },
   "badge": {
     "name": "badge",
     "type": "ui",

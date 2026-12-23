@@ -1,4 +1,53 @@
 {
+  "accordion": {
+    "component": "Accordion",
+    "install": "accordion",
+    "props": [
+      {
+        "name": "items",
+        "type": "AccordionItem[]",
+        "required": true,
+        "description": "",
+        "default": null
+      },
+      {
+        "name": "modelValue",
+        "type": "AccordionValue | AccordionValue[] | null",
+        "required": false,
+        "description": "펼친 항목. - `multiple`이 꺼져 있으면(기본) 값 하나 또는 `null`. - 켜져 있으면 값 배열. 배열을 주면 `multiple` 여부와 무관하게 배열로 읽는다 — 모양을 바꿔 가며 쓰다 값이 사라지는 일을 막기 위해서다. 내보낼 때는 `multiple`에 맞춘다.",
+        "default": null
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "required": false,
+        "description": "여러 항목을 동시에 펼친다. 기본은 하나만(KRDS `data-type`의 기본값 `singleOpen`과 같다. `multiOpen`이 이쪽이다).",
+        "default": "false"
+      },
+      {
+        "name": "variant",
+        "type": "'default' | 'line'",
+        "required": false,
+        "description": "모양. KRDS가 정의한 둘 중 하나다. - `'default'`(기본) — 상자형. `accordion.html`이 이것이다. - `'line'` — 선형(`.type-line`). `accordion_line.html`이 이것이다.",
+        "default": "'default'"
+      },
+      {
+        "name": "headingLevel",
+        "type": "2 | 3 | 4 | 5 | 6",
+        "required": false,
+        "description": "제목 태그 단계. **페이지 제목 구조에 맞춰 준다.** 원본은 `<h5>`로 박아 뒀는데, 예제 페이지에 h1~h4가 하나도 없어 단계가 건너뛰어진 상태다. `.accordion-header`에는 태그에 기대는 스타일이 없어 (모양은 안쪽 `.btn-accordion`이 낸다) 단계를 바꿔도 화면은 같다. 기본값 3은 \"본문 제목(h2) 아래\"를 가정한 것이다. 쓰는 자리가 다르면 바꾼다.",
+        "default": "3"
+      }
+    ],
+    "emits": [
+      {
+        "name": "update:modelValue",
+        "payload": "value: AccordionValue | AccordionValue[] | null",
+        "description": ""
+      }
+    ],
+    "slots": ["panel"]
+  },
   "badge": {
     "component": "Badge",
     "install": "badge",

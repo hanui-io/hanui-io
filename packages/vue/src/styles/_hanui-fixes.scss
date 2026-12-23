@@ -26,7 +26,9 @@
 // (WCAG 2.4.7 초점 표시). 초점이 들어온 동안만 그 항목을 화면에 보인다.
 // ---------------------------------------------------------------------------
 @include size-medium {
-  .krds-breadcrumb-wrap .breadcrumb li:not(.home):not(:last-child):focus-within {
+  .krds-breadcrumb-wrap
+    .breadcrumb
+    li:not(.home):not(:last-child):focus-within {
     position: static !important;
     width: auto !important;
     height: auto !important;
@@ -178,8 +180,10 @@
 // (`FormField.vue`의 `setIconWrap`). `:has()`를 쓰지 않는 이유 — 구형 브라우저를
 // 받는 공공 환경에서 선택자 하나가 통째로 무시된다.
 // ---------------------------------------------------------------------------
-.form-conts[data-delete='true'] input[type='search']::-webkit-search-cancel-button,
-.form-conts[data-delete='true'] input[type='search']::-webkit-search-decoration {
+.form-conts[data-delete='true']
+  input[type='search']::-webkit-search-cancel-button,
+.form-conts[data-delete='true']
+  input[type='search']::-webkit-search-decoration {
   appearance: none;
   -webkit-appearance: none;
 }
@@ -199,4 +203,71 @@
 #wrap.scroll-down #krds-header:not(.sample) .header-in:focus-within {
   transform: translateY(0);
   transition: none;
+}
+
+// ---------------------------------------------------------------------------
+// 11. Accordion 펼친 내용이 화면 높이에서 잘리는 것 (KRDS v1.1.0)
+// `_accordion.scss:94-100`은 펼친 상태를 `max-height: 100vh`로 두고 `overflow: hidden`을
+// 그대로 둔다. 내용이 화면보다 길면 **넘는 부분을 볼 방법이 없다** — 스크롤도 안 된다.
+// 실측(2026-12-23, 문단 60개):
+//   1920x841  내용 1580px / 보이는 높이 841px → 739px 잘림
+//   375x667   내용 3102px / 보이는 높이 667px → 2435px 잘림 (60개 중 48개가 안 보임)
+// 공공기관 FAQ·이용안내처럼 답변이 긴 곳에서 내용이 조용히 사라진다.
+//
+// `max-height`를 키우는 것으로는 못 고친다 — 어떤 값을 넣어도 그보다 긴 내용이 있다.
+// 높이를 재지 않고 여는 grid 0fr→1fr로 바꾼다. 애니메이션도 유지된다.
+// (KRDS가 `max-height`를 쓰는 이유는 height: auto로 전환이 안 되기 때문인데,
+//  `grid-template-rows`는 `fr` 사이 전환이 된다.)
+//
+// 선택자를 두 번 적어 명시도를 올린 이유 — 6번과 같다. KRDS가 같은 속성을 같은
+// 명시도로 둬서(`_accordion.scss`의 `.krds-accordion .accordion-item
+// .accordion-collapse`) **불러오는 순서가 승패를 가른다.** 이 파일은 base.css에
+// 들어가는데 컴포넌트별 CSS(`styles/accordion.css`)가 그 뒤에 import되면 KRDS가
+// 이긴다 — 실측으로 `max-height: 667px`가 그대로 남았다. 한 단계 올려 순서와
+// 무관하게 만든다.
+// ---------------------------------------------------------------------------
+.krds-accordion.krds-accordion .accordion-item {
+  .accordion-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    // KRDS의 max-height: 0 / 100vh를 둘 다 무력화한다. 높이는 grid가 정한다.
+    max-height: none;
+    transition:
+      grid-template-rows 0.3s ease-in-out,
+      visibility 0.3s;
+  }
+
+  // grid 자식이 0fr에서 쪼그라들려면 min-height: 0이 필요하다.
+  // overflow는 접히는 동안 내용이 비어져 나오지 않게 한다.
+  //
+  // **여백도 같이 접어야 한다.** `.accordion-body`의 아래 여백은 내용이 아니라
+  // 자기 상자의 일부라 `overflow: hidden`으로 잘리지 않는다. 그대로 두면 접힌
+  // 항목마다 16px(= `--krds-accordion--padding`)짜리 빈 칸이 남는다(실측).
+  // KRDS 원본은 `max-height: 0`이 상자째 잘라서 이 문제가 없었다.
+  .accordion-collapse > * {
+    min-height: 0;
+    overflow: hidden;
+    padding-bottom: 0;
+    transition: padding-bottom 0.3s ease-in-out;
+  }
+
+  &.active {
+    .accordion-collapse {
+      grid-template-rows: 1fr;
+      max-height: none;
+    }
+
+    .accordion-collapse > * {
+      padding-bottom: var(--krds-accordion--padding);
+    }
+  }
+}
+
+// 움직임을 줄여 달라고 한 사용자에게는 전환을 걸지 않는다.
+// KRDS 원본은 `transition: all 1.5s`를 조건 없이 건다.
+@media (prefers-reduced-motion: reduce) {
+  .krds-accordion.krds-accordion .accordion-item .accordion-collapse,
+  .krds-accordion.krds-accordion .accordion-item .accordion-collapse > * {
+    transition: none;
+  }
 }

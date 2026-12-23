@@ -12,6 +12,7 @@ export * from './components/Tab';
 export * from './components/Table';
 export * from './components/CardList';
 export * from './components/Pagination';
+export * from './components/Accordion';
 export * from './components/Badge';
 export * from './components/Modal';
 export * from './components/FileUpload';

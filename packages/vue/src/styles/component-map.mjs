@@ -49,6 +49,7 @@ export const baseStyles = [
  * @type {Record<string, ComponentStyle>}
  */
 export const componentStyles = {
+  Accordion: { slug: 'accordion', partials: ['component/accordion'] },
   Badge: { slug: 'badge', partials: ['component/badge'] },
   Breadcrumb: { slug: 'breadcrumb', partials: ['component/breadcrumb'] },
   Button: { slug: 'button', partials: ['component/button'] },
