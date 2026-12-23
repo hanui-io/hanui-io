@@ -8,10 +8,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  addsAPost,
   daysLate,
   findOverdue,
   findUndated,
   findUpcoming,
+  isStalled,
+  kstDayOf,
   kstToday,
   readField,
   runsOutOn,
@@ -239,5 +242,146 @@ describe('readField — 값 안의 따옴표', () => {
 
   it('없는 칸은 빈 문자열', () => {
     assert.equal(readField('title: 있음', 'series'), '');
+  });
+});
+
+describe('kstDayOf — 커밋 시각은 UTC다', () => {
+  it('UTC 15:00 이후는 KST로 다음날 — 발행이 도는 시간대가 바로 여기다', () => {
+    // 실제 발행 커밋: 12-22 글은 UTC 12-21 15:19에 올라갔다
+    assert.equal(kstDayOf('2026-12-21T15:19:03Z'), '2026-12-22');
+    assert.equal(kstDayOf('2026-12-21T14:59:59Z'), '2026-12-21');
+  });
+
+  it('읽을 수 없으면 빈 문자열 — 그러면 isStalled가 멎은 것으로 본다', () => {
+    assert.equal(kstDayOf(''), '');
+    assert.equal(kstDayOf('어제'), '');
+  });
+});
+
+describe('addsAPost — 메시지가 아니라 파일을 본다', () => {
+  const DIR = 'apps/docs/src/content/blog';
+
+  it('발행은 큐에서 옮겨 온 rename이다 — 진짜 커밋 eea627b의 모양', () => {
+    assert.equal(
+      addsAPost(
+        [
+          {
+            filename: `${DIR}/sitemap-wrong-host.mdx`,
+            status: 'renamed',
+            previous_filename: 'apps/docs/blog-queue/sitemap-wrong-host.mdx',
+          },
+        ],
+        DIR
+      ),
+      true
+    );
+  });
+
+  it('글 폴더 안에서 이름만 바뀐 것은 새 글이 아니다 — 슬러그 변경', () => {
+    assert.equal(
+      addsAPost(
+        [
+          {
+            filename: `${DIR}/new-slug.mdx`,
+            status: 'renamed',
+            previous_filename: `${DIR}/old-slug.mdx`,
+          },
+        ],
+        DIR
+      ),
+      false
+    );
+  });
+
+  it('글이 새로 추가되면 참 — 큐를 거치지 않고 바로 올린 경우', () => {
+    assert.equal(
+      addsAPost(
+        [{ filename: `${DIR}/emoji-char-count-utf16.mdx`, status: 'added' }],
+        DIR
+      ),
+      true
+    );
+  });
+
+  it('옛 글을 고친 것은 글이 올라간 게 아니다 — 세면 멈춘 발행이 가려진다', () => {
+    assert.equal(
+      addsAPost(
+        [{ filename: `${DIR}/skip-link.mdx`, status: 'modified' }],
+        DIR
+      ),
+      false
+    );
+  });
+
+  it('큐에 글을 넣은 커밋은 발행이 아니다 — 폴더가 다르다', () => {
+    assert.equal(
+      addsAPost(
+        [
+          {
+            filename: 'apps/docs/blog-queue/dead-css-or-not.mdx',
+            status: 'added',
+          },
+        ],
+        DIR
+      ),
+      false
+    );
+  });
+
+  it('폴더 이름이 앞부분만 같은 것에 속지 않는다', () => {
+    assert.equal(
+      addsAPost([{ filename: `${DIR}-old/x.mdx`, status: 'added' }], DIR),
+      false
+    );
+  });
+
+  it('mdx가 아닌 파일은 글이 아니다 — README가 들어와도 발행으로 세지 않는다', () => {
+    assert.equal(
+      addsAPost([{ filename: `${DIR}/README.md`, status: 'added' }], DIR),
+      false
+    );
+  });
+
+  it('발행 커밋은 글 추가와 큐 삭제가 섞여 온다 — 추가 하나면 참', () => {
+    assert.equal(
+      addsAPost(
+        [
+          { filename: 'apps/docs/blog-queue/x.mdx', status: 'removed' },
+          { filename: `${DIR}/x.mdx`, status: 'added' },
+        ],
+        DIR
+      ),
+      true
+    );
+  });
+
+  it('파일 목록이 없어도 터지지 않는다', () => {
+    assert.equal(addsAPost(undefined, DIR), false);
+    assert.equal(addsAPost([], DIR), false);
+  });
+});
+
+describe('isStalled — 큐가 비어도 잡는다 (#142)', () => {
+  // 실제로 겪은 구간: 12-17이 마지막 발행, 12-21까지 나흘 침묵.
+  // 그 사이 큐가 비어 있어 findOverdue는 0편을 돌려줬다.
+  it('기준일수에 닿으면 울린다 — 경계는 포함이다', () => {
+    assert.equal(isStalled('2026-12-17', '2026-12-20', 3), true);
+  });
+
+  it('하루 모자라면 울리지 않는다 — 발행 지연은 부재가 아니다', () => {
+    assert.equal(isStalled('2026-12-17', '2026-12-19', 3), false);
+  });
+
+  it('12-21에는 나흘째였다 — 당시 아무 알람도 없었다', () => {
+    assert.equal(isStalled('2026-12-17', '2026-12-21', 3), true);
+    assert.equal(daysLate('2026-12-17', '2026-12-21'), 4);
+  });
+
+  it('오늘 올라갔으면 조용하다', () => {
+    assert.equal(isStalled('2026-12-23', '2026-12-23', 3), false);
+  });
+
+  it('마지막 발행일을 모르면 멎은 것으로 본다 — 모르는 것은 괜찮은 것이 아니다', () => {
+    assert.equal(isStalled('', '2026-12-23', 3), true);
   });
 });

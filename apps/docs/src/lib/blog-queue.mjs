@@ -132,3 +132,78 @@ export function findUpcoming(entries, today) {
 export function runsOutOn(upcoming) {
   return upcoming.length > 0 ? upcoming[upcoming.length - 1].date : '';
 }
+
+/**
+ * 커밋 타임스탬프(ISO)가 KST로 며칠인가.
+ *
+ * `kstToday`와 같은 방식이지만 입력이 epoch가 아니라 ISO 문자열이다.
+ * GitHub가 돌려주는 커밋 시각은 UTC이고, 발행은 KST 자정 직후에 돌기 때문에
+ * UTC 달력일로 세면 **매번 하루 어긋난다.**
+ *
+ * @param {string} iso '2026-12-22T15:19:03Z'
+ * @returns {string} 'YYYY-MM-DD' (KST), 읽을 수 없으면 빈 문자열
+ */
+export function kstDayOf(iso) {
+  const ms = Date.parse(iso);
+  return Number.isNaN(ms) ? '' : kstToday(ms);
+}
+
+/**
+ * 이 커밋이 블로그 글을 **새로 올렸나.**
+ *
+ * `added`만 보면 안 된다 — **발행은 추가가 아니라 이름 바꾸기로 기록된다.**
+ * 발행 스크립트가 큐의 파일을 글 폴더로 옮기고, 내용이 그대로라 git이 rename으로
+ * 인식한다. 실제 커밋(eea627b)이 그렇다:
+ *
+ *   status=renamed
+ *   file=apps/docs/src/content/blog/sitemap-wrong-host.mdx
+ *   prev=apps/docs/blog-queue/sitemap-wrong-host.mdx
+ *
+ * 처음에 `added`만 봤다가 최근 발행 커밋 여덟 개를 **전부 놓쳤다.** 손으로 지어낸
+ * 입력으로는 안 드러났고 진짜 API를 불러서야 알았다.
+ *
+ * 다만 **글 폴더 안에서의 이름 바꾸기는 세지 않는다**(슬러그 변경). 새 글이 아니다.
+ *
+ * 커밋 메시지(`publish:`)로 판단하지 않는다. 글이 큐를 거치지 않고 바로 올라간 적이
+ * 있고(2026-12-01 `feat(blog): Vue 개편 2편`), 그때마다 감시가 "멎었다"고 거짓 알람을
+ * 울리게 된다. 반대로 옛 글의 오타를 고친 커밋은 글이 올라간 것이 아니므로
+ * 세지 않는다 — 세면 수정 한 번으로 멈춘 발행이 가려진다.
+ *
+ * @param {{filename: string, status: string, previous_filename?: string}[] | undefined} files 커밋이 건드린 파일 (GitHub가 빼고 줄 수 있다)
+ * @param {string} dir 글이 사는 폴더 (뒤에 '/'를 붙여 비교한다)
+ * @returns {boolean}
+ */
+export function addsAPost(files, dir) {
+  const prefix = dir.endsWith('/') ? dir : `${dir}/`;
+  return (files ?? []).some((f) => {
+    if (!f.filename.startsWith(prefix) || !f.filename.endsWith('.mdx')) {
+      return false;
+    }
+    if (f.status === 'added') return true;
+    // 밖에서 들어왔으면 새 글, 안에서 옮겨졌으면 이름만 바뀐 것
+    return (
+      f.status === 'renamed' && !(f.previous_filename ?? '').startsWith(prefix)
+    );
+  });
+}
+
+/**
+ * 글이 멎었나 — 마지막으로 글이 올라간 날로부터 며칠 지났는지로 본다.
+ *
+ * **큐가 비면 `findOverdue`는 볼 것이 없다.** 밀린 글이 0편이니 "부재 없음"으로 읽힌다.
+ * 2026-12-17부터 12-21까지 나흘 동안 글이 없었는데 부재 알람이 울리지 않은 이유가
+ * 이것이다(#142). 재고 알람이 울고 있었지만 그건 "쓸 글이 없다"는 뜻이고,
+ * **실제로 결과가 안 나오고 있다**는 것과는 다른 사건이다.
+ *
+ * 마지막 발행일을 모르면(빈 문자열) 멎은 것으로 본다. 조용히 넘어가는 감시는
+ * 감시가 아니다 — 이 라우트가 고치려는 결함이 바로 그것이다.
+ *
+ * @param {string} lastPostDay 'YYYY-MM-DD' (KST), 모르면 빈 문자열
+ * @param {string} today kstToday()
+ * @param {number} maxQuietDays 이 일수 **이상** 비면 알린다
+ * @returns {boolean}
+ */
+export function isStalled(lastPostDay, today, maxQuietDays) {
+  if (!lastPostDay) return true;
+  return daysLate(lastPostDay, today) >= maxQuietDays;
+}
