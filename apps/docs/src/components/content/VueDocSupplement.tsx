@@ -49,9 +49,9 @@ export function VueDocSupplement({
   >;
   const result = vueDocMode(framework, pathname, source, section);
 
-  // React 주소에서는 "왜 Vue로 바꿀 토글이 없나"를 설명한다.
-  // 2026-11-30에 헤더 토글을 숨겼는데, React 문서에 아무 안내가 없으면
-  // 방문자는 사이트가 고장난 줄 안다. 약속이 아니라 **상태 표시**로 적는다.
+  // React 주소에서는 React 버전의 현재 상태를 알린다.
+  // 헤더 토글로 React를 고를 수 있으므로, 유지보수를 쉬는 중이라는 안내가 없으면
+  // 방문자는 최신 버전인 줄 안다. 약속이 아니라 **상태 표시**로 적는다.
   if (result.mode === 'none') {
     if (framework !== 'react') return null;
     const segments = String(pathname ?? '')
